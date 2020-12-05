@@ -69,45 +69,51 @@ public class MainActivity extends AppCompatActivity {
         navigation = findViewById(R.id.navigation);
         navigation.setOnNavigationItemSelectedListener(item -> {
             Fragment fragment;
+            String buttonName="None";
             switch (item.getItemId()) {
                 case R.id.home:
                     fragment = new HomeScreenFragment();
                     loadFragment(fragment);
-                    buttonBundles.putString("Home_Fragment_Button", String.valueOf(item.getItemId()));
+                    buttonName="Home_Fragment_Button";
+                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
                     break;
 
                 case R.id.status:
 
                     fragment = new TodayStatusFragment();
                     loadFragment(fragment);
-                    buttonBundles.putString("Status_Fragment_Button", String.valueOf(item.getItemId()));
+                    buttonName="Status_Fragment_Button";
+                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
                     break;
 
                 case R.id.saved:
 
                     fragment = new SavedStatusFragment();
                     loadFragment(fragment);
-                    buttonBundles.putString("Saved_Fragment_Button", String.valueOf(item.getItemId()));
+                    buttonName="Saved_Fragment_Button";
+                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
                     break;
 
                 case R.id.vedio:
 
                     fragment = new VideoSlicerFragment();
                     loadFragment(fragment);
-                    buttonBundles.putString("Video_Fragment_Button", String.valueOf(item.getItemId()));
+                    buttonName="Video_Fragment_Button";
+                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
                     break;
 
 
                 case R.id.settings:
                     fragment = new SettingsFragment();
                     loadFragment(fragment);
-                    buttonBundles.putString("Settings_Fragment_Button", String.valueOf(item.getItemId()));
+                    buttonName="Settings_Fragment_Button";
+                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
                     break;
 
                 default:
                     return false;
             }
-            mFirebaseAnalytics.logEvent(Constants.ANALYTICS_BUTTON_EVENT, buttonBundles);
+            mFirebaseAnalytics.logEvent(buttonName, buttonBundles);
             return true;
         });
 

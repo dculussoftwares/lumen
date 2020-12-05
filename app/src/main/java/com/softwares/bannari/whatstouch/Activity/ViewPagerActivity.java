@@ -129,16 +129,16 @@ public class ViewPagerActivity extends AppCompatActivity {
             Log.i("Omm", "Clicked");
             download.startAnimation(myAnim);
             new Download().execute();
-            buttonBundles.putString("download_in_view_actvi_btn",String.valueOf(view.getId()));
-            mFirebaseAnalytics.logEvent(Constants.ANALYTICS_BUTTON_EVENT, buttonBundles);
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT,String.valueOf(view.getId()));
+            mFirebaseAnalytics.logEvent("download_in_view_actvi_btn", buttonBundles);
         });
         repostLayout.setOnClickListener(view -> {
             Log.i("Omm", "Clicked");
             repost.startAnimation(myAnim);
             MediaModel mediaModel = showArray.get(viewPager.getCurrentItem());
             method.share(mediaModel.getPath(), mediaModel.mediaType);
-            buttonBundles.putString("repost_in_view_actvi_btn",String.valueOf(view.getId()));
-            mFirebaseAnalytics.logEvent(Constants.ANALYTICS_BUTTON_EVENT, buttonBundles);
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT,String.valueOf(view.getId()));
+            mFirebaseAnalytics.logEvent("repost_in_view_actvi_btn", buttonBundles);
         });
         deleteLayout.setOnClickListener(view -> {
             delete.startAnimation(myAnim);
@@ -152,8 +152,8 @@ public class ViewPagerActivity extends AppCompatActivity {
                 }
                 Toast.makeText(ViewPagerActivity.this, getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
             }
-            buttonBundles.putString("delete_in_view_actvi_btn",String.valueOf(view.getId()));
-            mFirebaseAnalytics.logEvent(Constants.ANALYTICS_BUTTON_EVENT, buttonBundles);
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT,String.valueOf(view.getId()));
+            mFirebaseAnalytics.logEvent("delete_in_view_actvi_btn", buttonBundles);
         });
 
         profileLayout.setOnClickListener(view -> {
@@ -164,8 +164,8 @@ public class ViewPagerActivity extends AppCompatActivity {
             intents.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             intents.putExtra("mimeType", "image/jpg");
             startActivityForResult(Intent.createChooser(intents, "Set image as"), 200);
-            buttonBundles.putString("set_as_profile_in_view_actvi_btn",String.valueOf(view.getId()));
-            mFirebaseAnalytics.logEvent(Constants.ANALYTICS_BUTTON_EVENT, buttonBundles);
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT,String.valueOf(view.getId()));
+            mFirebaseAnalytics.logEvent("set_as_profile_in_view_actvi_btn", buttonBundles);
         });
 
     }
