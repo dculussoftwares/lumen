@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:background="@android:color/transparent">
 
-    <com.example.whatsupkit.viewholders.TouchImageView
+    <com.softwares.bannari.whatstouch.viewholders.TouchImageView
         android:id="@+id/imageView_image_show_adapter"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

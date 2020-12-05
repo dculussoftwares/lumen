@@ -429,8 +429,10 @@ color gnt_black
 color gnt_blue
 color gnt_gray
 color gnt_green
+color gnt_green2
 color gnt_outline
 color gnt_red
+color gnt_sky_blue
 color gnt_test_background_color
 color gnt_test_background_color_2
 color gnt_white

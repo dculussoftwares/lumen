@@ -19,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import androidx.viewpager.widget.ViewPager;
 
+
 import com.github.ybq.android.spinkit.sprite.Sprite;
 import com.github.ybq.android.spinkit.style.Wave;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -46,8 +47,7 @@ public class ViewPagerActivity extends AppCompatActivity {
     ImageView download, profile, repost, delete;
     private ViewPager viewPager;
     private ViewPagerAdapter showAdapter;
-    private ArrayList<
-            MediaModel> showArray = new ArrayList<>();
+    private ArrayList<MediaModel> showArray = new ArrayList<>();
     private Method method;
     private Animation myAnim;
     private ProgressBar progressBar;
@@ -129,7 +129,7 @@ public class ViewPagerActivity extends AppCompatActivity {
             Log.i("Omm", "Clicked");
             download.startAnimation(myAnim);
             new Download().execute();
-            buttonBundles.putString("download_in_view_actvi_btn", String.valueOf(view.getId()));
+            buttonBundles.putString("download_in_view_actvi_btn",String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent(Constants.ANALYTICS_BUTTON_EVENT, buttonBundles);
         });
         repostLayout.setOnClickListener(view -> {
@@ -137,7 +137,7 @@ public class ViewPagerActivity extends AppCompatActivity {
             repost.startAnimation(myAnim);
             MediaModel mediaModel = showArray.get(viewPager.getCurrentItem());
             method.share(mediaModel.getPath(), mediaModel.mediaType);
-            buttonBundles.putString("repost_in_view_actvi_btn", String.valueOf(view.getId()));
+            buttonBundles.putString("repost_in_view_actvi_btn",String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent(Constants.ANALYTICS_BUTTON_EVENT, buttonBundles);
         });
         deleteLayout.setOnClickListener(view -> {
@@ -152,7 +152,7 @@ public class ViewPagerActivity extends AppCompatActivity {
                 }
                 Toast.makeText(ViewPagerActivity.this, getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
             }
-            buttonBundles.putString("delete_in_view_actvi_btn", String.valueOf(view.getId()));
+            buttonBundles.putString("delete_in_view_actvi_btn",String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent(Constants.ANALYTICS_BUTTON_EVENT, buttonBundles);
         });
 
@@ -164,7 +164,7 @@ public class ViewPagerActivity extends AppCompatActivity {
             intents.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             intents.putExtra("mimeType", "image/jpg");
             startActivityForResult(Intent.createChooser(intents, "Set image as"), 200);
-            buttonBundles.putString("set_as_profile_in_view_actvi_btn", String.valueOf(view.getId()));
+            buttonBundles.putString("set_as_profile_in_view_actvi_btn",String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent(Constants.ANALYTICS_BUTTON_EVENT, buttonBundles);
         });
 
