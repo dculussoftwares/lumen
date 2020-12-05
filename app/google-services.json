@@ -1,0 +1,69 @@
+{
+  "project_info": {
+    "project_number": "854877727911",
+    "firebase_url": "https://test-analytic-watstouch.firebaseio.com",
+    "project_id": "test-analytic-watstouch",
+    "storage_bucket": "test-analytic-watstouch.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:854877727911:android:90a8a70e6b853672fb3f82",
+        "android_client_info": {
+          "package_name": "com.example.whatsupkit"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "854877727911-8h6fd48g0kt9fls8ghp79j7mva28mtdo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxFub8MAxv43LoLhuNwDwSRPg2ORveZwY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "854877727911-8h6fd48g0kt9fls8ghp79j7mva28mtdo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:854877727911:android:3518c04f4c492edcfb3f82",
+        "android_client_info": {
+          "package_name": "com.softwares.bannari.whatstouch"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "854877727911-8h6fd48g0kt9fls8ghp79j7mva28mtdo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxFub8MAxv43LoLhuNwDwSRPg2ORveZwY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "854877727911-8h6fd48g0kt9fls8ghp79j7mva28mtdo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

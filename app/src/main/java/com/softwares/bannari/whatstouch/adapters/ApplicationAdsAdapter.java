@@ -1,0 +1,103 @@
+package com.softwares.bannari.whatstouch.adapters;
+
+import android.content.Context;
+import android.os.Build;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
+import com.softwares.bannari.whatstouch.R;
+import com.softwares.bannari.whatstouch.models.ApplicationAdsModel;
+
+import java.util.List;
+
+import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
+
+
+public class ApplicationAdsAdapter extends RecyclerView.Adapter<ApplicationAdsAdapter.Application_Ads_ViewHolder> {
+
+    private static final String TAG = ApplicationAdsAdapter.class.getSimpleName();
+    private final List<ApplicationAdsModel> applicationAdsModelList;
+    private final Context context;
+
+    public ApplicationAdsAdapter(List<ApplicationAdsModel> applicationAdsModelList, Context context) {
+        this.applicationAdsModelList = applicationAdsModelList;
+        this.context = context;
+        Log.i(TAG, "Application_Ads adapter invoked");
+    }
+
+    @NonNull
+    @Override
+    public Application_Ads_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View itemView = LayoutInflater.from(context).inflate(R.layout.application_ads_cardview,
+                parent,
+                false);
+        return new Application_Ads_ViewHolder(itemView);
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    @Override
+    public void onBindViewHolder(@NonNull Application_Ads_ViewHolder holder, int position) {
+        final ApplicationAdsModel application_ads = applicationAdsModelList.get(position);
+        holder.applicationNameTextView.setText(application_ads.getApplicationName());
+        holder.applicationReviewTextView.setText(application_ads.getApplicationReview());
+        Glide.with(context)
+                .load(application_ads.getApplicationBkgImg())
+                .override(holder.applicationBkgImageView.getWidth(), holder.applicationBkgImageView.getHeight())
+                .into(holder.applicationBkgImageView);
+        Glide.with(context)
+                .load(application_ads.getApplicationIcon())
+                .override(holder.applicationIcon.getWidth(), holder.applicationIcon.getHeight())
+                .into(holder.applicationIcon);
+        if (application_ads.isFullScreenAd()) {
+            holder.applicationInstall.setVisibility(View.GONE);
+            holder.applicationIcon.setVisibility(View.GONE);
+            holder.applicationNameTextView.setVisibility(View.GONE);
+            holder.applicationReviewTextView.setVisibility(View.GONE);
+        } else {
+            holder.applicationBkgImageView.setForeground(context.getDrawable(R.drawable.older_cuts_gradient));
+        }
+        holder.applicationAdCardNoTextView.setText(new StringBuilder().append(position + 1).append("/").append(applicationAdsModelList.size()));
+        holder.applicationInstall.setOnClickListener(v -> {
+            openBrowser(application_ads.getAppLink(),context);
+        });
+        holder.applicationInstall.setText(application_ads.getButtonName());
+    }
+
+
+
+    @Override
+    public int getItemCount() {
+        return this.applicationAdsModelList.size();
+    }
+
+    public static class Application_Ads_ViewHolder extends RecyclerView.ViewHolder {
+
+        TextView applicationNameTextView;
+        TextView applicationReviewTextView;
+        TextView applicationAdCardNoTextView;
+        ImageView applicationBkgImageView;
+        ImageView applicationIcon;
+        Button applicationInstall;
+
+        public Application_Ads_ViewHolder(@NonNull View itemView) {
+            super(itemView);
+            applicationNameTextView = itemView.findViewById(R.id.application_ads_name);
+            applicationReviewTextView = itemView.findViewById(R.id.application_ads_review);
+            applicationBkgImageView = itemView.findViewById(R.id.application_ads_image);
+            applicationAdCardNoTextView = itemView.findViewById(R.id.application_ads_card_number);
+            applicationIcon = itemView.findViewById(R.id.application_ads_icon);
+            applicationInstall = itemView.findViewById(R.id.application_ads_install_btn);
+        }
+    }
+}
+

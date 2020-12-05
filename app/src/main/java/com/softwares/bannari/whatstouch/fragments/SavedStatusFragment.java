@@ -1,0 +1,228 @@
+package com.softwares.bannari.whatstouch.fragments;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.AsyncTask;
+import android.os.Bundle;
+import android.preference.PreferenceManager;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AnimationUtils;
+import android.view.animation.LayoutAnimationController;
+import android.widget.ImageButton;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.github.ybq.android.spinkit.style.Wave;
+import com.google.android.ads.nativetemplates.TemplateView;
+import com.google.android.material.chip.ChipGroup;
+import com.google.firebase.analytics.FirebaseAnalytics;
+import com.softwares.bannari.whatstouch.Activity.ViewPagerActivity;
+import com.softwares.bannari.whatstouch.Interface.OnClick;
+import com.softwares.bannari.whatstouch.R;
+import com.softwares.bannari.whatstouch.Utils.GalleryManager;
+import com.softwares.bannari.whatstouch.Utils.Util;
+import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
+import com.softwares.bannari.whatstouch.models.Constants;
+import com.softwares.bannari.whatstouch.models.Method;
+import com.softwares.bannari.whatstouch.models.ViewPagerModel;
+import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
+
+import java.util.ArrayList;
+
+public class SavedStatusFragment extends Fragment {
+    GalleryAdapter galleryAdapter;
+    ChipGroup mediaTypeChipGroup;
+    ProgressBar galleryLoadingProgressBar;
+    private RecyclerView galleryRecyclerView;
+    private TextView shotsCount;
+    private LayoutAnimationController animationController;
+    private View savedStatusEmpty;
+    TextView emptyMsgForSavedStatus;
+    ImageButton shareBtn;
+    LoadAdsTasks loadAdsTask;
+    LoadGalleryTask loadGalleryTask;
+    TemplateView templateAdsView;
+    private FirebaseAnalytics mFirebaseAnalytics;
+    Bundle buttonBundles;
+
+
+    public SavedStatusFragment() {
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
+        Bundle bundle = new Bundle();
+        buttonBundles=new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, this.getClass().getSimpleName());
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_CLASS, this.getClass().getSimpleName());
+        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
+    }
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        super.onCreateView(inflater, container, savedInstanceState);
+        return inflater.inflate(R.layout.fragment_saved_status, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        galleryRecyclerView = view.findViewById(R.id.galleryViewRecyclerView);
+        galleryLoadingProgressBar = view.findViewById(R.id.galleryViewProgress);
+        shotsCount = view.findViewById(R.id.shots_count);
+        animationController = AnimationUtils.loadLayoutAnimation(getActivity(), R.anim.layout_animation_from_bottom);
+        mediaTypeChipGroup = view.findViewById(R.id.media_chip_group);
+        savedStatusEmpty = view.findViewById(R.id.application_saved_status_list_empty);
+        emptyMsgForSavedStatus = view.findViewById(R.id.empty_message);
+        shareBtn = view.findViewById(R.id.share_button);
+        templateAdsView = view.findViewById(R.id.my_template);
+        templateAdsView.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+
+        galleryLoadingProgressBar.setIndeterminateDrawable(new Wave());
+        galleryRecyclerView.setHasFixedSize(true);
+        galleryRecyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
+        savedStatusEmpty.setVisibility(View.GONE);
+        emptyMsgForSavedStatus.setText(R.string.saved_empty_msg);
+        shareBtn.setOnClickListener(v -> {
+            Util.shareText(getActivity(), getActivity().getResources().getString(R.string.sharing_msg));
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("application_link_share_btn", buttonBundles);
+        });
+        mediaTypeChipGroup.setOnCheckedChangeListener((group, checkedId) -> {
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty);
+            loadGalleryTask.execute();
+        });
+
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty);
+        loadGalleryTask.execute();
+        loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
+        loadAdsTask.execute();
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (loadGalleryTask != null) {
+            loadGalleryTask.cancel(true);
+        }
+        if (loadAdsTask != null) {
+            loadAdsTask.cancel(true);
+        }
+    }
+
+    public class LoadGalleryTask extends AsyncTask<Void, Void, Void> {
+        ChipGroup mediaTypeChipGroup;
+        RecyclerView galleryRecyclerView;
+        ProgressBar galleryLoadingProgressBar;
+        TextView shotsCount;
+        ArrayList galleryList = new ArrayList<>();
+        View todayStatusEmpty;
+        OnClick onClick = (OnClick) position -> {
+
+            Bundle bundle = new Bundle();
+            bundle.putSerializable("galleryList", galleryList);
+            Intent intent = new Intent(getActivity(), ViewPagerActivity.class);
+            intent.putExtra("GL", galleryList);
+            intent.putExtra("position", position);
+            intent.putExtra(Constants.VIEW_PAGER_MODEL, new ViewPagerModel(true, true, false, true));
+            startActivity(intent);
+        };
+        Method method = new Method(((getActivity())), onClick);
+
+
+        public LoadGalleryTask(ChipGroup mediaTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty) {
+            this.mediaTypeChipGroup = mediaTypeChipGroup;
+
+            this.galleryRecyclerView = galleryRecyclerView;
+            this.galleryLoadingProgressBar = galleryLoadingProgressBar;
+            this.shotsCount = shotsCount;
+            this.todayStatusEmpty = todayStatusEmpty;
+        }
+
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            galleryLoadingProgressBar.setVisibility(View.VISIBLE);
+        }
+
+        @Override
+        protected Void doInBackground(Void... voids) {
+            String STATUS_PATH = Constants.STATUS_SAVING_PATH;
+            galleryList = mediaTypeChipGroupCheckedAction(mediaTypeChipGroup.getCheckedChipId(), STATUS_PATH);
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(Void aVoid) {
+            super.onPostExecute(aVoid);
+            galleryLoadingProgressBar.setVisibility(View.GONE);
+            galleryAdapter = new GalleryAdapter(method, getContext());
+            galleryAdapter.setGallery(galleryList);
+            shotsCount.setText(String.valueOf(galleryList.size()));
+            if (galleryList.size() == 0) {
+                todayStatusEmpty.setVisibility(View.VISIBLE);
+            } else {
+                todayStatusEmpty.setVisibility(View.GONE);
+            }
+            galleryRecyclerView.setAdapter(galleryAdapter);
+            SharedPreferences sharedPref =
+                    PreferenceManager.getDefaultSharedPreferences(getContext());
+            boolean animationOption = sharedPref.getBoolean
+                    (getResources().getString(R.string.disable_animation_key), false);
+            if (!animationOption) {
+                galleryRecyclerView.setLayoutAnimation(animationController);
+            }
+            galleryAdapter.notifyDataSetChanged();
+
+        }
+    }
+
+    private ArrayList mediaTypeChipGroupCheckedAction(int id, String STATUS_PATH) {
+        ArrayList galleryArrayList = new ArrayList<>();
+        if (R.id.all_media_type == id) {
+            galleryArrayList = GalleryManager.getStatus(STATUS_PATH);
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
+            mFirebaseAnalytics.logEvent("all_media_type_in_saved_status_btn", buttonBundles);
+        }
+        if (R.id.photos_media_type == id) {
+            galleryArrayList = GalleryManager.getPhotoStatus(STATUS_PATH);
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
+            mFirebaseAnalytics.logEvent("photos_media_type_in_saved_status_btn", buttonBundles);
+        }
+        if (R.id.vedio_media_type == id) {
+            galleryArrayList = GalleryManager.getVedioStatus(STATUS_PATH);
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
+            mFirebaseAnalytics.logEvent("video_media_type_in_saved_status_btn", buttonBundles);
+        }
+        return galleryArrayList;
+    }
+
+
+}
+
