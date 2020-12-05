@@ -178,11 +178,11 @@ public class HomeScreenFragment extends Fragment {
         if (Monitor.hasUsagePermission()) {
             applicationUsagePreviewLayout.setVisibility(View.GONE);
             usageAccessBundles.putString("usage_permission_enabled","1");
-            mFirebaseAnalytics.logEvent(Constants.ANALYTICS_USAGE_PERMISSION, usageAccessBundles);
+            mFirebaseAnalytics.logEvent("usage_permission_enabled", usageAccessBundles);
         } else {
             applicationUsagePreviewLayout.setVisibility(View.VISIBLE);
             usageAccessBundles.putString("usage_permission_disabled","0");
-            mFirebaseAnalytics.logEvent(Constants.ANALYTICS_USAGE_PERMISSION, usageAccessBundles);
+            mFirebaseAnalytics.logEvent("usage_permission_disabled", usageAccessBundles);
         }
 
         latestUpdatesProgressBar.setIndeterminateDrawable(new Wave());
