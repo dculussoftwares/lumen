@@ -27,7 +27,7 @@ public class Constants {
     public static String VIEW_PAGER_MODEL = "ViewPagerModel";
     public static final String ADMOB_AD_UNIT_ID = "/6499/example/native";
     //    public static final String ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/2247696110";
-    public static String API_URL = "https://raw.githubusercontent.com/natheeshsunway/whatstouch/master/v1/ApplicationAds/";
+    public static String API_URL = "https://raw.githubusercontent.com/bannari-softwares/whatstouch-api/master/v1/ApplicationAds/";
     public static String VIEW_ALL_URL = "www.viewall.com/";
     public static String APPLICATION_URL = "www.appurl.com";
     private static Constants single_instance = null;
