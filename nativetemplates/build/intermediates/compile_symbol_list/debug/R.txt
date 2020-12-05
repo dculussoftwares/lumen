@@ -428,8 +428,10 @@ int color gnt_black 0x0
 int color gnt_blue 0x0
 int color gnt_gray 0x0
 int color gnt_green 0x0
+int color gnt_green2 0x0
 int color gnt_outline 0x0
 int color gnt_red 0x0
+int color gnt_sky_blue 0x0
 int color gnt_test_background_color 0x0
 int color gnt_test_background_color_2 0x0
 int color gnt_white 0x0

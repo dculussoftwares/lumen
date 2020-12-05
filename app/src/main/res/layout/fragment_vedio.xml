@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/layout_background"
-    tools:context="com.example.whatsupkit.fragments.VideoSlicerFragment">
+    tools:context="com.softwares.bannari.whatstouch.fragments.VideoSlicerFragment">
 
 
     <androidx.constraintlayout.widget.ConstraintLayout

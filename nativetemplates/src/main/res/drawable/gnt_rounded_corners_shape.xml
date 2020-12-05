@@ -2,8 +2,8 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
   <solid android:color="#ffffffff"/>
 
-  <stroke android:width="2dp"
-      android:color="@color/gnt_ad_green"/>
+  <stroke android:width="1dp"
+      android:color="@color/gnt_green2"/>
 
   <padding android:left="1dp"
       android:top="1dp"

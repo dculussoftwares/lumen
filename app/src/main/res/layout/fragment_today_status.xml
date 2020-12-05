@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/layout_background"
-    tools:context="com.example.whatsupkit.fragments.TodayStatusFragment">
+    tools:context="com.softwares.bannari.whatstouch.fragments.TodayStatusFragment">
 
 
     <androidx.constraintlayout.widget.ConstraintLayout

@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/layout_background"
-    tools:context="com.example.whatsupkit.fragments.HomeScreenFragment">
+    tools:context="com.softwares.bannari.whatstouch.fragments.HomeScreenFragment">
 
     <!-- TODO: Update blank fragment cardview_application_adss -->
     <androidx.constraintlayout.widget.ConstraintLayout

@@ -48,7 +48,7 @@ public class TemplateView extends FrameLayout {
   private ImageView iconView;
   private MediaView mediaView;
   private Button callToActionView;
-  private ConstraintLayout background;
+//  private ConstraintLayout background;
 
   private static final String MEDIUM_TEMPLATE = "medium_template";
   private static final String SMALL_TEMPLATE = "small_template";
@@ -85,7 +85,7 @@ public class TemplateView extends FrameLayout {
 
     Drawable mainBackground = styles.getMainBackgroundColor();
     if (mainBackground != null) {
-      background.setBackground(mainBackground);
+//      background.setBackground(mainBackground);
       if (primaryView != null) {
         primaryView.setBackground(mainBackground);
       }
@@ -291,8 +291,9 @@ public class TemplateView extends FrameLayout {
     ratingBar.setEnabled(false);
 
     callToActionView = (Button) findViewById(R.id.cta);
+    callToActionView.setBackgroundColor(getContext().getResources().getColor(R.color.gnt_sky_blue));
     iconView = (ImageView) findViewById(R.id.icon);
     mediaView = (MediaView) findViewById(R.id.media_view);
-    background = (ConstraintLayout) findViewById(R.id.background);
+//    background = (ConstraintLayout) findViewById(R.id.background);
   }
 }
