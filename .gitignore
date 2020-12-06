@@ -8,6 +8,8 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 nativetemplates/build/
+app/release/
+**/build
 .DS_Store
 /build
 /captures
