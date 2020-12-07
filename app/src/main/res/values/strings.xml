@@ -63,7 +63,7 @@
 
     <string name="latest_updates">Latest Updates</string>
     <string name="usage_access_title">Usage Access Required</string>
-    <string name="usage_access_subject">Permissions Required</string>
+    <string name="usage_access_subject">We need this permission to manage Whatsup</string>
     <string name="usage_access_positive">Go now</string>
     <string name="usage_access_negative">No, continue</string>
 

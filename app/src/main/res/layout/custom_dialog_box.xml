@@ -52,6 +52,7 @@
         android:textColor="@color/permission_white"
         android:textSize="18sp"
         android:textStyle="bold|italic"
+        android:layout_marginTop="20dp"
         app:backgroundTint="@color/sky_blue"
         tools:text="Yes">
 
