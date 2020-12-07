@@ -158,7 +158,7 @@ public class HomeScreenFragment extends Fragment {
 
         appUsagePreviewArrayList = new ArrayList<>();
         appUsagePreviewArrayList.add(getURLForResource(R.drawable.app_usage_previ));
-        appUsagePreviewArrayList.add(getURLForResource(R.drawable.app_usage_previ));
+        appUsagePreviewArrayList.add(getURLForResource(R.drawable.usageaccesshelper));
         emptyMsgForLatestUpdates.setText(R.string.latest_updates_empty_msg);
 
         permissionSwitch.setChecked(false);
