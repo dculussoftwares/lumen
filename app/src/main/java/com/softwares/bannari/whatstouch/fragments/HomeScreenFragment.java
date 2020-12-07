@@ -157,7 +157,7 @@ public class HomeScreenFragment extends Fragment {
         applicationAdsModelList = loadApplicationAdsListFromWebAndLocal();
 
         appUsagePreviewArrayList = new ArrayList<>();
-        appUsagePreviewArrayList.add(getURLForResource(R.drawable.app_usage_previ));
+        appUsagePreviewArrayList.add(getURLForResource(R.drawable.app_usage_previews));
         appUsagePreviewArrayList.add(getURLForResource(R.drawable.usageaccesshelper));
         emptyMsgForLatestUpdates.setText(R.string.latest_updates_empty_msg);
 
