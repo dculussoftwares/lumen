@@ -67,6 +67,7 @@ public class MainActivity extends AppCompatActivity {
         loadFragment(new HomeScreenFragment());
         requestAllPermission();
         navigation = findViewById(R.id.navigation);
+        navigation.setItemIconTintList(null);
         navigation.setOnNavigationItemSelectedListener(item -> {
             Fragment fragment;
             String buttonName="None";
