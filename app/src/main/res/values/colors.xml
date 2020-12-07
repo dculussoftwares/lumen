@@ -52,6 +52,8 @@
     <color name="detail_pink">#F52C82</color>
     <color name="detail_blue">#58B2FE</color>
 
+    <color name="bottom_selected">#8078849E</color>
+
     <color name="colorGreyTransparent">#50000000</color>
 
 
