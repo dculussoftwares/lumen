@@ -85,7 +85,7 @@
     <string name="toast_body">Click the Install button below, If you installed just now, restart the WhatsTouch</string>
     <string name="toast_b_wh_tittle">Business Whatsup not installed</string>
     <string name="toast_gb_wh_tittle">GB Whatsup not installed</string>
-    <string name="toast_gb_wh_body">Google play store not recommending GB whatsup, proceed install by continuing with own risk (This is TELEGRAM group link, get up to date from this channel)</string>
+    <string name="toast_gb_wh_body">Google play store not recommending GB whatsup, proceed install by continuing with own risk (This is TELEGRAM group link, get up to date version from this channel)</string>
     <string name="n_whatsup_link">https://play.google.com/store/apps/details?id=com.whatsapp</string>
     <string name="b_whatsup_link">https://play.google.com/store/apps/details?id=com.whatsapp.w4b</string>
     <string name="gb_whatsup_link">https://t.me/GBWhats</string>
