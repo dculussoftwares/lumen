@@ -34,7 +34,7 @@
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar" />
 
     <style name="BottomNavigation">
-        <item name="itemTextColor">@color/older_cut_start</item>
+        <item name="itemTextColor">@color/colorPrimaryDark</item>
     </style>
 
 </resources>

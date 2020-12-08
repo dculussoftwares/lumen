@@ -12,7 +12,7 @@
 
     <item
         android:id="@+id/saved"
-        android:icon="@drawable/nav_saved_image"
+        android:icon="@drawable/nav_saved_it"
         android:title="@string/saved" />
 
     <item
