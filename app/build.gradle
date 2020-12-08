@@ -75,6 +75,8 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads:19.5.0'
 
     implementation 'com.suddenh4x.ratingdialog:awesome-app-rating:2.2.1'
+    implementation 'org.aviran.cookiebar2:cookiebar2:1.1.4'
+
 
 
 }

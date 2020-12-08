@@ -7,6 +7,8 @@ import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
+import android.util.Log;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,6 +17,7 @@ import android.view.animation.LayoutAnimationController;
 import android.widget.ImageButton;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -37,6 +40,9 @@ import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
+
+import org.aviran.cookiebar2.CookieBar;
+import org.aviran.cookiebar2.OnActionClickListener;
 
 import java.util.ArrayList;
 
@@ -92,7 +98,13 @@ public class TodayStatusFragment extends Fragment {
         shareBtn = view.findViewById(R.id.share_button);
         businessWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.business_whatsup_type);
         normalWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.normal_whatsup_type);
+        normalWhatsupChip.setOnClickListener(v -> {
+            Log.i("omm","callwd");
+        });
         gbWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.gb_whatsup_type);
+        gbWhatsupChip.setOnClickListener(v -> {
+            Log.i("omm","GBcallwd");
+        });
         templateAdsView = view.findViewById(R.id.my_template);
     }
 
@@ -122,7 +134,34 @@ public class TodayStatusFragment extends Fragment {
             businessWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
         }
         if (!Constants.getConstants(getContext()).isGBWhatsupInstalled) {
-            gbWhatsupChip.setEnabled(false);
+//            gbWhatsupChip.setEnabled(false);
+            gbWhatsupChip.setActivated(false);
+            gbWhatsupChip.setOnClickListener(v -> {
+//                Toast toast = Toast.makeText(getActivity(),"bbb", Toast.LENGTH_SHORT);
+//                toast.setGravity(Gravity.CENTER, 0, 0);
+//                toast.show();
+
+
+                CookieBar.build(getActivity())
+                        .setTitle(R.string.permission_title)
+                        .setMessage(R.string.permission_request_msg)
+                        .setIcon(R.drawable.download)
+//                        .setIconAnimation(R.animator.)
+                        .setTitleColor(R.color.fancyTitle)
+                        .setActionColor(R.color.fancyAction)
+                        .setMessageColor(R.color.fancyMessage)
+                        .setBackgroundColor(R.color.fancyBackground)
+                        .setDuration(5000)
+                        .setCookiePosition(CookieBar.BOTTOM)
+//                        .setAction("OPEN SETTINGS", new OnActionClickListener() {
+//                            @Override
+//                            public void onClick() {
+//                                infoTextView.setText(R.string.action_engaged);
+//                            }
+//                        })
+                        .show();
+
+            });
             gbWhatsupChip.setChipBackgroundColor(ColorStateList.valueOf(Color.GRAY));
             gbWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
         }
