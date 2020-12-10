@@ -139,6 +139,14 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onClick(float v) {
                         Log.i("siv",v+"--");
+                        buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG, String.valueOf(v));
+                        mFirebaseAnalytics.logEvent(Constants.ANALYTICS_APP_RATING_DIALOG, buttonBundles);
+                        buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG+v, String.valueOf(v));
+                        mFirebaseAnalytics.logEvent(Constants.ANALYTICS_APP_RATING_DIALOG+v, buttonBundles);
+                        bundle.putString(FirebaseAnalytics.Param.CURRENCY, String.valueOf(v));
+                        buttonBundles = new Bundle();
+                        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.BEGIN_CHECKOUT, bundle);
+
                         //SEND THIS TO GOOGLE ANALYTICS
                     }
                 })

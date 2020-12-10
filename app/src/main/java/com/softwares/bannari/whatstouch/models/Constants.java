@@ -38,7 +38,7 @@ public class Constants {
     public static final int REVIEW_MINIMUM_DAYS = 7;
     public static final int REVIEW_MINIMUM_LAUNCH_TIMES_TO_SHOW_AGAIN = 5;
     public static final int REVIEW_MINIMUM_DAYS_TO_SHOW_AGAIN = 10;
-    public static final String REVIEW_FEEDBACK_EMAIL_ADDRESS = "feedback@email.com";
+    public static final String REVIEW_FEEDBACK_EMAIL_ADDRESS = "bannarisoftwares@gmail.com";
     public static final String REVIEW_FEEDBACK_EMAIL_SUBJECT = "Feedback Mail";
     public static final String REVIEW_FEEDBACK_EMAIL_TEXT = "Dear Team, ";
     public static final String REVIEW_FEEDBACK_EMAIL_ERROR = "Something went wrong";
@@ -47,6 +47,8 @@ public class Constants {
     public static final String ANALYTICS_BUTTON_EVENT = "BUTTON_PRESS_EVENT";
     public static final String ANALYTICS_USAGE_PERMISSION = "USAGE_PERMISSION_EVENT";
     public static final String ANALYTICS_VIEW_ACTIVITY = "ANALYTICS_VIEW_ACTIVITY";
+    public static final String ANALYTICS_APP_RATING_DIALOG = "ANALYTICS_APP_RATING_DIALOG";
+    public static final String ANALYTICS_APP_RATING_VALUE = "ANALYTICS_APP_RATING_VALUE";
 
 
     static {
