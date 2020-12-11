@@ -60,6 +60,7 @@ import org.jetbrains.annotations.NotNull;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import bot.box.appusage.contract.PackageContracts;
@@ -251,6 +252,17 @@ public class HomeScreenFragment extends Fragment {
         }
     }
 
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if (latestUpdatesTask != null) {
+            latestUpdatesTask.cancel(true);
+        }
+        if (loadAdsTask != null) {
+            loadAdsTask.cancel(true);
+        }
+    }
+
     public void initAppUsage() {
         getApplicationUsageList(Constants.WHATSUP_PACKAGE, Constants.WHATSUP_BUSINESS_PACKAGE, Constants.GB_WHATSUP_PATH);
     }
@@ -387,6 +399,8 @@ public class HomeScreenFragment extends Fragment {
         });
         applictionAdsLists.add(new ApplicationAdsModel("Localll1", "4.5/5", getURLForResource(R.drawable.card_image_3), getURLForResource(R.drawable.whatsapp_gb), false, "Button1", "http://www.google.com"));
         applictionAdsLists.add(new ApplicationAdsModel("Localll2", "4.8/5", getURLForResource(R.drawable.card_image_4), getURLForResource(R.drawable.wifi_data_usage), false, "Button2", "http://www.google.com"));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.today_status_card), "", true, "", ""));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.today_stat_card1), "", true, "", ""));
 
         return applictionAdsLists;
     }
@@ -430,7 +444,8 @@ public class HomeScreenFragment extends Fragment {
                 lastUpdatesArrayList.addAll(Arrays.asList(lastUpdatesFileFromBusinessWhatsup));
             }
             if (lastUpdatesArrayList != null && lastUpdatesArrayList.size() > 0) {
-                lastUpdatesArrayList.sort(LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+//                lastUpdatesArrayList.sort(LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+                Collections.sort(lastUpdatesArrayList,LastModifiedFileComparator.LASTMODIFIED_REVERSE);
                 lastUpdatesGalleryArraylist.clear();
                 for (File file : lastUpdatesArrayList) {
                     if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
