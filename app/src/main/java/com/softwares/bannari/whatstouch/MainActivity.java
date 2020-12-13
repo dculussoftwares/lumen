@@ -172,7 +172,7 @@ public class MainActivity extends AppCompatActivity {
         String[] permissions = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE};
 
 
-        String rationale = "Please provide all permission so that you can ...";
+        String rationale = getString(R.string.rational_usage_access_tittle);
         Permissions.Options options = new Permissions.Options()
                 .setRationaleDialogTitle(getResources().getString(R.string.permission_title))
                 .setRationaleDialogMessage(getResources().getString(R.string.permission_request_msg))
@@ -205,15 +205,11 @@ public class MainActivity extends AppCompatActivity {
                                 }
                             });
                     actionDialog.showDialog();
-                } else {
-                    Toast.makeText(MainActivity.this, "Usage granted.", Toast.LENGTH_SHORT).show();
-
                 }
             }
 
             @Override
             public void onDenied(Context context, ArrayList<String> deniedPermissions) {
-                Toast.makeText(MainActivity.this, "Permission denied.", Toast.LENGTH_SHORT).show();
                 requestAllPermission();
             }
 
