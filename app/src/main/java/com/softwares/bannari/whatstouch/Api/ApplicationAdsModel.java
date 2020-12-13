@@ -9,6 +9,7 @@ public class ApplicationAdsModel {
     private String buttonName;
     private String appLink;
     private boolean isFullScreenAd;
+    String appId;
 
     @Override
     public String toString() {
@@ -87,4 +88,13 @@ public class ApplicationAdsModel {
     public void setFullScreenAd(boolean fullScreenAd) {
         isFullScreenAd = fullScreenAd;
     }
+
+    public String getAppId() {
+        return appId;
+    }
+
+    public void setAppId(String appId) {
+        this.appId = appId;
+    }
 }
+

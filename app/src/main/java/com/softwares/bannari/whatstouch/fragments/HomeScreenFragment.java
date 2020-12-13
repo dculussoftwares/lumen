@@ -377,13 +377,14 @@ public class HomeScreenFragment extends Fragment {
     public List<ApplicationAdsModel> loadApplicationAdsListFromWebAndLocal() {
         List<ApplicationAdsModel> applictionAdsLists = new ArrayList<>();
         apiInterface = APIClient.getClient().create(APIInterface.class);
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.today_22), "", true, "", "","IN_0001"));
         Call<ApplicationAdsListModel> call = apiInterface.getApplicationAds();
         call.enqueue(new Callback<ApplicationAdsListModel>() {
             @Override
             public void onResponse(@NotNull Call<ApplicationAdsListModel> call, retrofit2.@NotNull Response<ApplicationAdsListModel> response) {
                 ApplicationAdsListModel resource = response.body();
                 for (com.softwares.bannari.whatstouch.Api.ApplicationAdsModel applicationAdsModel : resource.applicationList) {
-                    applictionAdsLists.add(new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink()));
+                    applictionAdsLists.add(new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(),applicationAdsModel.getAppId()));
                     if (applicationAdsAdapter != null)
                         applicationAdsAdapter.notifyDataSetChanged();
                 }
@@ -397,10 +398,8 @@ public class HomeScreenFragment extends Fragment {
 
 
         });
-        applictionAdsLists.add(new ApplicationAdsModel("Localll1", "4.5/5", getURLForResource(R.drawable.card_image_3), getURLForResource(R.drawable.whatsapp_gb), false, "Button1", "http://www.google.com"));
-        applictionAdsLists.add(new ApplicationAdsModel("Localll2", "4.8/5", getURLForResource(R.drawable.card_image_4), getURLForResource(R.drawable.wifi_data_usage), false, "Button2", "http://www.google.com"));
-        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.today_status_card), "", true, "", ""));
-        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.today_stat_card1), "", true, "", ""));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.video_1), "", true, "", "","IN_0002"));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.saved_1), "", true, "", "","IN_0003"));
 
         return applictionAdsLists;
     }
