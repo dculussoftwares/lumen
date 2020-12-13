@@ -21,7 +21,7 @@ card_view:cardElevation="2dp">
         android:contentDescription="@string/app_name"
         android:scaleType="centerCrop"
         android:id="@+id/application_usage_preview_imageview"
-        android:src="@drawable/card_image_1" />
+        android:src="@drawable/in_ads_today" />
 
 </RelativeLayout>
 </androidx.cardview.widget.CardView>

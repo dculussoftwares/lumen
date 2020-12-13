@@ -23,7 +23,7 @@
             android:layout_height="match_parent"
             android:contentDescription="@string/app_name"
             android:scaleType="centerCrop"
-            android:src="@drawable/card_image_1" />
+            android:src="@drawable/in_ads_today" />
 
         <RelativeLayout
             android:layout_width="match_parent"

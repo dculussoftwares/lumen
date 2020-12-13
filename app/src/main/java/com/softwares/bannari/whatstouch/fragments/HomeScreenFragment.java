@@ -158,7 +158,7 @@ public class HomeScreenFragment extends Fragment {
         applicationAdsModelList = loadApplicationAdsListFromWebAndLocal();
 
         appUsagePreviewArrayList = new ArrayList<>();
-        appUsagePreviewArrayList.add(getURLForResource(R.drawable.app_usage_previews));
+        appUsagePreviewArrayList.add(getURLForResource(R.drawable.usage_enable));
         appUsagePreviewArrayList.add(getURLForResource(R.drawable.usageaccesshelper));
         emptyMsgForLatestUpdates.setText(R.string.latest_updates_empty_msg);
 
@@ -377,7 +377,7 @@ public class HomeScreenFragment extends Fragment {
     public List<ApplicationAdsModel> loadApplicationAdsListFromWebAndLocal() {
         List<ApplicationAdsModel> applictionAdsLists = new ArrayList<>();
         apiInterface = APIClient.getClient().create(APIInterface.class);
-        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.today_22), "", true, "", "","IN_0001"));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_today), "", true, "", "","IN_0001"));
         Call<ApplicationAdsListModel> call = apiInterface.getApplicationAds();
         call.enqueue(new Callback<ApplicationAdsListModel>() {
             @Override
@@ -398,8 +398,8 @@ public class HomeScreenFragment extends Fragment {
 
 
         });
-        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.video_1), "", true, "", "","IN_0002"));
-        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.saved_1), "", true, "", "","IN_0003"));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_video), "", true, "", "","IN_0002"));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_saved), "", true, "", "","IN_0003"));
 
         return applictionAdsLists;
     }
