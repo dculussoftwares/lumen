@@ -457,9 +457,6 @@ public class HomeScreenFragment extends Fragment {
                         model.mediaType = MediaType.VIDEO;
                         lastUpdatesGalleryArraylist.add(model);
                     }
-                    if (file.getName().endsWith(".nomedia")) {
-
-                    }
                 }
             }
             OnClick onClick = (OnClick) position -> {

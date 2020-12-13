@@ -51,7 +51,6 @@ public class ViewPagerActivity extends AppCompatActivity {
     private Method method;
     private Animation myAnim;
     private ProgressBar progressBar;
-    private ViewPagerModel viewPagerModel;
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
 
@@ -75,7 +74,7 @@ public class ViewPagerActivity extends AppCompatActivity {
         Intent in = getIntent();
         int selectedPosition = in.getIntExtra("position", 0);
         showArray = (ArrayList<MediaModel>) getIntent().getSerializableExtra("GL");
-        viewPagerModel = (ViewPagerModel) getIntent().getSerializableExtra(Constants.VIEW_PAGER_MODEL);
+        ViewPagerModel viewPagerModel = (ViewPagerModel) getIntent().getSerializableExtra(Constants.VIEW_PAGER_MODEL);
 
         myAnim = AnimationUtils.loadAnimation(ViewPagerActivity.this, R.anim.bounce);
 

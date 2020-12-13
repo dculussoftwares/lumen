@@ -1,5 +1,6 @@
 package com.softwares.bannari.whatstouch.adapters;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Build;
 import android.util.Log;
@@ -44,6 +45,7 @@ public class ApplicationAdsAdapter extends RecyclerView.Adapter<ApplicationAdsAd
         return new Application_Ads_ViewHolder(itemView);
     }
 
+    @SuppressLint("UseCompatLoadingForDrawables")
     @RequiresApi(api = Build.VERSION_CODES.M)
     @Override
     public void onBindViewHolder(@NonNull Application_Ads_ViewHolder holder, int position) {
@@ -67,9 +69,7 @@ public class ApplicationAdsAdapter extends RecyclerView.Adapter<ApplicationAdsAd
             holder.applicationBkgImageView.setForeground(context.getDrawable(R.drawable.older_cuts_gradient));
         }
         holder.applicationAdCardNoTextView.setText(new StringBuilder().append(position + 1).append("/").append(applicationAdsModelList.size()));
-        holder.applicationInstall.setOnClickListener(v -> {
-            openBrowser(application_ads.getAppLink(),context);
-        });
+        holder.applicationInstall.setOnClickListener(v -> openBrowser(application_ads.getAppLink(),context));
         holder.applicationInstall.setText(application_ads.getButtonName());
     }
 

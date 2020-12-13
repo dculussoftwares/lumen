@@ -24,6 +24,7 @@ public class Util {
 //        if (sortedByDate != null && sortedByDate.length > 1) {
 //            Arrays.sort(sortedByDate, (object1, object2) -> (int) (Math.min( object2.lastModified(),object1.lastModified())));
 //        }
+        assert sortedByDate != null;
         Log.i("omm", sortedByDate.length + "");
 
         shareMultiple(Arrays.asList(sortedByDate), activity);

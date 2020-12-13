@@ -29,72 +29,33 @@ public class ApplicationAdsModel {
         return appLink;
     }
 
-    public void setAppLink(String appLink) {
-        this.appLink = appLink;
-    }
-
     public String getAppName() {
         return appName;
-    }
-
-    public void setAppName(String appName) {
-        this.appName = appName;
     }
 
     public String getAppReview() {
         return appReview;
     }
 
-    public void setAppReview(String appReview) {
-        this.appReview = appReview;
-    }
-
     public String getAppIcon() {
         return appIcon;
-    }
-
-    public void setAppIcon(String appIcon) {
-        this.appIcon = appIcon;
     }
 
     public String getAdBackground() {
         return adBackground;
     }
 
-    public void setAdBackground(String adBackground) {
-        this.adBackground = adBackground;
-    }
-
-    public String getAppDescription() {
-        return appDescription;
-    }
-
-    public void setAppDescription(String appDescription) {
-        this.appDescription = appDescription;
-    }
-
     public String getButtonName() {
         return buttonName;
-    }
-
-    public void setButtonName(String buttonName) {
-        this.buttonName = buttonName;
     }
 
     public boolean isFullScreenAd() {
         return isFullScreenAd;
     }
 
-    public void setFullScreenAd(boolean fullScreenAd) {
-        isFullScreenAd = fullScreenAd;
-    }
-
     public String getAppId() {
         return appId;
     }
 
-    public void setAppId(String appId) {
-        this.appId = appId;
-    }
 }
 

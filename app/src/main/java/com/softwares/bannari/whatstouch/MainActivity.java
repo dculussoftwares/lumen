@@ -40,7 +40,6 @@ import bot.box.appusage.handler.Monitor;
 
 public class MainActivity extends AppCompatActivity {
     BottomNavigationView navigation;
-    private static final String TAG = "MainActivity";
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
     @SuppressLint("NonConstantResourceId")
@@ -70,7 +69,7 @@ public class MainActivity extends AppCompatActivity {
         navigation.setItemIconTintList(null);
         navigation.setOnNavigationItemSelectedListener(item -> {
             Fragment fragment;
-            String buttonName="None";
+            String buttonName;
             switch (item.getItemId()) {
                 case R.id.home:
                     fragment = new HomeScreenFragment();
@@ -135,20 +134,17 @@ public class MainActivity extends AppCompatActivity {
                 .setMinimumDaysToShowAgain(Constants.REVIEW_MINIMUM_DAYS_TO_SHOW_AGAIN)
                 .setRatingThreshold(RatingThreshold.FOUR)
 //                .useGoogleInAppReview()
-                .setConfirmButtonClickListener(new ConfirmButtonClickListener() {
-                    @Override
-                    public void onClick(float v) {
-                        Log.i("siv",v+"--");
-                        buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG, String.valueOf(v));
-                        mFirebaseAnalytics.logEvent(Constants.ANALYTICS_APP_RATING_DIALOG, buttonBundles);
-                        buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG+v, String.valueOf(v));
-                        mFirebaseAnalytics.logEvent(Constants.ANALYTICS_APP_RATING_DIALOG+v, buttonBundles);
-                        bundle.putString(FirebaseAnalytics.Param.CURRENCY, String.valueOf(v));
-                        buttonBundles = new Bundle();
-                        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.BEGIN_CHECKOUT, bundle);
+                .setConfirmButtonClickListener((ConfirmButtonClickListener) v -> {
+                    Log.i("siv",v+"--");
+                    buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG, String.valueOf(v));
+                    mFirebaseAnalytics.logEvent(Constants.ANALYTICS_APP_RATING_DIALOG, buttonBundles);
+                    buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG+v, String.valueOf(v));
+                    mFirebaseAnalytics.logEvent(Constants.ANALYTICS_APP_RATING_DIALOG+v, buttonBundles);
+                    bundle.putString(FirebaseAnalytics.Param.CURRENCY, String.valueOf(v));
+                    buttonBundles = new Bundle();
+                    mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.BEGIN_CHECKOUT, bundle);
 
-                        //SEND THIS TO GOOGLE ANALYTICS
-                    }
+                    //SEND THIS TO GOOGLE ANALYTICS
                 })
                 .setMailSettingsForFeedbackDialog(new MailSettings(Constants.REVIEW_FEEDBACK_EMAIL_ADDRESS, Constants.REVIEW_FEEDBACK_EMAIL_SUBJECT, Constants.REVIEW_FEEDBACK_EMAIL_TEXT, Constants.REVIEW_FEEDBACK_EMAIL_ERROR))
                 .showIfMeetsConditions();

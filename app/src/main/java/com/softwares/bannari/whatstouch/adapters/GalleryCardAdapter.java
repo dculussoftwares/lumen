@@ -36,7 +36,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     Context context;
     private boolean isAdsLoaded = false;
     List<MediaModel> mediaModelList1;
-    private ArrayList<Object> totalDataList = new ArrayList<>();
+    private final ArrayList<Object> totalDataList = new ArrayList<>();
     ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
 
     public GalleryCardAdapter(Method method, Context context) {
@@ -149,7 +149,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     @Override
     public int getItemCount() {
-        return (null != totalDataList ? totalDataList.size() : 0);
+        return totalDataList.size();
     }
 
     @Override
