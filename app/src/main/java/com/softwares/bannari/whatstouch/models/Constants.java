@@ -9,7 +9,6 @@ import java.io.File;
 public class Constants {
 
     public static final String SLOOP_IMG_DIR;
-    public static final int NUMBER_OF_ADS = 2;
     public static final String SLOOP_VID_DIR;
     public static final String APP_NAME = "Whatskit";
     public static final File STATUS_DIR;
@@ -25,7 +24,6 @@ public class Constants {
     public static String VIDEO_CUT_FOLDER_NAME = "Cut_";
     public static String VIDEO_CUT_TOAST_MSG = "Saved to ";
     public static String VIEW_PAGER_MODEL = "ViewPagerModel";
-    public static final String ADMOB_AD_UNIT_ID = "/6499/example/native";
     //    public static final String ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/2247696110";
     public static String API_URL = "https://raw.githubusercontent.com/bannari-softwares/whatstouch-api/master/v1/ApplicationAds/";
     public static String VIEW_ALL_URL = "www.viewall.com/";
@@ -45,11 +43,8 @@ public class Constants {
 
     public static final String MAIN_ACTIVITY_SCREEN_NAME = "ENTRY POINT SCREEN";
     public static final String ANALYTICS_BUTTON_EVENT = "BUTTON_PRESS_EVENT";
-    public static final String ANALYTICS_USAGE_PERMISSION = "USAGE_PERMISSION_EVENT";
     public static final String ANALYTICS_VIEW_ACTIVITY = "ANALYTICS_VIEW_ACTIVITY";
     public static final String ANALYTICS_APP_RATING_DIALOG = "ANALYTICS_APP_RATING_DIALOG";
-    public static final String ANALYTICS_APP_RATING_VALUE = "ANALYTICS_APP_RATING_VALUE";
-
     public static final String ANALYTICS_API_ADS_CLICK_EVENT = "API_ADS_CLICK_EVENT";
 
     static {
