@@ -10,7 +10,7 @@ public class Constants {
 
     public static final String SLOOP_IMG_DIR;
     public static final String SLOOP_VID_DIR;
-    public static final String APP_NAME = "Whatskit";
+    public static final String APP_NAME = "WhatsTouch";
     public static final File STATUS_DIR;
     public static final String WHATSUP_PACKAGE = "com.whatsapp";
     public static final String WHATSUP_BUSINESS_PACKAGE = "com.whatsapp.w4b";
@@ -20,14 +20,13 @@ public class Constants {
     public static String BUSINESS_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp Business/Media/.Statuses/";
     public static String GB_WHATSUP_PATH = ENVIRONMENT_PATH + "/GBWhatsApp/Media/.Statuses/";
     public static String STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
-    public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/Cut Videos/";
-    public static String VIDEO_CUT_FOLDER_NAME = "Cut_";
+    public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/Sliced Videos/";
+    public static String VIDEO_CUT_FOLDER_NAME = "Slice_";
     public static String VIDEO_CUT_TOAST_MSG = "Saved to ";
     public static String VIEW_PAGER_MODEL = "ViewPagerModel";
     //    public static final String ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/2247696110";
     public static String API_URL = "https://raw.githubusercontent.com/bannari-softwares/whatstouch-api/master/v1/ApplicationAds/";
-    public static String VIEW_ALL_URL = "www.viewall.com/";
-    public static String APPLICATION_URL = "www.appurl.com";
+    public static String VIEW_ALL_URL = "https://play.google.com/store/apps/developer?id=Natheeshkumar";
     private static Constants single_instance = null;
     private static PackageManager pm;
     public static int DEFAULT_VIDEO_CUT_LENGTH = 30;
