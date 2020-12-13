@@ -3,6 +3,7 @@ package com.softwares.bannari.whatstouch.adapters;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Build;
+import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,8 +17,10 @@ import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.models.ApplicationAdsModel;
+import com.softwares.bannari.whatstouch.models.Constants;
 
 import java.util.List;
 
@@ -69,7 +72,13 @@ public class ApplicationAdsAdapter extends RecyclerView.Adapter<ApplicationAdsAd
             holder.applicationBkgImageView.setForeground(context.getDrawable(R.drawable.older_cuts_gradient));
         }
         holder.applicationAdCardNoTextView.setText(new StringBuilder().append(position + 1).append("/").append(applicationAdsModelList.size()));
-        holder.applicationInstall.setOnClickListener(v -> openBrowser(application_ads.getAppLink(),context));
+        holder.applicationInstall.setOnClickListener(v -> {
+            openBrowser(application_ads.getAppLink(), context);
+            FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(context);
+            Bundle inAdsBundles = new Bundle();
+            inAdsBundles.putString(Constants.ANALYTICS_API_ADS_CLICK_EVENT,application_ads.getAppLink());
+            mFirebaseAnalytics.logEvent(application_ads.getAppId(), inAdsBundles);
+        });
         holder.applicationInstall.setText(application_ads.getButtonName());
     }
 

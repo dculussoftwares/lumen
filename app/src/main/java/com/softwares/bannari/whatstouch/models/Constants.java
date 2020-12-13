@@ -50,6 +50,7 @@ public class Constants {
     public static final String ANALYTICS_APP_RATING_DIALOG = "ANALYTICS_APP_RATING_DIALOG";
     public static final String ANALYTICS_APP_RATING_VALUE = "ANALYTICS_APP_RATING_VALUE";
 
+    public static final String ANALYTICS_API_ADS_CLICK_EVENT = "API_ADS_CLICK_EVENT";
 
     static {
         String sb = Environment.getExternalStorageDirectory() +
