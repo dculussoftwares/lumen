@@ -14,7 +14,6 @@
         android:textAlignment="center"/>
 
     <com.airbnb.lottie.LottieAnimationView
-        android:id="@+id/animationView"
         android:layout_width="300px"
         android:layout_height="300px"
         android:layout_gravity="center"

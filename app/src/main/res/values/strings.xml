@@ -45,10 +45,6 @@
     <string name="card_numbering">1/5</string>
     <string name="hide_navigation_menu_key">HIDE_NAVIGATION_KEY</string>
     <string name="disable_animation_key">DISABLE_ANIMATION_KEY</string>
-    <string name="ad_attribution">Ad</string>
-    <string name="nw_not_installed">Whatsup not installed</string>
-    <string name="bw_not_installed">Business Whatsup not installed</string>
-    <string name="gw_not_installed">GB Whatsup not installed</string>
 
     <!--DIA LOUGE S-->
 
@@ -56,7 +52,6 @@
     <string name="grant_permission">Yes, Grant permissions</string>
     <string name="exit_app">No, continue</string>
     <string name="permission_title">Permission request</string>
-    <string name="permission_go_to_settings">Go to Settings</string>
     <string name="permission_request_goto_settings_msg">"You have denied some permissions. Please allow all permissions at [Setting] > [Permissions] screen, It is 100% Genuine app"</string>
     <string name="permission_request_msg">Our app needs Phone and Gallery permissions to work without any issues. It is 100% Genuine app</string>
 

@@ -118,7 +118,6 @@
                     android:src="@drawable/repost" />
 
                 <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/repost_txtView"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
@@ -149,7 +148,6 @@
                     android:src="@drawable/download" />
 
                 <com.google.android.material.textview.MaterialTextView
-                    android:id="@+id/download_post"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:ellipsize="end"

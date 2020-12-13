@@ -1,35 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
     <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
-<!--    <color name="black">#FF000000</color>-->
+    <!--    <color name="black">#FF000000</color>-->
 <!--    <color name="white">#FFFFFFFF</color>-->
 
 
-    <color name="colorPrimary">#454F63</color>
     <color name="colorPrimaryDark">#454F63</color>
     <color name="colorAccent">#454F63</color>
     <color name="my_statusbar_color">#454F63</color>
     <color name="white">#FFFFFF</color>
     <color name="voilet">#3324F5</color>
-    <color name="icon_unchecked">#A6BCD0</color>
-    <color name="grey">#A6BCD0</color>
     <color name="chip_active">#CDCDCD</color>
-    <color name="chip_outline">#707070</color>
     <color name="black">#000000</color>
     <color name="chip_active_bg_whatup_type">#40C351</color>
-    <color name="start_color">#80FFFFFF</color>
-    <color name="center_color">#80000000</color>
-    <color name="end_color">#80000000</color>
-
-    <color name="white_mirror">#80FFFFFF</color>
-    <color name="app_usage_start_color">#3957F4</color>
-    <color name="app_usage_center_color">#3957F4</color>
-    <color name="app_usage_end_color">#1D2C7A</color>
-    <color name="app_usage_end_color_2">#3497FD</color>
 
 
     <color name="layout_background_start">#FFFFFF</color>
@@ -44,15 +28,6 @@
     <color name="green">#35BC48</color>
     <color name="older_cut_end">#402A2E43</color>
     <color name="older_cut_start">#403C424F</color>
-
-    <color name="title">#3F4A58</color>
-    <color name="subtitle_dark">#757E90</color>
-    <color name="subtitle_light">#A2AFC0</color>
-
-    <color name="detail_pink">#F52C82</color>
-    <color name="detail_blue">#58B2FE</color>
-
-    <color name="bottom_selected">#8078849E</color>
 
     <color name="colorGreyTransparent">#50000000</color>
 

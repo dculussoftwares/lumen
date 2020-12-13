@@ -9,7 +9,6 @@
     android:orientation="horizontal">
 
     <com.airbnb.lottie.LottieAnimationView
-        android:id="@+id/animationView"
         android:layout_width="350px"
         android:layout_height="350px"
         android:layout_gravity="center"
