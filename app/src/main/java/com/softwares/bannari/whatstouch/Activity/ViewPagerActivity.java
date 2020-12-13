@@ -6,7 +6,6 @@ import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
@@ -125,14 +124,12 @@ public class ViewPagerActivity extends AppCompatActivity {
         setCurrentItem(selectedPosition);
 
         downloadLayout.setOnClickListener(view -> {
-            Log.i("Omm", "Clicked");
             download.startAnimation(myAnim);
             new Download().execute();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT,String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent("download_in_view_actvi_btn", buttonBundles);
         });
         repostLayout.setOnClickListener(view -> {
-            Log.i("Omm", "Clicked");
             repost.startAnimation(myAnim);
             MediaModel mediaModel = showArray.get(viewPager.getCurrentItem());
             method.share(mediaModel.getPath(), mediaModel.mediaType);

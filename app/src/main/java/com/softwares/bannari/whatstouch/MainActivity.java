@@ -7,7 +7,6 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.util.Log;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Toast;
@@ -37,6 +36,8 @@ import com.suddenh4x.ratingdialog.preferences.RatingThreshold;
 import java.util.ArrayList;
 
 import bot.box.appusage.handler.Monitor;
+
+/*OMM NAMA SHIVAYA,PARAVATHY,BANNARI AMMAN,AMMAN,OMM MURUGA,VINAYAGA,BHARAMA,VISHNU,KRISHANA,DURGAI,MUTHU MUNIYAPA,ANANAITHU KADAVULGALUM THUNAI*/
 
 public class MainActivity extends AppCompatActivity {
     BottomNavigationView navigation;
@@ -135,7 +136,6 @@ public class MainActivity extends AppCompatActivity {
                 .setRatingThreshold(RatingThreshold.FOUR)
 //                .useGoogleInAppReview()
                 .setConfirmButtonClickListener((ConfirmButtonClickListener) v -> {
-                    Log.i("siv",v+"--");
                     buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG, String.valueOf(v));
                     mFirebaseAnalytics.logEvent(Constants.ANALYTICS_APP_RATING_DIALOG, buttonBundles);
                     buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG+v, String.valueOf(v));

@@ -8,7 +8,6 @@ import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -99,12 +98,8 @@ public class TodayStatusFragment extends Fragment {
         businessWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.business_whatsup_type);
         normalWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.normal_whatsup_type);
         normalWhatsupChip.setOnClickListener(v -> {
-            Log.i("omm","callwd");
         });
         gbWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.gb_whatsup_type);
-        gbWhatsupChip.setOnClickListener(v -> {
-            Log.i("omm","GBcallwd");
-        });
         templateAdsView = view.findViewById(R.id.my_template);
     }
 

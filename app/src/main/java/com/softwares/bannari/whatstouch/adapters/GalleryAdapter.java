@@ -1,7 +1,6 @@
 package com.softwares.bannari.whatstouch.adapters;
 
 import android.content.Context;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -49,7 +48,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         mediaModelList1 = mediaModelList;
         totalDataList.addAll(mediaModelList);
         int size = mediaModelList.size();
-        Log.i("siv", size + "-Total size-");
         if (size >= ADS_BASE_CONSTANT) {
             int numOfAds = size / ADS_BASE_CONSTANT;
             randomNumberArrayList.clear();
@@ -63,16 +61,12 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 }
                 res = randomNum + (i * ADS_BASE_CONSTANT);
                 randomNumberArrayList.add(res);
-                Log.i("siv", i + "-*-" + ADS_BASE_CONSTANT + "-=-" + (i * ADS_BASE_CONSTANT) + "rand" + randomNum + "  =>" + res);
             }
             AdsManager adsManager = new AdsManager(context);
             final List<UnifiedNativeAd> ads = new ArrayList<>();
             adsManager.createUnifiedAds(numOfAds, R.string.ads_native_uid, new AdUnifiedListening() {
                 @Override
                 public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
-
-                    Log.i("par","---tomess");
-
                     ads.add(unifiedNativeAd);
                     if (!getAdLoader().isLoading()) {
                         isAdsLoaded = true;

@@ -450,11 +450,6 @@ public class VideoSlicerFragment extends Fragment {
 
                                         @Override
                                         public void parts(long parts) {
-                                            if(getActivity()==null)
-                                            {
-                                                Log.i("omm",
-                                                        "NULLLs");
-                                            }
                                             (getActivity()).runOnUiThread(() -> {
 
                                                 if (!(parts < totalParts))

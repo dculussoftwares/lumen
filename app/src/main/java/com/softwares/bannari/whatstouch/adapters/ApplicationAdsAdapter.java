@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -36,7 +35,6 @@ public class ApplicationAdsAdapter extends RecyclerView.Adapter<ApplicationAdsAd
     public ApplicationAdsAdapter(List<ApplicationAdsModel> applicationAdsModelList, Context context) {
         this.applicationAdsModelList = applicationAdsModelList;
         this.context = context;
-        Log.i(TAG, "Application_Ads adapter invoked");
     }
 
     @NonNull

@@ -2,7 +2,6 @@ package com.softwares.bannari.whatstouch.Utils;
 
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
-import android.util.Log;
 
 import java.util.Calendar;
 
@@ -50,7 +49,6 @@ public class AppUtil {
             default:
                 range = getTodayRange();
         }
-        Log.d("**********", range[0] + " ~ " + range[1]);
         return range;
     }
 

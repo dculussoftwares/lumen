@@ -5,7 +5,6 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -52,7 +51,7 @@ public class VideoPlayer extends AppCompatActivity {
         String videoLink = intent.getStringExtra("link");
 
         assert videoLink != null;
-        Log.d("videoLink", videoLink);
+
 
         PlayerView playerView = findViewById(R.id.player_view);
         progressBar = findViewById(R.id.progressBar_video_play);
@@ -82,7 +81,6 @@ public class VideoPlayer extends AppCompatActivity {
 
             @Override
             public void onPlayerError(@NotNull ExoPlaybackException error) {
-                Log.d("show_error", error.toString());
                 super.onPlayerError(error);
             }
         });

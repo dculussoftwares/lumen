@@ -5,7 +5,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.StrictMode;
-import android.util.Log;
 import com.softwares.bannari.whatstouch.R;
 
 import java.io.File;
@@ -17,7 +16,7 @@ public class Util {
 
 
     public static void shareMultipleFiles(String path, Activity activity) {
-        Log.i("UTILS", path);
+
         File folder = new File(path);
         final File[] sortedByDate = folder.listFiles();
 
@@ -25,8 +24,6 @@ public class Util {
 //            Arrays.sort(sortedByDate, (object1, object2) -> (int) (Math.min( object2.lastModified(),object1.lastModified())));
 //        }
         assert sortedByDate != null;
-        Log.i("omm", sortedByDate.length + "");
-
         shareMultiple(Arrays.asList(sortedByDate), activity);
     }
 
