@@ -52,7 +52,7 @@
     <string name="grant_permission">Yes, Grant permissions</string>
     <string name="exit_app">No, continue</string>
     <string name="permission_title">Permission request</string>
-    <string name="permission_request_goto_settings_msg">"You have denied some permissions. Please allow all permissions at [Setting] > [Permissions] screen, It is 100% Genuine app"</string>
+    <string name="permission_request_goto_settings_msg">"You have denied some permissions. Please allow all permissions at [Setting] > [Permissions] screen, Go Now"</string>
     <string name="permission_request_msg">Our app needs Phone and Gallery permissions to work without any issues. It is 100% Genuine app</string>
 
 
