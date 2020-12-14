@@ -9,7 +9,6 @@ import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
@@ -187,7 +186,6 @@ public class MainActivity extends AppCompatActivity {
         Permissions.check(this, permissions, rationale, options, new PermissionHandler() {
             @Override
             public void onGranted() {
-                Toast.makeText(MainActivity.this, "Permission granted.", Toast.LENGTH_SHORT).show();
                 if (!Monitor.hasUsagePermission()) {
                     ActionDialog actionDialog = new ActionDialog(getResources().getString(R.string.usage_access_title), getResources().getString(R.string.usage_access_subject)
                             , getResources().getString(R.string.usage_access_positive), getResources().getString(R.string.usage_access_negative), MainActivity.this,
