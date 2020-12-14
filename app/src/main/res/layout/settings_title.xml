@@ -3,11 +3,20 @@
     android:layout_width="fill_parent"
     android:layout_height="100dp">
 
+    <ImageView
+        android:id="@+id/page_icon"
+        android:layout_width="100px"
+        android:layout_height="100px"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="8dp"
+        android:src="@drawable/nav_settings" />
+
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerVertical="true"
-        android:layout_marginStart="15dp"
+        android:layout_marginStart="10dp"
+        android:layout_toEndOf="@id/page_icon"
         android:text="@string/settings"
         android:textSize="@dimen/title_text_size" />
 

@@ -3,7 +3,6 @@ package com.softwares.bannari.whatstouch.adapters;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -55,8 +54,6 @@ public class ViewPagerAdapter extends PagerAdapter {
 
 
         imageView_play.setOnClickListener(v -> {
-            Log.i(TAG, arrayList.get(position).getPath());
-
             activity.startActivity(new Intent(activity, VideoPlayer.class)
                     .putExtra("link", arrayList.get(position).getPath()));
 

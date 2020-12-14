@@ -60,6 +60,7 @@ import org.jetbrains.annotations.NotNull;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import bot.box.appusage.contract.PackageContracts;
@@ -157,8 +158,8 @@ public class HomeScreenFragment extends Fragment {
         applicationAdsModelList = loadApplicationAdsListFromWebAndLocal();
 
         appUsagePreviewArrayList = new ArrayList<>();
-        appUsagePreviewArrayList.add(getURLForResource(R.drawable.app_usage_previ));
-        appUsagePreviewArrayList.add(getURLForResource(R.drawable.app_usage_previ));
+        appUsagePreviewArrayList.add(getURLForResource(R.drawable.usage_enable));
+        appUsagePreviewArrayList.add(getURLForResource(R.drawable.usageaccesshelper));
         emptyMsgForLatestUpdates.setText(R.string.latest_updates_empty_msg);
 
         permissionSwitch.setChecked(false);
@@ -243,6 +244,17 @@ public class HomeScreenFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        if (latestUpdatesTask != null) {
+            latestUpdatesTask.cancel(true);
+        }
+        if (loadAdsTask != null) {
+            loadAdsTask.cancel(true);
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
         if (latestUpdatesTask != null) {
             latestUpdatesTask.cancel(true);
         }
@@ -365,13 +377,14 @@ public class HomeScreenFragment extends Fragment {
     public List<ApplicationAdsModel> loadApplicationAdsListFromWebAndLocal() {
         List<ApplicationAdsModel> applictionAdsLists = new ArrayList<>();
         apiInterface = APIClient.getClient().create(APIInterface.class);
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_today), "", true, "", "","IN_0001"));
         Call<ApplicationAdsListModel> call = apiInterface.getApplicationAds();
         call.enqueue(new Callback<ApplicationAdsListModel>() {
             @Override
             public void onResponse(@NotNull Call<ApplicationAdsListModel> call, retrofit2.@NotNull Response<ApplicationAdsListModel> response) {
                 ApplicationAdsListModel resource = response.body();
                 for (com.softwares.bannari.whatstouch.Api.ApplicationAdsModel applicationAdsModel : resource.applicationList) {
-                    applictionAdsLists.add(new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink()));
+                    applictionAdsLists.add(new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(),applicationAdsModel.getAppId()));
                     if (applicationAdsAdapter != null)
                         applicationAdsAdapter.notifyDataSetChanged();
                 }
@@ -385,8 +398,8 @@ public class HomeScreenFragment extends Fragment {
 
 
         });
-        applictionAdsLists.add(new ApplicationAdsModel("Localll1", "4.5/5", getURLForResource(R.drawable.card_image_3), getURLForResource(R.drawable.whatsapp_gb), false, "Button1", "http://www.google.com"));
-        applictionAdsLists.add(new ApplicationAdsModel("Localll2", "4.8/5", getURLForResource(R.drawable.card_image_4), getURLForResource(R.drawable.wifi_data_usage), false, "Button2", "http://www.google.com"));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_video), "", true, "", "","IN_0002"));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_saved), "", true, "", "","IN_0003"));
 
         return applictionAdsLists;
     }
@@ -430,7 +443,8 @@ public class HomeScreenFragment extends Fragment {
                 lastUpdatesArrayList.addAll(Arrays.asList(lastUpdatesFileFromBusinessWhatsup));
             }
             if (lastUpdatesArrayList != null && lastUpdatesArrayList.size() > 0) {
-                lastUpdatesArrayList.sort(LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+//                lastUpdatesArrayList.sort(LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+                Collections.sort(lastUpdatesArrayList,LastModifiedFileComparator.LASTMODIFIED_REVERSE);
                 lastUpdatesGalleryArraylist.clear();
                 for (File file : lastUpdatesArrayList) {
                     if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
@@ -442,9 +456,6 @@ public class HomeScreenFragment extends Fragment {
                         MediaModel model = new MediaModel(file.getAbsolutePath());
                         model.mediaType = MediaType.VIDEO;
                         lastUpdatesGalleryArraylist.add(model);
-                    }
-                    if (file.getName().endsWith(".nomedia")) {
-
                     }
                 }
             }

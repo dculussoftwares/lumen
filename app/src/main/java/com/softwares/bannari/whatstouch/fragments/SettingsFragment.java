@@ -9,13 +9,12 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.R;
 
 public class SettingsFragment extends PreferenceFragmentCompat {
-    private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
+        FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
         Bundle bundle = new Bundle();
         buttonBundles=new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, this.getClass().getSimpleName());

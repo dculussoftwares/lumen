@@ -2,25 +2,25 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/home"
-        android:icon="@drawable/home"
+        android:icon="@drawable/nav_house"
         android:title="@string/home" />
 
     <item
         android:id="@+id/status"
-        android:icon="@drawable/status"
+        android:icon="@drawable/nav_today_image"
         android:title="@string/status" />
 
     <item
         android:id="@+id/saved"
-        android:icon="@drawable/saved"
+        android:icon="@drawable/nav_saved_it"
         android:title="@string/saved" />
 
     <item
         android:id="@+id/vedio"
-        android:icon="@drawable/vedio"
+        android:icon="@drawable/nav_video_editing"
         android:title="@string/video_splitter" />
     <item
         android:id="@+id/settings"
-        android:icon="@drawable/settings"
+        android:icon="@drawable/nav_settings"
         android:title="@string/settings" />
 </menu>

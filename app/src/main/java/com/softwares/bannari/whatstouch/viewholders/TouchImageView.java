@@ -60,9 +60,7 @@ public class TouchImageView extends ImageView {
     private float matchViewWidth, matchViewHeight, prevMatchViewWidth, prevMatchViewHeight;
     private ScaleGestureDetector mScaleDetector;
     private GestureDetector mGestureDetector;
-    private GestureDetector.OnDoubleTapListener doubleTapListener = null;
     private OnTouchListener userTouchListener = null;
-    private OnTouchImageViewListener touchImageViewListener = null;
 
     public TouchImageView(Context context) {
         super(context);
@@ -547,9 +545,6 @@ public class TouchImageView extends ImageView {
 
         @Override
         public boolean onSingleTapConfirmed(MotionEvent e) {
-            if (doubleTapListener != null) {
-                return doubleTapListener.onSingleTapConfirmed(e);
-            }
             return performClick();
         }
 
@@ -571,9 +566,6 @@ public class TouchImageView extends ImageView {
         @Override
         public boolean onDoubleTap(MotionEvent e) {
             boolean consumed = false;
-            if (doubleTapListener != null) {
-                consumed = doubleTapListener.onDoubleTap(e);
-            }
             if (state == State.NONE) {
                 float targetZoom = (normalizedScale == minScale) ? maxScale : minScale;
                 DoubleTapZoom doubleTap = new DoubleTapZoom(targetZoom, e.getX(), e.getY(), false);
@@ -585,20 +577,13 @@ public class TouchImageView extends ImageView {
 
         @Override
         public boolean onDoubleTapEvent(MotionEvent e) {
-            if (doubleTapListener != null) {
-                return doubleTapListener.onDoubleTapEvent(e);
-            }
             return false;
         }
     }
 
-    public interface OnTouchImageViewListener {
-        void onMove();
-    }
-
     private class PrivateOnTouchListener implements OnTouchListener {
 
-        private PointF last = new PointF();
+        private final PointF last = new PointF();
 
         @SuppressLint("ClickableViewAccessibility")
         @Override
@@ -647,9 +632,6 @@ public class TouchImageView extends ImageView {
             //
             // OnTouchImageViewListener is set: TouchImageView dragged by user.
             //
-            if (touchImageViewListener != null) {
-                touchImageViewListener.onMove();
-            }
 
             //
             // indicate event was handled
@@ -677,9 +659,6 @@ public class TouchImageView extends ImageView {
             //
             // OnTouchImageViewListener is set: TouchImageView pinch zoomed by user.
             //
-            if (touchImageViewListener != null) {
-                touchImageViewListener.onMove();
-            }
             return true;
         }
 
@@ -739,14 +718,16 @@ public class TouchImageView extends ImageView {
      */
     private class DoubleTapZoom implements Runnable {
 
-        private long startTime;
+        private final long startTime;
         private static final float ZOOM_TIME = 500;
-        private float startZoom, targetZoom;
-        private float bitmapX, bitmapY;
-        private boolean stretchImageToSuper;
-        private AccelerateDecelerateInterpolator interpolator = new AccelerateDecelerateInterpolator();
-        private PointF startTouch;
-        private PointF endTouch;
+        private final float startZoom;
+        private final float targetZoom;
+        private final float bitmapX;
+        private final float bitmapY;
+        private final boolean stretchImageToSuper;
+        private final AccelerateDecelerateInterpolator interpolator = new AccelerateDecelerateInterpolator();
+        private final PointF startTouch;
+        private final PointF endTouch;
 
         DoubleTapZoom(float targetZoom, float focusX, float focusY, boolean stretchImageToSuper) {
             setState(State.ANIMATE_ZOOM);
@@ -778,9 +759,6 @@ public class TouchImageView extends ImageView {
             // OnTouchImageViewListener is set: double tap runnable updates listener
             // with every frame.
             //
-            if (touchImageViewListener != null) {
-                touchImageViewListener.onMove();
-            }
 
             if (t < 1f) {
                 //
@@ -896,10 +874,6 @@ public class TouchImageView extends ImageView {
         @Override
         public void run() {
 
-
-            if (touchImageViewListener != null) {
-                touchImageViewListener.onMove();
-            }
 
             if (scroller.isFinished()) {
                 scroller = null;

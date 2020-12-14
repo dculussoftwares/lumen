@@ -1,42 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
+    android:layout_margin="20dp"
 
-    android:layout_margin="20dp">
+    android:orientation="vertical">
 
     <TextView
         android:id="@+id/dialog_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-
         android:layout_gravity="center"
         android:layout_marginBottom="16dp"
         android:gravity="center"
-
         android:textAllCaps="true"
-
         android:textColor="@color/permission_title"
         android:textSize="18sp"
-        tools:text="Title custom dialog"/>
-
-
+        tools:text="Title custom dialog" />
     <TextView
         android:id="@+id/dialog_subjects"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-
         android:layout_gravity="center"
-        android:layout_marginBottom="36dp"
         android:fontFamily="sans-serif-light"
         android:gravity="center"
         android:textColor="@color/permission_subtitle_dark"
         android:textSize="18sp"
         tools:text="Subtitle custom dialog" />
 
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:src="@drawable/usageaccesshelper">
+
+    </ImageView>
 
     <Button
         android:id="@+id/dialog_positive_action"
@@ -53,10 +52,12 @@
         android:textColor="@color/permission_white"
         android:textSize="18sp"
         android:textStyle="bold|italic"
-        tools:text="Yes"
-        app:backgroundTint="@color/sky_blue">
+        android:layout_marginTop="20dp"
+        app:backgroundTint="@color/sky_blue"
+        tools:text="Yes">
 
     </Button>
+
     <Button
         android:id="@+id/dialog_negative_action"
         android:layout_width="match_parent"

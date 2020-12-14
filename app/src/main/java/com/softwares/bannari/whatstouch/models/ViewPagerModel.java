@@ -1,5 +1,7 @@
 package com.softwares.bannari.whatstouch.models;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.io.Serializable;
 
 public class ViewPagerModel implements Serializable {
@@ -32,7 +34,7 @@ public class ViewPagerModel implements Serializable {
     }
 
     @Override
-    public String toString() {
+    public @NotNull String toString() {
         return "ViewPagerModel{" +
                 "profileBtn=" + profileBtn +
                 ", repostBtn=" + repostBtn +

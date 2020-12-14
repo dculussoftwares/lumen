@@ -1,8 +1,9 @@
 package com.softwares.bannari.whatstouch.adapters;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Build;
-import android.util.Log;
+import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,8 +16,10 @@ import androidx.annotation.RequiresApi;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.models.ApplicationAdsModel;
+import com.softwares.bannari.whatstouch.models.Constants;
 
 import java.util.List;
 
@@ -32,7 +35,6 @@ public class ApplicationAdsAdapter extends RecyclerView.Adapter<ApplicationAdsAd
     public ApplicationAdsAdapter(List<ApplicationAdsModel> applicationAdsModelList, Context context) {
         this.applicationAdsModelList = applicationAdsModelList;
         this.context = context;
-        Log.i(TAG, "Application_Ads adapter invoked");
     }
 
     @NonNull
@@ -44,6 +46,7 @@ public class ApplicationAdsAdapter extends RecyclerView.Adapter<ApplicationAdsAd
         return new Application_Ads_ViewHolder(itemView);
     }
 
+    @SuppressLint("UseCompatLoadingForDrawables")
     @RequiresApi(api = Build.VERSION_CODES.M)
     @Override
     public void onBindViewHolder(@NonNull Application_Ads_ViewHolder holder, int position) {
@@ -68,7 +71,11 @@ public class ApplicationAdsAdapter extends RecyclerView.Adapter<ApplicationAdsAd
         }
         holder.applicationAdCardNoTextView.setText(new StringBuilder().append(position + 1).append("/").append(applicationAdsModelList.size()));
         holder.applicationInstall.setOnClickListener(v -> {
-            openBrowser(application_ads.getAppLink(),context);
+            openBrowser(application_ads.getAppLink(), context);
+            FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(context);
+            Bundle inAdsBundles = new Bundle();
+            inAdsBundles.putString(Constants.ANALYTICS_API_ADS_CLICK_EVENT,application_ads.getAppLink());
+            mFirebaseAnalytics.logEvent(application_ads.getAppId(), inAdsBundles);
         });
         holder.applicationInstall.setText(application_ads.getButtonName());
     }

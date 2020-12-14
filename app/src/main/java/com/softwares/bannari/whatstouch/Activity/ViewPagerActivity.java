@@ -6,7 +6,6 @@ import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
@@ -51,7 +50,6 @@ public class ViewPagerActivity extends AppCompatActivity {
     private Method method;
     private Animation myAnim;
     private ProgressBar progressBar;
-    private ViewPagerModel viewPagerModel;
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
 
@@ -75,7 +73,7 @@ public class ViewPagerActivity extends AppCompatActivity {
         Intent in = getIntent();
         int selectedPosition = in.getIntExtra("position", 0);
         showArray = (ArrayList<MediaModel>) getIntent().getSerializableExtra("GL");
-        viewPagerModel = (ViewPagerModel) getIntent().getSerializableExtra(Constants.VIEW_PAGER_MODEL);
+        ViewPagerModel viewPagerModel = (ViewPagerModel) getIntent().getSerializableExtra(Constants.VIEW_PAGER_MODEL);
 
         myAnim = AnimationUtils.loadAnimation(ViewPagerActivity.this, R.anim.bounce);
 
@@ -126,14 +124,12 @@ public class ViewPagerActivity extends AppCompatActivity {
         setCurrentItem(selectedPosition);
 
         downloadLayout.setOnClickListener(view -> {
-            Log.i("Omm", "Clicked");
             download.startAnimation(myAnim);
             new Download().execute();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT,String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent("download_in_view_actvi_btn", buttonBundles);
         });
         repostLayout.setOnClickListener(view -> {
-            Log.i("Omm", "Clicked");
             repost.startAnimation(myAnim);
             MediaModel mediaModel = showArray.get(viewPager.getCurrentItem());
             method.share(mediaModel.getPath(), mediaModel.mediaType);

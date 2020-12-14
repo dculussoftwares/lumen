@@ -1,5 +1,6 @@
 package com.softwares.bannari.whatstouch.fragments;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
@@ -38,7 +39,11 @@ import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
+import org.aviran.cookiebar2.CookieBar;
+
 import java.util.ArrayList;
+
+import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
 
 public class TodayStatusFragment extends Fragment {
     GalleryAdapter galleryAdapter;
@@ -92,6 +97,8 @@ public class TodayStatusFragment extends Fragment {
         shareBtn = view.findViewById(R.id.share_button);
         businessWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.business_whatsup_type);
         normalWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.normal_whatsup_type);
+        normalWhatsupChip.setOnClickListener(v -> {
+        });
         gbWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.gb_whatsup_type);
         templateAdsView = view.findViewById(R.id.my_template);
     }
@@ -112,17 +119,56 @@ public class TodayStatusFragment extends Fragment {
         });
 
         if (!Constants.getConstants((getContext())).isNormalWhatsupInstalled) {
-            normalWhatsupChip.setEnabled(false);
+            normalWhatsupChip.setActivated(false);
+            normalWhatsupChip.setOnClickListener(v -> CookieBar.build(getActivity())
+                    .setTitle(R.string.toast_n_wh_tittle)
+                    .setMessage(R.string.toast_body)
+                    .setIcon(R.drawable.whatsapp_normal)
+                    .setIconAnimation(R.animator.iconspin)
+                    .setTitleColor(R.color.fancyTitle)
+                    .setActionColor(R.color.fancyAction)
+                    .setMessageColor(R.color.white)
+                    .setBackgroundColor(R.color.fancyBackground)
+                    .setDuration(5000)
+                    .setCookiePosition(CookieBar.BOTTOM)
+                    .setAction(R.string.toast_install, () -> openBrowser(getResources().getString(R.string.n_whatsup_link),getContext()))
+                    .show());
             normalWhatsupChip.setChipBackgroundColor(ColorStateList.valueOf(Color.GRAY));
             normalWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
         }
         if (!Constants.getConstants(getContext()).isWhatsupBusinessInstalled) {
-            businessWhatsupChip.setEnabled(false);
+            businessWhatsupChip.setActivated(false);
+            businessWhatsupChip.setOnClickListener(v -> CookieBar.build(getActivity())
+                    .setTitle(R.string.toast_b_wh_tittle)
+                    .setMessage(R.string.toast_body)
+                    .setIcon(R.drawable.whatsapp_business)
+                    .setIconAnimation(R.animator.iconspin)
+                    .setTitleColor(R.color.fancyTitle)
+                    .setActionColor(R.color.fancyAction)
+                    .setMessageColor(R.color.white)
+                    .setBackgroundColor(R.color.fancyBackground)
+                    .setDuration(5000)
+                    .setCookiePosition(CookieBar.BOTTOM)
+                    .setAction(R.string.toast_install, () -> openBrowser(getResources().getString(R.string.b_whatsup_link),getContext()))
+                    .show());
             businessWhatsupChip.setChipBackgroundColor(ColorStateList.valueOf(Color.GRAY));
             businessWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
         }
         if (!Constants.getConstants(getContext()).isGBWhatsupInstalled) {
-            gbWhatsupChip.setEnabled(false);
+            gbWhatsupChip.setActivated(false);
+            gbWhatsupChip.setOnClickListener(v -> CookieBar.build(getActivity())
+                    .setTitle(R.string.toast_gb_wh_tittle)
+                    .setMessage(R.string.toast_gb_wh_body)
+                    .setIcon(R.drawable.whatsapp_gb)
+                    .setIconAnimation(R.animator.iconspin)
+                    .setTitleColor(R.color.fancyTitle)
+                    .setActionColor(R.color.fancyAction)
+                    .setMessageColor(R.color.white)
+                    .setBackgroundColor(R.color.fancyBackground)
+                    .setDuration(5000)
+                    .setCookiePosition(CookieBar.BOTTOM)
+                    .setAction(R.string.toast_install, () -> openBrowser(getResources().getString(R.string.gb_whatsup_link),getContext()))
+                    .show());
             gbWhatsupChip.setChipBackgroundColor(ColorStateList.valueOf(Color.GRAY));
             gbWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
         }
@@ -163,6 +209,7 @@ public class TodayStatusFragment extends Fragment {
         }
     }
 
+    @SuppressLint("StaticFieldLeak")
     public class LoadGalleryTask extends AsyncTask<Void, Void, Void> {
         ChipGroup mediaTypeChipGroup;
         ChipGroup whatsUpTypeChipGroup;

@@ -7,10 +7,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.util.Log;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
@@ -38,9 +36,10 @@ import java.util.ArrayList;
 
 import bot.box.appusage.handler.Monitor;
 
+/*OMM NAMA SHIVAYA,PARAVATHY,BANNARI AMMAN,AMMAN,OMM MURUGA,VINAYAGA,BHARAMA,VISHNU,KRISHANA,DURGAI,MUTHU MUNIYAPA,ANANAITHU KADAVULGALUM THUNAI*/
+
 public class MainActivity extends AppCompatActivity {
     BottomNavigationView navigation;
-    private static final String TAG = "MainActivity";
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
     @SuppressLint("NonConstantResourceId")
@@ -67,9 +66,10 @@ public class MainActivity extends AppCompatActivity {
         loadFragment(new HomeScreenFragment());
         requestAllPermission();
         navigation = findViewById(R.id.navigation);
+        navigation.setItemIconTintList(null);
         navigation.setOnNavigationItemSelectedListener(item -> {
             Fragment fragment;
-            String buttonName="None";
+            String buttonName;
             switch (item.getItemId()) {
                 case R.id.home:
                     fragment = new HomeScreenFragment();
@@ -134,12 +134,16 @@ public class MainActivity extends AppCompatActivity {
                 .setMinimumDaysToShowAgain(Constants.REVIEW_MINIMUM_DAYS_TO_SHOW_AGAIN)
                 .setRatingThreshold(RatingThreshold.FOUR)
 //                .useGoogleInAppReview()
-                .setConfirmButtonClickListener(new ConfirmButtonClickListener() {
-                    @Override
-                    public void onClick(float v) {
-                        Log.i("siv",v+"--");
-                        //SEND THIS TO GOOGLE ANALYTICS
-                    }
+                .setConfirmButtonClickListener((ConfirmButtonClickListener) v -> {
+                    buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG, String.valueOf(v));
+                    mFirebaseAnalytics.logEvent(Constants.ANALYTICS_APP_RATING_DIALOG, buttonBundles);
+                    buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG+v, String.valueOf(v));
+                    mFirebaseAnalytics.logEvent(Constants.ANALYTICS_APP_RATING_DIALOG+v, buttonBundles);
+                    bundle.putString(FirebaseAnalytics.Param.CURRENCY, String.valueOf(v));
+                    buttonBundles = new Bundle();
+                    mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.BEGIN_CHECKOUT, bundle);
+
+                    //SEND THIS TO GOOGLE ANALYTICS
                 })
                 .setMailSettingsForFeedbackDialog(new MailSettings(Constants.REVIEW_FEEDBACK_EMAIL_ADDRESS, Constants.REVIEW_FEEDBACK_EMAIL_SUBJECT, Constants.REVIEW_FEEDBACK_EMAIL_TEXT, Constants.REVIEW_FEEDBACK_EMAIL_ERROR))
                 .showIfMeetsConditions();
@@ -167,7 +171,7 @@ public class MainActivity extends AppCompatActivity {
         String[] permissions = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE};
 
 
-        String rationale = "Please provide all permission so that you can ...";
+        String rationale = getString(R.string.rational_usage_access_tittle);
         Permissions.Options options = new Permissions.Options()
                 .setRationaleDialogTitle(getResources().getString(R.string.permission_title))
                 .setRationaleDialogMessage(getResources().getString(R.string.permission_request_msg))
@@ -182,7 +186,6 @@ public class MainActivity extends AppCompatActivity {
         Permissions.check(this, permissions, rationale, options, new PermissionHandler() {
             @Override
             public void onGranted() {
-                Toast.makeText(MainActivity.this, "Permission granted.", Toast.LENGTH_SHORT).show();
                 if (!Monitor.hasUsagePermission()) {
                     ActionDialog actionDialog = new ActionDialog(getResources().getString(R.string.usage_access_title), getResources().getString(R.string.usage_access_subject)
                             , getResources().getString(R.string.usage_access_positive), getResources().getString(R.string.usage_access_negative), MainActivity.this,
@@ -200,15 +203,11 @@ public class MainActivity extends AppCompatActivity {
                                 }
                             });
                     actionDialog.showDialog();
-                } else {
-                    Toast.makeText(MainActivity.this, "Usage granted.", Toast.LENGTH_SHORT).show();
-
                 }
             }
 
             @Override
             public void onDenied(Context context, ArrayList<String> deniedPermissions) {
-                Toast.makeText(MainActivity.this, "Permission denied.", Toast.LENGTH_SHORT).show();
                 requestAllPermission();
             }
 

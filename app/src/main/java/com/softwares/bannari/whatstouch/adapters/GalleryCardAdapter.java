@@ -2,7 +2,6 @@ package com.softwares.bannari.whatstouch.adapters;
 
 import android.app.Activity;
 import android.content.Context;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -36,7 +35,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     Context context;
     private boolean isAdsLoaded = false;
     List<MediaModel> mediaModelList1;
-    private ArrayList<Object> totalDataList = new ArrayList<>();
+    private final ArrayList<Object> totalDataList = new ArrayList<>();
     ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
 
     public GalleryCardAdapter(Method method, Context context) {
@@ -49,32 +48,21 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         mediaModelList1 = mediaModelList;
         totalDataList.addAll(mediaModelList);
         int size = mediaModelList.size();
-        Log.i("omm","-Media model--"+size);
         if (size >= ADS_BASE_CONSTANT) {
             int numOfAds = size / ADS_BASE_CONSTANT;
             randomNumberArrayList.clear();
-            Log.i("omm","-No of ads --"+numOfAds);
             Random rand = new Random();
             int res;
             for (int i = 0; i < numOfAds; i++) {
                 int randomNum = rand.nextInt(ADS_BASE_CONSTANT);
-//                if (randomNum == 0) {
-//                    randomNum++;
-//                }
-                Log.i("omm","-Random Num --"+randomNum);
                 res = randomNum + (i * ADS_BASE_CONSTANT);
-                Log.i("omm","-Random Num res --"+res);
                 randomNumberArrayList.add(res);
-                Log.i("siv", i + "-*-" + ADS_BASE_CONSTANT + "-=-" + (i * ADS_BASE_CONSTANT) + "rand" + randomNum + "  =>" + res);
             }
             AdsManager adsManager = new AdsManager(context);
             final List<UnifiedNativeAd> ads = new ArrayList<>();
             adsManager.createUnifiedAds(numOfAds, R.string.ads_native_uid, new AdUnifiedListening() {
                 @Override
                 public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
-
-                    Log.i("omm","---tomess");
-
                     ads.add(unifiedNativeAd);
                     if (!getAdLoader().isLoading()) {
                         isAdsLoaded = true;
@@ -149,7 +137,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     @Override
     public int getItemCount() {
-        return (null != totalDataList ? totalDataList.size() : 0);
+        return totalDataList.size();
     }
 
     @Override

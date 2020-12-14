@@ -1,7 +1,6 @@
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
 xmlns:card_view="http://schemas.android.com/apk/res-auto"
-android:id="@+id/card_view"
-style="@style/CardView"
+    style="@style/CardView"
 android:layout_width="350dp"
 android:layout_height="200dp"
 android:layout_marginBottom="4dp"
@@ -11,7 +10,6 @@ card_view:cardCornerRadius="2dp"
 card_view:cardElevation="2dp">
 
 <RelativeLayout
-    android:id="@+id/cardViewLayout"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
@@ -21,7 +19,7 @@ card_view:cardElevation="2dp">
         android:contentDescription="@string/app_name"
         android:scaleType="centerCrop"
         android:id="@+id/application_usage_preview_imageview"
-        android:src="@drawable/card_image_1" />
+        android:src="@drawable/in_ads_today" />
 
 </RelativeLayout>
 </androidx.cardview.widget.CardView>

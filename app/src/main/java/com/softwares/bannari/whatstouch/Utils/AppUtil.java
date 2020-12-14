@@ -2,7 +2,6 @@ package com.softwares.bannari.whatstouch.Utils;
 
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
-import android.util.Log;
 
 import java.util.Calendar;
 
@@ -35,9 +34,6 @@ public class AppUtil {
     public static long[] getTimeRange(SortEnum sort) {
         long[] range;
         switch (sort) {
-            case TODAY:
-                range = getTodayRange();
-                break;
             case YESTERDAY:
                 range = getYesterday();
                 break;
@@ -53,7 +49,6 @@ public class AppUtil {
             default:
                 range = getTodayRange();
         }
-        Log.d("**********", range[0] + " ~ " + range[1]);
         return range;
     }
 
@@ -77,7 +72,7 @@ public class AppUtil {
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
         long start = cal.getTimeInMillis();
-        long end = start + A_DAY > timeNow ? timeNow : start + A_DAY;
+        long end = Math.min(start + A_DAY, timeNow);
         return new long[]{start, end};
     }
 
@@ -90,7 +85,7 @@ public class AppUtil {
         cal.set(Calendar.SECOND, 0);
         cal.set(Calendar.MILLISECOND, 0);
         long start = cal.getTimeInMillis();
-        long end = start + A_DAY > timeNow ? timeNow : start + A_DAY;
+        long end = Math.min(start + A_DAY, timeNow);
         return new long[]{start, end};
     }
 

@@ -1,5 +1,6 @@
 package com.softwares.bannari.whatstouch.fragments;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.AsyncTask;
@@ -136,6 +137,7 @@ public class SavedStatusFragment extends Fragment {
         }
     }
 
+    @SuppressLint("StaticFieldLeak")
     public class LoadGalleryTask extends AsyncTask<Void, Void, Void> {
         ChipGroup mediaTypeChipGroup;
         RecyclerView galleryRecyclerView;

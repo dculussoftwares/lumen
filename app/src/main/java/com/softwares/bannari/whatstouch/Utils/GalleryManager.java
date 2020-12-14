@@ -11,12 +11,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class GalleryManager {
-    public static ArrayList getStatus(String STATUS_PATH) {
-        ArrayList<MediaModel> galleryArrayList = new ArrayList();
+    public static ArrayList<MediaModel> getStatus(String STATUS_PATH) {
+        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         try {
-            if (galleryArrayList != null) {
-                galleryArrayList.clear();
-            }
+            galleryArrayList.clear();
             if (new File(STATUS_PATH).exists()) {
                 File[] listFiles = new File(STATUS_PATH).listFiles();
                 if (listFiles != null && listFiles.length >= 1) {
@@ -44,12 +42,10 @@ public class GalleryManager {
         return galleryArrayList;
     }
 
-    public static ArrayList getPhotoStatus(String STATUS_PATH) {
-        ArrayList<MediaModel> galleryArrayList = new ArrayList();
+    public static ArrayList<MediaModel> getPhotoStatus(String STATUS_PATH) {
+        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         try {
-            if (galleryArrayList != null) {
-                galleryArrayList.clear();
-            }
+            galleryArrayList.clear();
             if (new File(STATUS_PATH).exists()) {
                 File[] listFiles = new File(STATUS_PATH).listFiles();
                 if (listFiles != null && listFiles.length >= 1) {
@@ -72,12 +68,10 @@ public class GalleryManager {
         return galleryArrayList;
     }
 
-    public static ArrayList getVedioStatus(String STATUS_PATH) {
-        ArrayList<MediaModel> galleryArrayList = new ArrayList();
+    public static ArrayList<MediaModel> getVedioStatus(String STATUS_PATH) {
+        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         try {
-            if (galleryArrayList != null) {
-                galleryArrayList.clear();
-            }
+            galleryArrayList.clear();
             if (new File(STATUS_PATH).exists()) {
                 File[] listFiles = new File(STATUS_PATH).listFiles();
                 if (listFiles != null && listFiles.length >= 1) {

@@ -302,6 +302,7 @@ public class VideoSlicerFragment extends Fragment {
         instances = 1;
     }
 
+    @SuppressLint("StaticFieldLeak")
     public class OlderCutsTask extends AsyncTask<Void, Void, String> {
 
         Context context;
@@ -355,10 +356,12 @@ public class VideoSlicerFragment extends Fragment {
                 OnClick onClick = (OnClick) position -> {
                     File[] cuttedVideoList = new File(cutVideoFolderList[position].getAbsolutePath()).listFiles();
                     cuttedVideoArrayList.clear();
-                    for (File cutVideoFolder : cuttedVideoList) {
-                        MediaModel mediaModel = new MediaModel(cutVideoFolder.getAbsolutePath());
-                        mediaModel.mediaType = MediaType.VIDEO;
-                        cuttedVideoArrayList.add(mediaModel);
+                    if(cuttedVideoList!=null) {
+                        for (File cutVideoFolder : cuttedVideoList) {
+                            MediaModel mediaModel = new MediaModel(cutVideoFolder.getAbsolutePath());
+                            mediaModel.mediaType = MediaType.VIDEO;
+                            cuttedVideoArrayList.add(mediaModel);
+                        }
                     }
 
                     Bundle bundle = new Bundle();
@@ -373,7 +376,7 @@ public class VideoSlicerFragment extends Fragment {
                 galleryCardAdapter = new GalleryCardAdapter(method, getContext());
                 galleryCardAdapter.setGallery(olderCutsArrayList);
 
-            } else if (cutVideoFolderList == null || cutVideoFolderList.length == 0) {
+            } else {
                 getActivity().runOnUiThread(() -> {
                             olderCutsEmpty.setVisibility(View.VISIBLE);
                         }
@@ -447,11 +450,6 @@ public class VideoSlicerFragment extends Fragment {
 
                                         @Override
                                         public void parts(long parts) {
-                                            if(getActivity()==null)
-                                            {
-                                                Log.i("omm",
-                                                        "NULLLs");
-                                            }
                                             (getActivity()).runOnUiThread(() -> {
 
                                                 if (!(parts < totalParts))
@@ -473,7 +471,7 @@ public class VideoSlicerFragment extends Fragment {
                                                 Toast.makeText(getActivity(), Constants.VIDEO_CUT_TOAST_MSG + outputPath, Toast.LENGTH_SHORT).show();
                                                 cancelTirmingBtn.setVisibility(View.GONE);
                                                 shareNowBtn.setVisibility(View.VISIBLE);
-                                                if (cancelFlag != true) {
+                                                if (!cancelFlag) {
                                                     cancelFlag = false;
                                                     finishProgressTheme();
                                                 }
