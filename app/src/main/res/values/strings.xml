@@ -89,7 +89,7 @@
 
     <string name="sharing_msg">Hey,\n\n   Did you surprise how I downloaded status in Whatsup? I am using WhatsTouch, Here you can download all type of status, put whole movie as Video status and manage your whatsup like howmuch you spend data and time etc... \n\nGet it for free at Play store, https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
 
-    <string name="app_link">Downloaded with WhatsTouch</string>
+    <string name="app_link">""</string>
 
     <string name="download_msg">Media is stored in WhatsTouch folder</string>
     <string name="rational_usage_access_tittle">Please provide all permission so that you can ...</string>
