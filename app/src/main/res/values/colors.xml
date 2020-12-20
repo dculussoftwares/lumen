@@ -16,8 +16,8 @@
     <color name="chip_active_bg_whatup_type">#40C351</color>
 
 
-    <color name="layout_background_start">#FFFFFF</color>
-    <color name="layout_background_end">#F7F7FA</color>
+
+
     <color name="sky_blue">#3ACCE1</color>
     <color name="light_voilet">#665EFF</color>
     <color name="text_color">#78849E</color>
@@ -35,5 +35,12 @@
     <color name="fancyTitle">#FFB900</color>
     <color name="fancyBackground">#2A2E43</color>
     <color name="fancyAction">#3ACCE1</color>
+
+
+    <color name="textColor">#454F63</color>
+    <color name="layout_background_start">#FFFFFF</color>
+    <color name="layout_background_end">#F7F7FA</color>
+
+    <color name="app_usage_ui">#FFFFFF</color>
 
 </resources>
