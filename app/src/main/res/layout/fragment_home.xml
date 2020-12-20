@@ -38,6 +38,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_toEndOf="@id/page_icon"
                 android:text="@string/app_name"
+                android:textColor="@color/headLine_text_color_1"
                 android:textSize="@dimen/title_text_size" />
 
             <ImageButton
@@ -48,6 +49,7 @@
                 android:layout_centerVertical="true"
                 android:layout_marginEnd="10dp"
                 android:background="@null"
+                android:tint="@color/headLine_text_color_1"
                 android:src="@drawable/share" />
 
         </RelativeLayout>
@@ -101,6 +103,7 @@
             android:layout_marginEnd="16dp"
             android:text="@string/latest_updates"
             android:textSize="20sp"
+            android:textColor="@color/headLine_text_color_1"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/application_usage_list_empty">
 

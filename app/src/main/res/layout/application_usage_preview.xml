@@ -22,7 +22,8 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/enable_whatsup_monitor"
-                android:textSize="20sp" />
+                android:textSize="20sp"
+                android:textColor="@color/headLine_text_color_1"/>
 
 
             <com.rm.rmswitch.RMSwitch
@@ -53,7 +54,7 @@
             android:layout_marginTop="10px"
             android:layout_marginBottom="10px"
             app:spi_dotColor="@color/colorPrimaryDark"
-            app:spi_dotSelectedColor="@color/voilet"
+            app:spi_dotSelectedColor="@color/progress_bar_active"
             app:spi_dotSelectedSize="8dp"
             app:spi_dotSize="4dp" />
 

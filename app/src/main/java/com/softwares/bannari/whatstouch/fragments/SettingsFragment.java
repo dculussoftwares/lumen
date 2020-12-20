@@ -34,7 +34,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
 
         View view = super.onCreateView(inflater, container, savedInstanceState);
-        view.setBackgroundColor(getResources().getColor(R.color.white));
+        view.setBackgroundColor(getResources().getColor(R.color.layout_background_start));
         return  view;
     }
 

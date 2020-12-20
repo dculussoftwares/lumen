@@ -30,7 +30,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         app:spi_dotColor="@color/colorPrimaryDark"
-        app:spi_dotSelectedColor="@color/voilet"
+        app:spi_dotSelectedColor="@color/progress_bar_active"
         app:spi_dotSize="4dp"
         app:spi_dotSelectedSize="8dp"
         />
