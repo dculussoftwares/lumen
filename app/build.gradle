@@ -80,6 +80,7 @@ dependencies {
     implementation 'com.suddenh4x.ratingdialog:awesome-app-rating:2.2.1'
     implementation 'org.aviran.cookiebar2:cookiebar2:1.1.4'
 
+    implementation 'eu.dkaratzas:android-inapp-update:1.0.5'
 
 
 }

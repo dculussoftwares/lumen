@@ -4,12 +4,15 @@ import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
+import android.util.Log;
 import android.view.Window;
 import android.view.WindowManager;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.fragment.app.Fragment;
@@ -35,11 +38,14 @@ import com.suddenh4x.ratingdialog.preferences.RatingThreshold;
 import java.util.ArrayList;
 
 import bot.box.appusage.handler.Monitor;
+import eu.dkaratzas.android.inapp.update.InAppUpdateManager;
+import eu.dkaratzas.android.inapp.update.InAppUpdateStatus;
 
 /*OMM NAMA SHIVAYA,PARAVATHY,BANNARI AMMAN,AMMAN,OMM MURUGA,VINAYAGA,BHARAMA,VISHNU,KRISHANA,DURGAI,MUTHU MUNIYAPA,ANANAITHU KADAVULGALUM THUNAI*/
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends AppCompatActivity implements InAppUpdateManager.InAppUpdateHandler{
     BottomNavigationView navigation;
+    private static final int REQ_CODE_VERSION_UPDATE = 530;
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
     @SuppressLint("NonConstantResourceId")
@@ -51,6 +57,17 @@ public class MainActivity extends AppCompatActivity {
         setStatusBar(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+
+        InAppUpdateManager inAppUpdateManager = InAppUpdateManager.Builder(this, REQ_CODE_VERSION_UPDATE)
+                .resumeUpdates(true) // Resume the update, if the update was stalled. Default is true
+                .mode(eu.dkaratzas.android.inapp.update.Constants.UpdateMode.FLEXIBLE)
+                .snackBarMessage("An update has just been downloaded.")
+                .snackBarAction("RESTART")
+                .handler(this);
+
+        inAppUpdateManager.checkForAppUpdate();
+
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
         buttonBundles = new Bundle();
         Bundle bundle = new Bundle();
@@ -221,5 +238,30 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        if (requestCode == REQ_CODE_VERSION_UPDATE) {
+            if (resultCode != RESULT_OK) {
+                // If the update is cancelled or fails,
+                // you can request to start the update again.
+//                Log.d(TAG, "Update flow failed! Result code: " + resultCode);
+            }
+        }
 
+        super.onActivityResult(requestCode, resultCode, data);
+
+    }
+    @Override
+    public void onInAppUpdateError(int code, Throwable error) {
+        /*
+         * Called when some error occurred. See Constants class for more details
+         */
+    }
+
+    @Override
+    public void onInAppUpdateStatus(InAppUpdateStatus status) {
+        /*
+         * Called when the update status change occurred. See Constants class for more details
+         */
+    }
 }
