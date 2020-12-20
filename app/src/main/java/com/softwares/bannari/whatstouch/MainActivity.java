@@ -62,8 +62,8 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
         InAppUpdateManager inAppUpdateManager = InAppUpdateManager.Builder(this, REQ_CODE_VERSION_UPDATE)
                 .resumeUpdates(true) // Resume the update, if the update was stalled. Default is true
                 .mode(eu.dkaratzas.android.inapp.update.Constants.UpdateMode.FLEXIBLE)
-                .snackBarMessage("An update has just been downloaded.")
-                .snackBarAction("RESTART")
+                .snackBarMessage(getString(R.string.in_app_update_msg))
+                .snackBarAction(getString(R.string.in_app_update_restart))
                 .handler(this);
 
         inAppUpdateManager.checkForAppUpdate();

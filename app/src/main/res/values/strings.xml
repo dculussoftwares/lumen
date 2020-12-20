@@ -93,6 +93,8 @@
 
     <string name="download_msg">Media is stored in WhatsTouch folder</string>
     <string name="rational_usage_access_tittle">Please provide all permission so that you can ...</string>
+    <string name="in_app_update_msg">An update has just been downloaded.</string>
+    <string name="in_app_update_restart">RESTART</string>
 
 
 </resources>
