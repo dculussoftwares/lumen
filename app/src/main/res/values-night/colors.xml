@@ -7,5 +7,6 @@
   <color name="app_usage_ui">#353A50</color>
     <color name="color_text_1">@color/yellow_sandal_color</color>
     <color name="progress_bar_active">@color/sky_blue</color>
-
+    <color name="navigation_bkg">#353A50</color>
+    <color name="navigation_text">@color/white</color>
 </resources>

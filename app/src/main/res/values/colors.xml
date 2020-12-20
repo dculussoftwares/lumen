@@ -46,4 +46,8 @@
     <color name="color_text_1">@color/voilet</color>
     <color name="progress_bar_active">@color/voilet</color>
 
+    <color name="navigation_bkg">@color/white</color>
+    <color name="navigation_text">@color/colorPrimaryDark</color>
+
+
 </resources>
