@@ -14,4 +14,20 @@
         android:summary="@string/disable_animation_description"
         android:title="@string/disable_animation"
         app:iconSpaceReserved="false" />
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:key="theme_category"
+        app:title="Theme">
+
+        <ListPreference
+            app:iconSpaceReserved="false"
+            app:key="themePref"
+            app:title="Choose theme"
+            app:defaultValue="default"
+            app:dialogTitle="Choose theme"
+            app:entries="@array/themeListArray"
+            app:entryValues="@array/themeEntryArray"
+            app:useSimpleSummaryProvider="true"/>
+
+    </PreferenceCategory>
 </PreferenceScreen>
