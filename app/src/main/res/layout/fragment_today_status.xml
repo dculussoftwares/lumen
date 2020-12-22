@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
     android:background="@drawable/layout_background"
     tools:context="com.softwares.bannari.whatstouch.fragments.TodayStatusFragment">
 
@@ -36,6 +36,7 @@
                 android:layout_centerVertical="true"
                 android:layout_marginStart="10dp"
                 android:layout_toEndOf="@id/page_icon"
+                android:textColor="@color/headLine_text_color_1"
                 android:text="@string/today_status"
                 android:textSize="@dimen/title_text_size" />
 
@@ -47,6 +48,7 @@
                 android:layout_centerVertical="true"
                 android:layout_marginEnd="10dp"
                 android:background="@null"
+                android:tint="@color/headLine_text_color_1"
                 android:src="@drawable/share" />
 
         </RelativeLayout>

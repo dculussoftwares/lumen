@@ -52,14 +52,14 @@
     <string name="grant_permission">Yes, Grant permissions</string>
     <string name="exit_app">No, continue</string>
     <string name="permission_title">Permission request</string>
-    <string name="permission_request_goto_settings_msg">"You have denied some permissions. Please allow all permissions at [Setting] > [Permissions] screen, It is 100% Genuine app"</string>
+    <string name="permission_request_goto_settings_msg">"You have denied some permissions. Please allow all permissions at [Setting] > [Permissions] screen, Go Now"</string>
     <string name="permission_request_msg">Our app needs Phone and Gallery permissions to work without any issues. It is 100% Genuine app</string>
 
 
     <string name="latest_updates">Latest Updates</string>
     <string name="usage_access_title">Usage Access Required</string>
-    <string name="usage_access_subject">We need this permission to manage Whatsup</string>
-    <string name="usage_access_positive">Go now</string>
+    <string name="usage_access_subject">We need this permission to manage the usage of Whatsup</string>
+    <string name="usage_access_positive">Go now (Highly recommended)</string>
     <string name="usage_access_negative">No, continue</string>
 
     <string name="hide_navigation_menu">Hide Bottom Menus</string>
@@ -89,10 +89,12 @@
 
     <string name="sharing_msg">Hey,\n\n   Did you surprise how I downloaded status in Whatsup? I am using WhatsTouch, Here you can download all type of status, put whole movie as Video status and manage your whatsup like howmuch you spend data and time etc... \n\nGet it for free at Play store, https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
 
-    <string name="app_link">Downloaded with WhatsTouch</string>
+    <string name="app_link">""</string>
 
     <string name="download_msg">Media is stored in WhatsTouch folder</string>
     <string name="rational_usage_access_tittle">Please provide all permission so that you can ...</string>
+    <string name="in_app_update_msg">An update has just been downloaded.</string>
+    <string name="in_app_update_restart">RESTART</string>
 
 
 </resources>
