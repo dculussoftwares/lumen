@@ -89,7 +89,6 @@ public class VideoSlicerFragment extends Fragment {
     private static final CircularProgressIndicator.ProgressTextAdapter TIME_TEXT_ADAPTER = time -> (int) time + "/" + totalParts;
     AdsManager adsManager;
     private FirebaseAnalytics mFirebaseAnalytics;
-    Bundle buttonBundles;
 
     Runnable runnable = () -> {
         try {
@@ -177,6 +176,7 @@ public class VideoSlicerFragment extends Fragment {
             intent.setAction(Intent.ACTION_GET_CONTENT);
             startActivityForResult(intent, REQUEST_FOR_VIDEO_FILE);
             graphicsHandler.postDelayed(runnable, 0);
+            Bundle buttonBundles=new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_in_slicer_select_video", buttonBundles);
 
@@ -216,13 +216,14 @@ public class VideoSlicerFragment extends Fragment {
             cancelTirmingBtn.setVisibility(View.GONE);
             olderCutsTask = new OlderCutsTask(getContext(), Constants.CUT_VIDEO_SAVING_PATH, olderCutsRecyclerView, olderCutsIndicator, olderCutsProgressBar);
             olderCutsTask.execute();
-
+            Bundle buttonBundles=new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_in_slicer_cancel_trim", buttonBundles);
         });
         shareNowBtn.setOnClickListener(v -> {
             if (lastSelectedFile != null) {
                 shareMultipleFiles(lastSelectedFile, getActivity());
+                Bundle buttonBundles=new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
                 mFirebaseAnalytics.logEvent("btn_in_slicer_share_sliced_video", buttonBundles);
             }
@@ -231,6 +232,7 @@ public class VideoSlicerFragment extends Fragment {
         emptyMsgForLatestUpdates.setText(R.string.older_cuts_empty_msg);
         shareBtn.setOnClickListener(v -> {
             Util.shareText(getActivity(), getActivity().getResources().getString(R.string.sharing_msg));
+            Bundle buttonBundles=new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_application_link_share", buttonBundles);
         });

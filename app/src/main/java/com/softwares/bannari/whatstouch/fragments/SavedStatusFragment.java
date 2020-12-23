@@ -52,8 +52,6 @@ public class SavedStatusFragment extends Fragment {
     LoadGalleryTask loadGalleryTask;
     TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
-    Bundle buttonBundles;
-
 
     public SavedStatusFragment() {
     }
@@ -100,6 +98,7 @@ public class SavedStatusFragment extends Fragment {
         emptyMsgForSavedStatus.setText(R.string.saved_empty_msg);
         shareBtn.setOnClickListener(v -> {
             Util.shareText(getActivity(), getActivity().getResources().getString(R.string.sharing_msg));
+            Bundle buttonBundles=new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_application_link_share", buttonBundles);
         });
@@ -207,16 +206,19 @@ public class SavedStatusFragment extends Fragment {
         ArrayList galleryArrayList = new ArrayList<>();
         if (R.id.all_media_type == id) {
             galleryArrayList = GalleryManager.getStatus(STATUS_PATH);
+            Bundle buttonBundles=new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_saved_status_all_media_type", buttonBundles);
         }
         if (R.id.photos_media_type == id) {
             galleryArrayList = GalleryManager.getPhotoStatus(STATUS_PATH);
+            Bundle buttonBundles=new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_saved_status_photos_media_type", buttonBundles);
         }
         if (R.id.vedio_media_type == id) {
             galleryArrayList = GalleryManager.getVedioStatus(STATUS_PATH);
+            Bundle buttonBundles=new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_saved_status_video_media_type", buttonBundles);
         }
