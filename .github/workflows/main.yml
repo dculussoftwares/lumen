@@ -1,7 +1,13 @@
 name: Build Release
 on:
-  release:
-    types: [published]
+  pull_request:
+    branches:
+      - 'master'
+      - 'dev'
+  push:
+    branches:
+      - 'master'
+      - 'dev'
 
 jobs:
   assemble_job:
