@@ -19,14 +19,11 @@ jobs:
         uses: actions/setup-java@v1
         with:
           java-version: 1.8
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
       - name: Assemble Release
-        run: ./gradlew assembleRelease
+        run: bash ./gradlew assembleRelease
 
       - name: Sign Release
         uses: r0adkll/sign-android-release@v1
