@@ -466,7 +466,7 @@ public class VideoSlicerFragment extends Fragment {
                                                 totalParts = 0;
                                                 perVideoProgress.setCurrentProgress(100);
                                                 perVideoProgress.setProgressTextAdapter(PERCENTAGE_TEXT_ADAPTER);
-                                                Toast.makeText(getActivity(), Constants.VIDEO_CUT_TOAST_MSG + outputPath, Toast.LENGTH_SHORT).show();
+                                                Toast.makeText(getActivity(), getString(R.string.saved_to) + outputPath, Toast.LENGTH_SHORT).show();
                                                 cancelTirmingBtn.setVisibility(View.GONE);
                                                 shareNowBtn.setVisibility(View.VISIBLE);
                                                 if (!cancelFlag) {
@@ -476,6 +476,9 @@ public class VideoSlicerFragment extends Fragment {
                                             });
                                             olderCutsTask = new OlderCutsTask(getContext(), Constants.CUT_VIDEO_SAVING_PATH, olderCutsRecyclerView, olderCutsIndicator, olderCutsProgressBar);
                                             olderCutsTask.execute();
+                                            Bundle bundle = new Bundle();
+                                            bundle.putString("result", "Success");
+                                            mFirebaseAnalytics.logEvent("slicer_action", bundle);
                                         }
                                     });
                                     splitter.split(outputPath, Double.parseDouble(duration), data.getData(), getContext());
@@ -488,6 +491,9 @@ public class VideoSlicerFragment extends Fragment {
                     thread.start();
                 } catch (Exception e) {
                     Toast.makeText(getActivity(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show();
+                    Bundle bundle = new Bundle();
+                    bundle.putString("result", "Failure");
+                    mFirebaseAnalytics.logEvent("slicer_action", bundle);
                     e.printStackTrace();
 
                 }

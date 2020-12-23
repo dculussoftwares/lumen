@@ -35,7 +35,7 @@
     <string name="cancel">Cancel</string>
     <string name="share_now">Share Now</string>
     <string name="older_cuts">Older cuts</string>
-    <string name="file_selection_error_msg">If you are select video from Downloads folder, Please move to some other folder</string>
+    <string name="file_selection_error_msg">Sorry :( Not able to handle this File with the hardware with our Algorithm</string>
 
 
     <string name="today_only">*Today Stats</string>
@@ -95,6 +95,7 @@
     <string name="rational_usage_access_tittle">Please provide all permission so that you can ...</string>
     <string name="in_app_update_msg">An update has just been downloaded.</string>
     <string name="in_app_update_restart">RESTART</string>
+    <string name="saved_to">Saved to</string>
 
 
 </resources>
