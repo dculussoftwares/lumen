@@ -128,9 +128,7 @@ public class VideoSlicerFragment extends Fragment {
 
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
         Bundle bundle = new Bundle();
-        buttonBundles=new Bundle();
-        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, this.getClass().getSimpleName());
-        bundle.putString(FirebaseAnalytics.Param.SCREEN_CLASS, this.getClass().getSimpleName());
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "SlicerScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
 
     }
@@ -180,7 +178,7 @@ public class VideoSlicerFragment extends Fragment {
             startActivityForResult(intent, REQUEST_FOR_VIDEO_FILE);
             graphicsHandler.postDelayed(runnable, 0);
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
-            mFirebaseAnalytics.logEvent("select_video_in_vid_slic_btn", buttonBundles);
+            mFirebaseAnalytics.logEvent("btn_in_slicer_select_video", buttonBundles);
 
         });
         initialGraphicsRunnable1 = () -> {
@@ -220,13 +218,13 @@ public class VideoSlicerFragment extends Fragment {
             olderCutsTask.execute();
 
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
-            mFirebaseAnalytics.logEvent("cancel_trim_in_vid_slic_btn", buttonBundles);
+            mFirebaseAnalytics.logEvent("btn_in_slicer_cancel_trim", buttonBundles);
         });
         shareNowBtn.setOnClickListener(v -> {
             if (lastSelectedFile != null) {
                 shareMultipleFiles(lastSelectedFile, getActivity());
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
-                mFirebaseAnalytics.logEvent("share_sliced_video_in_vid_slic_btn", buttonBundles);
+                mFirebaseAnalytics.logEvent("btn_in_slicer_share_sliced_video", buttonBundles);
             }
 
         });
@@ -234,7 +232,7 @@ public class VideoSlicerFragment extends Fragment {
         shareBtn.setOnClickListener(v -> {
             Util.shareText(getActivity(), getActivity().getResources().getString(R.string.sharing_msg));
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
-            mFirebaseAnalytics.logEvent("application_link_share_btn", buttonBundles);
+            mFirebaseAnalytics.logEvent("btn_application_link_share", buttonBundles);
         });
         olderCutsProgressBar.setIndeterminateDrawable(new Wave());
 
@@ -468,7 +466,7 @@ public class VideoSlicerFragment extends Fragment {
                                                 totalParts = 0;
                                                 perVideoProgress.setCurrentProgress(100);
                                                 perVideoProgress.setProgressTextAdapter(PERCENTAGE_TEXT_ADAPTER);
-                                                Toast.makeText(getActivity(), Constants.VIDEO_CUT_TOAST_MSG + outputPath, Toast.LENGTH_SHORT).show();
+                                                Toast.makeText(getActivity(), getString(R.string.saved_to) + outputPath, Toast.LENGTH_SHORT).show();
                                                 cancelTirmingBtn.setVisibility(View.GONE);
                                                 shareNowBtn.setVisibility(View.VISIBLE);
                                                 if (!cancelFlag) {
@@ -478,6 +476,9 @@ public class VideoSlicerFragment extends Fragment {
                                             });
                                             olderCutsTask = new OlderCutsTask(getContext(), Constants.CUT_VIDEO_SAVING_PATH, olderCutsRecyclerView, olderCutsIndicator, olderCutsProgressBar);
                                             olderCutsTask.execute();
+                                            Bundle bundle = new Bundle();
+                                            bundle.putString("result", "Success");
+                                            mFirebaseAnalytics.logEvent("slicer_action", bundle);
                                         }
                                     });
                                     splitter.split(outputPath, Double.parseDouble(duration), data.getData(), getContext());
@@ -490,6 +491,9 @@ public class VideoSlicerFragment extends Fragment {
                     thread.start();
                 } catch (Exception e) {
                     Toast.makeText(getActivity(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show();
+                    Bundle bundle = new Bundle();
+                    bundle.putString("result", "Failure");
+                    mFirebaseAnalytics.logEvent("slicer_action", bundle);
                     e.printStackTrace();
 
                 }

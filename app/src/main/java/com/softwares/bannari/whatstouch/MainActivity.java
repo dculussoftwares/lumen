@@ -70,16 +70,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
 
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
         buttonBundles = new Bundle();
-        Bundle bundle = new Bundle();
-        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, Constants.MAIN_ACTIVITY_SCREEN_NAME);
-        bundle.putString(FirebaseAnalytics.Param.SCREEN_CLASS, "MainActivityClass");
-        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
 
-        Bundle bundles = new Bundle();
-        bundles.putString(FirebaseAnalytics.Param.ITEM_ID,"h");
-        bundles.putString(FirebaseAnalytics.Param.ITEM_NAME, "name");
-        bundles.putString(FirebaseAnalytics.Param.CONTENT_TYPE, "image");
-        mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SELECT_CONTENT, bundle);
         loadFragment(new HomeScreenFragment());
         requestAllPermission();
         navigation = findViewById(R.id.navigation);
@@ -152,13 +143,10 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
                 .setRatingThreshold(RatingThreshold.FOUR)
 //                .useGoogleInAppReview()
                 .setConfirmButtonClickListener((ConfirmButtonClickListener) v -> {
-                    buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG, String.valueOf(v));
-                    mFirebaseAnalytics.logEvent(Constants.ANALYTICS_APP_RATING_DIALOG, buttonBundles);
-                    buttonBundles.putString(Constants.ANALYTICS_APP_RATING_DIALOG+v, String.valueOf(v));
-                    mFirebaseAnalytics.logEvent(Constants.ANALYTICS_APP_RATING_DIALOG+v, buttonBundles);
-                    bundle.putString(FirebaseAnalytics.Param.CURRENCY, String.valueOf(v));
+
                     buttonBundles = new Bundle();
-                    mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.BEGIN_CHECKOUT, bundle);
+                    buttonBundles.putString("value", String.valueOf(v));
+                    mFirebaseAnalytics.logEvent("in_app_ratings", buttonBundles);
 
                     //SEND THIS TO GOOGLE ANALYTICS
                 })

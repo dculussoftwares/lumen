@@ -96,8 +96,7 @@ public class HomeScreenFragment extends Fragment {
     ArrayList<String> appUsagePreviewArrayList;
     TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
-    Bundle buttonBundles;
-    Bundle usageAccessBundles;
+
 
     public HomeScreenFragment() {
     }
@@ -107,10 +106,7 @@ public class HomeScreenFragment extends Fragment {
         super.onCreate(savedInstanceState);
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
         Bundle bundle = new Bundle();
-        usageAccessBundles=new Bundle();
-        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, this.getClass().getSimpleName());
-        bundle.putString(FirebaseAnalytics.Param.SCREEN_CLASS, this.getClass().getSimpleName());
-        buttonBundles = new Bundle();
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME,"HomeScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
 
     }
@@ -151,8 +147,9 @@ public class HomeScreenFragment extends Fragment {
         super.onActivityCreated(savedInstanceState);
         viewAll.setOnClickListener(v -> {
             openBrowser(Constants.VIEW_ALL_URL, getContext());
-            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
-            mFirebaseAnalytics.logEvent("view_all_btn", buttonBundles);
+            Bundle bundle = new Bundle();
+            bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_view_all", bundle);
         });
         applicationUsageEmptyMsgLayout.setVisibility(View.GONE);
         applicationAdsModelList = loadApplicationAdsListFromWebAndLocal();
@@ -166,24 +163,25 @@ public class HomeScreenFragment extends Fragment {
         permissionSwitch.addSwitchObserver((switchView, isChecked) -> {
             if (isChecked) {
                 Monitor.requestUsagePermission();
+                Bundle bundle = new Bundle();
+                bundle.putString("permission", "enabled");
+                mFirebaseAnalytics.logEvent("usage_permission", bundle);
             }
-            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(switchView.getId()));
-            mFirebaseAnalytics.logEvent("usage_permission_enable_btn", buttonBundles);
+            Bundle bundle = new Bundle();
+            bundle.putString("permission", "disabled");
+            mFirebaseAnalytics.logEvent("usage_permission", bundle);
         });
         shareBtn.setOnClickListener((v) -> {
             Util.shareText(getActivity(), getActivity().getResources().getString(R.string.sharing_msg));
-            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
-            mFirebaseAnalytics.logEvent("application_link_share_btn", buttonBundles);
+            Bundle bundle = new Bundle();
+            bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_application_link_share", bundle);
         });
 
         if (Monitor.hasUsagePermission()) {
             applicationUsagePreviewLayout.setVisibility(View.GONE);
-            usageAccessBundles.putString("usage_permission_enabled","1");
-            mFirebaseAnalytics.logEvent("usage_permission_enabled", usageAccessBundles);
         } else {
             applicationUsagePreviewLayout.setVisibility(View.VISIBLE);
-            usageAccessBundles.putString("usage_permission_disabled","0");
-            mFirebaseAnalytics.logEvent("usage_permission_disabled", usageAccessBundles);
         }
 
         latestUpdatesProgressBar.setIndeterminateDrawable(new Wave());

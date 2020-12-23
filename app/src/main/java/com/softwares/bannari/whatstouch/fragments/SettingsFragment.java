@@ -17,15 +17,13 @@ import com.softwares.bannari.whatstouch.helpers.ThemeHelper;
 
 public class SettingsFragment extends PreferenceFragmentCompat {
     Bundle buttonBundles;
-
+    FirebaseAnalytics mFirebaseAnalytics;
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        FirebaseAnalytics mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
         Bundle bundle = new Bundle();
-        buttonBundles=new Bundle();
-        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, this.getClass().getSimpleName());
-        bundle.putString(FirebaseAnalytics.Param.SCREEN_CLASS, this.getClass().getSimpleName());
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "SettingsScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
     }
 
@@ -47,13 +45,13 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         ListPreference themePreference = findPreference("themePref");
         if (themePreference != null) {
             themePreference.setOnPreferenceChangeListener(
-                    new Preference.OnPreferenceChangeListener() {
-                        @Override
-                        public boolean onPreferenceChange(Preference preference, Object newValue) {
-                            String themeOption = (String) newValue;
-                            ThemeHelper.applyTheme(themeOption);
-                            return true;
-                        }
+                    (preference, newValue) -> {
+                        String themeOption = (String) newValue;
+                        ThemeHelper.applyTheme(themeOption);
+                        Bundle bundle = new Bundle();
+                        bundle.putString("type", themeOption);
+                        mFirebaseAnalytics.logEvent("screen_mode", bundle);
+                        return true;
                     });
         }
     }

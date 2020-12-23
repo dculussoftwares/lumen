@@ -68,9 +68,7 @@ public class TodayStatusFragment extends Fragment {
         super.onCreate(savedInstanceState);
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
         Bundle bundle = new Bundle();
-        buttonBundles=new Bundle();
-        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, this.getClass().getSimpleName());
-        bundle.putString(FirebaseAnalytics.Param.SCREEN_CLASS, this.getClass().getSimpleName());
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "TodayStatusScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
     }
 
@@ -115,7 +113,7 @@ public class TodayStatusFragment extends Fragment {
         shareBtn.setOnClickListener(v -> {
             Util.shareText(getActivity(), getActivity().getResources().getString(R.string.sharing_msg));
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
-            mFirebaseAnalytics.logEvent("application_link_share_btn", buttonBundles);
+            mFirebaseAnalytics.logEvent("btn_application_link_share", buttonBundles);
         });
 
         if (!Constants.getConstants((getContext())).isNormalWhatsupInstalled) {
@@ -283,17 +281,17 @@ public class TodayStatusFragment extends Fragment {
             if (R.id.normal_whatsup_type == id) {
                 STATUS_PATH = Constants.NORMAL_WHATSUP_PATH;
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("n_whatsup_type_in_today_status_btn", buttonBundles);
+                mFirebaseAnalytics.logEvent("btn_in_today_N_status_whatsup", buttonBundles);
             }
             if (R.id.business_whatsup_type == id) {
                 STATUS_PATH = Constants.BUSINESS_WHATSUP_PATH;
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("b_whatsup_type_in_today_status_btn", buttonBundles);
+                mFirebaseAnalytics.logEvent("btn_in_today_B_status_whatsup", buttonBundles);
             }
             if (R.id.gb_whatsup_type == id) {
                 STATUS_PATH = Constants.GB_WHATSUP_PATH;
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("gb_whatsup_type_in_today_status_btn", buttonBundles);
+                mFirebaseAnalytics.logEvent("btn_in_today_GB_status_whatsup", buttonBundles);
             }
             return STATUS_PATH;
         }
@@ -303,17 +301,17 @@ public class TodayStatusFragment extends Fragment {
             if (R.id.all_media_type == id) {
                 galleryArrayList = GalleryManager.getStatus(STATUS_PATH);
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("all_media_type_in_today_status_btn", buttonBundles);
+                mFirebaseAnalytics.logEvent("btn_in_today_status_all_media", buttonBundles);
             }
             if (R.id.photos_media_type == id) {
                 galleryArrayList = GalleryManager.getPhotoStatus(STATUS_PATH);
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("photos_media_type_in_today_status_btn", buttonBundles);
+                mFirebaseAnalytics.logEvent("btn_in_today_status_photos_media", buttonBundles);
             }
             if (R.id.vedio_media_type == id) {
                 galleryArrayList = GalleryManager.getVedioStatus(STATUS_PATH);
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("video_media_type_in_today_status_btn", buttonBundles);
+                mFirebaseAnalytics.logEvent("btn_in_today_status_video_media", buttonBundles);
             }
             return galleryArrayList;
         }
