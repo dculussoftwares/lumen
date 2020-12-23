@@ -23,7 +23,7 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-gradle-
       - name: Assemble Release
-        run: bash ./gradlew assembleRelease
+        run: bash ./gradlew assembleDebug --stacktrace
 
       - name: Sign Release
         uses: r0adkll/sign-android-release@v1
