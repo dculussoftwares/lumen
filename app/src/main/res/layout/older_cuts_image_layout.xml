@@ -44,17 +44,16 @@
 
         </ImageView>
 
-        <ImageButton
-            android:id="@+id/application_ads_install_btn"
+        <ImageView
+            android:id="@+id/gallery_delete_btn"
             android:layout_width="24dp"
-            android:layout_height="30dp"
-            android:layout_alignParentEnd="true"
-            android:layout_alignParentRight="true"
+            android:layout_height="34dp"
+
             android:layout_alignParentBottom="true"
-            android:layout_margin="5dp"
+            android:layout_alignParentRight="true"
+            android:layout_marginEnd="2dp"
             android:background="@null"
-            android:src="@drawable/delete"
-            android:text="@string/application_ads_install"
+            android:src="@drawable/delete_outline"
             android:textColor="@color/white" />
 
     </RelativeLayout>

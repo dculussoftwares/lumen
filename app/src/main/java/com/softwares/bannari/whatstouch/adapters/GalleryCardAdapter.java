@@ -2,6 +2,7 @@ package com.softwares.bannari.whatstouch.adapters;
 
 import android.app.Activity;
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,6 +24,7 @@ import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.viewholders.AdTemplateViewHolderCard;
 import com.softwares.bannari.whatstouch.viewholders.LatestUpdatesGalleryViewHolders;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -124,10 +126,30 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             }
             method.click(position - adjustmentConstant, (ArrayList<MediaModel>) mediaModelList1);
         });
+
+        latestUpdatesGalleryViewHolders.galleryViewDeleteBtn.setOnClickListener(v -> {
+            Log.i("omm", mediaModel.path+"--"+mediaModel.folderPath);
+            if(mediaModel.folderPath!=null){
+                deleteRecursive(new File(mediaModel.folderPath));
+            }
+            else if(mediaModel.path!=null)
+            {
+                deleteRecursive(new File(mediaModel.path));
+            }
+            totalDataList.remove(position);
+            notifyDataSetChanged();
+        });
+
         if (mediaModel.folderPath == null || mediaModel.folderPath.length() == 0) {
-            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> method.share(mediaModel.getPath(), mediaModel.mediaType));
+            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> {
+                method.share(mediaModel.getPath(), mediaModel.mediaType);
+                Log.i("omm","omm");
+            });
         } else {
-            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> Util.shareMultipleFiles(mediaModel.folderPath, (Activity) context));
+            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> {
+                Util.shareMultipleFiles(mediaModel.folderPath, (Activity) context);
+                Log.i("omm","omm");
+            });
         }
         if (mediaModel.mediaType == MediaType.PHOTO) {
             latestUpdatesGalleryViewHolders.galleryViewPlayBtn.setVisibility(View.GONE);
@@ -143,5 +165,13 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     @Override
     public int getItemViewType(int position) {
         return totalDataList.get(position) instanceof UnifiedNativeAd ? TYPE_AD : TYPE_NORMAL;
+    }
+
+    void deleteRecursive(File fileOrDirectory) {
+        if (fileOrDirectory.isDirectory())
+            for (File child : fileOrDirectory.listFiles())
+                deleteRecursive(child);
+
+        fileOrDirectory.delete();
     }
 }
