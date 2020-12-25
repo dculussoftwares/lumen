@@ -45,7 +45,7 @@
         </ImageView>
 
         <ImageButton
-            android:id="@+id/application_ads_install_btn"
+            android:id="@+id/delete_btn"
             android:layout_width="24dp"
             android:layout_height="30dp"
             android:layout_alignParentEnd="true"
