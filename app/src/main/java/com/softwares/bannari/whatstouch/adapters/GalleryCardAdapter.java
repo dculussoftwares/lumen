@@ -29,11 +29,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import static com.softwares.bannari.whatstouch.models.Constants.ADS_BASE_CONSTANT;
+
 public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private static final int TYPE_AD = 0;
     private static final int TYPE_NORMAL = 1;
     private final Method method;
-    private static final int ADS_BASE_CONSTANT = 5;
     Context context;
     private boolean isAdsLoaded = false;
     List<MediaModel> mediaModelList1;
