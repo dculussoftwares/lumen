@@ -49,5 +49,8 @@
     <color name="navigation_bkg">@color/white</color>
     <color name="navigation_text">@color/colorPrimaryDark</color>
 
+    <color name="dark_voilet">#C840E9</color>
+    <color name="dark_line_color">#353A50</color>
+
 
 </resources>

@@ -1,11 +1,17 @@
 package com.softwares.bannari.whatstouch.adapters;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.util.Log;
+import android.view.ActionMode;
 import android.view.LayoutInflater;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -32,6 +38,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private static final int TYPE_NORMAL = 1;
     private final Method method;
     private boolean isAdsLoaded = false;
+    private boolean isLongSelected = false;
     Context context;
     List<MediaModel> mediaModelList1;
     ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
@@ -122,22 +129,46 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         }
 
         galleryViewHolder.imageView.setOnClickListener(view -> {
-            int adjustmentConstant = 0;
-            if (randomNumberArrayList.size() > 0 && isAdsLoaded) {
-                int firstMinimum = randomNumberArrayList.get(0);
-                if (position >= firstMinimum) {
-                    for (int randomNumber : randomNumberArrayList) {
-                        if (position < randomNumber) {
-                            break;
-                        } else {
-                            adjustmentConstant++;
+            if(isLongSelected){
+                clickItem(galleryViewHolder);
+            }else
+            {
+                int adjustmentConstant = 0;
+                if (randomNumberArrayList.size() > 0 && isAdsLoaded) {
+                    int firstMinimum = randomNumberArrayList.get(0);
+                    if (position >= firstMinimum) {
+                        for (int randomNumber : randomNumberArrayList) {
+                            if (position < randomNumber) {
+                                break;
+                            } else {
+                                adjustmentConstant++;
+                            }
                         }
                     }
                 }
+                method.click(position - adjustmentConstant, (ArrayList<MediaModel>) mediaModelList1);
             }
-            method.click(position - adjustmentConstant, (ArrayList<MediaModel>) mediaModelList1);
         });
 
+        galleryViewHolder.imageView.setOnLongClickListener(v -> {
+            mediaModel.isSelected=true;
+            isLongSelected=true;
+            clickItem(galleryViewHolder);
+            Log.i("omm", "onLongClick: ");
+            return true;
+        });
+    }
+
+    private void clickItem(GalleryViewHolder galleryViewHolder) {
+        if(galleryViewHolder.selected_media.getVisibility()==View.GONE){
+            galleryViewHolder.selected_media.setVisibility(View.VISIBLE);
+            galleryViewHolder.selected_media.setBackgroundColor(Color.LTGRAY);
+        }
+        else {
+            galleryViewHolder.selected_media.setVisibility(View.GONE);
+            galleryViewHolder.selected_media.setBackgroundColor(Color.TRANSPARENT);
+
+        }
     }
 
     @Override
