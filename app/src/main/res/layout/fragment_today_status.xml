@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.amar.library.ui.StickyScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/layout_background"
+    app:stickyFooter="@+id/selected_media_action"
     tools:context="com.softwares.bannari.whatstouch.fragments.TodayStatusFragment">
 
 
@@ -167,8 +168,6 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/linearLayout">
-
-
         </include>
 
         <include
@@ -184,6 +183,19 @@
             app:layout_constraintTop_toBottomOf="@+id/linearLayout2" />
 
         <include
+            android:id="@+id/selected_media_action"
+            layout="@layout/select_action_card"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/today_status_gallery"
+            />
+
+        <include
             android:id="@+id/application_today_status_list_empty"
             layout="@layout/empty_msg"
             android:layout_width="fill_parent"
@@ -193,7 +205,9 @@
             android:layout_marginEnd="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/today_status_gallery" />
+            app:layout_constraintTop_toBottomOf="@+id/selected_media_action" />
+
+
 
         <com.google.android.ads.nativetemplates.TemplateView
             android:id="@+id/my_template"
@@ -205,4 +219,4 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/application_today_status_list_empty" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-</androidx.core.widget.NestedScrollView>
+</com.amar.library.ui.StickyScrollView>
