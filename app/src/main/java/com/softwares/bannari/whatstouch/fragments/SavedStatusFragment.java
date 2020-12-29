@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,6 +32,7 @@ import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.GalleryManager;
 import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
+import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
@@ -52,6 +54,13 @@ public class SavedStatusFragment extends Fragment {
     LoadGalleryTask loadGalleryTask;
     TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
+
+    MultiSelectionListners multiSelectionListners=new MultiSelectionListners() {
+        @Override
+        public void selectedItem(int position) {
+            Log.i("omm","selected +"+position);
+        }
+    };
 
     public SavedStatusFragment() {
     }
@@ -181,7 +190,7 @@ public class SavedStatusFragment extends Fragment {
         protected void onPostExecute(Void aVoid) {
             super.onPostExecute(aVoid);
             galleryLoadingProgressBar.setVisibility(View.GONE);
-            galleryAdapter = new GalleryAdapter(method, getContext());
+            galleryAdapter = new GalleryAdapter(method, getContext(),multiSelectionListners);
             galleryAdapter.setGallery(galleryList);
             shotsCount.setText(String.valueOf(galleryList.size()));
             if (galleryList.size() == 0) {

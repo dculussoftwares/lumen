@@ -47,6 +47,7 @@
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
+                    android:id="@+id/remove_all_selected"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_close"
                     card_view:tint="@color/headLine_text_color_1"/>

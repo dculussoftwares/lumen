@@ -8,12 +8,14 @@ import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.AnimationUtils;
 import android.view.animation.LayoutAnimationController;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -34,6 +36,7 @@ import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.GalleryManager;
 import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
+import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
@@ -61,6 +64,14 @@ public class TodayStatusFragment extends Fragment {
     Chip businessWhatsupChip, normalWhatsupChip, gbWhatsupChip;
     TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
+    ImageView removeAllSection;
+
+    MultiSelectionListners multiSelectionListners=new MultiSelectionListners() {
+        @Override
+        public void selectedItem(int position) {
+            Log.i("omm","selected +"+position);
+        }
+    };
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -98,6 +109,7 @@ public class TodayStatusFragment extends Fragment {
         });
         gbWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.gb_whatsup_type);
         templateAdsView = view.findViewById(R.id.my_template);
+        removeAllSection = view.findViewById(R.id.remove_all_selected);
     }
 
     @Override
@@ -180,6 +192,9 @@ public class TodayStatusFragment extends Fragment {
             loadGalleryTask.execute();
         });
 
+        removeAllSection.setOnClickListener(v -> {
+            galleryAdapter.removeAllItems();
+        });
     }
 
     @Override
@@ -255,7 +270,7 @@ public class TodayStatusFragment extends Fragment {
         protected void onPostExecute(Void aVoid) {
             super.onPostExecute(aVoid);
             galleryLoadingProgressBar.setVisibility(View.GONE);
-            galleryAdapter = new GalleryAdapter(method, getContext());
+            galleryAdapter = new GalleryAdapter(method, getContext(),multiSelectionListners);
             galleryAdapter.setGallery(galleryList);
             shotsCount.setText(String.valueOf(galleryList.size()));
             if (galleryList.size() == 0) {
@@ -323,4 +338,6 @@ public class TodayStatusFragment extends Fragment {
         }
 
     }
+
+
 }
