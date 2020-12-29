@@ -18,6 +18,7 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -45,6 +46,7 @@ import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
 import org.aviran.cookiebar2.CookieBar;
 
+import java.io.File;
 import java.util.ArrayList;
 
 import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
@@ -212,8 +214,15 @@ public class TodayStatusFragment extends Fragment {
             }
         });
         shareAllSelection.setOnClickListener(v -> {
+
         });
         deleteAllSelection.setOnClickListener(v -> {
+            if (selectedMediaPath.size() != 0) {
+                for (String path : selectedMediaPath) {
+                    Util.deleteRecursive(new File(path));
+                }
+            }
+            Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
         });
     }
 

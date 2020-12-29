@@ -131,11 +131,11 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         latestUpdatesGalleryViewHolders.galleryViewDeleteBtn.setOnClickListener(v -> {
             Log.i("omm", mediaModel.path+"--"+mediaModel.folderPath);
             if(mediaModel.folderPath!=null){
-                deleteRecursive(new File(mediaModel.folderPath));
+                Util.deleteRecursive(new File(mediaModel.folderPath));
             }
             else if(mediaModel.path!=null)
             {
-                deleteRecursive(new File(mediaModel.path));
+                Util.deleteRecursive(new File(mediaModel.path));
             }
             totalDataList.remove(position);
             notifyDataSetChanged();
@@ -168,11 +168,4 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         return totalDataList.get(position) instanceof UnifiedNativeAd ? TYPE_AD : TYPE_NORMAL;
     }
 
-    void deleteRecursive(File fileOrDirectory) {
-        if (fileOrDirectory.isDirectory())
-            for (File child : fileOrDirectory.listFiles())
-                deleteRecursive(child);
-
-        fileOrDirectory.delete();
-    }
 }
