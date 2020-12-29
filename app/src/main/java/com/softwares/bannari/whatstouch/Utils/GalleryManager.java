@@ -21,15 +21,18 @@ public class GalleryManager {
                     Arrays.sort(listFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
                 }
                 if (listFiles != null) {
+                    int index=0;
                     for (File file : listFiles) {
                         if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                             MediaModel model = new MediaModel(file.getAbsolutePath());
                             model.mediaType = MediaType.PHOTO;
+                            model.index=index++;
                             galleryArrayList.add(model);
                         }
                         if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                             MediaModel model = new MediaModel(file.getAbsolutePath());
                             model.mediaType = MediaType.VIDEO;
+                            model.index=index++;
                             galleryArrayList.add(model);
                         }
                     }
@@ -52,10 +55,12 @@ public class GalleryManager {
                     Arrays.sort(listFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
                 }
                 if (listFiles != null) {
+                    int index=0;
                     for (File file : listFiles) {
                         if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                             MediaModel model = new MediaModel(file.getAbsolutePath());
                             model.mediaType = MediaType.PHOTO;
+                            model.index=index++;
                             galleryArrayList.add(model);
                         }
                     }
@@ -79,10 +84,12 @@ public class GalleryManager {
                 }
 
                 if (listFiles != null) {
+                    int index=0;
                     for (File file : listFiles) {
                         if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                             MediaModel model = new MediaModel(file.getAbsolutePath());
                             model.mediaType = MediaType.VIDEO;
+                            model.index=index++;
                             galleryArrayList.add(model);
                         }
                     }

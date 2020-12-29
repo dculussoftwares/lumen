@@ -40,6 +40,7 @@ import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
+import com.softwares.bannari.whatstouch.tasks.DownloadAsyncTask;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
 import org.aviran.cookiebar2.CookieBar;
@@ -64,12 +65,15 @@ public class TodayStatusFragment extends Fragment {
     Chip businessWhatsupChip, normalWhatsupChip, gbWhatsupChip;
     TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
-    ImageView removeAllSection;
+    ImageView removeAllSection, deleteAllSelection, downloadAllSection, shareAllSelection;
+    public ArrayList<String> selectedMediaPath = new ArrayList<>();
 
-    MultiSelectionListners multiSelectionListners=new MultiSelectionListners() {
+    MultiSelectionListners multiSelectionListners = new MultiSelectionListners() {
+
         @Override
-        public void selectedItem(int position) {
-            Log.i("omm","selected +"+position);
+        public void selectedItem(String path) {
+            Log.i("omm", "selected +" + path);
+            selectedMediaPath.add(path);
         }
     };
 
@@ -110,11 +114,18 @@ public class TodayStatusFragment extends Fragment {
         gbWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.gb_whatsup_type);
         templateAdsView = view.findViewById(R.id.my_template);
         removeAllSection = view.findViewById(R.id.remove_all_selected);
+        deleteAllSelection = view.findViewById(R.id.delete_all_selected);
+        shareAllSelection = view.findViewById(R.id.share_all_selected);
+        downloadAllSection = view.findViewById(R.id.download_all_selected);
+
+
     }
 
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
+
+
         galleryLoadingProgressBar.setIndeterminateDrawable(new Wave());
         galleryRecyclerView.setHasFixedSize(true);
         galleryRecyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
@@ -123,9 +134,9 @@ public class TodayStatusFragment extends Fragment {
         emptyMsgForTodayUpdates.setText(R.string.today_empty_msg);
         shareBtn.setOnClickListener(v -> {
             Util.shareText(getActivity(), getActivity().getResources().getString(R.string.sharing_msg));
-          Bundle bundle=  new Bundle();
-          bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
-          mFirebaseAnalytics.logEvent("btn_application_link_share", bundle);
+            Bundle bundle = new Bundle();
+            bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_application_link_share", bundle);
         });
 
         if (!Constants.getConstants((getContext())).isNormalWhatsupInstalled) {
@@ -141,7 +152,7 @@ public class TodayStatusFragment extends Fragment {
                     .setBackgroundColor(R.color.fancyBackground)
                     .setDuration(5000)
                     .setCookiePosition(CookieBar.BOTTOM)
-                    .setAction(R.string.toast_install, () -> openBrowser(getResources().getString(R.string.n_whatsup_link),getContext()))
+                    .setAction(R.string.toast_install, () -> openBrowser(getResources().getString(R.string.n_whatsup_link), getContext()))
                     .show());
             normalWhatsupChip.setChipBackgroundColor(ColorStateList.valueOf(Color.GRAY));
             normalWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
@@ -159,7 +170,7 @@ public class TodayStatusFragment extends Fragment {
                     .setBackgroundColor(R.color.fancyBackground)
                     .setDuration(5000)
                     .setCookiePosition(CookieBar.BOTTOM)
-                    .setAction(R.string.toast_install, () -> openBrowser(getResources().getString(R.string.b_whatsup_link),getContext()))
+                    .setAction(R.string.toast_install, () -> openBrowser(getResources().getString(R.string.b_whatsup_link), getContext()))
                     .show());
             businessWhatsupChip.setChipBackgroundColor(ColorStateList.valueOf(Color.GRAY));
             businessWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
@@ -177,7 +188,7 @@ public class TodayStatusFragment extends Fragment {
                     .setBackgroundColor(R.color.fancyBackground)
                     .setDuration(5000)
                     .setCookiePosition(CookieBar.BOTTOM)
-                    .setAction(R.string.toast_install, () -> openBrowser(getResources().getString(R.string.gb_whatsup_link),getContext()))
+                    .setAction(R.string.toast_install, () -> openBrowser(getResources().getString(R.string.gb_whatsup_link), getContext()))
                     .show());
             gbWhatsupChip.setChipBackgroundColor(ColorStateList.valueOf(Color.GRAY));
             gbWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
@@ -194,6 +205,15 @@ public class TodayStatusFragment extends Fragment {
 
         removeAllSection.setOnClickListener(v -> {
             galleryAdapter.removeAllItems();
+        });
+        downloadAllSection.setOnClickListener(v -> {
+            if (selectedMediaPath.size() != 0) {
+                new DownloadAsyncTask(selectedMediaPath, getContext()).execute();
+            }
+        });
+        shareAllSelection.setOnClickListener(v -> {
+        });
+        deleteAllSelection.setOnClickListener(v -> {
         });
     }
 
@@ -214,7 +234,7 @@ public class TodayStatusFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        if(loadGalleryTask!=null){
+        if (loadGalleryTask != null) {
             loadGalleryTask.cancel(true);
         }
         if (loadAdsTask != null) {
@@ -270,7 +290,7 @@ public class TodayStatusFragment extends Fragment {
         protected void onPostExecute(Void aVoid) {
             super.onPostExecute(aVoid);
             galleryLoadingProgressBar.setVisibility(View.GONE);
-            galleryAdapter = new GalleryAdapter(method, getContext(),multiSelectionListners);
+            galleryAdapter = new GalleryAdapter(method, getContext(), multiSelectionListners);
             galleryAdapter.setGallery(galleryList);
             shotsCount.setText(String.valueOf(galleryList.size()));
             if (galleryList.size() == 0) {
@@ -295,19 +315,19 @@ public class TodayStatusFragment extends Fragment {
             String STATUS_PATH = null;
             if (R.id.normal_whatsup_type == id) {
                 STATUS_PATH = Constants.NORMAL_WHATSUP_PATH;
-                Bundle buttonBundles=new Bundle();
+                Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_N_status_whatsup", buttonBundles);
             }
             if (R.id.business_whatsup_type == id) {
                 STATUS_PATH = Constants.BUSINESS_WHATSUP_PATH;
-                Bundle buttonBundles=new Bundle();
+                Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_B_status_whatsup", buttonBundles);
             }
             if (R.id.gb_whatsup_type == id) {
                 STATUS_PATH = Constants.GB_WHATSUP_PATH;
-                Bundle buttonBundles=new Bundle();
+                Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_GB_status_whatsup", buttonBundles);
             }
@@ -318,19 +338,19 @@ public class TodayStatusFragment extends Fragment {
             ArrayList galleryArrayList = new ArrayList<>();
             if (R.id.all_media_type == id) {
                 galleryArrayList = GalleryManager.getStatus(STATUS_PATH);
-                Bundle buttonBundles=new Bundle();
+                Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_all_media", buttonBundles);
             }
             if (R.id.photos_media_type == id) {
                 galleryArrayList = GalleryManager.getPhotoStatus(STATUS_PATH);
-                Bundle buttonBundles=new Bundle();
+                Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_photos_media", buttonBundles);
             }
             if (R.id.vedio_media_type == id) {
                 galleryArrayList = GalleryManager.getVedioStatus(STATUS_PATH);
-                Bundle buttonBundles=new Bundle();
+                Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_video_media", buttonBundles);
             }

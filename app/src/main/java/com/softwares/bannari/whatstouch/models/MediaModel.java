@@ -8,6 +8,7 @@ public class MediaModel implements Serializable {
     public final String path;
     public String folderPath;
     public boolean isSelected=false;
+    public int index;
 
     public MediaModel(String path) {
         this.path = path;

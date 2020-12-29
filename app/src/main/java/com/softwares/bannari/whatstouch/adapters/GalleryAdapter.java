@@ -40,6 +40,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     List<MediaModel> mediaModelList1;
     ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
     private final ArrayList<Object> totalDataList = new ArrayList<>();
+    private final ArrayList<MediaModel> selectedDataList = new ArrayList<>();
     MultiSelectionListners multiSelectionListners;
 
     public GalleryAdapter(Method method, Context context, MultiSelectionListners multiSelectionListners) {
@@ -161,7 +162,12 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         if (galleryViewHolder.selected_media.getVisibility() == View.GONE) {
             galleryViewHolder.selected_media.setVisibility(View.VISIBLE);
             galleryViewHolder.selected_media.setBackgroundColor(Color.LTGRAY);
-            multiSelectionListners.selectedItem(position);
+            Object mediaModel = totalDataList.get(position);
+            if((mediaModel instanceof MediaModel)){
+                selectedDataList.add((MediaModel) mediaModel);
+                multiSelectionListners.selectedItem(((MediaModel) mediaModel).path);
+            }
+
         } else {
             galleryViewHolder.selected_media.setVisibility(View.GONE);
             galleryViewHolder.selected_media.setBackgroundColor(Color.TRANSPARENT);
@@ -181,5 +187,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
     public void removeAllItems() {
         Log.i("omm", "removed all");
+        isLongSelected=false;
     }
 }

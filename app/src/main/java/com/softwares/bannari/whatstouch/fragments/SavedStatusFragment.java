@@ -57,8 +57,8 @@ public class SavedStatusFragment extends Fragment {
 
     MultiSelectionListners multiSelectionListners=new MultiSelectionListners() {
         @Override
-        public void selectedItem(int position) {
-            Log.i("omm","selected +"+position);
+        public void selectedItem(String path) {
+            Log.i("omm","selected +"+path);
         }
     };
 

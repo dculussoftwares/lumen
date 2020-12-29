@@ -184,12 +184,12 @@ public class ViewPagerActivity extends AppCompatActivity {
         protected String doInBackground(String... strings) {
 
             try {
-                @SuppressLint("WrongThread") String file = showArray.get(viewPager.getCurrentItem()).getPath();
-                File source = new File(file);
+                @SuppressLint("WrongThread") String mediaPathToBeSave = showArray.get(viewPager.getCurrentItem()).getPath();
+                File source = new File(mediaPathToBeSave);
                 Random generator = new Random();
                 int n = 10000;
                 n = generator.nextInt(n);
-                String fname, string;
+                String fname, savingPath;
                 if (showArray.get(viewPager.getCurrentItem()).mediaType == MediaType.PHOTO) {
                     fname = "Image-" + n + ".jpg";
 
@@ -199,11 +199,11 @@ public class ViewPagerActivity extends AppCompatActivity {
                 } else {
                     fname = "unknown-" + n + ".jpg";
                 }
-                string = Constants.STATUS_SAVING_PATH + fname;
-                File files = new File(string);
-                FileUtils.copyFile(source, files);
+                savingPath = Constants.STATUS_SAVING_PATH + fname;
+                File desination = new File(savingPath);
+                FileUtils.copyFile(source, desination);
                 try {
-                    MediaScannerConnection.scanFile(getApplicationContext(), new String[]{files.toString()},
+                    MediaScannerConnection.scanFile(getApplicationContext(), new String[]{desination.toString()},
                             null,
                             (path, uri) -> {
                             });

@@ -81,6 +81,7 @@
                 tools:ignore="RtlHardcoded">
 
                 <ImageView
+                    android:id="@+id/delete_all_selected"
                     android:layout_width="wrap_content"
                     android:layout_height="32dp"
                     android:layout_gravity="center"
@@ -100,11 +101,12 @@
                 tools:ignore="RtlHardcoded">
 
                 <ImageView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
+                    android:id="@+id/download_all_selected"
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
                     android:layout_gravity="center"
                     android:src="@drawable/download_1"
-                    card_view:tint="@color/headLine_text_color_1"/>
+                    card_view:tint="@color/headLine_text_color_1" />
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
@@ -119,6 +121,7 @@
                 tools:ignore="RtlHardcoded">
 
                 <ImageView
+                    android:id="@+id/share_all_selected"
                     android:layout_width="wrap_content"
                     android:layout_height="32dp"
                     android:layout_gravity="center"
