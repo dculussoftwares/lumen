@@ -214,7 +214,7 @@ public class TodayStatusFragment extends Fragment {
             }
         });
         shareAllSelection.setOnClickListener(v -> {
-
+            Util.shareMultipleWithPath(selectedMediaPath, getActivity());
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {

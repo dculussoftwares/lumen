@@ -35,6 +35,20 @@ public class Util {
         for (File file : files) {
             uris.add(Uri.fromFile(file));
         }
+        startShareIntent(activity, uris);
+    }
+    public static void shareMultipleWithPath(List<String> files, Activity activity) {
+        StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
+        StrictMode.setVmPolicy(builder.build());
+
+        ArrayList<Uri> uris = new ArrayList<>();
+        for (String file : files) {
+            uris.add(Uri.fromFile(new File(file)));
+        }
+        startShareIntent(activity, uris);
+    }
+
+    private static void startShareIntent(Activity activity, ArrayList<Uri> uris) {
         final Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
         intent.setType("video/*");
         intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
