@@ -64,6 +64,7 @@ public class ViewPagerActivity extends AppCompatActivity {
 
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
         Bundle bundle = new Bundle();
+        buttonBundles=new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_CLASS, "ViewPagerScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
 
