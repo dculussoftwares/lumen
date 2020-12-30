@@ -208,12 +208,14 @@
     </androidx.core.widget.NestedScrollView>
 
     <include
+        android:id="@+id/selection_action_bar"
         layout="@layout/select_action_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="55dp"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
+        android:visibility="gone"
     />
 
 </RelativeLayout>

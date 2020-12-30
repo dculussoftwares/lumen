@@ -152,6 +152,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         galleryViewHolder.imageView.setOnLongClickListener(v -> {
             mediaModel.isSelected = true;
             isLongSelected = true;
+            multiSelectionListners.selectActionBar(true);
             clickItem(galleryViewHolder, position);
             Log.i("omm", "onLongClick: ");
             return true;
@@ -167,7 +168,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 selectedDataList.add((MediaModel) mediaModel);
                 multiSelectionListners.selectedItem(((MediaModel) mediaModel).path);
             }
-
         } else {
             galleryViewHolder.selected_media.setVisibility(View.GONE);
             galleryViewHolder.selected_media.setBackgroundColor(Color.TRANSPARENT);
@@ -188,5 +188,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     public void removeAllItems() {
         Log.i("omm", "removed all");
         isLongSelected=false;
+        multiSelectionListners.selectActionBar(false);
     }
 }

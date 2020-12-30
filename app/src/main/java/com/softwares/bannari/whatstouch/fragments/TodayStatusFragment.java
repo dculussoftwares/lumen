@@ -69,15 +69,10 @@ public class TodayStatusFragment extends Fragment {
     private FirebaseAnalytics mFirebaseAnalytics;
     ImageView removeAllSection, deleteAllSelection, downloadAllSection, shareAllSelection;
     public ArrayList<String> selectedMediaPath = new ArrayList<>();
+    View selectionActionBar;
 
-    MultiSelectionListners multiSelectionListners = new MultiSelectionListners() {
 
-        @Override
-        public void selectedItem(String path) {
-            Log.i("omm", "selected +" + path);
-            selectedMediaPath.add(path);
-        }
-    };
+    MultiSelectionListners multiSelectionListners;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -119,6 +114,7 @@ public class TodayStatusFragment extends Fragment {
         deleteAllSelection = view.findViewById(R.id.delete_all_selected);
         shareAllSelection = view.findViewById(R.id.share_all_selected);
         downloadAllSection = view.findViewById(R.id.download_all_selected);
+        selectionActionBar = view.findViewById(R.id.selection_action_bar);
 
 
     }
@@ -196,21 +192,27 @@ public class TodayStatusFragment extends Fragment {
             gbWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
         }
         whatsUpTypeChipGroup.setOnCheckedChangeListener((group, checkedId) -> {
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty);
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
             loadGalleryTask.execute();
         });
 
         mediaTypeChipGroup.setOnCheckedChangeListener((group, checkedId) -> {
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty);
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
             loadGalleryTask.execute();
         });
 
         removeAllSection.setOnClickListener(v -> {
             galleryAdapter.removeAllItems();
+
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
+            loadGalleryTask.execute();
+
         });
         downloadAllSection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
                 new DownloadAsyncTask(selectedMediaPath, getContext()).execute();
+                loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
+                loadGalleryTask.execute();
             }
         });
         shareAllSelection.setOnClickListener(v -> {
@@ -222,8 +224,30 @@ public class TodayStatusFragment extends Fragment {
                     Util.deleteRecursive(new File(path));
                 }
             }
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
+            loadGalleryTask.execute();
             Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
         });
+
+        multiSelectionListners = new MultiSelectionListners() {
+
+            @Override
+            public void selectedItem(String path) {
+                Log.i("omm", "selected +" + path);
+                selectedMediaPath.add(path);
+            }
+
+            @Override
+            public void selectActionBar(boolean visiblity) {
+                if (selectionActionBar != null) {
+                    if (visiblity) {
+                        selectionActionBar.setVisibility(View.VISIBLE);
+                    } else {
+                        selectionActionBar.setVisibility(View.GONE);
+                    }
+                }
+            }
+        };
     }
 
     @Override
@@ -234,7 +258,8 @@ public class TodayStatusFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty);
+        selectionActionBar.setVisibility(View.GONE);
+        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
         loadGalleryTask.execute();
         loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
         loadAdsTask.execute();
@@ -259,7 +284,7 @@ public class TodayStatusFragment extends Fragment {
         ProgressBar galleryLoadingProgressBar;
         TextView shotsCount;
         ArrayList galleryList = new ArrayList<>();
-        View todayStatusEmpty;
+        View todayStatusEmpty,selectionAction;
         OnClick onClick = (OnClick) position -> {
 
             Bundle bundle = new Bundle();
@@ -273,19 +298,21 @@ public class TodayStatusFragment extends Fragment {
         Method method = new Method(((getActivity())), onClick);
 
 
-        public LoadGalleryTask(ChipGroup mediaTypeChipGroup, ChipGroup whatsUpTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty) {
+        public LoadGalleryTask(ChipGroup mediaTypeChipGroup, ChipGroup whatsUpTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty, View selectionAction) {
             this.mediaTypeChipGroup = mediaTypeChipGroup;
             this.whatsUpTypeChipGroup = whatsUpTypeChipGroup;
             this.galleryRecyclerView = galleryRecyclerView;
             this.galleryLoadingProgressBar = galleryLoadingProgressBar;
             this.shotsCount = shotsCount;
             this.todayStatusEmpty = todayStatusEmpty;
+            this.selectionAction=selectionAction;
         }
 
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
             galleryLoadingProgressBar.setVisibility(View.VISIBLE);
+            selectionAction.setVisibility(View.GONE);
         }
 
         @Override

@@ -60,6 +60,11 @@ public class SavedStatusFragment extends Fragment {
         public void selectedItem(String path) {
             Log.i("omm","selected +"+path);
         }
+
+        @Override
+        public void selectActionBar(boolean visiblity) {
+
+        }
     };
 
     public SavedStatusFragment() {
