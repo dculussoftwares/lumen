@@ -37,7 +37,9 @@ import org.apache.commons.io.FileUtils;
 
 import java.io.File;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Objects;
 import java.util.Random;
 
@@ -188,17 +190,16 @@ public class ViewPagerActivity extends AppCompatActivity {
                 @SuppressLint("WrongThread") String mediaPathToBeSave = showArray.get(viewPager.getCurrentItem()).getPath();
                 File source = new File(mediaPathToBeSave);
                 Random generator = new Random();
-                int n = 10000;
-                n = generator.nextInt(n);
+                final String localName = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
                 String fname, savingPath;
                 if (showArray.get(viewPager.getCurrentItem()).mediaType == MediaType.PHOTO) {
-                    fname = "Image-" + n + ".jpg";
+                    fname = "Image-" + localName + ".jpg";
 
                 } else if (showArray.get(viewPager.getCurrentItem()).mediaType == MediaType.VIDEO) {
-                    fname = "Video-" + n + ".mp4";
+                    fname = "Video-" + localName + ".mp4";
 
                 } else {
-                    fname = "unknown-" + n + ".jpg";
+                    fname = "unknown-" + localName + ".jpg";
                 }
                 savingPath = Constants.STATUS_SAVING_PATH + fname;
                 File desination = new File(savingPath);
