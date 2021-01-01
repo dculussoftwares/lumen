@@ -1,134 +1,149 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/layout_background"
-    tools:context="com.softwares.bannari.whatstouch.fragments.SavedStatusFragment">
+    tools:context="com.softwares.bannari.whatstouch.fragments.TodayStatusFragment">
 
-
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="70dp">
+        android:layout_height="match_parent"
+        android:background="@drawable/layout_background">
 
-        <RelativeLayout
-            android:id="@+id/today_status_tittle"
-            android:layout_width="fill_parent"
-            android:layout_height="100dp"
-            android:orientation="horizontal"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ImageView
-                android:id="@+id/page_icon"
-                android:layout_width="100px"
-                android:layout_height="100px"
-                android:layout_marginStart="8dp"
-                android:layout_centerVertical="true"
-                android:src="@drawable/nav_saved_it">
-            </ImageView>
-
-            <TextView
-                android:layout_toEndOf="@id/page_icon"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="10dp"
-                android:textColor="@color/headLine_text_color_1"
-                android:text="@string/saved_status"
-                android:textSize="@dimen/title_text_size" />
-
-            <ImageButton
-                android:id="@+id/share_button"
-                android:layout_width="100px"
-                android:layout_height="100px"
-                android:layout_alignParentRight="true"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="10dp"
-                android:background="@null"
-                android:tint="@color/headLine_text_color_1"
-                android:src="@drawable/share" />
-
-        </RelativeLayout>
-
-        <TextView
-            android:id="@+id/shots_count"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:text="@string/today_status_count"
-            android:textSize="@dimen/regular_text_size"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/today_status_tittle">
-
-        </TextView>
-
-        <TextView
-            android:id="@+id/shots"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="1dp"
-            android:text="@string/today_status_shots"
-            android:textSize="@dimen/regular_text_size"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.016"
-            app:layout_constraintStart_toEndOf="@+id/shots_count"
-            app:layout_constraintTop_toBottomOf="@+id/today_status_tittle">
-
-        </TextView>
-
-
-        <include
-            layout="@layout/media_type_chip_group"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="8dp"
-            android:orientation="horizontal"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/shots">
-
-
-        </include>
-
-        <include
-            android:id="@+id/saved_status_gallery"
-            layout="@layout/gallery_view"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="4dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/linearLayout2" />
-
-        <include
-            android:id="@+id/application_saved_status_list_empty"
-            layout="@layout/empty_msg"
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="8dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/saved_status_gallery" />
-
-        <com.google.android.ads.nativetemplates.TemplateView
-            android:layout_marginTop="10dp"
-            android:id="@+id/my_template"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:gnt_template_type="@layout/gnt_medium_template_view"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/application_saved_status_list_empty" />
+            android:layout_marginBottom="70dp">
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</androidx.core.widget.NestedScrollView>
+            <RelativeLayout
+                android:id="@+id/today_status_tittle"
+                android:layout_width="fill_parent"
+                android:layout_height="100dp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/page_icon"
+                    android:layout_width="100px"
+                    android:layout_height="100px"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="8dp"
+                    android:src="@drawable/nav_saved_it"></ImageView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
+                    android:layout_toEndOf="@id/page_icon"
+                    android:text="@string/saved_status"
+                    android:textColor="@color/headLine_text_color_1"
+                    android:textSize="@dimen/title_text_size" />
+
+                <ImageButton
+                    android:id="@+id/share_button"
+                    android:layout_width="100px"
+                    android:layout_height="100px"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="10dp"
+                    android:background="@null"
+                    android:src="@drawable/share"
+                    android:tint="@color/headLine_text_color_1" />
+
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/shots_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="@string/today_status_count"
+                android:textSize="@dimen/regular_text_size"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/today_status_tittle">
+
+            </TextView>
+
+            <TextView
+                android:id="@+id/shots"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="1dp"
+                android:text="@string/today_status_shots"
+                android:textSize="@dimen/regular_text_size"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.016"
+                app:layout_constraintStart_toEndOf="@+id/shots_count"
+                app:layout_constraintTop_toBottomOf="@+id/today_status_tittle">
+
+            </TextView>
+
+
+            <include
+                layout="@layout/media_type_chip_group"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="8dp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/shots">
+
+
+            </include>
+
+            <include
+                android:id="@+id/saved_status_gallery"
+                layout="@layout/gallery_view"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="4dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/linearLayout2" />
+
+            <include
+                android:id="@+id/application_saved_status_list_empty"
+                layout="@layout/empty_msg"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/saved_status_gallery" />
+
+            <com.google.android.ads.nativetemplates.TemplateView
+                android:id="@+id/my_template"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:gnt_template_type="@layout/gnt_medium_template_view"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/application_saved_status_list_empty" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/selection_action_bar"
+        layout="@layout/select_action_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="55dp"
+        android:visibility="gone" />
+
+</RelativeLayout>

@@ -15,9 +15,11 @@ import android.view.animation.LayoutAnimationController;
 import android.widget.ImageButton;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -36,8 +38,10 @@ import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
+import com.softwares.bannari.whatstouch.tasks.DownloadAsyncTask;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
+import java.io.File;
 import java.util.ArrayList;
 
 public class SavedStatusFragment extends Fragment {
@@ -48,29 +52,16 @@ public class SavedStatusFragment extends Fragment {
     private TextView shotsCount;
     private LayoutAnimationController animationController;
     private View savedStatusEmpty;
-    TextView emptyMsgForSavedStatus;
+    TextView emptyMsgForSavedStatus,noOfSelectedItem;
     ImageButton shareBtn;
     LoadAdsTasks loadAdsTask;
     LoadGalleryTask loadGalleryTask;
     TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
-
-    MultiSelectionListners multiSelectionListners=new MultiSelectionListners() {
-        @Override
-        public void selectedItem(String path) {
-            Log.i("omm","selected +"+path);
-        }
-
-        @Override
-        public void removedItem(String path) {
-
-        }
-
-        @Override
-        public void selectActionBar(boolean visiblity) {
-
-        }
-    };
+    CardView removeAllSection, deleteAllSelection, downloadAllSection, shareAllSelection;
+    MultiSelectionListners multiSelectionListners;
+    public ArrayList<String> selectedMediaPath = new ArrayList<>();
+    View selectionActionBar;
 
     public SavedStatusFragment() {
     }
@@ -104,6 +95,12 @@ public class SavedStatusFragment extends Fragment {
         shareBtn = view.findViewById(R.id.share_button);
         templateAdsView = view.findViewById(R.id.my_template);
         templateAdsView.setVisibility(View.GONE);
+        removeAllSection = view.findViewById(R.id.remove_all_selected);
+        deleteAllSelection = view.findViewById(R.id.delete_all_selected);
+        shareAllSelection = view.findViewById(R.id.share_all_selected);
+        downloadAllSection = view.findViewById(R.id.download_all_selected);
+        selectionActionBar = view.findViewById(R.id.selection_action_bar);
+        noOfSelectedItem = view.findViewById(R.id.no_of_selected_item);
     }
 
     @Override
@@ -126,6 +123,66 @@ public class SavedStatusFragment extends Fragment {
             loadGalleryTask.execute();
         });
 
+        removeAllSection.setOnClickListener(v -> {
+            galleryAdapter.removeAllItems();
+            selectedMediaPath.clear();
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty);
+            loadGalleryTask.execute();
+
+        });
+        downloadAllSection.setOnClickListener(v -> {
+            if (selectedMediaPath.size() != 0) {
+                new DownloadAsyncTask(selectedMediaPath, getContext()).execute();
+                loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty);
+                loadGalleryTask.execute();
+                selectedMediaPath.clear();
+            }
+        });
+        shareAllSelection.setOnClickListener(v -> {
+            Util.shareMultipleWithPath(selectedMediaPath, getActivity());
+            selectedMediaPath.clear();
+        });
+        deleteAllSelection.setOnClickListener(v -> {
+            if (selectedMediaPath.size() != 0) {
+                for (String path : selectedMediaPath) {
+                    Util.deleteRecursive(new File(path));
+                }
+            }
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty);
+            loadGalleryTask.execute();
+            selectedMediaPath.clear();
+            Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
+        });
+
+        multiSelectionListners = new MultiSelectionListners() {
+
+            @SuppressLint("SetTextI18n")
+            @Override
+            public void selectedItem(String path) {
+
+                selectedMediaPath.add(path);
+                noOfSelectedItem.setText(selectedMediaPath.size()+" "+getString(R.string.selected));
+
+            }
+
+            @SuppressLint("SetTextI18n")
+            @Override
+            public void removedItem(String path) {
+                selectedMediaPath.remove(path);
+                noOfSelectedItem.setText(selectedMediaPath.size()+" "+getString(R.string.selected));
+            }
+
+            @Override
+            public void selectActionBar(boolean visiblity) {
+                if (selectionActionBar != null) {
+                    if (visiblity) {
+                        selectionActionBar.setVisibility(View.VISIBLE);
+                    } else {
+                        selectionActionBar.setVisibility(View.GONE);
+                    }
+                }
+            }
+        };
     }
 
     @Override

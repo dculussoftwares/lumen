@@ -22,6 +22,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -67,11 +68,9 @@ public class TodayStatusFragment extends Fragment {
     Chip businessWhatsupChip, normalWhatsupChip, gbWhatsupChip;
     TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
-    ImageView removeAllSection, deleteAllSelection, downloadAllSection, shareAllSelection;
+    CardView removeAllSection, deleteAllSelection, downloadAllSection, shareAllSelection;
     public ArrayList<String> selectedMediaPath = new ArrayList<>();
     View selectionActionBar;
-
-
     MultiSelectionListners multiSelectionListners;
 
     @Override
@@ -202,20 +201,25 @@ public class TodayStatusFragment extends Fragment {
 
         removeAllSection.setOnClickListener(v -> {
             galleryAdapter.removeAllItems();
-
+            Log.i("siva",selectedMediaPath.size()+"-Before clear-");
+            selectedMediaPath.clear();
+            Log.i("siva",selectedMediaPath.size()+"-After clear-");
             loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
             loadGalleryTask.execute();
 
         });
         downloadAllSection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
+                Log.i("siva",selectedMediaPath.size()+"--");
                 new DownloadAsyncTask(selectedMediaPath, getContext()).execute();
                 loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
                 loadGalleryTask.execute();
+                selectedMediaPath.clear();
             }
         });
         shareAllSelection.setOnClickListener(v -> {
             Util.shareMultipleWithPath(selectedMediaPath, getActivity());
+            selectedMediaPath.clear();
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
@@ -225,6 +229,7 @@ public class TodayStatusFragment extends Fragment {
             }
             loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
             loadGalleryTask.execute();
+            selectedMediaPath.clear();
             Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
         });
 
