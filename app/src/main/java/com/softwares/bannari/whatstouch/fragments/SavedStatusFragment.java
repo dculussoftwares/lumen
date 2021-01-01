@@ -62,6 +62,11 @@ public class SavedStatusFragment extends Fragment {
         }
 
         @Override
+        public void removedItem(String path) {
+
+        }
+
+        @Override
         public void selectActionBar(boolean visiblity) {
 
         }

@@ -167,10 +167,18 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             if((mediaModel instanceof MediaModel)){
                 selectedDataList.add((MediaModel) mediaModel);
                 multiSelectionListners.selectedItem(((MediaModel) mediaModel).path);
+                Log.i("siva",selectedDataList.size()+"");
             }
         } else {
             galleryViewHolder.selected_media.setVisibility(View.GONE);
             galleryViewHolder.selected_media.setBackgroundColor(Color.TRANSPARENT);
+
+            Object mediaModel = totalDataList.get(position);
+            if((mediaModel instanceof MediaModel)){
+                selectedDataList.remove((MediaModel) mediaModel);
+                multiSelectionListners.removedItem(((MediaModel) mediaModel).path);
+                Log.i("siva",selectedDataList.size()+"");
+            }
 
         }
     }

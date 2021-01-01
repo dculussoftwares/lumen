@@ -96,6 +96,7 @@
     <string name="in_app_update_msg">An update has just been downloaded.</string>
     <string name="in_app_update_restart">RESTART</string>
     <string name="saved_to">Saved to</string>
+    <string name="selected"> selected</string>
 
 
 </resources>

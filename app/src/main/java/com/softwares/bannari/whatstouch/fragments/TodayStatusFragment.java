@@ -60,7 +60,7 @@ public class TodayStatusFragment extends Fragment {
     private TextView shotsCount;
     private LayoutAnimationController animationController;
     private View todayStatusEmpty;
-    TextView emptyMsgForTodayUpdates;
+    TextView emptyMsgForTodayUpdates,noOfSelectedItem;
     LoadAdsTasks loadAdsTask;
     LoadGalleryTask loadGalleryTask;
     ImageButton shareBtn;
@@ -115,6 +115,7 @@ public class TodayStatusFragment extends Fragment {
         shareAllSelection = view.findViewById(R.id.share_all_selected);
         downloadAllSection = view.findViewById(R.id.download_all_selected);
         selectionActionBar = view.findViewById(R.id.selection_action_bar);
+        noOfSelectedItem = view.findViewById(R.id.no_of_selected_item);
 
 
     }
@@ -231,10 +232,21 @@ public class TodayStatusFragment extends Fragment {
 
         multiSelectionListners = new MultiSelectionListners() {
 
+            @SuppressLint("SetTextI18n")
             @Override
             public void selectedItem(String path) {
-                Log.i("omm", "selected +" + path);
+
                 selectedMediaPath.add(path);
+                noOfSelectedItem.setText(selectedMediaPath.size()+" "+getString(R.string.selected));
+                Log.i("siva", selectedMediaPath.size()+"--");
+            }
+
+            @SuppressLint("SetTextI18n")
+            @Override
+            public void removedItem(String path) {
+                selectedMediaPath.remove(path);
+                noOfSelectedItem.setText(selectedMediaPath.size()+" "+getString(R.string.selected));
+                Log.i("siva", selectedMediaPath.size()+"--");
             }
 
             @Override
