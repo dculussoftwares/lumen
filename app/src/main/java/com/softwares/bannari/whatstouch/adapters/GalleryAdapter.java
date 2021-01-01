@@ -154,7 +154,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             isLongSelected = true;
             multiSelectionListners.selectActionBar(true);
             clickItem(galleryViewHolder, position);
-            Log.i("omm", "onLongClick: ");
             return true;
         });
     }
@@ -167,7 +166,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             if((mediaModel instanceof MediaModel)){
                 selectedDataList.add((MediaModel) mediaModel);
                 multiSelectionListners.selectedItem(((MediaModel) mediaModel).path);
-                Log.i("siva",selectedDataList.size()+"");
             }
         } else {
             galleryViewHolder.selected_media.setVisibility(View.GONE);
@@ -177,7 +175,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             if((mediaModel instanceof MediaModel)){
                 selectedDataList.remove((MediaModel) mediaModel);
                 multiSelectionListners.removedItem(((MediaModel) mediaModel).path);
-                Log.i("siva",selectedDataList.size()+"");
             }
 
         }
@@ -194,7 +191,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     }
 
     public void removeAllItems() {
-        Log.i("omm", "removed all");
         isLongSelected=false;
         multiSelectionListners.selectActionBar(false);
     }

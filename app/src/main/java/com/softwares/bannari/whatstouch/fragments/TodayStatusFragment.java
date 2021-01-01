@@ -106,8 +106,6 @@ public class TodayStatusFragment extends Fragment {
         shareBtn = view.findViewById(R.id.share_button);
         businessWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.business_whatsup_type);
         normalWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.normal_whatsup_type);
-        normalWhatsupChip.setOnClickListener(v -> {
-        });
         gbWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.gb_whatsup_type);
         templateAdsView = view.findViewById(R.id.my_template);
         removeAllSection = view.findViewById(R.id.remove_all_selected);
@@ -238,7 +236,7 @@ public class TodayStatusFragment extends Fragment {
 
                 selectedMediaPath.add(path);
                 noOfSelectedItem.setText(selectedMediaPath.size()+" "+getString(R.string.selected));
-                Log.i("siva", selectedMediaPath.size()+"--");
+
             }
 
             @SuppressLint("SetTextI18n")
@@ -246,7 +244,6 @@ public class TodayStatusFragment extends Fragment {
             public void removedItem(String path) {
                 selectedMediaPath.remove(path);
                 noOfSelectedItem.setText(selectedMediaPath.size()+" "+getString(R.string.selected));
-                Log.i("siva", selectedMediaPath.size()+"--");
             }
 
             @Override
