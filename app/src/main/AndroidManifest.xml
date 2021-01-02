@@ -51,6 +51,11 @@
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
+
+        <service
+            android:name=".tasks.CopyService"
+            tools:ignore="InnerclassSeparator" />
+
     </application>
 
 </manifest>
