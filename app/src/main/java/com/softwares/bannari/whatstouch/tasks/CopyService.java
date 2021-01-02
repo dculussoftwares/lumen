@@ -34,7 +34,6 @@ public class CopyService extends IntentService {
         int success_count = 0;
         for (int i = arrayList.size() - 1; i >= 0; i--) {
 
-//            onProgress(success_count, files.length);
             Random random = new Random(1000);
 
             String path = arrayList.get(i);

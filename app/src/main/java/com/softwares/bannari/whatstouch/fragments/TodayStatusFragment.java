@@ -8,14 +8,12 @@ import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.AnimationUtils;
 import android.view.animation.LayoutAnimationController;
 import android.widget.ImageButton;
-import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -42,7 +40,7 @@ import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
-import com.softwares.bannari.whatstouch.tasks.DownloadAsyncTask;
+import com.softwares.bannari.whatstouch.tasks.DownloadService;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
 import org.aviran.cookiebar2.CookieBar;
@@ -201,17 +199,14 @@ public class TodayStatusFragment extends Fragment {
 
         removeAllSection.setOnClickListener(v -> {
             galleryAdapter.removeAllItems();
-            Log.i("siva",selectedMediaPath.size()+"-Before clear-");
             selectedMediaPath.clear();
-            Log.i("siva",selectedMediaPath.size()+"-After clear-");
             loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
             loadGalleryTask.execute();
 
         });
         downloadAllSection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-                Log.i("siva",selectedMediaPath.size()+"--");
-                new DownloadAsyncTask(selectedMediaPath, getContext()).execute();
+                new DownloadService(selectedMediaPath, getContext()).execute();
                 loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
                 loadGalleryTask.execute();
                 selectedMediaPath.clear();

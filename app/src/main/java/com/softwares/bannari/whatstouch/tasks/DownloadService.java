@@ -10,11 +10,11 @@ import com.softwares.bannari.whatstouch.R;
 
 import java.util.ArrayList;
 
-public class DownloadAsyncTask {
+public class DownloadService {
     ArrayList<String> paths;
     Context context;
 
-    public DownloadAsyncTask(ArrayList<String> paths, Context context) {
+    public DownloadService(ArrayList<String> paths, Context context) {
         this.paths = paths;
         this.context = context;
     }
