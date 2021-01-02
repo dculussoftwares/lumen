@@ -129,7 +129,6 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         });
 
         latestUpdatesGalleryViewHolders.galleryViewDeleteBtn.setOnClickListener(v -> {
-            Log.i("omm", mediaModel.path+"--"+mediaModel.folderPath);
             if(mediaModel.folderPath!=null){
                 Util.deleteRecursive(new File(mediaModel.folderPath));
             }
@@ -144,12 +143,10 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         if (mediaModel.folderPath == null || mediaModel.folderPath.length() == 0) {
             latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> {
                 method.share(mediaModel.getPath(), mediaModel.mediaType);
-                Log.i("omm","omm");
             });
         } else {
             latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> {
                 Util.shareMultipleFiles(mediaModel.folderPath, (Activity) context);
-                Log.i("omm","omm");
             });
         }
         if (mediaModel.mediaType == MediaType.PHOTO) {

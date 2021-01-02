@@ -232,7 +232,6 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
             if (resultCode != RESULT_OK) {
                 // If the update is cancelled or fails,
                 // you can request to start the update again.
-//                Log.d(TAG, "Update flow failed! Result code: " + resultCode);
             }
         }
 

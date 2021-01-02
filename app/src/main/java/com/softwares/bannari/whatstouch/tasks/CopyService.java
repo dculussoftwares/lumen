@@ -30,14 +30,12 @@ public class CopyService extends IntentService {
     @Override
     protected void onHandleIntent(@Nullable Intent intent) {
         arrayList = (ArrayList<String>) intent.getSerializableExtra("paths");
-        Log.i("siva", "" + arrayList.size());
         int success_count = 0;
         for (int i = arrayList.size() - 1; i >= 0; i--) {
 
             Random random = new Random(1000);
 
             String path = arrayList.get(i);
-            Log.i("siva", "" + path);
             final String localName = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
             String fname, savingPath;
             if (path.endsWith(".jpg")) {
@@ -50,7 +48,6 @@ public class CopyService extends IntentService {
                 fname = "unknown-" + localName + ".jpg";
             }
             savingPath = Constants.STATUS_SAVING_PATH + i + random.nextInt() + fname;
-            Log.i("siva", "---Saving>" + savingPath);
             try {
                 copyFile(path, savingPath);
             } catch (IOException e) {

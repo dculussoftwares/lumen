@@ -21,7 +21,6 @@ public class DownloadService {
 
 
     public void execute() {
-        Log.i("siva", "-----");
 
         Intent intent=new Intent(context,CopyService.class);
         intent.putExtra("paths",paths);
