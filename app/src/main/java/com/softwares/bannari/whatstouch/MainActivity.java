@@ -56,6 +56,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
     private static final int REQ_CODE_VERSION_UPDATE = 530;
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
+    SharedPreferences sharedPref;
 
     @SuppressLint("NonConstantResourceId")
 
@@ -134,7 +135,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
             return true;
         });
 
-        SharedPreferences sharedPref =
+        sharedPref =
                 PreferenceManager.getDefaultSharedPreferences(this);
         boolean hideNavigationMenu = sharedPref.getBoolean
                 (getResources().getString(R.string.hide_navigation_menu_key), false);
@@ -171,7 +172,16 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
         PendingIntent pendingIntent = PendingIntent.getBroadcast(MainActivity.this, 0, dailyNotifyRemainder, 0);
         AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
 //        alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + (10000), pendingIntent);//TESTING
-        alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pendingIntent);
+
+        sharedPref =
+                PreferenceManager.getDefaultSharedPreferences(this);
+        boolean dailyNotification = sharedPref.getBoolean
+                (getResources().getString(R.string.daily_notification_key), true);
+        if (dailyNotification) {
+            alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pendingIntent);
+        } else {
+            alarmManager.cancel(pendingIntent);
+        }
 
     }
 
