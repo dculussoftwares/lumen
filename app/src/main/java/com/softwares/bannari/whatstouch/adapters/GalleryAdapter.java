@@ -157,7 +157,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private void clickItem(GalleryViewHolder galleryViewHolder, int position) {
         if (galleryViewHolder.selected_media.getVisibility() == View.GONE) {
             galleryViewHolder.selected_media.setVisibility(View.VISIBLE);
-            galleryViewHolder.selected_media.setBackgroundColor(Color.LTGRAY);
             Object mediaModel = totalDataList.get(position);
             if((mediaModel instanceof MediaModel)){
                 multiSelectionListners.selectedItem(((MediaModel) mediaModel).path);
