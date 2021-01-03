@@ -3,15 +3,21 @@ package com.softwares.bannari.whatstouch;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlarmManager;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.Window;
 import android.view.WindowManager;
 
+import androidx.annotation.IntegerRes;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
@@ -30,6 +36,7 @@ import com.softwares.bannari.whatstouch.helpers.ActionDialog;
 import com.softwares.bannari.whatstouch.helpers.BottomNavigationBehavior;
 import com.softwares.bannari.whatstouch.helpers.DialogClickListener;
 import com.softwares.bannari.whatstouch.models.Constants;
+import com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast;
 import com.suddenh4x.ratingdialog.AppRating;
 import com.suddenh4x.ratingdialog.buttons.ConfirmButtonClickListener;
 import com.suddenh4x.ratingdialog.preferences.MailSettings;
@@ -43,11 +50,12 @@ import eu.dkaratzas.android.inapp.update.InAppUpdateStatus;
 
 /*OMM NAMA SHIVAYA,PARAVATHY,BANNARI AMMAN,AMMAN,OMM MURUGA,VINAYAGA,BHARAMA,VISHNU,KRISHANA,DURGAI,MUTHU MUNIYAPA,ANANAITHU KADAVULGALUM THUNAI*/
 
-public class MainActivity extends AppCompatActivity implements InAppUpdateManager.InAppUpdateHandler{
+public class MainActivity extends AppCompatActivity implements InAppUpdateManager.InAppUpdateHandler {
     BottomNavigationView navigation;
     private static final int REQ_CODE_VERSION_UPDATE = 530;
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
+
     @SuppressLint("NonConstantResourceId")
 
 
@@ -58,7 +66,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-
+        createNotificationChannnel();
         InAppUpdateManager inAppUpdateManager = InAppUpdateManager.Builder(this, REQ_CODE_VERSION_UPDATE)
                 .resumeUpdates(true) // Resume the update, if the update was stalled. Default is true
                 .mode(eu.dkaratzas.android.inapp.update.Constants.UpdateMode.FLEXIBLE)
@@ -82,7 +90,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
                 case R.id.home:
                     fragment = new HomeScreenFragment();
                     loadFragment(fragment);
-                    buttonName="Home_Fragment_Button";
+                    buttonName = "Home_Fragment_Button";
                     buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
                     break;
 
@@ -90,7 +98,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
 
                     fragment = new TodayStatusFragment();
                     loadFragment(fragment);
-                    buttonName="Status_Fragment_Button";
+                    buttonName = "Status_Fragment_Button";
                     buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
                     break;
 
@@ -98,7 +106,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
 
                     fragment = new SavedStatusFragment();
                     loadFragment(fragment);
-                    buttonName="Saved_Fragment_Button";
+                    buttonName = "Saved_Fragment_Button";
                     buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
                     break;
 
@@ -106,7 +114,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
 
                     fragment = new VideoSlicerFragment();
                     loadFragment(fragment);
-                    buttonName="Video_Fragment_Button";
+                    buttonName = "Video_Fragment_Button";
                     buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
                     break;
 
@@ -114,7 +122,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
                 case R.id.settings:
                     fragment = new SettingsFragment();
                     loadFragment(fragment);
-                    buttonName="Settings_Fragment_Button";
+                    buttonName = "Settings_Fragment_Button";
                     buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
                     break;
 
@@ -152,6 +160,11 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
                 })
                 .setMailSettingsForFeedbackDialog(new MailSettings(Constants.REVIEW_FEEDBACK_EMAIL_ADDRESS, Constants.REVIEW_FEEDBACK_EMAIL_SUBJECT, Constants.REVIEW_FEEDBACK_EMAIL_TEXT, Constants.REVIEW_FEEDBACK_EMAIL_ERROR))
                 .showIfMeetsConditions();
+
+        Intent dailyNotifiRemainder = new Intent(MainActivity.this, DailyNotifiedBroadcast.class);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(MainActivity.this, 0, dailyNotifiRemainder, 0);
+        AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
+        alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + (10000), pendingIntent);
     }
 
     public void setStatusBar(Activity activity) {
@@ -238,6 +251,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
         super.onActivityResult(requestCode, resultCode, data);
 
     }
+
     @Override
     public void onInAppUpdateError(int code, Throwable error) {
         /*
@@ -250,5 +264,19 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
         /*
          * Called when the update status change occurred. See Constants class for more details
          */
+    }
+
+    private void createNotificationChannnel() {
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            CharSequence name = "WhatsTouchChannel";
+            String description = "WhatsTouch Notifi Channel";
+            int importance = NotificationManager.IMPORTANCE_DEFAULT;
+            NotificationChannel channel = new NotificationChannel("dailyNotify", name, importance);
+            channel.setDescription(description);
+
+            NotificationManager notificationManager = getSystemService(NotificationManager.class);
+            notificationManager.createNotificationChannel(channel);
+        }
     }
 }

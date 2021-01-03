@@ -55,6 +55,7 @@
         <service
             android:name=".tasks.CopyService"
             tools:ignore="InnerclassSeparator" />
+        <receiver android:name=".tasks.DailyNotifiedBroadcast" />
 
     </application>
 
