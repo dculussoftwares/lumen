@@ -43,6 +43,7 @@ import com.suddenh4x.ratingdialog.preferences.MailSettings;
 import com.suddenh4x.ratingdialog.preferences.RatingThreshold;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 
 import bot.box.appusage.handler.Monitor;
 import eu.dkaratzas.android.inapp.update.InAppUpdateManager;
@@ -161,10 +162,17 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
                 .setMailSettingsForFeedbackDialog(new MailSettings(Constants.REVIEW_FEEDBACK_EMAIL_ADDRESS, Constants.REVIEW_FEEDBACK_EMAIL_SUBJECT, Constants.REVIEW_FEEDBACK_EMAIL_TEXT, Constants.REVIEW_FEEDBACK_EMAIL_ERROR))
                 .showIfMeetsConditions();
 
-        Intent dailyNotifiRemainder = new Intent(MainActivity.this, DailyNotifiedBroadcast.class);
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(MainActivity.this, 0, dailyNotifiRemainder, 0);
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(Calendar.HOUR_OF_DAY, 19);
+        calendar.set(Calendar.MINUTE, 15);
+        calendar.set(Calendar.SECOND, 0);
+
+        Intent dailyNotifyRemainder = new Intent(MainActivity.this, DailyNotifiedBroadcast.class);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(MainActivity.this, 0, dailyNotifyRemainder, 0);
         AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
-        alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + (10000), pendingIntent);
+//        alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + (10000), pendingIntent);//TESTING
+        alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pendingIntent);
+
     }
 
     public void setStatusBar(Activity activity) {
@@ -274,7 +282,6 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
             int importance = NotificationManager.IMPORTANCE_DEFAULT;
             NotificationChannel channel = new NotificationChannel("dailyNotify", name, importance);
             channel.setDescription(description);
-
             NotificationManager notificationManager = getSystemService(NotificationManager.class);
             notificationManager.createNotificationChannel(channel);
         }

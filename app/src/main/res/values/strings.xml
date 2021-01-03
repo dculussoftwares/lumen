@@ -97,7 +97,8 @@
     <string name="in_app_update_restart">RESTART</string>
     <string name="saved_to">Saved to</string>
     <string name="selected"> selected</string>
-    <string name="daily_notifi_title">Download your favourite moments before go to delete</string>
+    <string name="daily_notifi_title">Never miss moments</string>
+    <string name="daily_notifi_descrpi">Download your favourite moments before going to delete</string>
 
 
 </resources>
