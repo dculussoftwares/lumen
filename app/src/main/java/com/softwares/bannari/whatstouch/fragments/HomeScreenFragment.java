@@ -334,7 +334,7 @@ public class HomeScreenFragment extends Fragment {
             if (getContext() != null) {
                 NetworkStatsManager networkStatsManager = (NetworkStatsManager) getContext().getSystemService(Context.NETWORK_STATS_SERVICE);
                 int targetUid = AppUtil.getAppUid(getContext().getPackageManager(), mPackageName);
-                long[] range = AppUtil.getTimeRange(SortEnum.getSortEnum(mDay));
+                long[] range = AppUtil.getTodayRange();
                 try {
                     if (networkStatsManager != null) {
                         NetworkStats networkStats = networkStatsManager.querySummary(ConnectivityManager.TYPE_WIFI, "", range[0], range[1]);
