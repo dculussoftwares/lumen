@@ -206,7 +206,7 @@ public class TodayStatusFragment extends Fragment {
         });
         downloadAllSection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-                new DownloadService(selectedMediaPath, getContext()).execute();
+                new DownloadService(selectedMediaPath, getContext()).download();
                 loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
                 loadGalleryTask.execute();
                 selectedMediaPath.clear();

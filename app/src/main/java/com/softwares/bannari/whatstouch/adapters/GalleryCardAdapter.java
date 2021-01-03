@@ -2,7 +2,6 @@ package com.softwares.bannari.whatstouch.adapters;
 
 import android.app.Activity;
 import android.content.Context;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -97,8 +96,8 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        int viewtype = getItemViewType(position);
-        if (viewtype == TYPE_AD) {
+        int viewType = getItemViewType(position);
+        if (viewType == TYPE_AD) {
             AdTemplateViewHolderCard vh = (AdTemplateViewHolderCard) holder;
             vh.setUnifiedNativeAd((UnifiedNativeAd) totalDataList.get(position));
             return;
@@ -141,13 +140,9 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         });
 
         if (mediaModel.folderPath == null || mediaModel.folderPath.length() == 0) {
-            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> {
-                method.share(mediaModel.getPath(), mediaModel.mediaType);
-            });
+            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> method.share(mediaModel.getPath(), mediaModel.mediaType));
         } else {
-            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> {
-                Util.shareMultipleFiles(mediaModel.folderPath, (Activity) context);
-            });
+            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> Util.shareMultipleFiles(mediaModel.folderPath, (Activity) context));
         }
         if (mediaModel.mediaType == MediaType.PHOTO) {
             latestUpdatesGalleryViewHolders.galleryViewPlayBtn.setVisibility(View.GONE);

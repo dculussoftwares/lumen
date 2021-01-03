@@ -2,14 +2,11 @@ package com.softwares.bannari.whatstouch.adapters;
 
 import android.content.Context;
 import android.graphics.Color;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
 import com.bumptech.glide.request.RequestOptions;
@@ -40,7 +37,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     List<MediaModel> mediaModelList1;
     ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
     private final ArrayList<Object> totalDataList = new ArrayList<>();
-    private final ArrayList<MediaModel> selectedDataList = new ArrayList<>();
     MultiSelectionListners multiSelectionListners;
 
     public GalleryAdapter(Method method, Context context, MultiSelectionListners multiSelectionListners) {
@@ -164,7 +160,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             galleryViewHolder.selected_media.setBackgroundColor(Color.LTGRAY);
             Object mediaModel = totalDataList.get(position);
             if((mediaModel instanceof MediaModel)){
-                selectedDataList.add((MediaModel) mediaModel);
                 multiSelectionListners.selectedItem(((MediaModel) mediaModel).path);
             }
         } else {
@@ -173,7 +168,6 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
             Object mediaModel = totalDataList.get(position);
             if((mediaModel instanceof MediaModel)){
-                selectedDataList.remove((MediaModel) mediaModel);
                 multiSelectionListners.removedItem(((MediaModel) mediaModel).path);
             }
 

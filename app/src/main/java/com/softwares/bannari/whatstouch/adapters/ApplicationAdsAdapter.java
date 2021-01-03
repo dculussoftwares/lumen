@@ -28,7 +28,6 @@ import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
 
 public class ApplicationAdsAdapter extends RecyclerView.Adapter<ApplicationAdsAdapter.Application_Ads_ViewHolder> {
 
-    private static final String TAG = ApplicationAdsAdapter.class.getSimpleName();
     private final List<ApplicationAdsModel> applicationAdsModelList;
     private final Context context;
 

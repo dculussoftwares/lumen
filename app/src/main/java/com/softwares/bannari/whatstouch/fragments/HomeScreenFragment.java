@@ -37,7 +37,7 @@ import com.softwares.bannari.whatstouch.Api.APIInterface;
 import com.softwares.bannari.whatstouch.Api.ApplicationAdsListModel;
 import com.softwares.bannari.whatstouch.Interface.OnClick;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.AppItem;
+import com.softwares.bannari.whatstouch.models.AppItem;
 import com.softwares.bannari.whatstouch.Utils.AppUtil;
 import com.softwares.bannari.whatstouch.Utils.SortEnum;
 import com.softwares.bannari.whatstouch.Utils.Util;

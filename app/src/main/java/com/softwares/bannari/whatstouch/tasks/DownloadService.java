@@ -18,19 +18,12 @@ public class DownloadService {
         this.paths = paths;
         this.context = context;
     }
-
-
-    public void execute() {
-
-        Intent intent=new Intent(context,CopyService.class);
-        intent.putExtra("paths",paths);
+    public void download() {
+        Intent intent = new Intent(context, CopyService.class);
+        intent.putExtra("paths", paths);
         context.startService(intent);
+        Toast.makeText(context,context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
 
     }
 
-
-    protected void onPostExecute(String s) {
-        Toast.makeText(context, context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
-
-    }
 }

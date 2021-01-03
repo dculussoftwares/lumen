@@ -1,11 +1,14 @@
 package com.softwares.bannari.whatstouch.tasks;
 
+import android.annotation.SuppressLint;
 import android.app.IntentService;
 import android.content.Intent;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
+import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.models.Constants;
 
 import java.io.File;
@@ -30,13 +33,12 @@ public class CopyService extends IntentService {
     @Override
     protected void onHandleIntent(@Nullable Intent intent) {
         arrayList = (ArrayList<String>) intent.getSerializableExtra("paths");
-        int success_count = 0;
         for (int i = arrayList.size() - 1; i >= 0; i--) {
 
             Random random = new Random(1000);
 
             String path = arrayList.get(i);
-            final String localName = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            @SuppressLint("SimpleDateFormat") final String localName = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
             String fname, savingPath;
             if (path.endsWith(".jpg")) {
                 fname = "Image-" + localName + ".jpg";
@@ -54,22 +56,22 @@ public class CopyService extends IntentService {
                 e.printStackTrace();
             }
         }
+        Log.i("siva","downloaaded");
     }
 
 
-    private static boolean copyFile(String path, String destination) throws IOException {
+    private static void copyFile(String path, String destination) throws IOException {
         //create output directory if it doesn't exist
         File dir = new File(destination);
         if (new File(path).isDirectory()) {
-            return dir.mkdirs();
+            dir.mkdirs();
         } else {
             if (dir.createNewFile()) {
                 InputStream inputStream = new FileInputStream(path);
                 OutputStream outputStream = new FileOutputStream(dir);
-                return writeStream(inputStream, outputStream);
+                writeStream(inputStream, outputStream);
             }
         }
-        return false;
     }
 
     private static boolean writeStream(InputStream inputStream, OutputStream outputStream) throws IOException {
