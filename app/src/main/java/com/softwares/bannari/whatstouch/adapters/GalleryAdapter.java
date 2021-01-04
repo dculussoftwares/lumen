@@ -31,13 +31,12 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private static final int TYPE_AD = 0;
     private static final int TYPE_NORMAL = 1;
     private final Method method;
-    private boolean isAdsLoaded = false;
     private boolean isLongSelected = false;
     Context context;
-    List<MediaModel> mediaModelList1;
     ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
     private final ArrayList<Object> totalDataList = new ArrayList<>();
     MultiSelectionListners multiSelectionListners;
+    ArrayList<MediaModel> mediaModelList;
 
     public GalleryAdapter(Method method, Context context, MultiSelectionListners multiSelectionListners) {
         this.method = method;
@@ -46,10 +45,10 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     }
 
 
-    public void setGallery(List<MediaModel> mediaModelList) {
+    public void setGallery(ArrayList<MediaModel> mediaModelList) {
+        this.mediaModelList=mediaModelList;
 
         totalDataList.clear();
-        mediaModelList1 = mediaModelList;
         totalDataList.addAll(mediaModelList);
         int size = mediaModelList.size();
         if (size >= ADS_BASE_CONSTANT) {
@@ -73,13 +72,10 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
                     ads.add(unifiedNativeAd);
                     if (!getAdLoader().isLoading()) {
-                        isAdsLoaded = true;
                         for (int i = 0; i < randomNumberArrayList.size(); i++) {
                             totalDataList.add(randomNumberArrayList.get(i), ads.get(i));
                         }
                         notifyDataSetChanged();
-                    } else {
-                        isAdsLoaded = false;
                     }
 
                 }
@@ -128,20 +124,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             if (isLongSelected) {
                 clickItem(galleryViewHolder, position);
             } else {
-                int adjustmentConstant = 0;
-                if (randomNumberArrayList.size() > 0 && isAdsLoaded) {
-                    int firstMinimum = randomNumberArrayList.get(0);
-                    if (position >= firstMinimum) {
-                        for (int randomNumber : randomNumberArrayList) {
-                            if (position < randomNumber) {
-                                break;
-                            } else {
-                                adjustmentConstant++;
-                            }
-                        }
-                    }
-                }
-                method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList1);
+                method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList);
             }
         });
 

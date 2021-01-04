@@ -343,22 +343,25 @@ public class VideoSlicerFragment extends Fragment {
                 );
 
                 Arrays.sort(cutVideoFolderList, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+                int index=0;
                 for (File cutVideoFolder : cutVideoFolderList) {
                     cutVideoList = new File(cutVideoFolder.getAbsolutePath()).listFiles();
                     if (cutVideoList != null && cutVideoList.length > 0) {
                         MediaModel model = new MediaModel(cutVideoList[0].getAbsolutePath());
                         model.mediaType = MediaType.VIDEO;
                         model.folderPath = cutVideoFolder.getAbsolutePath();
+                        model.index=index++;
                         olderCutsArrayList.add(model);
                     }
                 }
 
                 OnClick onClick = (OnClick) position -> {
+                    Log.i("siva",position+"--");
                     File[] cuttedVideoList = new File(cutVideoFolderList[position].getAbsolutePath()).listFiles();
                     cuttedVideoArrayList.clear();
                     if(cuttedVideoList!=null) {
-                        for (File cutVideoFolder : cuttedVideoList) {
-                            MediaModel mediaModel = new MediaModel(cutVideoFolder.getAbsolutePath());
+                        for (File cutVideo : cuttedVideoList) {
+                            MediaModel mediaModel = new MediaModel(cutVideo.getAbsolutePath());
                             mediaModel.mediaType = MediaType.VIDEO;
                             cuttedVideoArrayList.add(mediaModel);
                         }

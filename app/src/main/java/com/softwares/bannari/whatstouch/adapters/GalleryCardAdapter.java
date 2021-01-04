@@ -35,8 +35,8 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     private static final int TYPE_NORMAL = 1;
     private final Method method;
     Context context;
-    private boolean isAdsLoaded = false;
-    List<MediaModel> mediaModelList1;
+
+    List<MediaModel> mediaModelList;
     private final ArrayList<Object> totalDataList = new ArrayList<>();
     ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
 
@@ -47,7 +47,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     public void setGallery(List<MediaModel> mediaModelList) {
         totalDataList.clear();
-        mediaModelList1 = mediaModelList;
+        this.mediaModelList = mediaModelList;
         totalDataList.addAll(mediaModelList);
         int size = mediaModelList.size();
         if (size >= ADS_BASE_CONSTANT) {
@@ -67,14 +67,12 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
                     ads.add(unifiedNativeAd);
                     if (!getAdLoader().isLoading()) {
-                        isAdsLoaded = true;
+
                         for (int i = 0; i < randomNumberArrayList.size(); i++) {
                             int index=randomNumberArrayList.get(i);
                             totalDataList.add(index, ads.get(i));
                         }
                         notifyDataSetChanged();
-                    } else {
-                        isAdsLoaded = false;
                     }
 
                 }
@@ -111,20 +109,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getPath()).transition(BitmapTransitionOptions.withCrossFade()).into(latestUpdatesGalleryViewHolders.olderCutsThumbnail);
 
         latestUpdatesGalleryViewHolders.olderCutsThumbnail.setOnClickListener(view -> {
-            int adjustmentConstant = 0;
-            if (randomNumberArrayList.size() > 0 && isAdsLoaded) {
-                int firstMinimum = randomNumberArrayList.get(0);
-                if (position >= firstMinimum) {
-                    for (int randomNumber : randomNumberArrayList) {
-                        if (position < randomNumber) {
-                            break;
-                        } else {
-                            adjustmentConstant++;
-                        }
-                    }
-                }
-            }
-            method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList1);
+            method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList);
         });
 
         latestUpdatesGalleryViewHolders.galleryViewDeleteBtn.setOnClickListener(v -> {
