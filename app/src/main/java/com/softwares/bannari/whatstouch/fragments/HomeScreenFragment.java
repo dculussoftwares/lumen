@@ -444,15 +444,18 @@ public class HomeScreenFragment extends Fragment {
 //                lastUpdatesArrayList.sort(LastModifiedFileComparator.LASTMODIFIED_REVERSE);
                 Collections.sort(lastUpdatesArrayList,LastModifiedFileComparator.LASTMODIFIED_REVERSE);
                 lastUpdatesGalleryArraylist.clear();
+                int index=0;
                 for (File file : lastUpdatesArrayList) {
                     if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                         MediaModel model = new MediaModel(file.getAbsolutePath());
                         model.mediaType = MediaType.PHOTO;
+                        model.index=index++;
                         lastUpdatesGalleryArraylist.add(model);
                     }
                     if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                         MediaModel model = new MediaModel(file.getAbsolutePath());
                         model.mediaType = MediaType.VIDEO;
+                        model.index=index++;
                         lastUpdatesGalleryArraylist.add(model);
                     }
                 }

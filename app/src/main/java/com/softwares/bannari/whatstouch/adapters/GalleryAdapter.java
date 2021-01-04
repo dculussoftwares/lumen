@@ -141,7 +141,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                         }
                     }
                 }
-                method.click(position - adjustmentConstant, (ArrayList<MediaModel>) mediaModelList1);
+                method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList1);
             }
         });
 

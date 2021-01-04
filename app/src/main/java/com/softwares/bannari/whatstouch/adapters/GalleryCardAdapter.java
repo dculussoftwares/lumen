@@ -124,7 +124,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                     }
                 }
             }
-            method.click(position - adjustmentConstant, (ArrayList<MediaModel>) mediaModelList1);
+            method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList1);
         });
 
         latestUpdatesGalleryViewHolders.galleryViewDeleteBtn.setOnClickListener(v -> {
