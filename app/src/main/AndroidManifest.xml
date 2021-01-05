@@ -55,7 +55,14 @@
         <service
             android:name=".tasks.CopyService"
             tools:ignore="InnerclassSeparator" />
-        <receiver android:name=".tasks.DailyNotifiedBroadcast" />
+
+        <receiver android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast" >
+                </action>
+            </intent-filter>
+        </receiver>
 
     </application>
 

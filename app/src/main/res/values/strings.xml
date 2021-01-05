@@ -98,8 +98,10 @@
     <string name="in_app_update_restart">RESTART</string>
     <string name="saved_to">Saved to</string>
     <string name="selected"> selected</string>
-    <string name="daily_notifi_title">Notification</string>
-    <string name="daily_notifi_descrpi">Disable complete notification from WhatsTouch</string>
+    <string name="daily_notifi_settings_title">Notification</string>
+    <string name="daily_notifi_settings_descrpi">Disable complete notification from WhatsTouch</string>
+    <string name="daily_notifi_title">Moments are gold</string>
+    <string name="daily_notifi_descrpi">Download your favourite moments before going to delete</string>
 
 
 </resources>

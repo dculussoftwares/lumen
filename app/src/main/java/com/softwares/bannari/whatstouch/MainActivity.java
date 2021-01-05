@@ -166,7 +166,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
         Calendar calendar = Calendar.getInstance();
         calendar.set(Calendar.HOUR_OF_DAY, 19);
         calendar.set(Calendar.MINUTE, 15);
-        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.SECOND, 10);
 
         Intent dailyNotifyRemainder = new Intent(MainActivity.this, DailyNotifiedBroadcast.class);
         PendingIntent pendingIntent = PendingIntent.getBroadcast(MainActivity.this, 0, dailyNotifyRemainder, 0);
@@ -176,8 +176,8 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
         sharedPref =
                 PreferenceManager.getDefaultSharedPreferences(this);
         boolean dailyNotification = sharedPref.getBoolean
-                (getResources().getString(R.string.daily_notification_key), true);
-        if (dailyNotification) {
+                (getResources().getString(R.string.daily_notification_key), false);
+        if (!dailyNotification) {
             alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pendingIntent);
         } else {
             alarmManager.cancel(pendingIntent);
