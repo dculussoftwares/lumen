@@ -381,7 +381,7 @@ public class HomeScreenFragment extends Fragment {
             public void onResponse(@NotNull Call<ApplicationAdsListModel> call, retrofit2.@NotNull Response<ApplicationAdsListModel> response) {
                 ApplicationAdsListModel resource = response.body();
                 for (com.softwares.bannari.whatstouch.Api.ApplicationAdsModel applicationAdsModel : resource.applicationList) {
-                    applictionAdsLists.add(new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(),applicationAdsModel.getAppId()));
+                    applictionAdsLists.add(0,new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(),applicationAdsModel.getAppId()));
                     if (applicationAdsAdapter != null)
                         applicationAdsAdapter.notifyDataSetChanged();
                 }
