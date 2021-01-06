@@ -14,6 +14,12 @@
         android:summary="@string/disable_animation_description"
         android:title="@string/disable_animation"
         app:iconSpaceReserved="false" />
+    <SwitchPreference
+        android:defaultValue="false"
+        android:key="@string/daily_notification_key"
+        android:summary="@string/daily_notifi_settings_descrpi"
+        android:title="@string/daily_notifi_settings_title"
+        app:iconSpaceReserved="false" />
     <PreferenceCategory
         app:iconSpaceReserved="false"
         app:key="theme_category"

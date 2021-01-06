@@ -30,6 +30,7 @@ public class Constants {
     private static Constants single_instance = null;
     private static PackageManager pm;
     public static int DEFAULT_VIDEO_CUT_LENGTH = 30;
+    public static int ADS_BASE_CONSTANT = 8;
 
     public static final int REVIEW_MINIMUM_LAUNCH_TIMES = 5;
     public static final int REVIEW_MINIMUM_DAYS = 7;

@@ -24,8 +24,8 @@
         android:theme="@style/Theme.WhatsTouch">
 
         <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-2177889067071846~9165743693"/>
+            android:name="com.google.android.gms.ads.AD_MANAGER_APP"
+            android:value="true"/>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -51,6 +51,22 @@
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
+
+        <service
+            android:name=".tasks.CopyService"
+            tools:ignore="InnerclassSeparator" />
+
+        <receiver android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast" >
+                </action>
+            </intent-filter>
+        </receiver>
+
     </application>
 
 </manifest>
+
+<!--    android:name="com.google.android.gms.ads.APPLICATION_ID"-->
+<!--    android:value="ca-app-pub-2177889067071846~9165743693"-->

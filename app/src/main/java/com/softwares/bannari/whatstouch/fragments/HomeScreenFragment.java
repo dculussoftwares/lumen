@@ -37,7 +37,7 @@ import com.softwares.bannari.whatstouch.Api.APIInterface;
 import com.softwares.bannari.whatstouch.Api.ApplicationAdsListModel;
 import com.softwares.bannari.whatstouch.Interface.OnClick;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.AppItem;
+import com.softwares.bannari.whatstouch.models.AppItem;
 import com.softwares.bannari.whatstouch.Utils.AppUtil;
 import com.softwares.bannari.whatstouch.Utils.SortEnum;
 import com.softwares.bannari.whatstouch.Utils.Util;
@@ -334,7 +334,7 @@ public class HomeScreenFragment extends Fragment {
             if (getContext() != null) {
                 NetworkStatsManager networkStatsManager = (NetworkStatsManager) getContext().getSystemService(Context.NETWORK_STATS_SERVICE);
                 int targetUid = AppUtil.getAppUid(getContext().getPackageManager(), mPackageName);
-                long[] range = AppUtil.getTimeRange(SortEnum.getSortEnum(mDay));
+                long[] range = AppUtil.getTodayRange();
                 try {
                     if (networkStatsManager != null) {
                         NetworkStats networkStats = networkStatsManager.querySummary(ConnectivityManager.TYPE_WIFI, "", range[0], range[1]);
@@ -381,7 +381,7 @@ public class HomeScreenFragment extends Fragment {
             public void onResponse(@NotNull Call<ApplicationAdsListModel> call, retrofit2.@NotNull Response<ApplicationAdsListModel> response) {
                 ApplicationAdsListModel resource = response.body();
                 for (com.softwares.bannari.whatstouch.Api.ApplicationAdsModel applicationAdsModel : resource.applicationList) {
-                    applictionAdsLists.add(new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(),applicationAdsModel.getAppId()));
+                    applictionAdsLists.add(0,new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(),applicationAdsModel.getAppId()));
                     if (applicationAdsAdapter != null)
                         applicationAdsAdapter.notifyDataSetChanged();
                 }
@@ -444,15 +444,18 @@ public class HomeScreenFragment extends Fragment {
 //                lastUpdatesArrayList.sort(LastModifiedFileComparator.LASTMODIFIED_REVERSE);
                 Collections.sort(lastUpdatesArrayList,LastModifiedFileComparator.LASTMODIFIED_REVERSE);
                 lastUpdatesGalleryArraylist.clear();
+                int index=0;
                 for (File file : lastUpdatesArrayList) {
                     if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                         MediaModel model = new MediaModel(file.getAbsolutePath());
                         model.mediaType = MediaType.PHOTO;
+                        model.index=index++;
                         lastUpdatesGalleryArraylist.add(model);
                     }
                     if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                         MediaModel model = new MediaModel(file.getAbsolutePath());
                         model.mediaType = MediaType.VIDEO;
+                        model.index=index++;
                         lastUpdatesGalleryArraylist.add(model);
                     }
                 }

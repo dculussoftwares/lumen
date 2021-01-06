@@ -23,18 +23,20 @@ import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.viewholders.AdTemplateViewHolderCard;
 import com.softwares.bannari.whatstouch.viewholders.LatestUpdatesGalleryViewHolders;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import static com.softwares.bannari.whatstouch.models.Constants.ADS_BASE_CONSTANT;
 
 public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private static final int TYPE_AD = 0;
     private static final int TYPE_NORMAL = 1;
     private final Method method;
-    private static final int ADS_BASE_CONSTANT = 5;
     Context context;
-    private boolean isAdsLoaded = false;
-    List<MediaModel> mediaModelList1;
+
+    List<MediaModel> mediaModelList;
     private final ArrayList<Object> totalDataList = new ArrayList<>();
     ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
 
@@ -45,7 +47,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     public void setGallery(List<MediaModel> mediaModelList) {
         totalDataList.clear();
-        mediaModelList1 = mediaModelList;
+        this.mediaModelList = mediaModelList;
         totalDataList.addAll(mediaModelList);
         int size = mediaModelList.size();
         if (size >= ADS_BASE_CONSTANT) {
@@ -65,14 +67,12 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
                     ads.add(unifiedNativeAd);
                     if (!getAdLoader().isLoading()) {
-                        isAdsLoaded = true;
+
                         for (int i = 0; i < randomNumberArrayList.size(); i++) {
                             int index=randomNumberArrayList.get(i);
                             totalDataList.add(index, ads.get(i));
                         }
                         notifyDataSetChanged();
-                    } else {
-                        isAdsLoaded = false;
                     }
 
                 }
@@ -94,8 +94,8 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        int viewtype = getItemViewType(position);
-        if (viewtype == TYPE_AD) {
+        int viewType = getItemViewType(position);
+        if (viewType == TYPE_AD) {
             AdTemplateViewHolderCard vh = (AdTemplateViewHolderCard) holder;
             vh.setUnifiedNativeAd((UnifiedNativeAd) totalDataList.get(position));
             return;
@@ -109,21 +109,21 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getPath()).transition(BitmapTransitionOptions.withCrossFade()).into(latestUpdatesGalleryViewHolders.olderCutsThumbnail);
 
         latestUpdatesGalleryViewHolders.olderCutsThumbnail.setOnClickListener(view -> {
-            int adjustmentConstant = 0;
-            if (randomNumberArrayList.size() > 0 && isAdsLoaded) {
-                int firstMinimum = randomNumberArrayList.get(0);
-                if (position >= firstMinimum) {
-                    for (int randomNumber : randomNumberArrayList) {
-                        if (position < randomNumber) {
-                            break;
-                        } else {
-                            adjustmentConstant++;
-                        }
-                    }
-                }
-            }
-            method.click(position - adjustmentConstant, (ArrayList<MediaModel>) mediaModelList1);
+            method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList);
         });
+
+        latestUpdatesGalleryViewHolders.galleryViewDeleteBtn.setOnClickListener(v -> {
+            if(mediaModel.folderPath!=null){
+                Util.deleteRecursive(new File(mediaModel.folderPath));
+            }
+            else if(mediaModel.path!=null)
+            {
+                Util.deleteRecursive(new File(mediaModel.path));
+            }
+            totalDataList.remove(position);
+            notifyDataSetChanged();
+        });
+
         if (mediaModel.folderPath == null || mediaModel.folderPath.length() == 0) {
             latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> method.share(mediaModel.getPath(), mediaModel.mediaType));
         } else {
@@ -144,4 +144,5 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     public int getItemViewType(int position) {
         return totalDataList.get(position) instanceof UnifiedNativeAd ? TYPE_AD : TYPE_NORMAL;
     }
+
 }

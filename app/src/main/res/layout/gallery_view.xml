@@ -21,6 +21,7 @@
         android:layout_centerVertical="true"
         android:layout_gravity="center"
         app:SpinKit_Color="@color/colorAccent" />
+
 </RelativeLayout>
     <ru.tinkoff.scrollingpagerindicator.ScrollingPagerIndicator
         android:layout_marginTop="10px"

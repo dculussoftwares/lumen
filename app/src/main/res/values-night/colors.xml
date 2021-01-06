@@ -9,4 +9,7 @@
     <color name="progress_bar_active">@color/sky_blue</color>
     <color name="navigation_bkg">#353A50</color>
     <color name="navigation_text">@color/white</color>
+    <color name="selection_dark">#C840E9</color>
+    <color name="selection_fancyBackground">@color/fancyBackground</color>
+    <color name="selection_dark_line_color">#353A50</color>
 </resources>

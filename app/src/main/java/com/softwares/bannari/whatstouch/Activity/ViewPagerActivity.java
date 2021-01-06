@@ -37,7 +37,9 @@ import org.apache.commons.io.FileUtils;
 
 import java.io.File;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Objects;
 import java.util.Random;
 
@@ -64,6 +66,7 @@ public class ViewPagerActivity extends AppCompatActivity {
 
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
         Bundle bundle = new Bundle();
+        buttonBundles=new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_CLASS, "ViewPagerScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
 
@@ -184,26 +187,25 @@ public class ViewPagerActivity extends AppCompatActivity {
         protected String doInBackground(String... strings) {
 
             try {
-                @SuppressLint("WrongThread") String file = showArray.get(viewPager.getCurrentItem()).getPath();
-                File source = new File(file);
+                @SuppressLint("WrongThread") String mediaPathToBeSave = showArray.get(viewPager.getCurrentItem()).getPath();
+                File source = new File(mediaPathToBeSave);
                 Random generator = new Random();
-                int n = 10000;
-                n = generator.nextInt(n);
-                String fname, string;
+                final String localName = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+                String fname, savingPath;
                 if (showArray.get(viewPager.getCurrentItem()).mediaType == MediaType.PHOTO) {
-                    fname = "Image-" + n + ".jpg";
+                    fname = "Image-" + localName + ".jpg";
 
                 } else if (showArray.get(viewPager.getCurrentItem()).mediaType == MediaType.VIDEO) {
-                    fname = "Video-" + n + ".mp4";
+                    fname = "Video-" + localName + ".mp4";
 
                 } else {
-                    fname = "unknown-" + n + ".jpg";
+                    fname = "unknown-" + localName + ".jpg";
                 }
-                string = Constants.STATUS_SAVING_PATH + fname;
-                File files = new File(string);
-                FileUtils.copyFile(source, files);
+                savingPath = Constants.STATUS_SAVING_PATH + fname;
+                File desination = new File(savingPath);
+                FileUtils.copyFile(source, desination);
                 try {
-                    MediaScannerConnection.scanFile(getApplicationContext(), new String[]{files.toString()},
+                    MediaScannerConnection.scanFile(getApplicationContext(), new String[]{desination.toString()},
                             null,
                             (path, uri) -> {
                             });

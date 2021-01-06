@@ -23,7 +23,6 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 
 public class ViewPagerAdapter extends PagerAdapter {
-    public final static String TAG = "ViewPagerAdapter";
     ArrayList<MediaModel> arrayList;
     private final Activity activity;
 
@@ -53,11 +52,8 @@ public class ViewPagerAdapter extends PagerAdapter {
         }
 
 
-        imageView_play.setOnClickListener(v -> {
-            activity.startActivity(new Intent(activity, VideoPlayer.class)
-                    .putExtra("link", arrayList.get(position).getPath()));
-
-        });
+        imageView_play.setOnClickListener(v -> activity.startActivity(new Intent(activity, VideoPlayer.class)
+                .putExtra("link", arrayList.get(position).getPath())));
 
         container.addView(view);
 

@@ -16,13 +16,13 @@
         >
 
         <ImageView
-            android:foreground="@drawable/older_cuts_gradient"
             android:id="@+id/gallery_image"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:focusable="false"
-            android:scaleType="centerCrop"
-            />
+            android:foreground="@drawable/older_cuts_gradient"
+            android:scaleType="centerCrop" />
+
         <ImageView
             android:id="@+id/gallery_view_play_button"
             android:layout_width="24dp"
@@ -33,17 +33,28 @@
             android:src="@drawable/shadow_icon"
 
             />
+
         <ImageView
             android:id="@+id/older_share"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:src="@drawable/white_share"
             android:layout_alignParentRight="true"
-            android:layout_margin="5dp">
+            android:layout_margin="5dp"
+            android:src="@drawable/white_share">
 
         </ImageView>
 
+        <ImageView
+            android:id="@+id/gallery_delete_btn"
+            android:layout_width="24dp"
+            android:layout_height="34dp"
 
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentRight="true"
+            android:layout_marginEnd="2dp"
+            android:background="@null"
+            android:src="@drawable/delete_outline"
+            android:textColor="@color/white" />
 
     </RelativeLayout>
 </androidx.cardview.widget.CardView>

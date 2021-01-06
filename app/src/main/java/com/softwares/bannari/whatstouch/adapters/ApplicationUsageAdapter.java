@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.AppItem;
+import com.softwares.bannari.whatstouch.models.AppItem;
 import com.softwares.bannari.whatstouch.Utils.AppUtil;
 
 import java.text.SimpleDateFormat;

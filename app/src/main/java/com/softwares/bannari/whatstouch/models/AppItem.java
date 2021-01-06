@@ -1,4 +1,4 @@
-package com.softwares.bannari.whatstouch.Utils;
+package com.softwares.bannari.whatstouch.models;
 
 public class AppItem {
     public String mName;

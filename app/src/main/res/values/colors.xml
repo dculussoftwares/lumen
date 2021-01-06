@@ -49,5 +49,9 @@
     <color name="navigation_bkg">@color/white</color>
     <color name="navigation_text">@color/colorPrimaryDark</color>
 
+    <color name="selection_dark">#5773FF</color>
+    <color name="selection_fancyBackground">#F7F7FA</color>
+    <color name="selection_dark_line_color">#FFFFFF</color>
+
 
 </resources>

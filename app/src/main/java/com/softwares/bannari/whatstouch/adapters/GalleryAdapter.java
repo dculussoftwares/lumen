@@ -1,13 +1,12 @@
 package com.softwares.bannari.whatstouch.adapters;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
 import com.bumptech.glide.request.RequestOptions;
@@ -15,6 +14,7 @@ import com.google.android.gms.ads.formats.UnifiedNativeAd;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.AdUnifiedListening;
 import com.softwares.bannari.whatstouch.Utils.AdsManager;
+import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.Method;
@@ -25,27 +25,30 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import static com.softwares.bannari.whatstouch.models.Constants.ADS_BASE_CONSTANT;
+
 public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private static final int TYPE_AD = 0;
     private static final int TYPE_NORMAL = 1;
-    private static final int ADS_BASE_CONSTANT = 5;
     private final Method method;
-    private boolean isAdsLoaded = false;
+    private boolean isLongSelected = false;
     Context context;
-    List<MediaModel> mediaModelList1;
     ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
     private final ArrayList<Object> totalDataList = new ArrayList<>();
+    MultiSelectionListners multiSelectionListners;
+    ArrayList<MediaModel> mediaModelList;
 
-    public GalleryAdapter(Method method, Context context) {
+    public GalleryAdapter(Method method, Context context, MultiSelectionListners multiSelectionListners) {
         this.method = method;
         this.context = context;
+        this.multiSelectionListners = multiSelectionListners;
     }
 
 
-    public void setGallery(List<MediaModel> mediaModelList) {
+    public void setGallery(ArrayList<MediaModel> mediaModelList) {
+        this.mediaModelList=mediaModelList;
 
         totalDataList.clear();
-        mediaModelList1 = mediaModelList;
         totalDataList.addAll(mediaModelList);
         int size = mediaModelList.size();
         if (size >= ADS_BASE_CONSTANT) {
@@ -69,13 +72,10 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
                 public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
                     ads.add(unifiedNativeAd);
                     if (!getAdLoader().isLoading()) {
-                        isAdsLoaded = true;
                         for (int i = 0; i < randomNumberArrayList.size(); i++) {
                             totalDataList.add(randomNumberArrayList.get(i), ads.get(i));
                         }
                         notifyDataSetChanged();
-                    } else {
-                        isAdsLoaded = false;
                     }
 
                 }
@@ -121,22 +121,39 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         }
 
         galleryViewHolder.imageView.setOnClickListener(view -> {
-            int adjustmentConstant = 0;
-            if (randomNumberArrayList.size() > 0 && isAdsLoaded) {
-                int firstMinimum = randomNumberArrayList.get(0);
-                if (position >= firstMinimum) {
-                    for (int randomNumber : randomNumberArrayList) {
-                        if (position < randomNumber) {
-                            break;
-                        } else {
-                            adjustmentConstant++;
-                        }
-                    }
-                }
+            if (isLongSelected) {
+                clickItem(galleryViewHolder, position);
+            } else {
+                method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList);
             }
-            method.click(position - adjustmentConstant, (ArrayList<MediaModel>) mediaModelList1);
         });
 
+        galleryViewHolder.imageView.setOnLongClickListener(v -> {
+            mediaModel.isSelected = true;
+            isLongSelected = true;
+            multiSelectionListners.selectActionBar(true);
+            clickItem(galleryViewHolder, position);
+            return true;
+        });
+    }
+
+    private void clickItem(GalleryViewHolder galleryViewHolder, int position) {
+        if (galleryViewHolder.selected_media.getVisibility() == View.GONE) {
+            galleryViewHolder.selected_media.setVisibility(View.VISIBLE);
+            Object mediaModel = totalDataList.get(position);
+            if((mediaModel instanceof MediaModel)){
+                multiSelectionListners.selectedItem(((MediaModel) mediaModel).path);
+            }
+        } else {
+            galleryViewHolder.selected_media.setVisibility(View.GONE);
+            galleryViewHolder.selected_media.setBackgroundColor(Color.TRANSPARENT);
+
+            Object mediaModel = totalDataList.get(position);
+            if((mediaModel instanceof MediaModel)){
+                multiSelectionListners.removedItem(((MediaModel) mediaModel).path);
+            }
+
+        }
     }
 
     @Override
@@ -147,5 +164,10 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     @Override
     public int getItemViewType(int position) {
         return totalDataList.get(position) instanceof UnifiedNativeAd ? TYPE_AD : TYPE_NORMAL;
+    }
+
+    public void removeAllItems() {
+        isLongSelected=false;
+        multiSelectionListners.selectActionBar(false);
     }
 }

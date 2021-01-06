@@ -45,6 +45,7 @@
     <string name="card_numbering">1/5</string>
     <string name="hide_navigation_menu_key">HIDE_NAVIGATION_KEY</string>
     <string name="disable_animation_key">DISABLE_ANIMATION_KEY</string>
+    <string name="daily_notification_key">DAILY_NOTIFICATION_KEY</string>
 
     <!--DIA LOUGE S-->
 
@@ -96,6 +97,11 @@
     <string name="in_app_update_msg">An update has just been downloaded.</string>
     <string name="in_app_update_restart">RESTART</string>
     <string name="saved_to">Saved to</string>
+    <string name="selected"> selected</string>
+    <string name="daily_notifi_settings_title">Notification</string>
+    <string name="daily_notifi_settings_descrpi">Disable complete notification from WhatsTouch</string>
+    <string name="daily_notifi_title">Moments are gold</string>
+    <string name="daily_notifi_descrpi">Download your favourite moments before going to delete</string>
 
 
 </resources>

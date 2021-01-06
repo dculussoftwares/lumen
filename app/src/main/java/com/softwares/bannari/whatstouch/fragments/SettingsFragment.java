@@ -16,7 +16,6 @@ import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.helpers.ThemeHelper;
 
 public class SettingsFragment extends PreferenceFragmentCompat {
-    Bundle buttonBundles;
     FirebaseAnalytics mFirebaseAnalytics;
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {

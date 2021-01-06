@@ -1,18 +1,31 @@
 package com.softwares.bannari.whatstouch.Api;
 
+import com.google.gson.annotations.SerializedName;
+
+import org.jetbrains.annotations.NotNull;
+
 public class ApplicationAdsModel {
-    private String appName;
-    private String appReview;
-    private String appIcon;
-    private String adBackground;
-    private String appDescription;
-    private String buttonName;
-    private String appLink;
-    private boolean isFullScreenAd;
-    String appId;
+    @SerializedName("appName")
+    public String appName;
+    @SerializedName("appReview")
+    public String appReview;
+    @SerializedName("appIcon")
+    public String appIcon;
+    @SerializedName("adBackground")
+    public String adBackground;
+    @SerializedName("appDescription")
+    public String appDescription;
+    @SerializedName("buttonName")
+    public String buttonName;
+    @SerializedName("appLink")
+    public String appLink;
+    @SerializedName("isFullScreenAd")
+    public boolean isFullScreenAd;
+    @SerializedName("appId")
+    public String appId;
 
     @Override
-    public String toString() {
+    public @NotNull String toString() {
         return "ApplicationAdsModel{" +
                 "appName='" + appName + '\'' +
                 ", appReview='" + appReview + '\'' +

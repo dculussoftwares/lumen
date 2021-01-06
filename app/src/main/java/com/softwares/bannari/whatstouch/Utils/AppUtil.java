@@ -7,8 +7,6 @@ import java.util.Calendar;
 
 public class AppUtil {
 
-    private static final long A_DAY = 86400 * 1000;
-
     public static String formatMilliSeconds(long milliSeconds) {
         long second = milliSeconds / 1000L;
         if (second < 60) {
@@ -31,29 +29,7 @@ public class AppUtil {
         return 0;
     }
 
-    public static long[] getTimeRange(SortEnum sort) {
-        long[] range;
-        switch (sort) {
-            case YESTERDAY:
-                range = getYesterday();
-                break;
-            case THIS_WEEK:
-                range = getThisWeek();
-                break;
-            case THIS_MONTH:
-                range = getThisMonth();
-                break;
-            case THIS_YEAR:
-                range = getThisYear();
-                break;
-            default:
-                range = getTodayRange();
-        }
-        return range;
-    }
-
-
-    private static long[] getTodayRange() {
+    public static long[] getTodayRange() {
         long timeNow = System.currentTimeMillis();
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.HOUR_OF_DAY, 0);
@@ -63,55 +39,7 @@ public class AppUtil {
         return new long[]{cal.getTimeInMillis(), timeNow};
     }
 
-    private static long[] getYesterday() {
-        long timeNow = System.currentTimeMillis();
-        Calendar cal = Calendar.getInstance();
-        cal.setTimeInMillis(timeNow - A_DAY);
-        cal.set(Calendar.HOUR_OF_DAY, 0);
-        cal.set(Calendar.MINUTE, 0);
-        cal.set(Calendar.SECOND, 0);
-        cal.set(Calendar.MILLISECOND, 0);
-        long start = cal.getTimeInMillis();
-        long end = Math.min(start + A_DAY, timeNow);
-        return new long[]{start, end};
-    }
 
-    private static long[] getThisWeek() {
-        long timeNow = System.currentTimeMillis();
-        Calendar cal = Calendar.getInstance();
-        cal.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY);
-        cal.set(Calendar.HOUR_OF_DAY, 0);
-        cal.set(Calendar.MINUTE, 0);
-        cal.set(Calendar.SECOND, 0);
-        cal.set(Calendar.MILLISECOND, 0);
-        long start = cal.getTimeInMillis();
-        long end = Math.min(start + A_DAY, timeNow);
-        return new long[]{start, end};
-    }
-
-    private static long[] getThisMonth() {
-        long timeNow = System.currentTimeMillis();
-        Calendar cal = Calendar.getInstance();
-        cal.set(Calendar.DAY_OF_MONTH, 1);
-        cal.set(Calendar.HOUR_OF_DAY, 0);
-        cal.set(Calendar.MINUTE, 0);
-        cal.set(Calendar.SECOND, 0);
-        cal.set(Calendar.MILLISECOND, 0);
-        return new long[]{cal.getTimeInMillis(), timeNow};
-    }
-
-    private static long[] getThisYear() {
-        long timeNow = System.currentTimeMillis();
-        Calendar cal = Calendar.getInstance();
-        cal.set(Calendar.YEAR, Calendar.getInstance().get(Calendar.YEAR));
-        cal.set(Calendar.MONTH, Calendar.JANUARY);
-        cal.set(Calendar.DAY_OF_MONTH, 1);
-        cal.set(Calendar.HOUR_OF_DAY, 0);
-        cal.set(Calendar.MINUTE, 0);
-        cal.set(Calendar.SECOND, 0);
-        cal.set(Calendar.MILLISECOND, 0);
-        return new long[]{cal.getTimeInMillis(), timeNow};
-    }
 
 }
 
