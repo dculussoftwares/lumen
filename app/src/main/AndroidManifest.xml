@@ -24,8 +24,8 @@
         android:theme="@style/Theme.WhatsTouch">
 
         <meta-data
-            android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-2177889067071846~9165743693"/>
+            android:name="com.google.android.gms.ads.AD_MANAGER_APP"
+            android:value="true"/>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -67,3 +67,6 @@
     </application>
 
 </manifest>
+
+<!--    android:name="com.google.android.gms.ads.APPLICATION_ID"-->
+<!--    android:value="ca-app-pub-2177889067071846~9165743693"-->
