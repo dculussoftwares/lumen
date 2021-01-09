@@ -11,8 +11,8 @@
     <SwitchPreference
         android:defaultValue="false"
         android:key="@string/disable_animation_key"
-        android:summary="@string/disable_animation_description"
-        android:title="@string/disable_animation"
+        android:summary="@string/enable_animation_description"
+        android:title="@string/enable_animation"
         app:iconSpaceReserved="false" />
     <SwitchPreference
         android:defaultValue="false"
