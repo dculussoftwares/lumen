@@ -64,8 +64,8 @@
     <string name="usage_access_negative">No, continue</string>
 
     <string name="hide_navigation_menu">Hide Bottom Menus</string>
-    <string name="disable_animation">Disable animation</string>
-    <string name="disable_animation_description">Disabling animation in Today and Saved status</string>
+    <string name="enable_animation">Enable animation</string>
+    <string name="enable_animation_description">Enable animation in Today and Saved status</string>
     <string name="hide_navigation_menu_description">Hide bottom menus while scrolling, REQUIRES RESTART </string>
 
     <string name="empty_msg">Empty, Check permission if not enabled</string>

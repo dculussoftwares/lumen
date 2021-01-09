@@ -348,7 +348,7 @@ public class TodayStatusFragment extends Fragment {
                     PreferenceManager.getDefaultSharedPreferences(getContext());
             boolean animationOption = sharedPref.getBoolean
                     (getResources().getString(R.string.disable_animation_key), false);
-            if (!animationOption) {
+            if (animationOption) {
                 galleryRecyclerView.setLayoutAnimation(animationController);
             }
             galleryAdapter.notifyDataSetChanged();
