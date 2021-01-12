@@ -7,6 +7,8 @@ import android.net.Uri;
 import android.os.StrictMode;
 import com.softwares.bannari.whatstouch.R;
 
+import org.apache.commons.io.comparator.LastModifiedFileComparator;
+
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,6 +26,8 @@ public class Util {
 //            Arrays.sort(sortedByDate, (object1, object2) -> (int) (Math.min( object2.lastModified(),object1.lastModified())));
 //        }
         assert sortedByDate != null;
+
+        Arrays.sort(sortedByDate, LastModifiedFileComparator.LASTMODIFIED_COMPARATOR);
         shareMultiple(Arrays.asList(sortedByDate), activity);
     }
 
