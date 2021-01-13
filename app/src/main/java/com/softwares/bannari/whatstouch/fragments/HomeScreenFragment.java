@@ -223,6 +223,8 @@ public class HomeScreenFragment extends Fragment {
         super.onResume();
         if (Monitor.hasUsagePermission()) {
             initAppUsage();
+        }else {
+            permissionSwitch.setChecked(false);
         }
         if (applicationUsagePreviewLayout != null) {
             if (Monitor.hasUsagePermission()) {
