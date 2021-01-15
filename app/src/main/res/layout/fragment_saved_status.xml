@@ -20,7 +20,7 @@
             <RelativeLayout
                 android:id="@+id/today_status_tittle"
                 android:layout_width="fill_parent"
-                android:layout_height="100dp"
+                android:layout_height="80dp"
                 android:orientation="horizontal"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
