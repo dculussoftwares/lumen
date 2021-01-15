@@ -2,38 +2,43 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <PreferenceCategory android:layout="@layout/settings_title" />
-    <SwitchPreference
-        android:defaultValue="false"
-        android:key="@string/hide_navigation_menu_key"
-        android:summary="@string/hide_navigation_menu_description"
-        android:title="@string/hide_navigation_menu"
-        app:iconSpaceReserved="false" />
-    <SwitchPreference
-        android:defaultValue="false"
-        android:key="@string/disable_animation_key"
-        android:summary="@string/enable_animation_description"
-        android:title="@string/enable_animation"
-        app:iconSpaceReserved="false" />
-    <SwitchPreference
-        android:defaultValue="false"
-        android:key="@string/daily_notification_key"
-        android:summary="@string/daily_notifi_settings_descrpi"
-        android:title="@string/daily_notifi_settings_title"
-        app:iconSpaceReserved="false" />
     <PreferenceCategory
         app:iconSpaceReserved="false"
         app:key="theme_category"
-        app:title="Theme">
+        app:title="@string/general">
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="@string/hide_navigation_menu_key"
+            android:summary="@string/hide_navigation_menu_description"
+            android:title="@string/hide_navigation_menu"
+            app:iconSpaceReserved="false" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="@string/disable_animation_key"
+            android:summary="@string/enable_animation_description"
+            android:title="@string/enable_animation"
+            app:iconSpaceReserved="false" />
+        <SwitchPreference
+            android:defaultValue="false"
+            android:key="@string/daily_notification_key"
+            android:summary="@string/daily_notifi_settings_descrpi"
+            android:title="@string/daily_notifi_settings_title"
+            app:iconSpaceReserved="false" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:key="theme_category"
+        app:title="@string/theme">
 
         <ListPreference
-            app:iconSpaceReserved="false"
-            app:key="themePref"
-            app:title="Choose theme"
             app:defaultValue="default"
             app:dialogTitle="Choose theme"
             app:entries="@array/themeListArray"
             app:entryValues="@array/themeEntryArray"
-            app:useSimpleSummaryProvider="true"/>
+            app:iconSpaceReserved="false"
+            app:key="themePref"
+            app:title="Choose theme"
+            app:useSimpleSummaryProvider="true" />
 
     </PreferenceCategory>
 </PreferenceScreen>
