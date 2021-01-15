@@ -38,6 +38,7 @@
 
 
     <color name="textColor">#454F63</color>
+    <color name="textColor2">#454F63</color>
     <color name="headLine_text_color_1">#454F63</color>
     <color name="layout_background_start">#FFFFFF</color>
     <color name="layout_background_end">#F7F7FA</color>
