@@ -102,6 +102,8 @@
     <string name="daily_notifi_settings_descrpi">Disable complete notification from WhatsTouch</string>
     <string name="daily_notifi_title">Moments are gold</string>
     <string name="daily_notifi_descrpi">Download your favourite moments before going to delete</string>
+    <string name="theme">Theme</string>
+    <string name="general">General</string>
 
 
 </resources>
