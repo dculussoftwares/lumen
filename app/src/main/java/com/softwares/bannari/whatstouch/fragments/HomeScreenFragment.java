@@ -1,6 +1,7 @@
 package com.softwares.bannari.whatstouch.fragments;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.app.usage.NetworkStats;
 import android.app.usage.NetworkStatsManager;
 import android.content.Context;
@@ -37,14 +38,13 @@ import com.softwares.bannari.whatstouch.Api.APIInterface;
 import com.softwares.bannari.whatstouch.Api.ApplicationAdsListModel;
 import com.softwares.bannari.whatstouch.Interface.OnClick;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.models.AppItem;
 import com.softwares.bannari.whatstouch.Utils.AppUtil;
-import com.softwares.bannari.whatstouch.Utils.SortEnum;
 import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.adapters.ApplicationAdsAdapter;
 import com.softwares.bannari.whatstouch.adapters.ApplicationUsageAdapter;
 import com.softwares.bannari.whatstouch.adapters.ApplicationUsagePreviewAdapter;
 import com.softwares.bannari.whatstouch.adapters.GalleryCardAdapter;
+import com.softwares.bannari.whatstouch.models.AppItem;
 import com.softwares.bannari.whatstouch.models.AppUsageModel;
 import com.softwares.bannari.whatstouch.models.ApplicationAdsModel;
 import com.softwares.bannari.whatstouch.models.Constants;
@@ -62,6 +62,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import bot.box.appusage.contract.PackageContracts;
 import bot.box.appusage.handler.Monitor;
@@ -89,7 +91,6 @@ public class HomeScreenFragment extends Fragment {
     APIInterface apiInterface;
     LatestUpdatesTask latestUpdatesTask;
     LoadAdsTasks loadAdsTask;
-    int mDay = 0;
     RMSwitch permissionSwitch;
     ImageButton shareBtn;
     ScrollingPagerIndicator applicationAdsIndicator, appUsagePreviewIndicator;
@@ -106,7 +107,7 @@ public class HomeScreenFragment extends Fragment {
         super.onCreate(savedInstanceState);
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
         Bundle bundle = new Bundle();
-        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME,"HomeScreen");
+        bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "HomeScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
 
     }
@@ -203,10 +204,33 @@ public class HomeScreenFragment extends Fragment {
         applicationAdsRecyclerView.setAdapter(applicationAdsAdapter);
         applicationAdsIndicator.attachToRecyclerView(applicationAdsRecyclerView);
 
+        final int time = 3000;
+        new Timer().schedule(new TimerTask() {
+            @Override
+            public void run() {
+                if (horizontalLayoutManager.findLastCompletelyVisibleItemPosition() < (applicationAdsAdapter.getItemCount() - 1)) {
+                    horizontalLayoutManager.smoothScrollToPosition(applicationAdsRecyclerView, new RecyclerView.State(), horizontalLayoutManager.findLastCompletelyVisibleItemPosition() + 1);
+                } else if (horizontalLayoutManager.findLastCompletelyVisibleItemPosition() == (applicationAdsAdapter.getItemCount() - 1)) {
+                    horizontalLayoutManager.smoothScrollToPosition(applicationAdsRecyclerView, new RecyclerView.State(), 0);
+                }
+            }
+        }, 0, time);
+
         applicationUsagePreviewAdapter = new ApplicationUsagePreviewAdapter(getContext(), appUsagePreviewArrayList);
         appUsagePreviewRecyclerView.setHasFixedSize(true);
-        appUsagePreviewRecyclerView.setLayoutManager(new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
+        LinearLayoutManager appUsagePreviewLinearLayoutManager = new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false);
+        appUsagePreviewRecyclerView.setLayoutManager(appUsagePreviewLinearLayoutManager);
         appUsagePreviewRecyclerView.setAdapter(applicationUsagePreviewAdapter);
+        new Timer().schedule(new TimerTask() {
+            @Override
+            public void run() {
+                if (appUsagePreviewLinearLayoutManager.findLastCompletelyVisibleItemPosition() < (applicationUsagePreviewAdapter.getItemCount() - 1)) {
+                    appUsagePreviewLinearLayoutManager.smoothScrollToPosition(appUsagePreviewRecyclerView, new RecyclerView.State(), appUsagePreviewLinearLayoutManager.findLastCompletelyVisibleItemPosition() + 1);
+                } else if (appUsagePreviewLinearLayoutManager.findLastCompletelyVisibleItemPosition() == (applicationUsagePreviewAdapter.getItemCount() - 1)) {
+                    appUsagePreviewLinearLayoutManager.smoothScrollToPosition(appUsagePreviewRecyclerView, new RecyclerView.State(), 0);
+                }
+            }
+        }, 0, time);
         applicationUsagePreviewAdapter.notifyDataSetChanged();
 
         appUsagePreviewIndicator.attachToRecyclerView(appUsagePreviewRecyclerView);
@@ -223,7 +247,7 @@ public class HomeScreenFragment extends Fragment {
         super.onResume();
         if (Monitor.hasUsagePermission()) {
             initAppUsage();
-        }else {
+        } else {
             permissionSwitch.setChecked(false);
         }
         if (applicationUsagePreviewLayout != null) {
@@ -234,7 +258,7 @@ public class HomeScreenFragment extends Fragment {
                 applicationUsagePreviewLayout.setVisibility(View.VISIBLE);
             }
         }
-        latestUpdatesTask = new LatestUpdatesTask(getContext(), lastUpdatesRecyclerView, lastUpdatesIndicator,latestUpdatesProgressBar);
+        latestUpdatesTask = new LatestUpdatesTask(getContext(), lastUpdatesRecyclerView, lastUpdatesIndicator, latestUpdatesProgressBar);
         latestUpdatesTask.execute();
 
         loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
@@ -288,8 +312,6 @@ public class HomeScreenFragment extends Fragment {
                         appItem.mobileData = dataUsage[1];
                         appItem.mPackageName = appData.mPackageName;
 
-
-                    } else {
 
                     }
                 }
@@ -383,7 +405,7 @@ public class HomeScreenFragment extends Fragment {
             public void onResponse(@NotNull Call<ApplicationAdsListModel> call, retrofit2.@NotNull Response<ApplicationAdsListModel> response) {
                 ApplicationAdsListModel resource = response.body();
                 for (com.softwares.bannari.whatstouch.Api.ApplicationAdsModel applicationAdsModel : resource.applicationList) {
-                    applictionAdsLists.add(0,new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(),applicationAdsModel.getAppId()));
+                    applictionAdsLists.add(0, new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(), applicationAdsModel.getAppId()));
                     if (applicationAdsAdapter != null)
                         applicationAdsAdapter.notifyDataSetChanged();
                 }
@@ -397,13 +419,14 @@ public class HomeScreenFragment extends Fragment {
 
 
         });
-        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_today), "", true, "", "","IN_0001"));
-        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_video), "", true, "", "","IN_0002"));
-        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_saved), "", true, "", "","IN_0003"));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_today), "", true, "", "", "IN_0001"));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_video), "", true, "", "", "IN_0002"));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_saved), "", true, "", "", "IN_0003"));
 
         return applictionAdsLists;
     }
 
+    @SuppressLint("StaticFieldLeak")
     public class LatestUpdatesTask extends AsyncTask<Void, Void, String> {
         Context context;
         RecyclerView lastUpdatesRecyclerView;
@@ -417,7 +440,7 @@ public class HomeScreenFragment extends Fragment {
             this.context = context;
             this.lastUpdatesRecyclerView = lastUpdatesRecyclerView;
             this.lastUpdatesIndicator = lastUpdatesIndicator;
-            this.latestUpdatesProgressBar=latestUpdatesProgressBar;
+            this.latestUpdatesProgressBar = latestUpdatesProgressBar;
         }
 
         @Override
@@ -444,20 +467,20 @@ public class HomeScreenFragment extends Fragment {
             }
             if (lastUpdatesArrayList != null && lastUpdatesArrayList.size() > 0) {
 //                lastUpdatesArrayList.sort(LastModifiedFileComparator.LASTMODIFIED_REVERSE);
-                Collections.sort(lastUpdatesArrayList,LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+                Collections.sort(lastUpdatesArrayList, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
                 lastUpdatesGalleryArraylist.clear();
-                int index=0;
+                int index = 0;
                 for (File file : lastUpdatesArrayList) {
                     if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                         MediaModel model = new MediaModel(file.getAbsolutePath());
                         model.mediaType = MediaType.PHOTO;
-                        model.index=index++;
+                        model.index = index++;
                         lastUpdatesGalleryArraylist.add(model);
                     }
                     if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                         MediaModel model = new MediaModel(file.getAbsolutePath());
                         model.mediaType = MediaType.VIDEO;
-                        model.index=index++;
+                        model.index = index++;
                         lastUpdatesGalleryArraylist.add(model);
                     }
                 }
