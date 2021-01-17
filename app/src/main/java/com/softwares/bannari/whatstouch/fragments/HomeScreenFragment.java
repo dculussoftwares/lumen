@@ -12,6 +12,7 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
 import android.os.RemoteException;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -39,6 +40,7 @@ import com.softwares.bannari.whatstouch.Api.ApplicationAdsListModel;
 import com.softwares.bannari.whatstouch.Interface.OnClick;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.AppUtil;
+import com.softwares.bannari.whatstouch.Utils.CustomLinearLayoutManager;
 import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.adapters.ApplicationAdsAdapter;
 import com.softwares.bannari.whatstouch.adapters.ApplicationUsageAdapter;
@@ -191,48 +193,64 @@ public class HomeScreenFragment extends Fragment {
     @Override
     public void onStart() {
         super.onStart();
+        final int speedScroll = 4000;
         appUsageArrayList = new ArrayList<>();
         lastUpdatesGalleryArraylist = new ArrayList<>();
 
 
         applicationAdsAdapter = new ApplicationAdsAdapter(applicationAdsModelList, getActivity());
-        final LinearLayoutManager horizontalLayoutManager = new LinearLayoutManager(getActivity());
-        horizontalLayoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
-        final LinearLayoutManager verticalLayoutManager = new LinearLayoutManager(getActivity());
-        verticalLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-        applicationAdsRecyclerView.setLayoutManager(horizontalLayoutManager);
+        final Handler applicationAdsHandler = new Handler();
+        final Runnable applicationAdsRunnable = new Runnable() {
+            int count = 0;
+            boolean flag = true;
+            @Override
+            public void run() {
+                if(count < applicationAdsAdapter.getItemCount()){
+                    if(count==applicationAdsAdapter.getItemCount()-1){
+                        flag = false;
+                    }else if(count == 0){
+                        flag = true;
+                    }
+                    if(flag) count++;
+                    else count=0;
+
+                    applicationAdsRecyclerView.smoothScrollToPosition(count);
+                    applicationAdsHandler.postDelayed(this,speedScroll);
+                }
+            }
+        };
+        applicationAdsHandler.postDelayed(applicationAdsRunnable,speedScroll);
+        applicationAdsRecyclerView.setLayoutManager(new CustomLinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
         applicationAdsRecyclerView.setAdapter(applicationAdsAdapter);
         applicationAdsIndicator.attachToRecyclerView(applicationAdsRecyclerView);
 
-        final int time = 3000;
-        new Timer().schedule(new TimerTask() {
-            @Override
-            public void run() {
-                if (horizontalLayoutManager.findLastCompletelyVisibleItemPosition() < (applicationAdsAdapter.getItemCount() - 1)) {
-                    horizontalLayoutManager.smoothScrollToPosition(applicationAdsRecyclerView, new RecyclerView.State(), horizontalLayoutManager.findLastCompletelyVisibleItemPosition() + 1);
-                } else if (horizontalLayoutManager.findLastCompletelyVisibleItemPosition() == (applicationAdsAdapter.getItemCount() - 1)) {
-                    horizontalLayoutManager.smoothScrollToPosition(applicationAdsRecyclerView, new RecyclerView.State(), 0);
-                }
-            }
-        }, 0, time);
 
         applicationUsagePreviewAdapter = new ApplicationUsagePreviewAdapter(getContext(), appUsagePreviewArrayList);
         appUsagePreviewRecyclerView.setHasFixedSize(true);
-        LinearLayoutManager appUsagePreviewLinearLayoutManager = new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false);
-        appUsagePreviewRecyclerView.setLayoutManager(appUsagePreviewLinearLayoutManager);
-        appUsagePreviewRecyclerView.setAdapter(applicationUsagePreviewAdapter);
-        new Timer().schedule(new TimerTask() {
+        final Handler applicationUsagePreviewHandler = new Handler();
+        final Runnable applicationUsagePreviewRunnable = new Runnable() {
+            int count = 0;
+            boolean flag = true;
             @Override
             public void run() {
-                if (appUsagePreviewLinearLayoutManager.findLastCompletelyVisibleItemPosition() < (applicationUsagePreviewAdapter.getItemCount() - 1)) {
-                    appUsagePreviewLinearLayoutManager.smoothScrollToPosition(appUsagePreviewRecyclerView, new RecyclerView.State(), appUsagePreviewLinearLayoutManager.findLastCompletelyVisibleItemPosition() + 1);
-                } else if (appUsagePreviewLinearLayoutManager.findLastCompletelyVisibleItemPosition() == (applicationUsagePreviewAdapter.getItemCount() - 1)) {
-                    appUsagePreviewLinearLayoutManager.smoothScrollToPosition(appUsagePreviewRecyclerView, new RecyclerView.State(), 0);
+                if(count < applicationUsagePreviewAdapter.getItemCount()){
+                    if(count==applicationUsagePreviewAdapter.getItemCount()-1){
+                        flag = false;
+                    }else if(count == 0){
+                        flag = true;
+                    }
+                    if(flag) count++;
+                    else count=0;
+
+                    appUsagePreviewRecyclerView.smoothScrollToPosition(count);
+                    applicationAdsHandler.postDelayed(this,speedScroll);
                 }
             }
-        }, 0, time);
+        };
+        applicationUsagePreviewHandler.postDelayed(applicationUsagePreviewRunnable,speedScroll);
+        appUsagePreviewRecyclerView.setLayoutManager(new CustomLinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
+        appUsagePreviewRecyclerView.setAdapter(applicationUsagePreviewAdapter);
         applicationUsagePreviewAdapter.notifyDataSetChanged();
-
         appUsagePreviewIndicator.attachToRecyclerView(appUsagePreviewRecyclerView);
 
         latestUpdatesProgressBar.setVisibility(View.GONE);
