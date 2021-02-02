@@ -21,6 +21,9 @@ public class Util {
 
         File folder = new File(path);
         final File[] sortedByDate = folder.listFiles();
+        if(sortedByDate.length==0){
+            return;
+        }
 
 //        if (sortedByDate != null && sortedByDate.length > 1) {
 //            Arrays.sort(sortedByDate, (object1, object2) -> (int) (Math.min( object2.lastModified(),object1.lastModified())));
@@ -45,6 +48,9 @@ public class Util {
         StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
         StrictMode.setVmPolicy(builder.build());
 
+        if(files.size()==0){
+            return;
+        }
         ArrayList<Uri> uris = new ArrayList<>();
         for (String file : files) {
             uris.add(Uri.fromFile(new File(file)));
@@ -79,6 +85,9 @@ public class Util {
     }
 
     public static void deleteRecursive(File fileOrDirectory) {
+        if(fileOrDirectory.listFiles().length==0){
+            return;
+        }
         if (fileOrDirectory.isDirectory())
             for (File child : fileOrDirectory.listFiles())
                 deleteRecursive(child);
