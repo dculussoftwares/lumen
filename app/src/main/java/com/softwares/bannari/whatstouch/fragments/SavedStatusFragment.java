@@ -127,12 +127,18 @@ public class SavedStatusFragment extends Fragment {
             selectedMediaPath.clear();
             loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty,selectionActionBar);
             loadGalleryTask.execute();
+            Bundle buttonBundles = new Bundle();
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_remove_all_in_saved_status", buttonBundles);
 
         });
         downloadAllSection.setVisibility(View.GONE);
         shareAllSelection.setOnClickListener(v -> {
             Util.shareMultipleWithPath(selectedMediaPath, getActivity());
             selectedMediaPath.clear();
+            Bundle buttonBundles = new Bundle();
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_share_all_in_saved_status", buttonBundles);
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
@@ -144,6 +150,9 @@ public class SavedStatusFragment extends Fragment {
             loadGalleryTask.execute();
             selectedMediaPath.clear();
             Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
+            Bundle buttonBundles = new Bundle();
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_delete_all_in_saved_status", buttonBundles);
         });
 
         multiSelectionListners = new MultiSelectionListners() {
