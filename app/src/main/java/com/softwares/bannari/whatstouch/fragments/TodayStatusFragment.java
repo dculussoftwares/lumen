@@ -202,6 +202,9 @@ public class TodayStatusFragment extends Fragment {
             selectedMediaPath.clear();
             loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
             loadGalleryTask.execute();
+            Bundle buttonBundles = new Bundle();
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_remove_all_in_today_status", buttonBundles);
 
         });
         downloadAllSection.setOnClickListener(v -> {
@@ -211,10 +214,16 @@ public class TodayStatusFragment extends Fragment {
                 loadGalleryTask.execute();
                 selectedMediaPath.clear();
             }
+            Bundle buttonBundles = new Bundle();
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_download_all_in_today_status", buttonBundles);
         });
         shareAllSelection.setOnClickListener(v -> {
             Util.shareMultipleWithPath(selectedMediaPath, getActivity());
             selectedMediaPath.clear();
+            Bundle buttonBundles = new Bundle();
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_share_all_in_today_status", buttonBundles);
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
@@ -226,6 +235,9 @@ public class TodayStatusFragment extends Fragment {
             loadGalleryTask.execute();
             selectedMediaPath.clear();
             Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
+            Bundle buttonBundles = new Bundle();
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_delete_all_in_today_status", buttonBundles);
         });
 
         multiSelectionListners = new MultiSelectionListners() {
