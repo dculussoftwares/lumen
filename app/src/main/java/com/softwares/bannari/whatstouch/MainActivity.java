@@ -60,6 +60,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
     Bundle buttonBundles;
     SharedPreferences sharedPref;
     boolean isUserFirstTime;
+    boolean requestPermission=true;
     public static final String PREF_USER_FIRST_TIME = "user_first_time";
 
     @SuppressLint("NonConstantResourceId")
@@ -77,6 +78,9 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
 
         if (isUserFirstTime)
             startActivity(introIntent);
+        else {
+            requestAllPermission();
+        }
 
         setContentView(R.layout.activity_main);
 
@@ -94,7 +98,7 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
         buttonBundles = new Bundle();
 
         loadFragment(new HomeScreenFragment());
-        requestAllPermission();
+
         navigation = findViewById(R.id.navigation);
         navigation.setItemIconTintList(null);
         navigation.setOnNavigationItemSelectedListener(item -> {
@@ -202,6 +206,20 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
         window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
         window.setStatusBarColor(activity.getResources().getColor(R.color.my_statusbar_color));
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+
+//        isUserFirstTime = Boolean.valueOf(Util.readSharedSetting(MainActivity.this, PREF_USER_FIRST_TIME, "true"));
+        if (isUserFirstTime && requestPermission) {
+            requestAllPermission();
+            requestPermission=false;
+
+        }
+
+
     }
 
     private void loadFragment(Fragment fragment) {
