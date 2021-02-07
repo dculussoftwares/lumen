@@ -27,6 +27,8 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nabinbhandari.android.permissions.PermissionHandler;
 import com.nabinbhandari.android.permissions.Permissions;
+import com.softwares.bannari.whatstouch.Onboarding.OnboardingActivity;
+import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.fragments.HomeScreenFragment;
 import com.softwares.bannari.whatstouch.fragments.SavedStatusFragment;
 import com.softwares.bannari.whatstouch.fragments.SettingsFragment;
@@ -57,6 +59,8 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
     SharedPreferences sharedPref;
+    boolean isUserFirstTime;
+    public static final String PREF_USER_FIRST_TIME = "user_first_time";
 
     @SuppressLint("NonConstantResourceId")
 
@@ -66,6 +70,14 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
 
         setStatusBar(this);
         super.onCreate(savedInstanceState);
+
+        isUserFirstTime = Boolean.valueOf(Util.readSharedSetting(MainActivity.this, PREF_USER_FIRST_TIME, "true"));
+        Intent introIntent = new Intent(MainActivity.this, OnboardingActivity.class);
+        introIntent.putExtra(PREF_USER_FIRST_TIME, isUserFirstTime);
+
+        if (isUserFirstTime)
+            startActivity(introIntent);
+
         setContentView(R.layout.activity_main);
 
         createNotificationChannnel();
