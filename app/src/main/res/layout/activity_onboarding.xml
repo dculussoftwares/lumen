@@ -4,6 +4,7 @@
     android:id="@+id/view_pager_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:forceDarkAllowed="false"
     tools:context="Onboarding.OnboardingActivity">
 
     <androidx.viewpager.widget.ViewPager
