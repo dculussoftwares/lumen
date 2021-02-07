@@ -211,8 +211,6 @@ public class MainActivity extends AppCompatActivity implements InAppUpdateManage
     @Override
     protected void onRestart() {
         super.onRestart();
-
-//        isUserFirstTime = Boolean.valueOf(Util.readSharedSetting(MainActivity.this, PREF_USER_FIRST_TIME, "true"));
         if (isUserFirstTime && requestPermission) {
             requestAllPermission();
             requestPermission=false;
