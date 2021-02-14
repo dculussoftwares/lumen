@@ -7,15 +7,15 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager.widget.ViewPager;
 
+import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.Util;
 
 
-public class OnboardingActivity extends AppCompatActivity {
+public class OnboardingActivity extends LocalizationActivity {
 
     private ViewPager viewPager;
     private OnboardingAdapter onboardingAdapter;
@@ -43,6 +43,7 @@ public class OnboardingActivity extends AppCompatActivity {
                 viewPager.setCurrentItem(viewPager.getCurrentItem() + 1, true);
             }
         }
+
     }
 
     public void lauchMainScreen(View view) {
@@ -63,5 +64,9 @@ public class OnboardingActivity extends AppCompatActivity {
             window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
             window.setStatusBarColor(Color.TRANSPARENT);
         }
+    }
+
+    public void changeLanguage(View view){
+        setLanguage("de");
     }
 }

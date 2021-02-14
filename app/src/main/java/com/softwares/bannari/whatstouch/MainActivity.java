@@ -23,6 +23,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.fragment.app.Fragment;
 
+import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nabinbhandari.android.permissions.PermissionHandler;
@@ -53,7 +54,7 @@ import eu.dkaratzas.android.inapp.update.InAppUpdateStatus;
 
 /*OMM NAMA SHIVAYA,PARAVATHY,BANNARI AMMAN,AMMAN,OMM MURUGA,VINAYAGA,BHARAMA,VISHNU,KRISHANA,DURGAI,MUTHU MUNIYAPA,ANANAITHU KADAVULGALUM THUNAI*/
 
-public class MainActivity extends AppCompatActivity implements InAppUpdateManager.InAppUpdateHandler {
+public class MainActivity extends LocalizationActivity implements InAppUpdateManager.InAppUpdateHandler {
     BottomNavigationView navigation;
     private static final int REQ_CODE_VERSION_UPDATE = 530;
     private FirebaseAnalytics mFirebaseAnalytics;

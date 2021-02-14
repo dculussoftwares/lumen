@@ -104,6 +104,8 @@
     <string name="daily_notifi_descrpi">Download your favourite moments before going to delete</string>
     <string name="theme">Theme</string>
     <string name="general">General</string>
+    <string name="language">Language</string>
+    <string name="change_language">Change Language</string>
 
     <string name="demo_content">Lorem ipsum dolor sit amet, consectetur\n adipiscing elit. Vivamus sodales faucibus\n dapibus. Etiam mattis leo quis laoreet dictum.</string>
     <string name="demo_title">Lorem Ipsum</string>
