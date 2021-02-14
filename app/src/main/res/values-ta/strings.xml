@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">வாட்ஸ் டச்</string>
+    <string name="our_apps">நமது செயலிகள் </string>
+    <string name="view_all">அனைத்தையும் காட்டு</string>
+    <string name="settings">அமைப்புகள்</string>
+    <string name="wa_business">பிசினஸ்</string>
+    <string name="normal">இயல்பானது</string>
+    <string name="gb">ஜிபி</string>
+    <string name="video_splitter">துண்டு</string>
+    <string name="saved">சேமித்தது</string>
+    <string name="status">ஸ்டேட்டஸ்</string>
+    <string name="home">தொடக்கம்</string>
+    <string name="application_ads_install">நிறுவு</string>
+    <string name="application_ads_review">4/5</string>
+    <string name="today_status">இன்றைய ஸ்டேட்டஸ்</string>
+    <string name="today_status_count">0</string>
+    <string name="today_status_shots">மல்டிமீடியாகள்</string>
+    <string name="all">எல்லாம்</string>
+    <string name="photos">படங்கள்</string>
+    <string name="video">வீடியோக்கள்</string>
+    <string name="set_as_profile">ப்ரொபைல்</string>
+    <string name="delete">நீக்கு</string>
+    <string name="delete_msg">வெற்றிகரமாக நீக்கப்பட்டது</string>
+    <string name="repost">ஸ்டேட்டஸ் ஆக வய்</string>
+    <string name="download">பதிவிறக்கம்</string>
+    <string name="share_to">பகிர்</string>
+    <string name="saved_status">சேமித்த ஸ்டேட்டஸ்</string>
+
+    <string name="application_name">செயலியின் பெயர்</string>
+    <string name="time_spent">செலவிட்ட நேரம் </string>
+    <string name="select_video">வீடியோவைத் தேர்ந்தெடு</string>
+
+
+    <string name="video_spitter">வீடியோ துண்டாக்கி</string>
+    <string name="cancel">ரத்துசெய்</string>
+    <string name="share_now">இப்போது பகிரவும்</string>
+    <string name="older_cuts">பழைய வெட்டுக்கள்</string>
+    <string name="file_selection_error_msg">மன்னிக்கவும் :( எங்கள் அல்காரிதம் மூலம் இந்த கோப்பை கையாள முடியவில்லை</string>
+
+
+    <string name="today_only">*இன்று புள்ளிவிவரங்கள்</string>
+    <string name="times">முறை</string>
+
+    <!--DIA LOUGE S-->
+
+
+    <string name="enable_whatsup_monitor">வாட்ஸ்அப் கண்காணிப்பை இயக்கு</string>
+    <string name="grant_permission">ஆம், அனுமதிகளை வழங்கவும்</string>
+    <string name="exit_app">இல்லை, தொடரவும்</string>
+    <string name="permission_title">அனுமதி கோரிக்கை</string>
+    <string name="permission_request_goto_settings_msg">"சில அனுமதிகளை மறுத்துள்ளீர்கள். எல்லா அனுமதிகளையும் வழங்கிட [Setting] > [Permissions] க்கு செல்லவும், இப்பொழுது செல்"</string>
+    <string name="permission_request_msg">எந்தவொரு சிக்கலும் இல்லாமல் செயல்பட, தொலைபேசி மற்றும் கேலரி அனுமதிகள் தேவை. இது 100% உண்மையான பயன்பாட்டுக்காக</string>
+
+
+    <string name="latest_updates">சமீபத்திய புதுப்பிப்புகள்</string>
+    <string name="usage_access_title">பயன்பாட்டு அணுகல் தேவை</string>
+    <string name="usage_access_subject">வாட்ஸ்அப்பின் பயன்பாட்டை நிர்வகிக்க எங்களுக்கு இந்த அனுமதி தேவை</string>
+    <string name="usage_access_positive">இப்போது செல்லுங்கள் (மிகவும் பரிந்துரைக்கப்படுகிறது)</string>
+    <string name="usage_access_negative">இல்லை, தொடரவும்</string>
+
+    <string name="hide_navigation_menu">கீழே உள்ள மெனுக்களை மறைக்க</string>
+    <string name="enable_animation">அனிமேஷனை இயக்கு</string>
+    <string name="enable_animation_description">இன்று மற்றும் சேமித்த ஸ்டேட்டஸ் அனிமேஷனை இயக்கவும்</string>
+    <string name="hide_navigation_menu_description">ஸ்க்ரோலிங் செய்யும் போது கீழ் மெனுக்களை மறைக்க </string>
+
+    <string name="empty_msg">காலி, இயக்கப்பட்டிருக்காவிட்டால் அனுமதியைச் சரிபார்க்கவும்</string>
+    <string name="empty">காலி !!!</string>
+    <string name="latest_updates_empty_msg">சமீபத்திய ஸ்டேட்டஸ் எதுவும் கிடைக்கவில்லை</string>
+    <string name="today_empty_msg">சமீபத்திய ஸ்டேட்டஸ் எதுவும் கிடைக்கவில்லை, வாட்ஸ்அப்பில் ஸ்டேட்டஸ் பாருங்கள், பின்னர் மீண்டும் வாருங்கள் </string>
+    <string name="saved_empty_msg">சேமிப்பு காலி</string>
+    <string name="older_cuts_empty_msg">வெட்டப்பட்ட வீடியோக்கள் எதுவும் கிடைக்கவில்லை</string>
+    <string name="application_usage_empty_msg">நீங்கள் வாட்ஸ்அப்பைப் பயன்படுத்தத் தொடங்கியவுடன் புள்ளிவிவரங்களைக் காண்பிக்கும்</string>
+
+    <string name="toast_install">நிறுவு</string>
+    <string name="toast_n_wh_tittle">வாட்ஸ்அப் நிறுவப்படவில்லை</string>
+    <string name="toast_body">கீழே உள்ள நிறுவு பொத்தானைக் கிளிக் செய்க, நீங்கள் இப்போது நிறுவியிருந்தால், வாட்ஸ்டச்யை மறுதொடக்கம் செய்யுங்கள்</string>
+    <string name="toast_b_wh_tittle">பிசினஸ் வாட்ஸ்அப் நிறுவப்படவில்லை</string>
+    <string name="toast_gb_wh_tittle">ஜிபி வாட்ஸ்அப் நிறுவப்படவில்லை</string>
+    <string name="toast_gb_wh_body">கூகிள் பிளே ஸ்டோர் ஜிபி வாட்ஸ்அப்பை பரிந்துரைக்கவில்லை, சொந்த ஆபத்துடன் தொடர்வதன் மூலம் நிறுவலைத் தொடரவும் (இது டெலிகிராம் குழு இணைப்பு, இந்த சேனலில் இருந்து புதுப்பித்த பதிப்பைப் பெறுங்கள்)</string>
+
+
+    <string name="sharing_msg">Hey,\n\n
+வாட்ஸ்அப்பில் ஸ்டேட்டஸ் நான் எவ்வாறு பதிவிறக்கம் செய்தேன் என்று நீங்கள் ஆச்சரியப்பட்டீர்களா?
+        நான் வாட்ஸ்டச்சைப் பயன்படுத்துகிறேன், இங்கே நீங்கள் எல்லா வகையான ஸ்டேட்டஸ்களையும் பதிவிறக்கம் செய்யலாம், முழு திரைப்படத்தையும் வீடியோ ஸ்டேட்டஸ் ஆக வைக்கலாம் மற்றும் தரவு மற்றும் நேரத்தை நீங்கள் எவ்வளவு நேரம் வாட்ஸ்அப்-யில் செலவு செய்கிறீர்கள் போன்றவற்றை நிர்வகிக்கலாம்
+        \n\nபிளே ஸ்டோரில் இப்போது இலவசமாகப் பெறுங்கள், https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
+
+    <string name="app_link">""</string>
+
+    <string name="download_msg">மீடியா வாட்ஸ்டச் கோப்புறையில் சேமிக்கப்படுகிறது</string>
+    <string name="rational_usage_access_tittle">தயவுசெய்து அனைத்து அனுமதியையும் வழங்குவதன் மூலம் ...</string>
+    <string name="in_app_update_msg">ஒரு புதுப்பிப்பு இப்போது பதிவிறக்கம் செய்யப்பட்டுள்ளது.</string>
+    <string name="in_app_update_restart">மறுதொடக்கம்</string>
+    <string name="saved_to">இல் சேமிக்கப்பட்டது</string>
+    <string name="selected"> தேர்ந்தெடுக்கப்பட்டது</string>
+
+    <string name="daily_notifi_settings_title">அறிவிப்பு</string>
+    <string name="daily_notifi_settings_descrpi">WhatsTouch இலிருந்து முழுமையான அறிவிப்பை முடக்கு</string>
+    <string name="daily_notifi_title">கணங்கள் தங்கமாகும்</string>
+    <string name="daily_notifi_descrpi">நீக்குவதற்கு முன் உங்களுக்கு பிடித்த தருணங்களைப் பதிவிறக்கவும்</string>
+    <string name="theme">வண்ணம்</string>
+    <string name="general">பொது</string>
+    <string name="language">மொழி</string>
+    <string name="change_language">மொழியை மாற்றுங்கள்</string>
+
+    <string name="demo_content">Lorem ipsum dolor sit amet, consectetur\n adipiscing elit. Vivamus sodales faucibus\n dapibus. Etiam mattis leo quis laoreet dictum.</string>
+    <string name="demo_title">Lorem Ipsum</string>
+    <string name="next">அடுத்தது</string>
+
+</resources>

@@ -29,10 +29,10 @@
     </string-array>
     <string-array name="pref_language_list_titles" translatable="false">
         <item>English</item>
-        <item>German</item>
+        <item>Tamil</item>
     </string-array>
     <string-array name="pref_language_list_values" translatable="false">
         <item>en</item>
-        <item>de</item>
+        <item>ta</item>
     </string-array>
 </resources>

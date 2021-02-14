@@ -3,10 +3,10 @@
     <string name="our_apps">Our Apps</string>
     <string name="view_all">View All</string>
     <string name="settings">Settings</string>
-    <string name="business">Business</string>
+    <string name="wa_business">Business</string>
     <string name="normal">Normal</string>
     <string name="gb">GB</string>
-    <string name="video_splitter">Splicer</string>
+    <string name="video_splitter">Slicer</string>
     <string name="saved">Saved</string>
     <string name="status">Status</string>
     <string name="home">Home</string>
@@ -42,10 +42,10 @@
     <string name="times">times</string>
 
 
-    <string name="card_numbering">1/5</string>
-    <string name="hide_navigation_menu_key">HIDE_NAVIGATION_KEY</string>
-    <string name="disable_animation_key">DISABLE_ANIMATION_KEY</string>
-    <string name="daily_notification_key">DAILY_NOTIFICATION_KEY</string>
+    <string name="card_numbering" translatable="false">1/5</string>
+    <string name="hide_navigation_menu_key" translatable="false">HIDE_NAVIGATION_KEY</string>
+    <string name="disable_animation_key" translatable="false">DISABLE_ANIMATION_KEY</string>
+    <string name="daily_notification_key" translatable="false">DAILY_NOTIFICATION_KEY</string>
 
     <!--DIA LOUGE S-->
 
@@ -82,11 +82,11 @@
     <string name="toast_b_wh_tittle">Business Whatsup not installed</string>
     <string name="toast_gb_wh_tittle">GB Whatsup not installed</string>
     <string name="toast_gb_wh_body">Google play store not recommending GB whatsup, proceed install by continuing with own risk (This is TELEGRAM group link, get up to date version from this channel)</string>
-    <string name="n_whatsup_link">https://play.google.com/store/apps/details?id=com.whatsapp</string>
-    <string name="b_whatsup_link">https://play.google.com/store/apps/details?id=com.whatsapp.w4b</string>
-    <string name="gb_whatsup_link">https://t.me/GBWhats</string>
+    <string name="n_whatsup_link" translatable="false">https://play.google.com/store/apps/details?id=com.whatsapp</string>
+    <string name="b_whatsup_link" translatable="false">https://play.google.com/store/apps/details?id=com.whatsapp.w4b</string>
+    <string name="gb_whatsup_link" translatable="false">https://t.me/GBWhats</string>
 
-    <string name="ads_native_uid">ca-app-pub-3940256099942544/1044960115</string>
+    <string name="ads_native_uid" translatable="false">ca-app-pub-3940256099942544/1044960115</string>
 
     <string name="sharing_msg">Hey,\n\n   Did you surprise how I downloaded status in Whatsup? I am using WhatsTouch, Here you can download all type of status, put whole movie as Video status and manage your whatsup like howmuch you spend data and time etc... \n\nGet it for free at Play store, https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
 

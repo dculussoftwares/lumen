@@ -129,7 +129,7 @@
                             style="@style/CustomChipWhatsupTypeChoice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/business"
+                            android:text="@string/wa_business"
                             android:textAppearance="@style/chipTextappearance"
                             app:chipCornerRadius="@dimen/chip_corner"
                             app:chipIcon="@drawable/whatsapp_business"
