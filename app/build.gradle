@@ -3,6 +3,7 @@ plugins {
     id 'com.google.gms.google-services'
     id 'com.google.firebase.crashlytics'
 }
+apply plugin: 'kotlin-android'
 
 android {
     compileSdkVersion 30
@@ -84,7 +85,11 @@ dependencies {
 
     implementation 'eu.dkaratzas:android-inapp-update:1.0.5'
 
-    implementation 'com.github.amarjain07:StickyScrollView:1.0.2'
+
+    implementation 'com.akexorcist:localization:1.2.6'
 
 
+}
+repositories {
+    mavenCentral()
 }

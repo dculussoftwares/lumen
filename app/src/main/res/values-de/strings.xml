@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">GR-WhatsTouch</string>
+    <string name="our_apps">GR-Our Apps</string>
+    <string name="view_all">View All</string>
+    <string name="settings">Settings</string>
+    <string name="business">Business</string>
+    <string name="normal">Normal</string>
+    <string name="gb">GB</string>
+    <string name="video_splitter">Splicer</string>
+    <string name="saved">Saved</string>
+    <string name="status">Status</string>
+    <string name="home">Home</string>
+    <string name="application_ads_install">Install</string>
+    <string name="application_ads_review">4/5</string>
+    <string name="today_status">Today Status</string>
+    <string name="today_status_count">0</string>
+    <string name="today_status_shots">shots</string>
+    <string name="all">All</string>
+    <string name="photos">Photos</string>
+    <string name="video">Videos</string>
+    <string name="set_as_profile">Profile</string>
+    <string name="delete">Delete</string>
+    <string name="delete_msg">Deleted Successfully</string>
+    <string name="repost">Repost</string>
+    <string name="download">Download</string>
+    <string name="share_to">Share to</string>
+    <string name="saved_status">Saved Status</string>
+
+    <string name="application_name">Application Name</string>
+    <string name="time_spent">Time Spent </string>
+    <string name="select_video">Select the video</string>
+
+
+    <string name="video_spitter">Video Slicer</string>
+    <string name="cancel">Cancel</string>
+    <string name="share_now">Share Now</string>
+    <string name="older_cuts">Older cuts</string>
+    <string name="file_selection_error_msg">Sorry :( Not able to handle this File with the hardware with our Algorithm</string>
+
+
+    <string name="today_only">*Today Stats</string>
+    <string name="times">times</string>
+
+
+    <string name="card_numbering">1/5</string>
+    <string name="hide_navigation_menu_key">HIDE_NAVIGATION_KEY</string>
+    <string name="disable_animation_key">DISABLE_ANIMATION_KEY</string>
+    <string name="daily_notification_key">DAILY_NOTIFICATION_KEY</string>
+
+    <!--DIA LOUGE S-->
+
+    <string name="enable_whatsup_monitor">Enable Whatsup Monitor</string>
+    <string name="grant_permission">Yes, Grant permissions</string>
+    <string name="exit_app">No, continue</string>
+    <string name="permission_title">Permission request</string>
+    <string name="permission_request_goto_settings_msg">"You have denied some permissions. Please allow all permissions at [Setting] > [Permissions] screen, Go Now"</string>
+    <string name="permission_request_msg">Our app needs Phone and Gallery permissions to work without any issues. It is 100% Genuine app</string>
+
+
+    <string name="latest_updates">Latest Updates</string>
+    <string name="usage_access_title">Usage Access Required</string>
+    <string name="usage_access_subject">We need this permission to manage the usage of Whatsup</string>
+    <string name="usage_access_positive">Go now (Highly recommended)</string>
+    <string name="usage_access_negative">No, continue</string>
+
+    <string name="hide_navigation_menu">Hide Bottom Menus</string>
+    <string name="enable_animation">Enable animation</string>
+    <string name="enable_animation_description">Enable animation in Today and Saved status</string>
+    <string name="hide_navigation_menu_description">Hide bottom menus while scrolling, REQUIRES RESTART </string>
+
+    <string name="empty_msg">Empty, Check permission if not enabled</string>
+    <string name="empty">Empty !!!</string>
+    <string name="latest_updates_empty_msg">No recent status found</string>
+    <string name="today_empty_msg">No status found, Watch status on Whatsup, then come again </string>
+    <string name="saved_empty_msg">No saved items found</string>
+    <string name="older_cuts_empty_msg">No sliced videos found</string>
+    <string name="application_usage_empty_msg">Will show statistics, Once you start using Whatsup</string>
+
+    <string name="toast_install">INSTALL</string>
+    <string name="toast_n_wh_tittle">Whatsup not installed</string>
+    <string name="toast_body">Click the Install button below, If you installed just now, restart the WhatsTouch</string>
+    <string name="toast_b_wh_tittle">Business Whatsup not installed</string>
+    <string name="toast_gb_wh_tittle">GB Whatsup not installed</string>
+    <string name="toast_gb_wh_body">Google play store not recommending GB whatsup, proceed install by continuing with own risk (This is TELEGRAM group link, get up to date version from this channel)</string>
+    <string name="n_whatsup_link">https://play.google.com/store/apps/details?id=com.whatsapp</string>
+    <string name="b_whatsup_link">https://play.google.com/store/apps/details?id=com.whatsapp.w4b</string>
+    <string name="gb_whatsup_link">https://t.me/GBWhats</string>
+
+    <string name="ads_native_uid">ca-app-pub-3940256099942544/1044960115</string>
+
+    <string name="sharing_msg">Hey,\n\n   Did you surprise how I downloaded status in Whatsup? I am using WhatsTouch, Here you can download all type of status, put whole movie as Video status and manage your whatsup like howmuch you spend data and time etc... \n\nGet it for free at Play store, https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
+
+    <string name="app_link">""</string>
+
+    <string name="download_msg">Media is stored in WhatsTouch folder</string>
+    <string name="rational_usage_access_tittle">Please provide all permission so that you can ...</string>
+    <string name="in_app_update_msg">An update has just been downloaded.</string>
+    <string name="in_app_update_restart">RESTART</string>
+    <string name="saved_to">Saved to</string>
+    <string name="selected"> selected</string>
+    <string name="daily_notifi_settings_title">Notification</string>
+    <string name="daily_notifi_settings_descrpi">Disable complete notification from WhatsTouch</string>
+    <string name="daily_notifi_title">Moments are gold</string>
+    <string name="daily_notifi_descrpi">Download your favourite moments before going to delete</string>
+    <string name="theme">Theme</string>
+    <string name="general">General</string>
+    <string name="language">Language</string>
+    <string name="change_language">Change Language</string>
+
+    <string name="demo_content">German  Lorem ipsum dolor sit amet, consectetur\n adipiscing elit. Vivamus sodales faucibus\n dapibus. Etiam mattis leo quis laoreet dictum.</string>
+    <string name="demo_title">German Lorem Ipsum</string>
+    <string name="next">German Next</string>
+
+</resources>
