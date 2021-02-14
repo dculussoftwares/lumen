@@ -46,6 +46,7 @@
         app:iconSpaceReserved="false">
         <ListPreference
             android:defaultValue="en"
+            app:iconSpaceReserved="false"
             android:entries="@array/pref_language_list_titles"
             android:entryValues="@array/pref_language_list_values"
             android:key="language"

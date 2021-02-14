@@ -14,6 +14,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.helpers.ThemeHelper;
 
@@ -61,39 +62,23 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                         return true;
                     });
         }
-//        String KEY_PREFERENCE_LANGUAGE = "language";
-//        Preference languagePreference = findPreference(KEY_PREFERENCE_LANGUAGE);
-//        if (languagePreference != null) {
-//            languagePreference.setOnPreferenceChangeListener(((preference, newValue) -> {
-//                String language = newValue.toString();
-//                FragmentActivity settingsFragmentActivity = SettingsFragment.this.getActivity();
-//                ((SettingsFragment.PreferenceChangeListener) settingsFragmentActivity).onLanguagePreferenceChanged(language);
-//                return true;
-//            }));
-//        }
 
-        Preference var10000 = this.findPreference((CharSequence)"language");
+        Preference var10000 = this.findPreference((CharSequence) "language");
         if (var10000 != null) {
-            var10000.setOnPreferenceChangeListener((Preference.OnPreferenceChangeListener)(new Preference.OnPreferenceChangeListener() {
-                public final boolean onPreferenceChange(Preference $noName_0, Object newValue) {
-                    String language = newValue.toString();
-                    FragmentActivity var10000 = SettingsFragment.this.getActivity();
-                    if (var10000 == null) {
-                        return false;
-//                        throw new TypeCastException("null cannot be cast to non-null type com.akexorcist.localizationapp.preferences.LanguagePreferenceFragment.PreferenceChangeListener");
-                    } else {
-                        ((PreferenceChangeListener)var10000).onLanguagePreferenceChanged(language);
-                        return true;
-                    }
+            var10000.setOnPreferenceChangeListener((Preference.OnPreferenceChangeListener) ($noName_0, newValue) -> {
+                String language = newValue.toString();
+                if (var10000 == null) {
+                    return false;
+                } else {
+
+                    ((MainActivity) getActivity()).changeLang(language);
+                    return true;
                 }
-            }));
+            });
         }
 
 
     }
 
-    public interface PreferenceChangeListener {
-        void onLanguagePreferenceChanged(@NotNull String var1);
-    }
 
 }
