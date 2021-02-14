@@ -325,4 +325,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
             notificationManager.createNotificationChannel(channel);
         }
     }
+    public void changeLang(String lang){
+        setLanguage(lang);
+    }
 }
