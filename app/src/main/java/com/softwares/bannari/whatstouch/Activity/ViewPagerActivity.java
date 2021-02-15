@@ -14,11 +14,10 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 import androidx.viewpager.widget.ViewPager;
 
-
+import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.github.ybq.android.spinkit.sprite.Sprite;
 import com.github.ybq.android.spinkit.style.Wave;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -43,7 +42,7 @@ import java.util.Date;
 import java.util.Objects;
 import java.util.Random;
 
-public class ViewPagerActivity extends AppCompatActivity {
+public class ViewPagerActivity extends LocalizationActivity {
     LinearLayout downloadLayout, profileLayout, repostLayout, deleteLayout;
     ImageView download, profile, repost, delete;
     private ViewPager viewPager;

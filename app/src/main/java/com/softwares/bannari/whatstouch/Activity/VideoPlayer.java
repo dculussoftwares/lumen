@@ -10,8 +10,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.ProgressBar;
 
-import androidx.appcompat.app.AppCompatActivity;
-
+import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.google.android.exoplayer2.ExoPlaybackException;
 import com.google.android.exoplayer2.ExoPlayerFactory;
 import com.google.android.exoplayer2.Player;
@@ -29,7 +28,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 
-public class VideoPlayer extends AppCompatActivity {
+public class VideoPlayer extends LocalizationActivity {
 
     private SimpleExoPlayer player;
     private ProgressBar progressBar;
