@@ -15,6 +15,7 @@
         app:layout_constraintGuide_percent="0.1" />
 
     <ImageView
+        android:layout_margin="20dp"
         android:id="@+id/imageView3"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -24,7 +25,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/guideline12"
-        app:srcCompat="@drawable/onboarding_activity_ic_image_4" />
+        app:srcCompat="@drawable/nav_video_editing" />
 
     <ImageView
         android:id="@+id/imageView4"
@@ -99,13 +100,14 @@
         android:layout_marginTop="45dp"
         android:layout_marginEnd="8dp"
         android:fontFamily="@font/montserrat_semibold"
-        android:text="@string/demo_title"
+        android:text="@string/put_whole_movies_as_whatsup_status"
+        android:gravity="center"
         android:textColor="#FFFFFF"
         android:textSize="32sp"
         app:layout_constraintEnd_toStartOf="@+id/guideline5"
         app:layout_constraintStart_toStartOf="@+id/guideline3"
         app:layout_constraintTop_toTopOf="@+id/guideline7"
-        tools:text="@string/demo_title" />
+         />
 
     <TextView
         android:id="@+id/textView8"
@@ -115,7 +117,7 @@
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="8dp"
         android:fontFamily="@font/sarabun_regular"
-        android:text="@string/demo_content"
+        android:text="@string/put_whole_movies_as_whatsup_status_desc"
         android:textAlignment="center"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
@@ -123,7 +125,7 @@
         app:layout_constraintEnd_toStartOf="@+id/guideline5"
         app:layout_constraintStart_toStartOf="@+id/guideline3"
         app:layout_constraintTop_toBottomOf="@+id/textView7"
-        tools:text="@string/demo_content" />
+       />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline12"

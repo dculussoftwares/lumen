@@ -107,12 +107,18 @@
     <string name="language">Language</string>
     <string name="change_language">Change Language</string>
 
-    <string name="demo_content">Lorem ipsum dolor sit amet, consectetur\n adipiscing elit. Vivamus sodales faucibus\n dapibus. Etiam mattis leo quis laoreet dictum.</string>
-    <string name="demo_title">Lorem Ipsum</string>
+
     <string name="next">Next</string>
     <string name="tamil" translatable="false">Tamil/தமிழ்</string>
     <string name="english" translatable="false">English</string>
     <string name="choose_language" translatable="false">Choose language / மொழியைத் தேர்வுசெய்க</string>
+
+    <string name="save_whatsup_status">Save Whatsup status</string>
+    <string name="save_status_desc">You can save status form Normal Whatsup, Business Whatsup and GB Whatsup</string>
+    <string name="track_daily_whatsup_usage">Track daily Whatsup Usage</string>
+    <string name="track_daily_whatsup_usage_desc">you can track analytics like time spent, data usage, number of times opened and last launch time on Whatsup</string>
+    <string name="put_whole_movies_as_whatsup_status">Put whole movies as Whatsup Status</string>
+    <string name="put_whole_movies_as_whatsup_status_desc">Is Whatsup restrict you put 30 sec as Status ?, Use our Video slicer, Put whole movie as Whatsup status</string>
 
 
 </resources>
