@@ -67,6 +67,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.6" />
+
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline"
         android:layout_width="wrap_content"
@@ -118,10 +119,10 @@
             android:layout_marginTop="45dp"
             android:layout_marginEnd="8dp"
             android:fontFamily="@font/montserrat_semibold"
-            android:text="@string/demo_title"
+            android:gravity="center"
+            android:text="@string/choose_language"
             android:textColor="#FFFFFF"
-            android:textSize="32sp"
-            tools:text="@string/demo_title" />
+            android:textSize="22sp" />
 
         <RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
             android:layout_width="match_parent"
@@ -134,14 +135,18 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:onClick="changeLanguage"
-                android:text="English" />
+                android:text="@string/english"
+                android:textColor="@color/white"
+                android:textSize="20dp" />
 
             <RadioButton
                 android:id="@+id/radio_tamil"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:onClick="changeLanguage"
-                android:text="Tamil" />
+                android:text="@string/tamil"
+                android:textColor="@color/white"
+                android:textSize="20dp" />
 
         </RadioGroup>
 
@@ -167,7 +172,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         app:layout_constraintGuide_percent="0.7" />
-
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
