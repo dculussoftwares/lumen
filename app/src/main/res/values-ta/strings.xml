@@ -103,8 +103,9 @@
     <string name="language">மொழி</string>
     <string name="change_language">மொழியை மாற்றுங்கள்</string>
 
-    <string name="demo_content">Lorem ipsum dolor sit amet, consectetur\n adipiscing elit. Vivamus sodales faucibus\n dapibus. Etiam mattis leo quis laoreet dictum.</string>
-    <string name="demo_title">Lorem Ipsum</string>
+
+    <string name="demo_content">Tamil Lorem ipsum dolor sit amet, consectetur\n adipiscing elit. Vivamus sodales faucibus\n dapibus. Etiam mattis leo quis laoreet dictum.</string>
+    <string name="demo_title">Tamil Lorem Ipsum</string>
     <string name="next">அடுத்தது</string>
 
 </resources>
