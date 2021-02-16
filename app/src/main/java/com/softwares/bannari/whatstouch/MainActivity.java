@@ -324,5 +324,8 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
     }
     public void changeLang(String lang){
         setLanguage(lang);
+        Bundle langBundles = new Bundle();
+        langBundles.putString("value", lang);
+        mFirebaseAnalytics.logEvent(lang, langBundles);
     }
 }
