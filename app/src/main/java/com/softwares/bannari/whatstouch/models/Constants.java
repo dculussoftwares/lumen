@@ -41,10 +41,8 @@ public class Constants {
     public static final String REVIEW_FEEDBACK_EMAIL_TEXT = "Dear Team, ";
     public static final String REVIEW_FEEDBACK_EMAIL_ERROR = "Something went wrong";
 
-    public static final String MAIN_ACTIVITY_SCREEN_NAME = "ENTRY POINT SCREEN";
+
     public static final String ANALYTICS_BUTTON_EVENT = "BUTTON_PRESS_EVENT";
-    public static final String ANALYTICS_VIEW_ACTIVITY = "ANALYTICS_VIEW_ACTIVITY";
-    public static final String ANALYTICS_APP_RATING_DIALOG = "ANALYTICS_APP_RATING_DIALOG";
     public static final String ANALYTICS_API_ADS_CLICK_EVENT = "API_ADS_CLICK_EVENT";
 
     static {

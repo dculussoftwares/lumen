@@ -10,6 +10,7 @@ import android.view.WindowManager;
 import androidx.viewpager.widget.ViewPager;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
+import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.Util;
@@ -19,6 +20,7 @@ public class OnboardingActivity extends LocalizationActivity {
 
     private ViewPager viewPager;
     private OnboardingAdapter onboardingAdapter;
+    private FirebaseAnalytics mFirebaseAnalytics;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,7 +33,7 @@ public class OnboardingActivity extends LocalizationActivity {
         onboardingAdapter = new OnboardingAdapter(this);
         viewPager.setAdapter(onboardingAdapter);
         viewPager.setPageTransformer(false, new OnboardingPageTransformer());
-
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
 
     }
 
@@ -67,6 +69,10 @@ public class OnboardingActivity extends LocalizationActivity {
     }
 
     public void changeLanguage(View view){
-        setLanguage("de");
+        String lang ="ta";
+        setLanguage(lang);
+        Bundle langBundles = new Bundle();
+        langBundles.putString("value", lang);
+        mFirebaseAnalytics.logEvent(lang, langBundles);
     }
 }
