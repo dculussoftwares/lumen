@@ -101,13 +101,14 @@
         android:layout_marginTop="45dp"
         android:layout_marginEnd="8dp"
         android:fontFamily="@font/montserrat_semibold"
-        android:text="@string/demo_title"
+        android:text="@string/track_daily_whatsup_usage"
+        android:gravity="center"
         android:textColor="#FFFFFF"
         android:textSize="32sp"
         app:layout_constraintEnd_toStartOf="@+id/guideline5"
         app:layout_constraintStart_toStartOf="@+id/guideline3"
         app:layout_constraintTop_toTopOf="@+id/guideline7"
-        tools:text="@string/demo_title" />
+    />
 
     <TextView
         android:id="@+id/textView8"
@@ -117,7 +118,7 @@
         android:layout_marginEnd="8dp"
         android:layout_marginBottom="8dp"
         android:fontFamily="@font/sarabun_regular"
-        android:text="@string/demo_content"
+        android:text="@string/track_daily_whatsup_usage_desc"
         android:textAlignment="center"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
@@ -125,7 +126,7 @@
         app:layout_constraintEnd_toStartOf="@+id/guideline5"
         app:layout_constraintStart_toStartOf="@+id/guideline3"
         app:layout_constraintTop_toBottomOf="@+id/textView7"
-        tools:text="@string/demo_content" />
+       />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline12"
