@@ -122,6 +122,7 @@
     <string name="put_whole_movies_as_whatsup_status">Put whole movies as Whatsup Status</string>
     <string name="put_whole_movies_as_whatsup_status_desc">Is Whatsup restrict you put 30 sec as Status ?, Use our Video slicer, Put whole movie as Whatsup status</string>
     <string name="lets_go">Lets go</string>
+    <string name="you_had_chosen_english">You had chosen English</string>
 
 
 </resources>
