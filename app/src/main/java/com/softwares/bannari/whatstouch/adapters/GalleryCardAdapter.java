@@ -2,6 +2,7 @@ package com.softwares.bannari.whatstouch.adapters;
 
 import android.app.Activity;
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -114,11 +115,13 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
         latestUpdatesGalleryViewHolders.galleryViewDeleteBtn.setOnClickListener(v -> {
             if(mediaModel.folderPath!=null){
-                Util.deleteRecursive(new File(mediaModel.folderPath));
+                Util.deleteFiles(new File(mediaModel.folderPath));
             }
             else if(mediaModel.path!=null)
             {
-                Util.deleteRecursive(new File(mediaModel.path));
+                Log.i("siva","siva"+mediaModel.path);
+                Util.deleteFiles(new File(mediaModel.path));
+
             }
             totalDataList.remove(position);
             notifyDataSetChanged();
