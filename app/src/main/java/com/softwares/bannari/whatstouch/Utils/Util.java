@@ -88,15 +88,10 @@ public class Util {
         context.startActivity(i);
     }
 
-    public static void deleteRecursive(File fileOrDirectory) {
-        if (fileOrDirectory.listFiles().length == 0) {
-            return;
+    public static void deleteFiles(File fileOrDirectory) {
+        if(fileOrDirectory.exists()){
+            fileOrDirectory.delete();
         }
-        if (fileOrDirectory.isDirectory())
-            for (File child : fileOrDirectory.listFiles())
-                deleteRecursive(child);
-
-        fileOrDirectory.delete();
     }
 
     public static String readSharedSetting(Context ctx, String settingName, String defaultValue) {

@@ -228,7 +228,7 @@ public class TodayStatusFragment extends Fragment {
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
                 for (String path : selectedMediaPath) {
-                    Util.deleteRecursive(new File(path));
+                    Util.deleteFiles(new File(path));
                 }
             }
             loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);

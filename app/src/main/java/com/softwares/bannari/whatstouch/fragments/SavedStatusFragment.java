@@ -37,7 +37,6 @@ import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
-import com.softwares.bannari.whatstouch.tasks.DownloadService;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
 import java.io.File;
@@ -143,7 +142,7 @@ public class SavedStatusFragment extends Fragment {
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
                 for (String path : selectedMediaPath) {
-                    Util.deleteRecursive(new File(path));
+                    Util.deleteFiles(new File(path));
                 }
             }
             loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty,selectionActionBar);
