@@ -103,14 +103,16 @@
     <string name="language">மொழி</string>
     <string name="change_language">மொழியை மாற்றுங்கள்</string>
 
+    <string name="demo_content">Lorem ipsum dolor sit amet, consectetur\n adipiscing elit. Vivamus sodales faucibus\n dapibus. Etiam mattis leo quis laoreet dictum.</string>
+    <string name="demo_title">Lorem Ipsum</string>
     <string name="next">அடுத்தது</string>
-
     <string name="save_whatsup_status">வாட்ஸ்அப் ஸ்டேட்டஸ்களை சேமிக்கலாம்</string>
     <string name="save_status_desc">நீங்கள் இயல்பான வாட்ஸ்அப், பிசினஸ் வாட்ஸ்அப் மற்றும் ஜிபி வாட்ஸ்அப்-ளிடம் இருந்து ஸ்டேட்டஸ்களை சேமிக்கலாம்</string>
     <string name="track_daily_whatsup_usage">தினசரி வாட்ஸ்அப் பயன்பாட்டைக் கண்காணிகலாம்</string>
     <string name="track_daily_whatsup_usage_desc">செலவழித்த நேரம், தரவு பயன்பாடு, திறக்கப்பட்ட நேரங்கள் மற்றும் வாட்ஸ்அப்பில் கடைசியாக வெளியீட்டு நேரம் போன்ற பகுப்பாய்வுகளை கண்காணிகலாம்</string>
-    <string name="put_whole_movies_as_whatsup_status">முழு திரைப்படங்களையும் வாட்ஸ்அப் ஸ்டேட்டஸ் ஆக வைக்ககலாம்</string>
-    <string name="put_whole_movies_as_whatsup_status_desc">30 வினாடிகள் மட்டுமே ஸ்டேட்டஸ் வைக்க வாட்ஸ்அப் தடைசெய்கிறதா?, நமது வீடியோ ஸ்லைசரைப் பயன்படுத்தவும், முழு திரைப்படத்தையும் வாட்ஸ்அப் ஸ்டேட்டஸ் ஆக வைக்கவும்</string>
+    <string name="put_whole_movies_as_whatsup_status">முழு திரைப்படங்களையும் வாட்ஸ்அப் ஸ்டேட்டஸ் ஆக வைக்கலாம்</string>
+    <string name="put_whole_movies_as_whatsup_status_desc">30 வினாடிகள் மட்டுமே ஸ்டேட்டஸ் வைக்க வாட்ஸ்அப் தடைசெய்கிறதா?, நமது வீடியோ ஸ்லைசரைப் பயன்படுத்தவும், முழு திரைப்படத்தையும் வாட்ஸ்அப் ஸ்டேட்டஸ் ஆக வைக்கலாம்</string>
+    <string name="lets_go">ஆரம்பிக்கலாமா !!!</string>
 
 
 </resources>

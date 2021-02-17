@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.RadioButton;
 
 import androidx.viewpager.widget.ViewPager;
 
@@ -70,25 +69,26 @@ public class OnboardingActivity extends LocalizationActivity {
     }
 
     public void changeLanguage(View view) {
-        boolean checked = ((RadioButton) view).isChecked();
+        String lang = "ta";
+        setLanguage(lang);
+        Bundle langBundles = new Bundle();
+        langBundles.putString("value", lang);
+        mFirebaseAnalytics.logEvent(lang, langBundles);
+    }
+
+    public void changeLanguageToEnglish(View view) {
         String lang = "en";
+        setLanguage(lang);
+        Bundle langBundles = new Bundle();
+        langBundles.putString("value", lang);
+        mFirebaseAnalytics.logEvent(lang, langBundles);
+    }
 
-        switch (view.getId()) {
-            case R.id.radio_english:
-                if (checked)
-                    lang = "en";
-                break;
-            case R.id.radio_tamil:
-                if (checked)
-                    lang = "ta";
-                break;
-        }
-
-        if (!lang.isEmpty()) {
-            setLanguage(lang);
-            Bundle langBundles = new Bundle();
-            langBundles.putString("value", lang);
-            mFirebaseAnalytics.logEvent(lang, langBundles);
-        }
+    public void changeLanguageToTamil(View view) {
+        String lang = "ta";
+        setLanguage(lang);
+        Bundle langBundles = new Bundle();
+        langBundles.putString("value", lang);
+        mFirebaseAnalytics.logEvent(lang, langBundles);
     }
 }

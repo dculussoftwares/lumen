@@ -15,7 +15,6 @@
         app:layout_constraintGuide_percent="0.1" />
 
     <ImageView
-        android:layout_margin="20dp"
         android:id="@+id/imageView3"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -25,7 +24,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/guideline12"
-        app:srcCompat="@drawable/nav_video_editing" />
+        app:srcCompat="@drawable/onboarding_activity_ic_image_4" />
 
     <ImageView
         android:id="@+id/imageView4"
@@ -66,6 +65,12 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.6" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline9"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.5" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline8"
@@ -85,7 +90,7 @@
         android:background="@drawable/onboarding_activity_button_4"
         android:fontFamily="@font/montserrat_semibold"
         android:onClick="lauchMainScreen"
-        android:text="Lets go"
+        android:text="@string/lets_go"
         android:textColor="@android:color/white"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/guideline14"
@@ -100,14 +105,14 @@
         android:layout_marginTop="45dp"
         android:layout_marginEnd="8dp"
         android:fontFamily="@font/montserrat_semibold"
-        android:text="@string/put_whole_movies_as_whatsup_status"
         android:gravity="center"
+        android:text="@string/put_whole_movies_as_whatsup_status"
+        android:textAlignment="center"
         android:textColor="#FFFFFF"
-        android:textSize="32sp"
+        android:textSize="28sp"
         app:layout_constraintEnd_toStartOf="@+id/guideline5"
         app:layout_constraintStart_toStartOf="@+id/guideline3"
-        app:layout_constraintTop_toTopOf="@+id/guideline7"
-         />
+        app:layout_constraintTop_toTopOf="@+id/guideline9" />
 
     <TextView
         android:id="@+id/textView8"
@@ -125,7 +130,7 @@
         app:layout_constraintEnd_toStartOf="@+id/guideline5"
         app:layout_constraintStart_toStartOf="@+id/guideline3"
         app:layout_constraintTop_toBottomOf="@+id/textView7"
-       />
+        />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline12"
