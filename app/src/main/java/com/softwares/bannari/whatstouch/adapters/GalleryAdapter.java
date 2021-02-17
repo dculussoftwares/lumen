@@ -5,8 +5,10 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
 import com.bumptech.glide.request.RequestOptions;
@@ -46,7 +48,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
 
     public void setGallery(ArrayList<MediaModel> mediaModelList) {
-        this.mediaModelList=mediaModelList;
+        this.mediaModelList = mediaModelList;
 
         totalDataList.clear();
         totalDataList.addAll(mediaModelList);
@@ -135,21 +137,30 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             clickItem(galleryViewHolder, position);
             return true;
         });
+        galleryViewHolder.un_selected_media.setOnClickListener(v -> {
+            mediaModel.isSelected = true;
+            isLongSelected = true;
+            multiSelectionListners.selectActionBar(true);
+            clickItem(galleryViewHolder, position);
+//            return true;
+        });
     }
 
     private void clickItem(GalleryViewHolder galleryViewHolder, int position) {
         if (galleryViewHolder.selected_media.getVisibility() == View.GONE) {
             galleryViewHolder.selected_media.setVisibility(View.VISIBLE);
+            galleryViewHolder.un_selected_media.setVisibility(View.GONE);
             Object mediaModel = totalDataList.get(position);
-            if((mediaModel instanceof MediaModel)){
+            if ((mediaModel instanceof MediaModel)) {
                 multiSelectionListners.selectedItem(((MediaModel) mediaModel).path);
             }
         } else {
             galleryViewHolder.selected_media.setVisibility(View.GONE);
+            galleryViewHolder.un_selected_media.setVisibility(View.VISIBLE);
             galleryViewHolder.selected_media.setBackgroundColor(Color.TRANSPARENT);
 
             Object mediaModel = totalDataList.get(position);
-            if((mediaModel instanceof MediaModel)){
+            if ((mediaModel instanceof MediaModel)) {
                 multiSelectionListners.removedItem(((MediaModel) mediaModel).path);
             }
 
@@ -167,7 +178,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     }
 
     public void removeAllItems() {
-        isLongSelected=false;
+        isLongSelected = false;
         multiSelectionListners.selectActionBar(false);
     }
 }
