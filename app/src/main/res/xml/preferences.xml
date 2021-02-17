@@ -32,7 +32,7 @@
 
         <ListPreference
             app:defaultValue="default"
-            app:dialogTitle="Choose theme"
+            app:dialogTitle="@string/choose_theme"
             app:entries="@array/themeListArray"
             app:entryValues="@array/themeEntryArray"
             app:iconSpaceReserved="false"
