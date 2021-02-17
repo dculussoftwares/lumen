@@ -356,7 +356,6 @@ public class VideoSlicerFragment extends Fragment {
                 }
 
                 OnClick onClick = (OnClick) position -> {
-                    Log.i("siva", position + "--");
                     File[] cuttedVideoList = new File(cutVideoFolderList[position].getAbsolutePath()).listFiles();
                     cuttedVideoArrayList.clear();
                     if (cuttedVideoList != null) {

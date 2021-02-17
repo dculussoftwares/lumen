@@ -56,7 +56,6 @@ public class CopyService extends IntentService {
                 e.printStackTrace();
             }
         }
-        Log.i("siva","downloaaded");
     }
 
 

@@ -27,9 +27,6 @@ import com.softwares.bannari.whatstouch.viewholders.LatestUpdatesGalleryViewHold
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
-
-import static com.softwares.bannari.whatstouch.models.Constants.ADS_BASE_CONSTANT;
 
 public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private static final int TYPE_AD = 0;
@@ -39,7 +36,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     List<MediaModel> mediaModelList;
     private final ArrayList<Object> totalDataList = new ArrayList<>();
-    ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
+
 
     public GalleryCardAdapter(Method method, Context context) {
         this.method = method;
@@ -50,36 +47,24 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         totalDataList.clear();
         this.mediaModelList = mediaModelList;
         totalDataList.addAll(mediaModelList);
-        int size = mediaModelList.size();
-        if (size >= ADS_BASE_CONSTANT) {
-            int numOfAds = size / ADS_BASE_CONSTANT;
-            randomNumberArrayList.clear();
-            Random rand = new Random();
-            int res;
-            for (int i = 0; i < numOfAds; i++) {
-                int randomNum = rand.nextInt(ADS_BASE_CONSTANT);
-                res = randomNum + (i * ADS_BASE_CONSTANT);
-                randomNumberArrayList.add(res);
-            }
-            AdsManager adsManager = new AdsManager(context);
-            final List<UnifiedNativeAd> ads = new ArrayList<>();
-            adsManager.createUnifiedAds(numOfAds, R.string.ads_native_uid, new AdUnifiedListening() {
-                @Override
-                public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
-                    ads.add(unifiedNativeAd);
-                    if (!getAdLoader().isLoading()) {
 
-                        for (int i = 0; i < randomNumberArrayList.size(); i++) {
-                            int index=randomNumberArrayList.get(i);
-                            totalDataList.add(index, ads.get(i));
-                        }
-                        notifyDataSetChanged();
-                    }
-
+        AdsManager adsManager = new AdsManager(context);
+        final List<UnifiedNativeAd> ads = new ArrayList<>();
+        adsManager.createUnifiedAds(2, R.string.ads_native_uid, new AdUnifiedListening() {
+            @Override
+            public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
+                ads.add(unifiedNativeAd);
+                if (!getAdLoader().isLoading()) {
+                    if (ads.size() >= 1) totalDataList.add(0, ads.get(0));
+                    if (mediaModelList.size() >= 3 && ads.size() >= 2)
+                        totalDataList.add(3, ads.get(1));
+                    notifyDataSetChanged();
                 }
-            });
-            notifyDataSetChanged();
-        }
+
+            }
+        });
+        notifyDataSetChanged();
+
     }
 
     @NonNull
@@ -114,12 +99,9 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         });
 
         latestUpdatesGalleryViewHolders.galleryViewDeleteBtn.setOnClickListener(v -> {
-            if(mediaModel.folderPath!=null){
+            if (mediaModel.folderPath != null) {
                 Util.deleteFiles(new File(mediaModel.folderPath));
-            }
-            else if(mediaModel.path!=null)
-            {
-                Log.i("siva","siva"+mediaModel.path);
+            } else if (mediaModel.path != null) {
                 Util.deleteFiles(new File(mediaModel.path));
 
             }
