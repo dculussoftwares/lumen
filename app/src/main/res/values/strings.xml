@@ -86,8 +86,6 @@
     <string name="b_whatsup_link" translatable="false">https://play.google.com/store/apps/details?id=com.whatsapp.w4b</string>
     <string name="gb_whatsup_link" translatable="false">https://t.me/GBWhats</string>
 
-    <string name="ads_native_uid" translatable="false">ca-app-pub-3940256099942544/1044960115</string>
-
     <string name="sharing_msg">Hey,\n\n   Did you surprise how I downloaded status in Whatsup? I am using WhatsTouch, Here you can download all type of status, put whole movie as Video status and manage your whatsup like howmuch you spend data and time etc... \n\nGet it for free at Play store, https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
 
     <string name="app_link">""</string>
@@ -125,5 +123,9 @@
     <string name="you_had_chosen_english">You had chosen English</string>
     <string name="choose_theme">Choose theme</string>
 
-
+<!--AD UNINITS-->
+    <string name="ads_native_uid_demo" translatable="false">ca-app-pub-3940256099942544/1044960115</string>
+    <string name="ads_native_uid_gallery" translatable="false">ca-app-pub-1763933782558190/8046299762</string>
+    <string name="ads_native_latest_oldercuts" translatable="false">ca-app-pub-1763933782558190/5420136421</string>
+    <string name="ads_native_main_screen" translatable="false">ca-app-pub-1763933782558190/1480891418</string>
 </resources>

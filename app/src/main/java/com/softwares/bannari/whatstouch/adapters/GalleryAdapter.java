@@ -13,6 +13,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.gms.ads.formats.UnifiedNativeAd;
+import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.AdUnifiedListening;
 import com.softwares.bannari.whatstouch.Utils.AdsManager;
@@ -69,7 +70,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             }
             AdsManager adsManager = new AdsManager(context);
             final List<UnifiedNativeAd> ads = new ArrayList<>();
-            adsManager.createUnifiedAds(numOfAds, R.string.ads_native_uid, new AdUnifiedListening() {
+            adsManager.createUnifiedAds(numOfAds, BuildConfig.DEBUG ? R.string.ads_native_uid_demo : R.string.ads_native_uid_gallery, new AdUnifiedListening() {
                 @Override
                 public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
                     ads.add(unifiedNativeAd);
