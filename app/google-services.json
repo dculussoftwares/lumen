@@ -1,33 +1,33 @@
 {
   "project_info": {
-    "project_number": "351507953579",
-    "project_id": "whatstouch-rel-11",
-    "storage_bucket": "whatstouch-rel-11.appspot.com"
+    "project_number": "546812379457",
+    "project_id": "whatstouch-22962",
+    "storage_bucket": "whatstouch-22962.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:351507953579:android:3e6f1746326c22251644ee",
+        "mobilesdk_app_id": "1:546812379457:android:ead051aa7a3fb1549f21c0",
         "android_client_info": {
           "package_name": "com.softwares.bannari.whatstouch"
         }
       },
       "oauth_client": [
         {
-          "client_id": "351507953579-ehlbl0p45o6fugn61kb4lucv9tvo1oi5.apps.googleusercontent.com",
+          "client_id": "546812379457-4d04dmpd57pubv3p7ukv440210ui66pa.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyB6_vgprhnQrYaEc3gE-AEEenhVSNroaN4"
+          "current_key": "AIzaSyAtoEP16soZMFXayB4d_F-gJPBK9ZNmMyQ"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "351507953579-ehlbl0p45o6fugn61kb4lucv9tvo1oi5.apps.googleusercontent.com",
+              "client_id": "546812379457-4d04dmpd57pubv3p7ukv440210ui66pa.apps.googleusercontent.com",
               "client_type": 3
             }
           ]
