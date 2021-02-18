@@ -109,7 +109,7 @@
     <string name="demo_title">Lorem Ipsum</string>
     <string name="next">Next</string>
 
-    <string name="tamil" translatable="false">Tamil/தமிழ்</string>
+    <string name="tamil" translatable="false">தமிழ்/Tamil</string>
     <string name="english" translatable="false">English</string>
     <string name="choose_language" translatable="false">Choose language / மொழியைத் தேர்வுசெய்க</string>
 
