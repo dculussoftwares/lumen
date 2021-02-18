@@ -128,4 +128,6 @@
     <string name="ads_native_uid_gallery" translatable="false">ca-app-pub-1763933782558190/8046299762</string>
     <string name="ads_native_latest_oldercuts" translatable="false">ca-app-pub-1763933782558190/5420136421</string>
     <string name="ads_native_main_screen" translatable="false">ca-app-pub-1763933782558190/1480891418</string>
+    <string name="ads_interntial_view_gallery" translatable="false">ca-app-pub-1763933782558190/1226327270</string>
+    <string name="ads_interntial_view_gallery_demo" translatable="false">/6499/example/interstitial</string>
 </resources>

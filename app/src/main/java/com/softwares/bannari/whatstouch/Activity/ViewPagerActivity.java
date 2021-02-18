@@ -1,11 +1,15 @@
 package com.softwares.bannari.whatstouch.Activity;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.Intent;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.PowerManager;
+import android.util.Log;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
@@ -14,12 +18,17 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.core.content.FileProvider;
 import androidx.viewpager.widget.ViewPager;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.github.ybq.android.spinkit.sprite.Sprite;
 import com.github.ybq.android.spinkit.style.Wave;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.admanager.AdManagerAdRequest;
+import com.google.android.gms.ads.admanager.AdManagerInterstitialAd;
+import com.google.android.gms.ads.admanager.AdManagerInterstitialAdLoadCallback;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.BuildConfig;
@@ -53,6 +62,10 @@ public class ViewPagerActivity extends LocalizationActivity {
     private ProgressBar progressBar;
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
+    private AdManagerInterstitialAd mAdManagerInterstitialAd;
+    Handler interstitialAdsHandler;
+    Runnable interstitialAdsRunnable;
+
 
     private void setCurrentItem(int position) {
         viewPager.setCurrentItem(position, false);
@@ -65,9 +78,10 @@ public class ViewPagerActivity extends LocalizationActivity {
 
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
         Bundle bundle = new Bundle();
-        buttonBundles=new Bundle();
+        buttonBundles = new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_CLASS, "ViewPagerScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
+        interstitialAdsHandler = new Handler();
 
 
         Intent in = getIntent();
@@ -126,14 +140,14 @@ public class ViewPagerActivity extends LocalizationActivity {
         downloadLayout.setOnClickListener(view -> {
             download.startAnimation(myAnim);
             new Download().execute();
-            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT,String.valueOf(view.getId()));
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent("btn_in_view_pager_download", buttonBundles);
         });
         repostLayout.setOnClickListener(view -> {
             repost.startAnimation(myAnim);
             MediaModel mediaModel = showArray.get(viewPager.getCurrentItem());
             method.share(mediaModel.getPath(), mediaModel.mediaType);
-            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT,String.valueOf(view.getId()));
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent("btn_in_view_pager_repost", buttonBundles);
         });
         deleteLayout.setOnClickListener(view -> {
@@ -148,7 +162,7 @@ public class ViewPagerActivity extends LocalizationActivity {
                 }
                 Toast.makeText(ViewPagerActivity.this, getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
             }
-            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT,String.valueOf(view.getId()));
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent("btn_in_view_pager_delete", buttonBundles);
         });
 
@@ -160,10 +174,42 @@ public class ViewPagerActivity extends LocalizationActivity {
             intents.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             intents.putExtra("mimeType", "image/jpg");
             startActivityForResult(Intent.createChooser(intents, "Set image as"), 200);
-            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT,String.valueOf(view.getId()));
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent("btn_in_view_pager_profile", buttonBundles);
         });
 
+        AdManagerAdRequest adRequest = new AdManagerAdRequest.Builder().build();
+
+
+        AdManagerInterstitialAd.load(this, BuildConfig.DEBUG ? getString(R.string.ads_interntial_view_gallery_demo) : getString(R.string.ads_interntial_view_gallery), adRequest, new AdManagerInterstitialAdLoadCallback() {
+            @Override
+            public void onAdLoaded(@NonNull AdManagerInterstitialAd interstitialAd) {
+                mAdManagerInterstitialAd = interstitialAd;
+            }
+
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                // Handle the error
+            }
+
+        });
+
+
+        interstitialAdsRunnable = () -> {
+            try {
+                if (mAdManagerInterstitialAd != null) {
+                    PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                    boolean isScreenOn = pm.isScreenOn();
+                    if (isScreenOn) {
+                        mAdManagerInterstitialAd.show(this);
+                    }
+
+                }
+            } finally {
+                interstitialAdsHandler.postDelayed(interstitialAdsRunnable, 60000);
+            }
+        };
+        interstitialAdsHandler.postDelayed(interstitialAdsRunnable, 10000);
     }
 
     @Override
@@ -172,6 +218,11 @@ public class ViewPagerActivity extends LocalizationActivity {
         return true;
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        interstitialAdsHandler.removeCallbacks(interstitialAdsRunnable);
+    }
 
     @SuppressLint("StaticFieldLeak")
     public class Download extends AsyncTask<String, String, String> {
