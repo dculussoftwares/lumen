@@ -2,7 +2,6 @@ package com.softwares.bannari.whatstouch.adapters;
 
 import android.app.Activity;
 import android.content.Context;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +13,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.gms.ads.formats.UnifiedNativeAd;
+import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.AdUnifiedListening;
 import com.softwares.bannari.whatstouch.Utils.AdsManager;
@@ -50,7 +50,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
         AdsManager adsManager = new AdsManager(context);
         final List<UnifiedNativeAd> ads = new ArrayList<>();
-        adsManager.createUnifiedAds(2, R.string.ads_native_uid, new AdUnifiedListening() {
+        adsManager.createUnifiedAds(2, BuildConfig.DEBUG ? R.string.ads_native_uid_demo : R.string.ads_native_latest_oldercuts, new AdUnifiedListening() {
             @Override
             public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
                 ads.add(unifiedNativeAd);
