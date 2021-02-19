@@ -71,9 +71,10 @@ dependencies {
 
     implementation 'com.squareup.retrofit2:retrofit:2.7.2'
     implementation 'com.squareup.retrofit2:converter-gson:2.7.2'
-    implementation 'com.squareup.okhttp3:logging-interceptor:4.2.2'
-    implementation 'com.squareup.okhttp3:okhttp:4.5.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:3.4.1'
+    implementation 'com.squareup.okhttp3:okhttp:3.14.7'
     implementation "androidx.preference:preference:1.1.1"
+
     implementation 'com.google.android.gms:play-services-ads:19.7.0'
     implementation 'com.suddenh4x.ratingdialog:awesome-app-rating:2.2.1'
     implementation 'org.aviran.cookiebar2:cookiebar2:1.1.4'
