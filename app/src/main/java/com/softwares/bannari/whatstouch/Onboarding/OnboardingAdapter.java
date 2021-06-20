@@ -56,4 +56,6 @@ public class OnboardingAdapter extends PagerAdapter {
 //        super.destroyItem(container, position, object);
         container.removeView((ConstraintLayout) object);
     }
+
+
 }

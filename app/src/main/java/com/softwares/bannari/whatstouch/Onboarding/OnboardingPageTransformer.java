@@ -44,43 +44,43 @@ public class OnboardingPageTransformer implements ViewPager.PageTransformer {
             // swiping as it provides a good user experience.
 
             // Let's start by animating the title.
-            // We want it to fade as it scrolls out
-            View title = page.findViewById(R.id.textView7);
-            title.setAlpha(1.0f - absPosition);
+//            // We want it to fade as it scrolls out
+//            View title = page.findViewById(R.id.textView7);
+//            title.setAlpha(1.0f - absPosition);
 
             // Now the description. We also want this one to
             // fade, but the animation should also slowly move
             // down and out of the screen
-            View description = page.findViewById(R.id.textView8);
-            description.setTranslationY(-pageWidthTimesPosition / 2f);
-            description.setAlpha(1.0f - absPosition);
+//            View description = page.findViewById(R.id.textView8);
+//            description.setTranslationY(-pageWidthTimesPosition / 2f);
+//            description.setAlpha(1.0f - absPosition);
 
 
             // Now, we want the image to move to the right,
             // i.e. in the opposite direction of the rest of the
             // content while fading out
-            View computer = page.findViewById(R.id.imageView3);
+//            View computer = page.findViewById(R.id.imageView3);
 
             // We're attempting to create an effect for a View
             // specific to one of the pages in our ViewPager.
             // In other words, we need to check that we're on
             // the correct page and that the View in question
             // isn't null.
-            if (computer != null) {
-                computer.setAlpha(1.0f - absPosition);
-                computer.setTranslationX(-pageWidthTimesPosition * 1.5f);
-//                computer.setTranslationY(-pageWidthTimesPosition / 2f);
-            }
+//            if (computer != null) {
+//                computer.setAlpha(1.0f - absPosition);
+//                computer.setTranslationX(-pageWidthTimesPosition * 1.5f);
+////                computer.setTranslationY(-pageWidthTimesPosition / 2f);
+//            }
 
 
             // Finally, it can be useful to know the direction
             // of the user's swipe - if we're entering or exiting.
             // This is quite simple:
-            if (position < 0) {
-                // Create your out animation here
-            } else {
-                // Create your in animation here
-            }
+//            if (position < 0) {
+//                // Create your out animation here
+//            } else {
+//                // Create your in animation here
+//            }
         }
     }
 

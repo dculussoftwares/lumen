@@ -32,7 +32,7 @@ public class OnboardingActivity extends LocalizationActivity {
 
         onboardingAdapter = new OnboardingAdapter(this);
         viewPager.setAdapter(onboardingAdapter);
-        viewPager.setPageTransformer(false, new OnboardingPageTransformer());
+//        viewPager.setPageTransformer(false, new OnboardingPageTransformer());
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
 
     }
@@ -51,7 +51,7 @@ public class OnboardingActivity extends LocalizationActivity {
     public void lauchMainScreen(View view) {
         finish();
         if (view.getId() == R.id.finishOnBoarding) {
-            Util.saveSharedSetting(OnboardingActivity.this, MainActivity.PREF_USER_FIRST_TIME, "false");
+//            Util.saveSharedSetting(OnboardingActivity.this, MainActivity.PREF_USER_FIRST_TIME, "false");
         }
     }
 
