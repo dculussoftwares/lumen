@@ -13,6 +13,7 @@ import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.RemoteException;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -199,7 +200,7 @@ public class HomeScreenFragment extends Fragment {
 
 
         applicationAdsAdapter = new ApplicationAdsAdapter(applicationAdsModelList, getActivity());
-        final Handler applicationAdsHandler = new Handler();
+        final Handler applicationAdsHandler = new Handler(Looper.getMainLooper());
         final Runnable applicationAdsRunnable = new Runnable() {
             int count = 0;
             boolean flag = true;
@@ -227,7 +228,7 @@ public class HomeScreenFragment extends Fragment {
 
         applicationUsagePreviewAdapter = new ApplicationUsagePreviewAdapter(getContext(), appUsagePreviewArrayList);
         appUsagePreviewRecyclerView.setHasFixedSize(true);
-        final Handler applicationUsagePreviewHandler = new Handler();
+        final Handler applicationUsagePreviewHandler = new Handler(Looper.getMainLooper());
         final Runnable applicationUsagePreviewRunnable = new Runnable() {
             int count = 0;
             boolean flag = true;

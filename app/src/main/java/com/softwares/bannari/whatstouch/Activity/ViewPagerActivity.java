@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.util.Log;
 import android.view.View;
@@ -81,7 +82,7 @@ public class ViewPagerActivity extends LocalizationActivity {
         buttonBundles = new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_CLASS, "ViewPagerScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
-        interstitialAdsHandler = new Handler();
+        interstitialAdsHandler = new Handler(Looper.getMainLooper());
 
 
         Intent in = getIntent();

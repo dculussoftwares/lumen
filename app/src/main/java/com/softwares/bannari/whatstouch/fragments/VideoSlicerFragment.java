@@ -8,6 +8,7 @@ import android.media.MediaMetadataRetriever;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -70,7 +71,7 @@ public class VideoSlicerFragment extends Fragment {
     OlderCutsTask olderCutsTask;
     LoadAdsTasks loadAdsTask;
     TemplateView templateAdsView;
-    Handler graphicsHandler = new Handler();
+    Handler graphicsHandler = new Handler(Looper.getMainLooper());
     Runnable initialGraphicsRunnable1, initialGraphicsRunnable2;
     long times, remaining;
     Button selectVedio, cancelTirmingBtn, shareNowBtn;
