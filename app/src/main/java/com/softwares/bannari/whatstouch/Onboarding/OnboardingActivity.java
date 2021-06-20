@@ -10,6 +10,7 @@ import android.view.WindowManager;
 import androidx.viewpager.widget.ViewPager;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
+import com.google.android.material.tabs.TabLayout;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
@@ -21,6 +22,9 @@ public class OnboardingActivity extends LocalizationActivity {
     private ViewPager viewPager;
     private OnboardingAdapter onboardingAdapter;
     private FirebaseAnalytics mFirebaseAnalytics;
+    private ViewPagerAdapter viewPagerAdapter;
+    private ViewPager viewPagers;
+    private TabLayout tabLayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,33 +32,34 @@ public class OnboardingActivity extends LocalizationActivity {
         setContentView(R.layout.activity_onboarding);
         makeStatusbarTransparent();
 
-        viewPager = findViewById(R.id.onboarding_view_pager);
+//        viewPager = findViewById(R.id.onboarding_view_pager);
+        viewPagers = findViewById(R.id.onboarding_view_pager);
 
-        onboardingAdapter = new OnboardingAdapter(this);
-        viewPager.setAdapter(onboardingAdapter);
-        viewPager.setPageTransformer(false, new OnboardingPageTransformer());
+        viewPagerAdapter = new ViewPagerAdapter(getSupportFragmentManager());
+
+        // add the fragments
+        viewPagerAdapter.add(new Page1(), "Page 1");
+        viewPagerAdapter.add(new Page2(), "Page 2");
+        viewPagerAdapter.add(new Page3(), "Page 3");
+
+        //Set the adapter
+        viewPagers.setAdapter(viewPagerAdapter);
+
+
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
 
     }
 
 
-    // Listener for next button press
-    public void nextPage(View view) {
-        if (view.getId() == R.id.button2) {
-            if (viewPager.getCurrentItem() < onboardingAdapter.getCount() - 1) {
-                viewPager.setCurrentItem(viewPager.getCurrentItem() + 1, true);
-            }
-        }
-
-    }
-
+//
     public void lauchMainScreen(View view) {
         finish();
-        if (view.getId() == R.id.finishOnBoarding) {
-            Util.saveSharedSetting(OnboardingActivity.this, MainActivity.PREF_USER_FIRST_TIME, "false");
-        }
+
+        Util.saveSharedSetting(OnboardingActivity.this, MainActivity.PREF_USER_FIRST_TIME, "false");
+
     }
 
+    //
     private void makeStatusbarTransparent() {
 
         if (Build.VERSION.SDK_INT >= 21) {
