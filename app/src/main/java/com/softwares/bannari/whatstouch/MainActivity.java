@@ -10,9 +10,13 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.preference.PreferenceManager;
+import android.provider.Settings;
+import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 
@@ -22,6 +26,7 @@ import androidx.fragment.app.Fragment;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nabinbhandari.android.permissions.PermissionHandler;
 import com.nabinbhandari.android.permissions.Permissions;
@@ -58,7 +63,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
     Bundle buttonBundles;
     SharedPreferences sharedPref;
     boolean isUserFirstTime;
-    boolean requestPermission=true;
+    boolean requestPermission = true;
     public static final String PREF_USER_FIRST_TIME = "user_first_time";
 
     @SuppressLint("NonConstantResourceId")
@@ -211,7 +216,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         super.onRestart();
         if (isUserFirstTime && requestPermission) {
             requestAllPermission();
-            requestPermission=false;
+            requestPermission = false;
 
         }
 
@@ -230,9 +235,54 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
 
 
     public void requestAllPermission() {
-        String[] permissions = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE};
+//        String[] permissions = new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE};
+
+        ArrayList<String> permissionList = new ArrayList<String>();
 
 
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            permissionList.add(Manifest.permission.READ_PHONE_STATE);
+            ActionDialog actionDialog = new ActionDialog("Title", "Subjhvbjkhbvjkhbjkjhbkjbjkjnbkjnknknbkjnbjknbkjnbkjnbkjnbknknbknbnb"
+                    , "+++++++++++++++", "---", MainActivity.this,
+
+                    new DialogClickListener() {
+                        @Override
+                        public void positiveClick(ActionDialog actionDialog) {
+                            try {
+                                Uri uri = Uri.parse("package:" + BuildConfig.APPLICATION_ID);
+                                Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, uri);
+                                startActivity(intent);
+                            } catch (Exception ex) {
+                                Intent intent = new Intent();
+                                intent.setAction(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
+                                startActivity(intent);
+                            }
+                            actionDialog.dismiss();
+                            requestNativePermissions(permissionList);
+                        }
+
+                        @Override
+                        public void negativeClick(ActionDialog actionDialog) {
+                            actionDialog.dismiss();
+                            requestNativePermissions(permissionList);
+                        }
+                    });
+            actionDialog.showDialog();
+
+        } else {
+            permissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+            permissionList.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+            requestNativePermissions(permissionList);
+        }
+
+
+
+
+
+    }
+
+    private void requestNativePermissions(ArrayList<String> permissionList) {
         String rationale = getString(R.string.rational_usage_access_tittle);
         Permissions.Options options = new Permissions.Options()
                 .setRationaleDialogTitle(getResources().getString(R.string.permission_title))
@@ -245,7 +295,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
                 .setDialogNegativeBtn(getResources().getString(R.string.exit_app))
                 .setSettingsDialogMessage(getResources().getString(R.string.permission_request_msg));
 
-        Permissions.check(this, permissions, rationale, options, new PermissionHandler() {
+        Permissions.check(this, permissionList.toArray(new String[permissionList.size()]), rationale, options, new PermissionHandler() {
             @Override
             public void onGranted() {
                 if (!Monitor.hasUsagePermission()) {
@@ -280,7 +330,6 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
                 requestAllPermission();
             }
         });
-
     }
 
     @Override
@@ -322,7 +371,8 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
             notificationManager.createNotificationChannel(channel);
         }
     }
-    public void changeLang(String lang){
+
+    public void changeLang(String lang) {
         setLanguage(lang);
         Bundle langBundles = new Bundle();
         langBundles.putString("value", lang);
