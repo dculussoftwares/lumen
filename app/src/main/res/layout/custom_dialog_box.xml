@@ -4,9 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:padding="20dp"
     android:background="@color/navigation_bkg"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:padding="20dp">
 
     <TextView
         android:id="@+id/dialog_title"
@@ -19,6 +19,7 @@
         android:textColor="@color/headLine_text_color_1"
         android:textSize="18sp"
         tools:text="Title custom dialog" />
+
     <TextView
         android:id="@+id/dialog_subjects"
         android:layout_width="wrap_content"
@@ -31,9 +32,10 @@
         tools:text="Subtitle custom dialog" />
 
     <ImageView
-        android:layout_marginTop="10dp"
+        android:id="@+id/custom_dialog_image"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
         android:src="@drawable/usageaccesshelper">
 
     </ImageView>
@@ -43,13 +45,13 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="center"
+        android:layout_marginTop="20dp"
         android:background="@drawable/permission_rounded_button"
         android:fontFamily="sans-serif-light"
         android:textAllCaps="true"
         android:textColor="@color/permission_white"
         android:textSize="18sp"
         android:textStyle="bold|italic"
-        android:layout_marginTop="20dp"
         app:backgroundTint="@color/sky_blue"
         tools:text="Yes">
 
@@ -66,9 +68,9 @@
         android:paddingTop="10dp"
         android:paddingEnd="36dp"
         android:paddingBottom="10dp"
+        android:textColor="@color/headLine_text_color_1"
         android:textSize="14sp"
         android:textStyle="normal"
-        android:textColor="@color/headLine_text_color_1"
         tools:text="No">
 
     </Button>

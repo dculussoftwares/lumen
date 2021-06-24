@@ -239,46 +239,46 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
 
         ArrayList<String> permissionList = new ArrayList<String>();
 
-
+        permissionList.add(Manifest.permission.READ_PHONE_STATE);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            permissionList.add(Manifest.permission.READ_PHONE_STATE);
-            ActionDialog actionDialog = new ActionDialog("Title", "Subjhvbjkhbvjkhbjkjhbkjbjkjnbkjnknknbkjnbjknbkjnbkjnbkjnbknknbknbnb"
-                    , "+++++++++++++++", "---", MainActivity.this,
+            if (!Environment.isExternalStorageManager()) {
+                ActionDialog actionDialog = new ActionDialog("Title", "Subjhvbjkhbvjkhbjkjhbkjbjkjnbkjnknknbkjnbjknbkjnbkjnbkjnbknknbknbnb"
+                        , "+++++++++++++++", "---", R.drawable.external_storage_permission_helper, MainActivity.this,
 
-                    new DialogClickListener() {
-                        @Override
-                        public void positiveClick(ActionDialog actionDialog) {
-                            try {
-                                Uri uri = Uri.parse("package:" + BuildConfig.APPLICATION_ID);
-                                Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, uri);
-                                startActivity(intent);
-                            } catch (Exception ex) {
-                                Intent intent = new Intent();
-                                intent.setAction(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
-                                startActivity(intent);
+                        new DialogClickListener() {
+                            @Override
+                            public void positiveClick(ActionDialog actionDialog) {
+                                try {
+                                    Uri uri = Uri.parse("package:" + BuildConfig.APPLICATION_ID);
+                                    Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, uri);
+                                    startActivity(intent);
+                                } catch (Exception ex) {
+                                    Intent intent = new Intent();
+                                    intent.setAction(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
+                                    startActivity(intent);
+                                }
+                                actionDialog.dismiss();
+                                requestNativePermissions(permissionList);
                             }
-                            actionDialog.dismiss();
-                            requestNativePermissions(permissionList);
-                        }
 
-                        @Override
-                        public void negativeClick(ActionDialog actionDialog) {
-                            actionDialog.dismiss();
-                            requestNativePermissions(permissionList);
-                        }
-                    });
-            actionDialog.showDialog();
+                            @Override
+                            public void negativeClick(ActionDialog actionDialog) {
+                                actionDialog.dismiss();
+                                requestNativePermissions(permissionList);
+                            }
+                        });
+                actionDialog.showDialog();
+            } else {
+                requestNativePermissions(permissionList);
+            }
+
 
         } else {
             permissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
             permissionList.add(Manifest.permission.READ_EXTERNAL_STORAGE);
             requestNativePermissions(permissionList);
         }
-
-
-
-
 
     }
 
@@ -300,7 +300,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
             public void onGranted() {
                 if (!Monitor.hasUsagePermission()) {
                     ActionDialog actionDialog = new ActionDialog(getResources().getString(R.string.usage_access_title), getResources().getString(R.string.usage_access_subject)
-                            , getResources().getString(R.string.usage_access_positive), getResources().getString(R.string.usage_access_negative), MainActivity.this,
+                            , getResources().getString(R.string.usage_access_positive), getResources().getString(R.string.usage_access_negative), R.drawable.usageaccesshelper, MainActivity.this,
 
                             new DialogClickListener() {
                                 @Override
