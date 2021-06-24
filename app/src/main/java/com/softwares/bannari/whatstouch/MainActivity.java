@@ -243,8 +243,8 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             if (!Environment.isExternalStorageManager()) {
-                ActionDialog actionDialog = new ActionDialog("Title", "Subjhvbjkhbvjkhbjkjhbkjbjkjnbkjnknknbkjnbjknbkjnbkjnbkjnbknknbknbnb"
-                        , "+++++++++++++++", "---", R.drawable.external_storage_permission_helper, MainActivity.this,
+                ActionDialog actionDialog = new ActionDialog(getResources().getString(R.string.external_file_access_title), getResources().getString(R.string.external_file_access_subject)
+                        , getResources().getString(R.string.external_file_access_positive), getResources().getString(R.string.external_file_access_negative), R.drawable.all_file_access, MainActivity.this,
 
                         new DialogClickListener() {
                             @Override

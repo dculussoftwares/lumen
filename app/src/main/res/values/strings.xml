@@ -130,4 +130,9 @@
     <string name="ads_native_main_screen" translatable="false">ca-app-pub-1763933782558190/1480891418</string>
     <string name="ads_interntial_view_gallery" translatable="false">ca-app-pub-1763933782558190/1226327270</string>
     <string name="ads_interntial_view_gallery_demo" translatable="false">/6499/example/interstitial</string>
+
+    <string name="external_file_access_title">File Access Required</string>
+    <string name="external_file_access_subject">As per Android 10+, device policy we need file access</string>
+    <string name="external_file_access_positive">Grant</string>
+    <string name="external_file_access_negative">No</string>
 </resources>
