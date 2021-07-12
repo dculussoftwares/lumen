@@ -39,6 +39,9 @@ jobs:
           alias: ${{ secrets.ALIAS }}
           keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
           keyPassword: ${{ secrets.KEY_PASSWORD }}
+      - name: Signed assets
+          with:
+            file: ${{ steps.sign-android-app.outputs.signedReleaseFile }}
 
       - name: Create service_account.json
         id: createServiceAccount
