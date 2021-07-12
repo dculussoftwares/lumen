@@ -111,7 +111,7 @@
 
     <string name="tamil" translatable="false">தமிழ்/Tamil</string>
     <string name="english" translatable="false">English</string>
-    <string name="choose_language" translatable="false">Choose language / மொழியைத் தேர்வுசெய்க</string>
+    <string name="choose_language" translatable="false">Choose language</string>
 
     <string name="save_whatsup_status">Save Whatsup status</string>
     <string name="save_status_desc">You can save status form Normal Whatsup, Business Whatsup and GB Whatsup</string>

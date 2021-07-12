@@ -5,9 +5,9 @@
 
     <queries>
         <!-- Explicit apps you know in advance about: -->
-        <package android:name="com.whatsapp"/>
-        <package android:name="com.whatsapp.w4b"/>
-        <package android:name="com.gbwhatsapp"/>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="com.gbwhatsapp" />
     </queries>
 
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
@@ -29,15 +29,14 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:largeHeap="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.WhatsTouch">
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-1763933782558190~7077476252"
-        />
+            android:value="ca-app-pub-1763933782558190~7077476252" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -49,7 +48,9 @@
                 android:resource="@xml/provider_paths" />
         </provider>
 
-        <activity android:name=".MainActivity"
+        <activity android:name=".MainActivity" />
+        <activity
+            android:name=".Onboarding.IntroActivity"
             android:theme="@style/SplashTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -69,11 +70,11 @@
             android:name=".tasks.CopyService"
             tools:ignore="InnerclassSeparator" />
 
-        <receiver android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast"
-            android:exported="true" >
+        <receiver
+            android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast"
+            android:exported="true">
             <intent-filter>
-                <action android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast" >
-                </action>
+                <action android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast"></action>
             </intent-filter>
         </receiver>
 
@@ -81,7 +82,7 @@
 
 </manifest>
 
-<!--    android:name="com.google.android.gms.ads.APPLICATION_ID"-->
-<!--    android:value="ca-app-pub-1763933782558190~7077476252"-->
-<!--    android:name="com.google.android.gms.ads.AD_MANAGER_APP"-->
-<!--    android:value="true"-->
+    <!--    android:name="com.google.android.gms.ads.APPLICATION_ID"-->
+    <!--    android:value="ca-app-pub-1763933782558190~7077476252"-->
+    <!--    android:name="com.google.android.gms.ads.AD_MANAGER_APP"-->
+    <!--    android:value="true"-->
