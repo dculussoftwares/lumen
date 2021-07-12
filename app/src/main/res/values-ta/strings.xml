@@ -112,8 +112,10 @@
     <string name="track_daily_whatsup_usage_desc">செலவழித்த நேரம், தரவு பயன்பாடு, திறக்கப்பட்ட நேரங்கள் மற்றும் வாட்ஸ்அப்பில் கடைசியாக வெளியீட்டு நேரம் போன்ற பகுப்பாய்வுகளை கண்காணிகலாம்</string>
     <string name="put_whole_movies_as_whatsup_status">முழு திரைப்படங்களையும் வாட்ஸ்அப் ஸ்டேட்டஸ் ஆக வைக்கலாம்</string>
     <string name="put_whole_movies_as_whatsup_status_desc">30 வினாடிகள் மட்டுமே ஸ்டேட்டஸ் வைக்க வாட்ஸ்அப் தடைசெய்கிறதா?, நமது வீடியோ ஸ்லைசரைப் பயன்படுத்தவும், முழு திரைப்படத்தையும் வாட்ஸ்அப் ஸ்டேட்டஸ் ஆக வைக்கலாம்</string>
+    <string name="choose_your_lang">உங்கள் மொழியைத் தேர்வுசெய்க</string>
+    <string name="choose_your_lang_desc">நாங்கள் தற்போது ஆங்கிலம் மற்றும் தமிழை ஆதரிக்கிறோம்</string>
     <string name="lets_go">ஆரம்பிக்கலாமா !!!</string>
-    <string name="you_had_chosen_english">நீங்கள் தமிழை தேர்தெடுத்துளீர்கள்</string>
+    <string name="you_choosen_this_language">நீங்கள் தமிழை தேர்தெடுத்துளீர்கள்</string>
     <string name="choose_theme">தீம் தேர்வு</string>
 
     <string name="external_file_access_title">கோப்பு அணுகளுக்கு அனுமதி தேவை</string>

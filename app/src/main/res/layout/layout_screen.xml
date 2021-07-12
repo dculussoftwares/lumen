@@ -10,14 +10,16 @@
         android:id="@+id/img_intro"
         android:layout_marginTop="16dp"
         android:src="@drawable/translate"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_width="250sp"
+        android:layout_height="250sp"/>
 
     <TextView
         android:id="@+id/tv_title"
         android:layout_marginTop="50dp"
         android:fontFamily="@font/open_sans_light"
         android:text="Plan Your Trip"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
         android:textAlignment="center"
         android:textColor="@color/colorPrimaryDark"
         android:textSize="28sp"
@@ -27,6 +29,8 @@
     <TextView
         android:id="@+id/tv_description"
         android:layout_marginTop="16dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
         android:fontFamily="@font/open_sans_light"
         android:text="Choose your destination, plan your trip. \nPick the best place to your holiday"
         android:textAlignment="center"

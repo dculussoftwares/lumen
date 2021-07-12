@@ -16,7 +16,6 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
-import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 
@@ -26,12 +25,9 @@ import androidx.fragment.app.Fragment;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nabinbhandari.android.permissions.PermissionHandler;
 import com.nabinbhandari.android.permissions.Permissions;
-import com.softwares.bannari.whatstouch.Onboarding.OnboardingActivity;
-import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.fragments.HomeScreenFragment;
 import com.softwares.bannari.whatstouch.fragments.SavedStatusFragment;
 import com.softwares.bannari.whatstouch.fragments.SettingsFragment;
