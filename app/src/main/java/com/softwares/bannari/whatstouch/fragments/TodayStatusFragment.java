@@ -7,7 +7,9 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.Environment;
 import android.preference.PreferenceManager;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -59,7 +61,7 @@ public class TodayStatusFragment extends Fragment {
     private TextView shotsCount;
     private LayoutAnimationController animationController;
     private View todayStatusEmpty;
-    TextView emptyMsgForTodayUpdates,noOfSelectedItem;
+    TextView emptyMsgForTodayUpdates, noOfSelectedItem;
     LoadAdsTasks loadAdsTask;
     LoadGalleryTask loadGalleryTask;
     ImageButton shareBtn;
@@ -188,19 +190,19 @@ public class TodayStatusFragment extends Fragment {
             gbWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
         }
         whatsUpTypeChipGroup.setOnCheckedChangeListener((group, checkedId) -> {
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
             loadGalleryTask.execute();
         });
 
         mediaTypeChipGroup.setOnCheckedChangeListener((group, checkedId) -> {
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
             loadGalleryTask.execute();
         });
 
         removeAllSection.setOnClickListener(v -> {
             galleryAdapter.removeAllItems();
             selectedMediaPath.clear();
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
             loadGalleryTask.execute();
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
@@ -210,7 +212,7 @@ public class TodayStatusFragment extends Fragment {
         downloadAllSection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
                 new DownloadService(selectedMediaPath, getContext()).download();
-                loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
+                loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
                 loadGalleryTask.execute();
                 selectedMediaPath.clear();
             }
@@ -231,7 +233,7 @@ public class TodayStatusFragment extends Fragment {
                     Util.deleteFiles(new File(path));
                 }
             }
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
             loadGalleryTask.execute();
             selectedMediaPath.clear();
             Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
@@ -247,7 +249,7 @@ public class TodayStatusFragment extends Fragment {
             public void selectedItem(String path) {
 
                 selectedMediaPath.add(path);
-                noOfSelectedItem.setText(selectedMediaPath.size()+" "+getString(R.string.selected));
+                noOfSelectedItem.setText(selectedMediaPath.size() + " " + getString(R.string.selected));
 
             }
 
@@ -255,7 +257,7 @@ public class TodayStatusFragment extends Fragment {
             @Override
             public void removedItem(String path) {
                 selectedMediaPath.remove(path);
-                noOfSelectedItem.setText(selectedMediaPath.size()+" "+getString(R.string.selected));
+                noOfSelectedItem.setText(selectedMediaPath.size() + " " + getString(R.string.selected));
             }
 
             @Override
@@ -280,7 +282,7 @@ public class TodayStatusFragment extends Fragment {
     public void onResume() {
         super.onResume();
         selectionActionBar.setVisibility(View.GONE);
-        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty,selectionActionBar);
+        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
         loadGalleryTask.execute();
         loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
         loadAdsTask.execute();
@@ -305,7 +307,7 @@ public class TodayStatusFragment extends Fragment {
         ProgressBar galleryLoadingProgressBar;
         TextView shotsCount;
         ArrayList galleryList = new ArrayList<>();
-        View todayStatusEmpty,selectionAction;
+        View todayStatusEmpty, selectionAction;
         OnClick onClick = (OnClick) position -> {
 
             Bundle bundle = new Bundle();
@@ -326,7 +328,7 @@ public class TodayStatusFragment extends Fragment {
             this.galleryLoadingProgressBar = galleryLoadingProgressBar;
             this.shotsCount = shotsCount;
             this.todayStatusEmpty = todayStatusEmpty;
-            this.selectionAction=selectionAction;
+            this.selectionAction = selectionAction;
         }
 
         @Override
@@ -371,19 +373,19 @@ public class TodayStatusFragment extends Fragment {
         private String whatsUpTypeChipGroupCheckedAction(int id) {
             String STATUS_PATH = null;
             if (R.id.normal_whatsup_type == id) {
-                STATUS_PATH = Constants.NORMAL_WHATSUP_PATH;
+                STATUS_PATH = Constants.NORMAL_WHATSUP_PATHs;
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_N_status_whatsup", buttonBundles);
             }
             if (R.id.business_whatsup_type == id) {
-                STATUS_PATH = Constants.BUSINESS_WHATSUP_PATH;
+                STATUS_PATH = Constants.BUSINESS_WHATSUP_PATHs;
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_B_status_whatsup", buttonBundles);
             }
             if (R.id.gb_whatsup_type == id) {
-                STATUS_PATH = Constants.GB_WHATSUP_PATH;
+                STATUS_PATH = Constants.GB_WHATSUP_PATHs;
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_GB_status_whatsup", buttonBundles);

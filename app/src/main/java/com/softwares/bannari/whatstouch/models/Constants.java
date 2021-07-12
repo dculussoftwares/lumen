@@ -16,9 +16,17 @@ public class Constants {
     public static final String WHATSUP_BUSINESS_PACKAGE = "com.whatsapp.w4b";
     public static final String WHATSUP_GB_PACKAGE = "com.gbwhatsapp";
     public static String ENVIRONMENT_PATH = Environment.getExternalStorageDirectory().getAbsolutePath();
-    public static String NORMAL_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp/Media/.Statuses/";
-    public static String BUSINESS_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp Business/Media/.Statuses/";
-    public static String GB_WHATSUP_PATH = ENVIRONMENT_PATH + "/GBWhatsApp/Media/.Statuses/";
+    public static String OLD_NORMAL_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp/Media/.Statuses/";
+    public static String OLD_BUSINESS_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp Business/Media/.Statuses/";
+    public static String OLD_GB_WHATSUP_PATH = ENVIRONMENT_PATH + "/GBWhatsApp/Media/.Statuses/";
+    public static String NEW_NORMAL_WHATSUP_PATH = ENVIRONMENT_PATH + "/Android/media/" + WHATSUP_PACKAGE + "/WhatsApp/Media/.Statuses/";
+    public static String NEW_BUSINESS_WHATSUP_PATH = ENVIRONMENT_PATH + "/Android/media/" + WHATSUP_BUSINESS_PACKAGE + "/WhatsApp/Media/.Statuses/";
+    public static String NEW_GB_WHATSUP_PATH = ENVIRONMENT_PATH + "/Android/media/" + WHATSUP_GB_PACKAGE + "/WhatsApp/Media/.Statuses/";
+
+    public static String NORMAL_WHATSUP_PATHs = new File(Constants.OLD_NORMAL_WHATSUP_PATH).exists() ? Constants.OLD_NORMAL_WHATSUP_PATH : Constants.NEW_NORMAL_WHATSUP_PATH;
+    public static String BUSINESS_WHATSUP_PATHs = new File(Constants.OLD_BUSINESS_WHATSUP_PATH).exists() ? Constants.OLD_BUSINESS_WHATSUP_PATH : Constants.NEW_BUSINESS_WHATSUP_PATH;
+    public static String GB_WHATSUP_PATHs = new File(Constants.OLD_GB_WHATSUP_PATH).exists() ? Constants.OLD_GB_WHATSUP_PATH : Constants.NEW_GB_WHATSUP_PATH;
+
     public static String STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
     public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/Sliced Videos/";
     public static String VIDEO_CUT_FOLDER_NAME = "Slice_";

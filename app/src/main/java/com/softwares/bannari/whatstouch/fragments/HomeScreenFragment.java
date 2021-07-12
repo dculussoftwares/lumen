@@ -65,8 +65,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.Timer;
-import java.util.TimerTask;
 
 import bot.box.appusage.contract.PackageContracts;
 import bot.box.appusage.handler.Monitor;
@@ -471,9 +469,9 @@ public class HomeScreenFragment extends Fragment {
         @RequiresApi(api = Build.VERSION_CODES.N)
         @Override
         protected String doInBackground(Void... voids) {
-            lastUpdatesFileFromNormalWhatsup = new File(Constants.NORMAL_WHATSUP_PATH).listFiles();
-            lastUpdatesFileFromGBWhatsup = new File(Constants.GB_WHATSUP_PATH).listFiles();
-            lastUpdatesFileFromBusinessWhatsup = new File(Constants.BUSINESS_WHATSUP_PATH).listFiles();
+            lastUpdatesFileFromNormalWhatsup = new File(Constants.NORMAL_WHATSUP_PATHs).listFiles();
+            lastUpdatesFileFromGBWhatsup = new File(Constants.GB_WHATSUP_PATHs).listFiles();
+            lastUpdatesFileFromBusinessWhatsup = new File(Constants.BUSINESS_WHATSUP_PATHs).listFiles();
             lastUpdatesArrayList.clear();
             if (lastUpdatesFileFromNormalWhatsup != null) {
                 lastUpdatesArrayList.addAll(Arrays.asList(lastUpdatesFileFromNormalWhatsup));
