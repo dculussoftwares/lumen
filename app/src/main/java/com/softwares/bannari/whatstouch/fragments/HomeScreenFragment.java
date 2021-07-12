@@ -307,7 +307,7 @@ public class HomeScreenFragment extends Fragment {
     }
 
     public void initAppUsage() {
-        getApplicationUsageList(Constants.WHATSUP_PACKAGE, Constants.WHATSUP_BUSINESS_PACKAGE, Constants.GB_WHATSUP_PATH);
+        getApplicationUsageList(Constants.WHATSUP_PACKAGE, Constants.WHATSUP_BUSINESS_PACKAGE, Constants.WHATSUP_GB_PACKAGE);
     }
 
     private void getApplicationUsageList(String... strings) {
