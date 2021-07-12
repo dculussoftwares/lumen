@@ -44,7 +44,7 @@ jobs:
         uses: actions/upload-artifact@v2
         with:
           name: 'app-release'
-          path: ${{ steps.sign-app.outputs.signedReleaseFile }}
+          path: ${{ app/build/outputs/bundle/release/app-release.aab }}
 
       - name: Create service_account.json
         id: createServiceAccount
