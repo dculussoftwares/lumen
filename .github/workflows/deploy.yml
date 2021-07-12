@@ -42,6 +42,11 @@ jobs:
       - name: Signed assets
           with:
             file: ${{ steps.sign-android-app.outputs.signedReleaseFile }}
+      - name: Upload file to github
+        uses: actions/upload-artifact@v2
+        with:
+          name: 'app-release'
+          path: ${{ steps.sign-app.outputs.signedReleaseFile }}
 
       - name: Create service_account.json
         id: createServiceAccount
