@@ -71,7 +71,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         setStatusBar(this);
         super.onCreate(savedInstanceState);
 
-       // isUserFirstTime = Boolean.valueOf(Util.readSharedSetting(MainActivity.this, PREF_USER_FIRST_TIME, "true"));
+        // isUserFirstTime = Boolean.valueOf(Util.readSharedSetting(MainActivity.this, PREF_USER_FIRST_TIME, "true"));
 //        Intent introIntent = new Intent(MainActivity.this, OnboardingActivity.class);
 //        introIntent.putExtra(PREF_USER_FIRST_TIME, isUserFirstTime);
 
