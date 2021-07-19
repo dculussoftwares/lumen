@@ -68,8 +68,9 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-        setStatusBar(this);
         super.onCreate(savedInstanceState);
+        setStatusBar(this);
+
 
         // isUserFirstTime = Boolean.valueOf(Util.readSharedSetting(MainActivity.this, PREF_USER_FIRST_TIME, "true"));
 //        Intent introIntent = new Intent(MainActivity.this, OnboardingActivity.class);
