@@ -13,14 +13,16 @@ import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
+import android.os.storage.StorageManager;
 import android.preference.PreferenceManager;
-import android.provider.Settings;
+import android.util.Log;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
+import androidx.documentfile.provider.DocumentFile;
 import androidx.fragment.app.Fragment;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
@@ -33,9 +35,7 @@ import com.softwares.bannari.whatstouch.fragments.SavedStatusFragment;
 import com.softwares.bannari.whatstouch.fragments.SettingsFragment;
 import com.softwares.bannari.whatstouch.fragments.TodayStatusFragment;
 import com.softwares.bannari.whatstouch.fragments.VideoSlicerFragment;
-import com.softwares.bannari.whatstouch.helpers.ActionDialog;
 import com.softwares.bannari.whatstouch.helpers.BottomNavigationBehavior;
-import com.softwares.bannari.whatstouch.helpers.DialogClickListener;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast;
 import com.suddenh4x.ratingdialog.AppRating;
@@ -46,7 +46,6 @@ import com.suddenh4x.ratingdialog.preferences.RatingThreshold;
 import java.util.ArrayList;
 import java.util.Calendar;
 
-import bot.box.appusage.handler.Monitor;
 import eu.dkaratzas.android.inapp.update.InAppUpdateManager;
 import eu.dkaratzas.android.inapp.update.InAppUpdateStatus;
 
@@ -55,12 +54,17 @@ import eu.dkaratzas.android.inapp.update.InAppUpdateStatus;
 public class MainActivity extends LocalizationActivity implements InAppUpdateManager.InAppUpdateHandler {
     BottomNavigationView navigation;
     private static final int REQ_CODE_VERSION_UPDATE = 530;
+    private static final int REQUEST_ACTION_OPEN_DOCUMENT_TREE = 534;
+    private static final int REQUEST_SAF = 1337;
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
     SharedPreferences sharedPref;
     boolean isUserFirstTime;
     boolean requestPermission = true;
     public static final String PREF_USER_FIRST_TIME = "user_first_time";
+    public static final String TAG = "OMM";
+    public static final String uriPref = "uri";
+    Uri uri;
 
     @SuppressLint("NonConstantResourceId")
 
@@ -69,18 +73,9 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
+
         setStatusBar(this);
 
-
-        // isUserFirstTime = Boolean.valueOf(Util.readSharedSetting(MainActivity.this, PREF_USER_FIRST_TIME, "true"));
-//        Intent introIntent = new Intent(MainActivity.this, OnboardingActivity.class);
-//        introIntent.putExtra(PREF_USER_FIRST_TIME, isUserFirstTime);
-
-//        if (isUserFirstTime)
-//            startActivity(introIntent);
-//        else {
-//
-//        }
         requestAllPermission();
 
         setContentView(R.layout.activity_main);
@@ -200,6 +195,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
             alarmManager.cancel(pendingIntent);
         }
 
+
     }
 
     public void setStatusBar(Activity activity) {
@@ -239,44 +235,44 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
 
         permissionList.add(Manifest.permission.READ_PHONE_STATE);
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            if (!Environment.isExternalStorageManager()) {
-                ActionDialog actionDialog = new ActionDialog(getResources().getString(R.string.external_file_access_title), getResources().getString(R.string.external_file_access_subject)
-                        , getResources().getString(R.string.external_file_access_positive), getResources().getString(R.string.external_file_access_negative), R.drawable.all_file_access, MainActivity.this,
-
-                        new DialogClickListener() {
-                            @Override
-                            public void positiveClick(ActionDialog actionDialog) {
-                                try {
-                                    Uri uri = Uri.parse("package:" + BuildConfig.APPLICATION_ID);
-                                    Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, uri);
-                                    startActivity(intent);
-                                } catch (Exception ex) {
-                                    Intent intent = new Intent();
-                                    intent.setAction(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
-                                    startActivity(intent);
-                                }
-                                actionDialog.dismiss();
-                                requestNativePermissions(permissionList);
-                            }
-
-                            @Override
-                            public void negativeClick(ActionDialog actionDialog) {
-                                actionDialog.dismiss();
-                                requestNativePermissions(permissionList);
-                            }
-                        });
-                actionDialog.showDialog();
-            } else {
-                requestNativePermissions(permissionList);
-            }
-
-
-        } else {
-            permissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
-            permissionList.add(Manifest.permission.READ_EXTERNAL_STORAGE);
-            requestNativePermissions(permissionList);
-        }
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+//            if (!Environment.isExternalStorageManager()) {
+//                ActionDialog actionDialog = new ActionDialog(getResources().getString(R.string.external_file_access_title), getResources().getString(R.string.external_file_access_subject)
+//                        , getResources().getString(R.string.external_file_access_positive), getResources().getString(R.string.external_file_access_negative), R.drawable.all_file_access, MainActivity.this,
+//
+//                        new DialogClickListener() {
+//                            @Override
+//                            public void positiveClick(ActionDialog actionDialog) {
+//                                try {
+//                                    Uri uri = Uri.parse("package:" + BuildConfig.APPLICATION_ID);
+//                                    Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, uri);
+//                                    startActivity(intent);
+//                                } catch (Exception ex) {
+//                                    Intent intent = new Intent();
+//                                    intent.setAction(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION);
+//                                    startActivity(intent);
+//                                }
+//                                actionDialog.dismiss();
+//                                requestNativePermissions(permissionList);
+//                            }
+//
+//                            @Override
+//                            public void negativeClick(ActionDialog actionDialog) {
+//                                actionDialog.dismiss();
+//                                requestNativePermissions(permissionList);
+//                            }
+//                        });
+//                actionDialog.showDialog();
+//            } else {
+//                requestNativePermissions(permissionList);
+//            }
+//
+//
+//        } else {
+        permissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        permissionList.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+        requestNativePermissions(permissionList);
+//        }
 
     }
 
@@ -296,23 +292,121 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         Permissions.check(this, permissionList.toArray(new String[permissionList.size()]), rationale, options, new PermissionHandler() {
             @Override
             public void onGranted() {
-                if (!Monitor.hasUsagePermission()) {
-                    ActionDialog actionDialog = new ActionDialog(getResources().getString(R.string.usage_access_title), getResources().getString(R.string.usage_access_subject)
-                            , getResources().getString(R.string.usage_access_positive), getResources().getString(R.string.usage_access_negative), R.drawable.usageaccesshelper, MainActivity.this,
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
 
-                            new DialogClickListener() {
-                                @Override
-                                public void positiveClick(ActionDialog actionDialog) {
-                                    Monitor.requestUsagePermission();
-                                    actionDialog.dismiss();
-                                }
 
-                                @Override
-                                public void negativeClick(ActionDialog actionDialog) {
-                                    actionDialog.dismiss();
-                                }
-                            });
-                    actionDialog.showDialog();
+//                    StorageManager sm = (StorageManager) getApplicationContext().getSystemService(Context.STORAGE_SERVICE);
+//
+//                    Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
+//                    String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+//
+//
+//                    Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
+//
+//                    String scheme = uri.toString();
+//
+//                    Log.d(TAG, "INITIAL_URI scheme: " + scheme);
+//
+//                    scheme = scheme.replace("/root/", "/document/");
+//
+//                    scheme += "%3A" + startDir;
+//
+//                    uri = Uri.parse(scheme);
+//
+//                    Log.d(TAG, "uri: " + uri.toString());
+//
+//                    DocumentFile file = DocumentFile.fromTreeUri(getApplicationContext(), uri);
+//                    intent.putExtra(EXTRA_INITIAL_URI,file.);
+//
+//                    startActivityForResult(intent, REQUEST_ACTION_OPEN_DOCUMENT_TREE);
+
+
+//                    StorageManager sm = (StorageManager) getApplicationContext().getSystemService(Context.STORAGE_SERVICE);
+//
+//                    Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
+//                    //String startDir = "Android";
+//                    //String startDir = "Download"; // Not choosable on an Android 11 device
+//                    //String startDir = "DCIM";
+//                    //String startDir = "DCIM/Camera";  // replace "/", "%2F"
+//                    //String startDir = "DCIM%2FCamera";
+//                    String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+//
+//
+//                    uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
+//
+//                    String scheme = uri.toString();
+//
+//                    Log.d(TAG, "INITIAL_URI scheme: " + scheme);
+//
+//                    scheme = scheme.replace("/root/", "/document/");
+//
+//                    scheme += "%3A" + startDir;
+//
+//                    uri = Uri.parse(scheme);
+//
+//                    intent.putExtra("android.provider.extra.INITIAL_URI", uri);
+//
+//                    Log.d(TAG, "uri: " + uri.toString());
+//
+//                    startActivityForResult(intent, REQUEST_ACTION_OPEN_DOCUMENT_TREE);
+                    StorageManager sm = (StorageManager) getApplicationContext().getSystemService(Context.STORAGE_SERVICE);
+
+                    SharedPreferences preferences = getApplicationContext().getSharedPreferences(uriPref, MODE_PRIVATE);
+                    String uriString = preferences.getString(uriPref, null);
+
+                    if (uriString == null) {
+                        startActivityForResult(
+                                sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent(),
+                                REQUEST_SAF
+                        );
+                    } else {
+                        Uri uri = Uri.parse(uriString);
+                        DocumentFile docFile = DocumentFile.fromTreeUri(getApplicationContext(), uri);
+                        int x = docFile.listFiles().length;
+
+                        Toast.makeText(
+                                getApplicationContext(),
+                                "Length" + x,
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+
+
+//
+//
+//                    Intent createOpenDocumentTreeIntent = ((StorageManager) systemService).getPrimaryStorageVolume().createOpenDocumentTreeIntent();
+//                    Intrinsics.checkExpressionValueIsNotNull(createOpenDocumentTreeIntent, "sm.primaryStorageVolume.…eOpenDocumentTreeIntent()");
+//                    String str = z ? "Android%2Fmedia%2Fcom.whatsapp.w4b%2FWhatsApp Business%2FMedia%2F.Statuses" : "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+//                    String valueOf = String.valueOf((Uri) createOpenDocumentTreeIntent.getParcelableExtra("android.provider.extra.INITIAL_URI"));
+//                    Log.d("Debug", "INITIAL_URI scheme: " + valueOf);
+//                    String replace$default = StringsKt__StringsJVMKt.replace$default(valueOf, "/root/", "/document/", false, 4, (Object) null);
+//                    Uri parse = Uri.parse(replace$default + "%3A" + str);
+//                    createOpenDocumentTreeIntent.putExtra("android.provider.extra.INITIAL_URI", parse);
+//                    Log.d("Debug", "uri: " + parse);
+//                    activity.startActivityForResult(createOpenDocumentTreeIntent, i);
+
+
+//                  DocumentFile docFile = DocumentFile.fromTreeUri(getApplicationContext(), uri);
+//                    Log.d(TAG, "uri: " + docFile.listFiles().length);
+
+//                if (!Monitor.hasUsagePermission()) {
+//                    ActionDialog actionDialog = new ActionDialog(getResources().getString(R.string.usage_access_title), getResources().getString(R.string.usage_access_subject)
+//                            , getResources().getString(R.string.usage_access_positive), getResources().getString(R.string.usage_access_negative), R.drawable.usageaccesshelper, MainActivity.this,
+//
+//                            new DialogClickListener() {
+//                                @Override
+//                                public void positiveClick(ActionDialog actionDialog) {
+//                                    Monitor.requestUsagePermission();
+//                                    actionDialog.dismiss();
+//                                }
+//
+//                                @Override
+//                                public void negativeClick(ActionDialog actionDialog) {
+//                                    actionDialog.dismiss();
+//                                }
+//                            });
+//                    actionDialog.showDialog();
+//                }
                 }
             }
 
@@ -332,6 +426,27 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+
+        uri = data.getData();
+        if (uri == null) {
+            Toast.makeText(this, "Did not get a Uri??!?", Toast.LENGTH_LONG).show();
+        } else {
+            getContentResolver().takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            );
+
+            SharedPreferences preferences = getApplicationContext().getSharedPreferences(uriPref, MODE_PRIVATE);
+            SharedPreferences.Editor editor = preferences.edit();
+            editor.putString(uriPref, uri.toString());
+            editor.apply();
+//            prefs.edit().putString(PREF_URI, uri.toString()).apply()
+            Toast.makeText(this, "OK, run the activity again", Toast.LENGTH_LONG).show();
+        }
+
+
         if (requestCode == REQ_CODE_VERSION_UPDATE) {
             if (resultCode != RESULT_OK) {
                 // If the update is cancelled or fails,
@@ -339,7 +454,16 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
             }
         }
 
-        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_ACTION_OPEN_DOCUMENT_TREE) {
+            if (resultCode != RESULT_OK) {
+                // If the update is cancelled or fails,
+                // you can request to start the update again.
+                Log.d(TAG, "Activity Result");
+            }
+        } else {
+            Log.d(TAG, "No Activity Result");
+        }
+
 
     }
 
@@ -377,3 +501,41 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         mFirebaseAnalytics.logEvent(lang, langBundles);
     }
 }
+
+
+//if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+//        StorageManager sm = (StorageManager) getApplicationContext().getSystemService(Context.STORAGE_SERVICE);
+//
+//        Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
+//        String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+//        //String startDir = "Download"; // Not choosable on an Android 11 device
+//        //String startDir = "DCIM";
+//        //String startDir = "DCIM/Camera";  // replace "/", "%2F"
+//        //String startDir = "DCIM%2FCamera";
+////                    String startDir = "Documents";
+//
+//
+//        Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
+//
+//        String scheme = uri.toString();
+//
+//        Log.d(TAG, "INITIAL_URI scheme: " + scheme);
+//
+//        scheme = scheme.replace("/root/", "/document/");
+//
+//        scheme += "%3A" + startDir;
+//
+//        uri = Uri.parse(scheme);
+//
+////                    intent.putExtra(EXTRA_INITIAL_URI, uri);
+//
+//        Log.d(TAG, "uri: " + uri.toString());
+//
+//        DocumentFile file = DocumentFile.fromTreeUri(getApplicationContext(), uri);
+//        intent.putExtra(EXTRA_INITIAL_URI, file.getUri());
+//
+//        startActivityForResult(intent, REQUEST_ACTION_OPEN_DOCUMENT_TREE);
+//
+////                    Storage storage = new Storage(getApplicationContext());
+//
+//        }
