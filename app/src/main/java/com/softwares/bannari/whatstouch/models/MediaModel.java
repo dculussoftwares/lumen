@@ -10,17 +10,22 @@ public class MediaModel implements Serializable {
     public MediaType mediaType;
     public final String path;
     public String folderPath;
+    public String uriPath;
     public boolean isSelected=false;
     public int index;
-    public Uri uri;
+//    public Uri uri;
 
-    public Uri getUri() {
-        return uri;
-    }
+//    public Uri getUri() {
+//        return uri;
+//    }
 
-    public void setUri(Uri uri) {
-        this.uri = uri;
-    }
+//    public void setUri(Uri uri) {
+//        this.uri = uri;
+//    }
+
+//    public void setUriPath(String uriPath){
+//        this.uriPath=uriPath;
+//    }
 
     public MediaModel(String path) {
         this.path = path;
@@ -28,6 +33,14 @@ public class MediaModel implements Serializable {
 
     public String getPath() {
         return path;
+    }
+
+    public String getUriPath() {
+        return uriPath;
+    }
+
+    public void setUriPath(String uriPath) {
+        this.uriPath = uriPath;
     }
 
     @Override

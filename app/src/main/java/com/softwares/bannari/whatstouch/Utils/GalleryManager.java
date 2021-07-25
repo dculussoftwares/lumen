@@ -53,14 +53,14 @@ public class GalleryManager {
                         if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                             MediaModel model = new MediaModel(file.getUri().getPath());
                             model.mediaType = MediaType.PHOTO;
-                            model.setUri(file.getUri());
+                            model.setUriPath(file.getUri().toString());
                             model.index=index++;
                             galleryArrayList.add(model);
                         }
                         if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                             MediaModel model = new MediaModel(file.getUri().getPath());
                             model.mediaType = MediaType.VIDEO;
-                            model.setUri(file.getUri());
+                            model.setUriPath(file.getUri().toString());
                             model.index=index++;
                             galleryArrayList.add(model);
                         }

@@ -3,6 +3,8 @@ package com.softwares.bannari.whatstouch.adapters;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -42,8 +44,8 @@ public class ViewPagerAdapter extends PagerAdapter {
 
         TouchImageView touchImageView = view.findViewById(R.id.imageView_image_show_adapter);
         ImageView imageView_play = view.findViewById(R.id.gallery_view_play_button);
-
-        Glide.with(activity).load(arrayList.get(position).getPath())
+//        Log.i("omm",);
+        Glide.with(activity).load(Uri.parse(arrayList.get(position).getUriPath()))
                 .placeholder(R.drawable.gallery_imageview_gradient_background)
                 .into(touchImageView);
 
@@ -53,7 +55,7 @@ public class ViewPagerAdapter extends PagerAdapter {
 
 
         imageView_play.setOnClickListener(v -> activity.startActivity(new Intent(activity, VideoPlayer.class)
-                .putExtra("link", arrayList.get(position).getPath())));
+                .putExtra("link", arrayList.get(position).getUriPath())));
 
         container.addView(view);
 

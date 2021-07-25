@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -124,7 +125,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 //        Bitmap bitmap = BitmapFactory.decodeStream(is);
 //
 //        Glide.with(context).load(mediaModel.getUri()).apply((BaseRequestOptions<?>) RequestOptions.diskCacheStrategyOf(DiskCacheStrategy.NONE)).into(galleryViewHolder.imageView);
-        Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getUri()).transition(BitmapTransitionOptions.withCrossFade()).into(galleryViewHolder.imageView);
+        Glide.with(context).asBitmap().apply(centerCrop).load(Uri.parse(mediaModel.getUriPath())).transition(BitmapTransitionOptions.withCrossFade()).into(galleryViewHolder.imageView);
 
 
 //        Glide.with(context).asBitmap().load(mediaModel.getPath()).apply((BaseRequestOptions<?>) ((RequestOptions) ((RequestOptions) ((RequestOptions) ((RequestOptions) ((RequestOptions) new RequestOptions()
