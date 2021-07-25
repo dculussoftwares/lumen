@@ -65,7 +65,7 @@ public class VideoPlayer extends LocalizationActivity {
                 Util.getUserAgent(VideoPlayer.this, getResources().getString(R.string.app_name)));
         // This is the MediaSource representing the media to be played.
         MediaSource videoSource = new ExtractorMediaSource.Factory(dataSourceFactory)
-                .createMediaSource(Uri.fromFile(new File(videoLink)));
+                .createMediaSource(Uri.parse(videoLink));
         // Prepare the player with the source.
         player.prepare(videoSource);
         player.setPlayWhenReady(true);

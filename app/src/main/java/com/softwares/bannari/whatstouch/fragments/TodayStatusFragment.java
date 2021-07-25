@@ -396,7 +396,7 @@ public class TodayStatusFragment extends Fragment {
         private ArrayList mediaTypeChipGroupCheckedAction(int id, String STATUS_PATH) {
             ArrayList galleryArrayList = new ArrayList<>();
             if (R.id.all_media_type == id) {
-                galleryArrayList = GalleryManager.getStatus(STATUS_PATH);
+                galleryArrayList = GalleryManager.getStatus(STATUS_PATH,getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_all_media", buttonBundles);

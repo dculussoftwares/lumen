@@ -1,6 +1,8 @@
 package com.softwares.bannari.whatstouch.models;
 
 
+import android.net.Uri;
+
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -10,6 +12,15 @@ public class MediaModel implements Serializable {
     public String folderPath;
     public boolean isSelected=false;
     public int index;
+    public Uri uri;
+
+    public Uri getUri() {
+        return uri;
+    }
+
+    public void setUri(Uri uri) {
+        this.uri = uri;
+    }
 
     public MediaModel(String path) {
         this.path = path;

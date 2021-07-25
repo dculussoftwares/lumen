@@ -1,6 +1,14 @@
 package com.softwares.bannari.whatstouch.Utils;
 
 
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.storage.StorageManager;
+import android.util.Log;
+
+import androidx.documentfile.provider.DocumentFile;
+
 import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
 
@@ -10,28 +18,49 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import static android.content.Context.MODE_PRIVATE;
+import static com.softwares.bannari.whatstouch.MainActivity.uriPref;
+
 public class GalleryManager {
-    public static ArrayList<MediaModel> getStatus(String STATUS_PATH) {
+    public static ArrayList<MediaModel> getStatus(String STATUS_PATH, Context context) {
+
+
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         try {
             galleryArrayList.clear();
-            if (new File(STATUS_PATH).exists()) {
-                File[] listFiles = new File(STATUS_PATH).listFiles();
-                if (listFiles != null && listFiles.length >= 1) {
-                    Arrays.sort(listFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
-                }
+            if (true) {
+
+
+                StorageManager sm = (StorageManager) context.getSystemService(Context.STORAGE_SERVICE);
+
+                SharedPreferences preferences = context.getSharedPreferences(uriPref, MODE_PRIVATE);
+                String uriString = preferences.getString(uriPref, null);
+
+                Uri uri = Uri.parse(uriString);
+                DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
+                int x = docFile.listFiles().length;
+                Log.i("omm","docFile.listFiles "+x);
+                Log.i("omm","uriString "+uriString);
+                Log.i("omm","uri.getPath "+uri.getPath());
+                DocumentFile[] listFiles = docFile.listFiles();
+                Log.i("omm","listFiles "+listFiles.length);
+//                if (listFiles != null && listFiles.length >= 1) {
+//                    Arrays.sort(listFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+//                }
                 if (listFiles != null) {
                     int index=0;
-                    for (File file : listFiles) {
+                    for (DocumentFile file : listFiles) {
                         if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                            MediaModel model = new MediaModel(file.getAbsolutePath());
+                            MediaModel model = new MediaModel(file.getUri().getPath());
                             model.mediaType = MediaType.PHOTO;
+                            model.setUri(file.getUri());
                             model.index=index++;
                             galleryArrayList.add(model);
                         }
                         if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                            MediaModel model = new MediaModel(file.getAbsolutePath());
+                            MediaModel model = new MediaModel(file.getUri().getPath());
                             model.mediaType = MediaType.VIDEO;
+                            model.setUri(file.getUri());
                             model.index=index++;
                             galleryArrayList.add(model);
                         }
