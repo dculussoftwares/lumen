@@ -355,8 +355,27 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
                     String uriString = preferences.getString(uriPref, null);
 
                     if (uriString == null) {
-                        startActivityForResult(
-                                sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent(),
+                        Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
+
+                        String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+
+                        Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
+
+                        String scheme = uri.toString();
+
+                        Log.d(TAG, "INITIAL_URI scheme: " + scheme);
+
+                        scheme = scheme.replace("/root/", "/document/");
+
+                        scheme += "%3A" + startDir;
+
+                        uri = Uri.parse(scheme);
+
+                        intent.putExtra("android.provider.extra.INITIAL_URI", uri);
+//                        intent.putExtra("android.provider.extra.INITIAL_URI", uri);
+
+                        startActivityForResult(intent
+                                ,
                                 REQUEST_SAF
                         );
                     } else {
