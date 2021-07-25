@@ -11,6 +11,7 @@ import androidx.documentfile.provider.DocumentFile;
 
 import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
+import com.softwares.bannari.whatstouch.models.WhatsappType;
 
 import org.apache.commons.io.comparator.LastModifiedFileComparator;
 
@@ -20,8 +21,12 @@ import java.util.Arrays;
 
 import static android.content.Context.MODE_PRIVATE;
 import static com.softwares.bannari.whatstouch.MainActivity.uriPref;
+import static com.softwares.bannari.whatstouch.models.Constants.NORMAL_WHATSAPP_URIS;
+import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
 public class GalleryManager {
+
+
     public static ArrayList<MediaModel> getStatus(String STATUS_PATH, Context context) {
 
 
@@ -39,29 +44,29 @@ public class GalleryManager {
                 Uri uri = Uri.parse(uriString);
                 DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
                 int x = docFile.listFiles().length;
-                Log.i("omm","docFile.listFiles "+x);
-                Log.i("omm","uriString "+uriString);
-                Log.i("omm","uri.getPath "+uri.getPath());
+                Log.i("omm", "docFile.listFiles " + x);
+                Log.i("omm", "uriString " + uriString);
+                Log.i("omm", "uri.getPath " + uri.getPath());
                 DocumentFile[] listFiles = docFile.listFiles();
-                Log.i("omm","listFiles "+listFiles.length);
+                Log.i("omm", "listFiles " + listFiles.length);
 //                if (listFiles != null && listFiles.length >= 1) {
 //                    Arrays.sort(listFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
 //                }
                 if (listFiles != null) {
-                    int index=0;
+                    int index = 0;
                     for (DocumentFile file : listFiles) {
                         if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                             MediaModel model = new MediaModel(file.getUri().getPath());
                             model.mediaType = MediaType.PHOTO;
                             model.setUriPath(file.getUri().toString());
-                            model.index=index++;
+                            model.index = index++;
                             galleryArrayList.add(model);
                         }
                         if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                             MediaModel model = new MediaModel(file.getUri().getPath());
                             model.mediaType = MediaType.VIDEO;
                             model.setUriPath(file.getUri().toString());
-                            model.index=index++;
+                            model.index = index++;
                             galleryArrayList.add(model);
                         }
                     }
@@ -84,12 +89,12 @@ public class GalleryManager {
                     Arrays.sort(listFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
                 }
                 if (listFiles != null) {
-                    int index=0;
+                    int index = 0;
                     for (File file : listFiles) {
                         if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                             MediaModel model = new MediaModel(file.getAbsolutePath());
                             model.mediaType = MediaType.PHOTO;
-                            model.index=index++;
+                            model.index = index++;
                             galleryArrayList.add(model);
                         }
                     }
@@ -113,15 +118,70 @@ public class GalleryManager {
                 }
 
                 if (listFiles != null) {
-                    int index=0;
+                    int index = 0;
                     for (File file : listFiles) {
                         if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                             MediaModel model = new MediaModel(file.getAbsolutePath());
                             model.mediaType = MediaType.VIDEO;
-                            model.index=index++;
+                            model.index = index++;
                             galleryArrayList.add(model);
                         }
                     }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return galleryArrayList;
+    }
+
+    public static ArrayList<MediaModel> getStatus(WhatsappType whatsupType, Context context) {
+
+        SharedPreferences preferences = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+        String uriString = preferences.getString(WHATSAPP_URIS, null);
+
+
+        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
+        try {
+            galleryArrayList.clear();
+            if (true) {
+
+
+                StorageManager sm = (StorageManager) context.getSystemService(Context.STORAGE_SERVICE);
+
+//                SharedPreferences preferences = context.getSharedPreferences(uriPref, MODE_PRIVATE);
+//                String uriString = preferences.getString(NORMAL_WHATSAPP_URIS, null);
+
+                Uri uri = Uri.parse(uriString);
+                DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
+                int x = docFile.listFiles().length;
+                Log.i("omm", "docFile.listFiles " + x);
+                Log.i("omm", "uriString " + uriString);
+                Log.i("omm", "uri.getPath " + uri.getPath());
+                DocumentFile[] listFiles = docFile.listFiles();
+                Log.i("omm", "listFiles " + listFiles.length);
+//                if (listFiles != null && listFiles.length >= 1) {
+//                    Arrays.sort(listFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+//                }
+                if (listFiles != null) {
+                    int index = 0;
+                    for (DocumentFile file : listFiles) {
+                        if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                            MediaModel model = new MediaModel(file.getUri().getPath());
+                            model.mediaType = MediaType.PHOTO;
+                            model.setUriPath(file.getUri().toString());
+                            model.index = index++;
+                            galleryArrayList.add(model);
+                        }
+                        if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
+                            MediaModel model = new MediaModel(file.getUri().getPath());
+                            model.mediaType = MediaType.VIDEO;
+                            model.setUriPath(file.getUri().toString());
+                            model.index = index++;
+                            galleryArrayList.add(model);
+                        }
+                    }
+
                 }
             }
         } catch (Exception e) {

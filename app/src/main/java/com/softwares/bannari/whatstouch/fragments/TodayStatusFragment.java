@@ -1,13 +1,16 @@
 package com.softwares.bannari.whatstouch.fragments;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
+import android.os.storage.StorageManager;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -42,6 +45,7 @@ import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
+import com.softwares.bannari.whatstouch.models.WhatsappType;
 import com.softwares.bannari.whatstouch.tasks.DownloadService;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
@@ -50,7 +54,10 @@ import org.aviran.cookiebar2.CookieBar;
 import java.io.File;
 import java.util.ArrayList;
 
+import static android.content.Context.MODE_PRIVATE;
+import static com.softwares.bannari.whatstouch.MainActivity.REQUEST_SAF;
 import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
+import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
 public class TodayStatusFragment extends Fragment {
     GalleryAdapter galleryAdapter;
@@ -72,6 +79,7 @@ public class TodayStatusFragment extends Fragment {
     public ArrayList<String> selectedMediaPath = new ArrayList<>();
     View selectionActionBar;
     MultiSelectionListners multiSelectionListners;
+    String TAG = "TodayStatus";
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -190,19 +198,22 @@ public class TodayStatusFragment extends Fragment {
             gbWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
         }
         whatsUpTypeChipGroup.setOnCheckedChangeListener((group, checkedId) -> {
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
+            WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar,whatsappType);
             loadGalleryTask.execute();
         });
 
         mediaTypeChipGroup.setOnCheckedChangeListener((group, checkedId) -> {
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
+            WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
             loadGalleryTask.execute();
         });
 
         removeAllSection.setOnClickListener(v -> {
             galleryAdapter.removeAllItems();
             selectedMediaPath.clear();
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
+            WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
             loadGalleryTask.execute();
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
@@ -212,7 +223,8 @@ public class TodayStatusFragment extends Fragment {
         downloadAllSection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
                 new DownloadService(selectedMediaPath, getContext()).download();
-                loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
+                WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
+                loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
                 loadGalleryTask.execute();
                 selectedMediaPath.clear();
             }
@@ -233,7 +245,8 @@ public class TodayStatusFragment extends Fragment {
                     Util.deleteFiles(new File(path));
                 }
             }
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
+            WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
             loadGalleryTask.execute();
             selectedMediaPath.clear();
             Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
@@ -282,7 +295,8 @@ public class TodayStatusFragment extends Fragment {
     public void onResume() {
         super.onResume();
         selectionActionBar.setVisibility(View.GONE);
-        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar);
+        WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
+        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
         loadGalleryTask.execute();
         loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
         loadAdsTask.execute();
@@ -299,6 +313,64 @@ public class TodayStatusFragment extends Fragment {
         }
     }
 
+    private WhatsappType whatsUpTypeChipGroupCheckedAction(int id) {
+        WhatsappType whatsappType = null;
+        if (R.id.normal_whatsup_type == id) {
+
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                {
+                    SharedPreferences preferences = getContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+                    String uriString = preferences.getString(WHATSAPP_URIS, null);
+                    StorageManager sm = (StorageManager) getContext().getSystemService(Context.STORAGE_SERVICE);
+
+                    if (uriString == null) {
+                        Log.i(TAG, "URI_IS_NULL_FROM_SETTINGS_FRAGMENT" );
+                        Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
+
+                        String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+
+                        Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
+
+                        String scheme = uri.toString();
+
+                        Log.i(TAG, "INITIAL_URI scheme: " + scheme);
+
+                        scheme = scheme.replace("/root/", "/document/");
+
+                        scheme += "%3A" + startDir;
+
+                        uri = Uri.parse(scheme);
+
+                        intent.putExtra("android.provider.extra.INITIAL_URI", uri);
+//                        intent.putExtra("android.provider.extra.INITIAL_URI", uri);
+
+                      startActivityForResult(intent, REQUEST_SAF);
+                    }
+                }
+
+                whatsappType = WhatsappType.NormalWhatsapp;
+                Bundle buttonBundles = new Bundle();
+                buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
+                mFirebaseAnalytics.logEvent("btn_in_today_N_status_whatsup", buttonBundles);
+            }
+            if (R.id.business_whatsup_type == id) {
+                whatsappType = WhatsappType.NormalWhatsapp;
+                Bundle buttonBundles = new Bundle();
+                buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
+                mFirebaseAnalytics.logEvent("btn_in_today_B_status_whatsup", buttonBundles);
+            }
+            if (R.id.gb_whatsup_type == id) {
+                whatsappType = WhatsappType.GBWhatsapp;
+                Bundle buttonBundles = new Bundle();
+                buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
+                mFirebaseAnalytics.logEvent("btn_in_today_GB_status_whatsup", buttonBundles);
+            }
+
+        }
+        return whatsappType;
+    }
+
     @SuppressLint("StaticFieldLeak")
     public class LoadGalleryTask extends AsyncTask<Void, Void, Void> {
         ChipGroup mediaTypeChipGroup;
@@ -307,7 +379,9 @@ public class TodayStatusFragment extends Fragment {
         ProgressBar galleryLoadingProgressBar;
         TextView shotsCount;
         ArrayList galleryList = new ArrayList<>();
-        View todayStatusEmpty, selectionAction;
+        View todayStatusEmpty;
+        View selectionAction;
+        private WhatsappType whatsappType;
         OnClick onClick = (OnClick) position -> {
 
             Bundle bundle = new Bundle();
@@ -321,7 +395,7 @@ public class TodayStatusFragment extends Fragment {
         Method method = new Method(((getActivity())), onClick);
 
 
-        public LoadGalleryTask(ChipGroup mediaTypeChipGroup, ChipGroup whatsUpTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty, View selectionAction) {
+        public LoadGalleryTask(ChipGroup mediaTypeChipGroup, ChipGroup whatsUpTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty, View selectionAction, WhatsappType whatsappType) {
             this.mediaTypeChipGroup = mediaTypeChipGroup;
             this.whatsUpTypeChipGroup = whatsUpTypeChipGroup;
             this.galleryRecyclerView = galleryRecyclerView;
@@ -329,6 +403,7 @@ public class TodayStatusFragment extends Fragment {
             this.shotsCount = shotsCount;
             this.todayStatusEmpty = todayStatusEmpty;
             this.selectionAction = selectionAction;
+            this.whatsappType = whatsappType;
         }
 
         @Override
@@ -340,8 +415,9 @@ public class TodayStatusFragment extends Fragment {
 
         @Override
         protected Void doInBackground(Void... voids) {
-            String STATUS_PATH = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
-            galleryList = mediaTypeChipGroupCheckedAction(mediaTypeChipGroup.getCheckedChipId(), STATUS_PATH);
+
+
+            galleryList = mediaTypeChipGroupCheckedAction(mediaTypeChipGroup.getCheckedChipId(), whatsappType);
             return null;
         }
 
@@ -370,45 +446,26 @@ public class TodayStatusFragment extends Fragment {
         }
 
 
-        private String whatsUpTypeChipGroupCheckedAction(int id) {
-            String STATUS_PATH = null;
-            if (R.id.normal_whatsup_type == id) {
-                STATUS_PATH = Constants.NORMAL_WHATSUP_PATHs;
-                Bundle buttonBundles = new Bundle();
-                buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("btn_in_today_N_status_whatsup", buttonBundles);
-            }
-            if (R.id.business_whatsup_type == id) {
-                STATUS_PATH = Constants.BUSINESS_WHATSUP_PATHs;
-                Bundle buttonBundles = new Bundle();
-                buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("btn_in_today_B_status_whatsup", buttonBundles);
-            }
-            if (R.id.gb_whatsup_type == id) {
-                STATUS_PATH = Constants.GB_WHATSUP_PATHs;
-                Bundle buttonBundles = new Bundle();
-                buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("btn_in_today_GB_status_whatsup", buttonBundles);
-            }
-            return STATUS_PATH;
-        }
 
-        private ArrayList mediaTypeChipGroupCheckedAction(int id, String STATUS_PATH) {
+
+
+
+        private ArrayList mediaTypeChipGroupCheckedAction(int id, WhatsappType whatsappType) {
             ArrayList galleryArrayList = new ArrayList<>();
             if (R.id.all_media_type == id) {
-                galleryArrayList = GalleryManager.getStatus(STATUS_PATH,getContext());
+                galleryArrayList = GalleryManager.getStatus(whatsappType, getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_all_media", buttonBundles);
             }
             if (R.id.photos_media_type == id) {
-                galleryArrayList = GalleryManager.getPhotoStatus(STATUS_PATH);
+                galleryArrayList = GalleryManager.getStatus(whatsappType, getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_photos_media", buttonBundles);
             }
             if (R.id.vedio_media_type == id) {
-                galleryArrayList = GalleryManager.getVedioStatus(STATUS_PATH);
+                galleryArrayList = GalleryManager.getStatus(whatsappType, getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_video_media", buttonBundles);
@@ -418,5 +475,27 @@ public class TodayStatusFragment extends Fragment {
 
     }
 
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable @org.jetbrains.annotations.Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        Log.i(TAG, "ACTIVITY RESULT_FRAGMENT");
+       Uri uri = data.getData();
+        if (uri == null) {
+//            Toast.makeText(this, "Did not get a Uri??!?", Toast.LENGTH_LONG).show();
+            Log.i(TAG, "URI_IS_NULL" );
+        } else {
+            getActivity().getContentResolver().takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            );
 
+            SharedPreferences preferences = getActivity().getApplicationContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+            SharedPreferences.Editor editor = preferences.edit();
+            editor.putString(WHATSAPP_URIS, uri.toString());
+            editor.apply();
+//            Log.i(TAG, "URI_IS_NOT_NULL" );
+//            prefs.edit().putString(PREF_URI, uri.toString()).apply()
+//            Toast.makeText(this, "OK, run the activity again", Toast.LENGTH_LONG).show();
+        }
+    }
 }

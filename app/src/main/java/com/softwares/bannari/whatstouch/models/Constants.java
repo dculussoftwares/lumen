@@ -52,6 +52,10 @@ public class Constants {
 
     public static final String ANALYTICS_BUTTON_EVENT = "BUTTON_PRESS_EVENT";
     public static final String ANALYTICS_API_ADS_CLICK_EVENT = "API_ADS_CLICK_EVENT";
+    public static final String WHATSAPP_URIS = "WhatsAppUris";
+    public static final String NORMAL_WHATSAPP_URIS = "NormalWhatsAppUris";
+    public static final String BUSINESS_WHATSAPP_URIS = "BusinessWhatsAppUris";
+    public static final String GB_WHATSAPP_URIS = "GBWhatsAppUris";
 
     static {
         String sb = Environment.getExternalStorageDirectory() +

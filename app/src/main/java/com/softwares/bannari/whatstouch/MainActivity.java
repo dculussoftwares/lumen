@@ -55,7 +55,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
     BottomNavigationView navigation;
     private static final int REQ_CODE_VERSION_UPDATE = 530;
     private static final int REQUEST_ACTION_OPEN_DOCUMENT_TREE = 534;
-    private static final int REQUEST_SAF = 1337;
+    public static final int REQUEST_SAF = 1337;
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
     SharedPreferences sharedPref;
@@ -349,46 +349,45 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
 //                    Log.d(TAG, "uri: " + uri.toString());
 //
 //                    startActivityForResult(intent, REQUEST_ACTION_OPEN_DOCUMENT_TREE);
-                    StorageManager sm = (StorageManager) getApplicationContext().getSystemService(Context.STORAGE_SERVICE);
 
-                    SharedPreferences preferences = getApplicationContext().getSharedPreferences(uriPref, MODE_PRIVATE);
-                    String uriString = preferences.getString(uriPref, null);
 
-                    if (uriString == null) {
-                        Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
+                    /*******/
 
-                        String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
-
-                        Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
-
-                        String scheme = uri.toString();
-
-                        Log.d(TAG, "INITIAL_URI scheme: " + scheme);
-
-                        scheme = scheme.replace("/root/", "/document/");
-
-                        scheme += "%3A" + startDir;
-
-                        uri = Uri.parse(scheme);
-
-                        intent.putExtra("android.provider.extra.INITIAL_URI", uri);
+//
+//                    StorageManager sm = (StorageManager) getApplicationContext().getSystemService(Context.STORAGE_SERVICE);
+//
+//                    SharedPreferences preferences = getApplicationContext().getSharedPreferences(uriPref, MODE_PRIVATE);
+//                    String uriString = preferences.getString(uriPref, null);
+//
+//                    if (uriString == null) {
+//                        Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
+//
+//                        String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+//
+//                        Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
+//
+//                        String scheme = uri.toString();
+//
+//                        Log.d(TAG, "INITIAL_URI scheme: " + scheme);
+//
+//                        scheme = scheme.replace("/root/", "/document/");
+//
+//                        scheme += "%3A" + startDir;
+//
+//                        uri = Uri.parse(scheme);
+//
 //                        intent.putExtra("android.provider.extra.INITIAL_URI", uri);
-
-                        startActivityForResult(intent
-                                ,
-                                REQUEST_SAF
-                        );
-                    } else {
-                        Uri uri = Uri.parse(uriString);
-                        DocumentFile docFile = DocumentFile.fromTreeUri(getApplicationContext(), uri);
-                        int x = docFile.listFiles().length;
-
-                        Toast.makeText(
-                                getApplicationContext(),
-                                "Length" + x,
-                                Toast.LENGTH_LONG
-                        ).show();
-                    }
+////                        intent.putExtra("android.provider.extra.INITIAL_URI", uri);
+//
+//                        startActivityForResult(intent, REQUEST_SAF);
+//                    }
+//                    else {
+//                        Uri uri = Uri.parse(uriString);
+//                        DocumentFile docFile = DocumentFile.fromTreeUri(getApplicationContext(), uri);
+//                        int x = docFile.listFiles().length;
+//
+//                        Toast.makeText(getApplicationContext(), "Length" + x, Toast.LENGTH_LONG).show();
+//                    }
 
 
 //
@@ -446,24 +445,24 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        Log.i(TAG, "ACTIVITY RESULT_ACTIVITY" );
 
-
-        uri = data.getData();
-        if (uri == null) {
-            Toast.makeText(this, "Did not get a Uri??!?", Toast.LENGTH_LONG).show();
-        } else {
-            getContentResolver().takePersistableUriPermission(
-                    uri,
-                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            );
-
-            SharedPreferences preferences = getApplicationContext().getSharedPreferences(uriPref, MODE_PRIVATE);
-            SharedPreferences.Editor editor = preferences.edit();
-            editor.putString(uriPref, uri.toString());
-            editor.apply();
-//            prefs.edit().putString(PREF_URI, uri.toString()).apply()
-            Toast.makeText(this, "OK, run the activity again", Toast.LENGTH_LONG).show();
-        }
+//        uri = data.getData();
+//        if (uri == null) {
+//            Toast.makeText(this, "Did not get a Uri??!?", Toast.LENGTH_LONG).show();
+//        } else {
+//            getContentResolver().takePersistableUriPermission(
+//                    uri,
+//                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+//            );
+//
+//            SharedPreferences preferences = getApplicationContext().getSharedPreferences(uriPref, MODE_PRIVATE);
+//            SharedPreferences.Editor editor = preferences.edit();
+//            editor.putString(uriPref, uri.toString());
+//            editor.apply();
+////            prefs.edit().putString(PREF_URI, uri.toString()).apply()
+//            Toast.makeText(this, "OK, run the activity again", Toast.LENGTH_LONG).show();
+//        }
 
 
         if (requestCode == REQ_CODE_VERSION_UPDATE) {
