@@ -41,6 +41,8 @@ import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.GalleryManager;
 import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
+import com.softwares.bannari.whatstouch.helpers.ActionDialog;
+import com.softwares.bannari.whatstouch.helpers.DialogClickListener;
 import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
@@ -80,6 +82,7 @@ public class TodayStatusFragment extends Fragment {
     View selectionActionBar;
     MultiSelectionListners multiSelectionListners;
     String TAG = "TodayStatus";
+    ActionDialog actionDialog;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -199,7 +202,7 @@ public class TodayStatusFragment extends Fragment {
         }
         whatsUpTypeChipGroup.setOnCheckedChangeListener((group, checkedId) -> {
             WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar,whatsappType);
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
             loadGalleryTask.execute();
         });
 
@@ -317,42 +320,70 @@ public class TodayStatusFragment extends Fragment {
         WhatsappType whatsappType = null;
         if (R.id.normal_whatsup_type == id) {
 
+            SharedPreferences preferences = getContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+            String uriString = preferences.getString(WHATSAPP_URIS, null);
+            StorageManager sm = (StorageManager) getContext().getSystemService(Context.STORAGE_SERVICE);
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                {
-                    SharedPreferences preferences = getContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
-                    String uriString = preferences.getString(WHATSAPP_URIS, null);
-                    StorageManager sm = (StorageManager) getContext().getSystemService(Context.STORAGE_SERVICE);
 
-                    if (uriString == null) {
-                        Log.i(TAG, "URI_IS_NULL_FROM_SETTINGS_FRAGMENT" );
-                        Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
+                if (uriString == null) {
+                    actionDialog = new ActionDialog(getResources().getString(R.string.external_file_access_title), getResources().getString(R.string.external_file_access_subject)
+                            , getResources().getString(R.string.external_file_access_positive), getResources().getString(R.string.external_file_access_negative), R.drawable.all_file_access,
+                            getActivity(),
 
-                        String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+                            new DialogClickListener() {
+                                @Override
+                                public void positiveClick(ActionDialog actionDialog) {
+                                    Log.i(TAG, "*****!***");
+                                    actionDialog.dismiss();
+                                    Log.i(TAG, "***2*****");
 
-                        Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
 
-                        String scheme = uri.toString();
+                                    if (uriString == null) {
+                                        Log.i(TAG, "URI_IS_NULL_FROM_SETTINGS_FRAGMENT");
+                                        Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
 
-                        Log.i(TAG, "INITIAL_URI scheme: " + scheme);
+                                        String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
 
-                        scheme = scheme.replace("/root/", "/document/");
+                                        Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
 
-                        scheme += "%3A" + startDir;
+                                        String scheme = uri.toString();
 
-                        uri = Uri.parse(scheme);
+                                        Log.i(TAG, "INITIAL_URI scheme: " + scheme);
 
-                        intent.putExtra("android.provider.extra.INITIAL_URI", uri);
-//                        intent.putExtra("android.provider.extra.INITIAL_URI", uri);
+                                        scheme = scheme.replace("/root/", "/document/");
 
-                      startActivityForResult(intent, REQUEST_SAF);
-                    }
+                                        scheme += "%3A" + startDir;
+
+                                        uri = Uri.parse(scheme);
+
+                                        intent.putExtra("android.provider.extra.INITIAL_URI", uri);
+
+
+                                        startActivityForResult(intent, REQUEST_SAF);
+                                    }
+
+//                                requestNativePermissions(permissionList);
+                                }
+
+                                @Override
+                                public void negativeClick(ActionDialog actionDialog) {
+                                    actionDialog.dismiss();
+//                                requestNativePermissions(permissionList);
+                                }
+                            });
+
+
+                    actionDialog.showDialog();
                 }
 
-                whatsappType = WhatsappType.NormalWhatsapp;
-                Bundle buttonBundles = new Bundle();
-                buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("btn_in_today_N_status_whatsup", buttonBundles);
+                    Log.i(TAG, "********");
+
+                    whatsappType = WhatsappType.NormalWhatsapp;
+                    Bundle buttonBundles = new Bundle();
+                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
+                    mFirebaseAnalytics.logEvent("btn_in_today_N_status_whatsup", buttonBundles);
+
             }
             if (R.id.business_whatsup_type == id) {
                 whatsappType = WhatsappType.NormalWhatsapp;
@@ -446,10 +477,6 @@ public class TodayStatusFragment extends Fragment {
         }
 
 
-
-
-
-
         private ArrayList mediaTypeChipGroupCheckedAction(int id, WhatsappType whatsappType) {
             ArrayList galleryArrayList = new ArrayList<>();
             if (R.id.all_media_type == id) {
@@ -475,14 +502,16 @@ public class TodayStatusFragment extends Fragment {
 
     }
 
+
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable @org.jetbrains.annotations.Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+
         Log.i(TAG, "ACTIVITY RESULT_FRAGMENT");
-       Uri uri = data.getData();
+        Uri uri = data.getData();
         if (uri == null) {
 //            Toast.makeText(this, "Did not get a Uri??!?", Toast.LENGTH_LONG).show();
-            Log.i(TAG, "URI_IS_NULL" );
+            Log.i(TAG, "URI_IS_NULL");
         } else {
             getActivity().getContentResolver().takePersistableUriPermission(
                     uri,
