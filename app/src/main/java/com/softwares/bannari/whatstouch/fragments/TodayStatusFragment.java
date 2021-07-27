@@ -59,7 +59,9 @@ import java.util.ArrayList;
 import static android.content.Context.MODE_PRIVATE;
 import static com.softwares.bannari.whatstouch.MainActivity.REQUEST_SAF;
 import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
+import static com.softwares.bannari.whatstouch.models.Constants.NORMAL_WHATSAPP_URIS;
 import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
+import static com.softwares.bannari.whatstouch.models.WhatsappType.NormalWhatsapp;
 
 public class TodayStatusFragment extends Fragment {
     GalleryAdapter galleryAdapter;
@@ -83,6 +85,10 @@ public class TodayStatusFragment extends Fragment {
     MultiSelectionListners multiSelectionListners;
     String TAG = "TodayStatus";
     ActionDialog actionDialog;
+    private int requestCodeForNormalWhatsapp = 1400;
+    private int requestCodeForBusinessWhatsapp = 1401;
+    private int requestCodeForGBWhatsapp = 1402;
+    private int requestCodeForPermission = 0;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -316,89 +322,90 @@ public class TodayStatusFragment extends Fragment {
         }
     }
 
+    private void checkPermissionExists(WhatsappType whatsappType) {
+
+        requestCodeForPermission = requestCodeForNormalWhatsapp;
+        SharedPreferences preferences = getContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+        String uriString = preferences.getString(whatsappType.toString(), null);
+        StorageManager sm = (StorageManager) getContext().getSystemService(Context.STORAGE_SERVICE);
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+
+            if (uriString == null) {
+                actionDialog = new ActionDialog(getResources().getString(R.string.external_file_access_title), getResources().getString(R.string.external_file_access_subject)
+                        , getResources().getString(R.string.external_file_access_positive), getResources().getString(R.string.external_file_access_negative), R.drawable.all_file_access,
+                        getActivity(),
+
+                        new DialogClickListener() {
+                            @Override
+                            public void positiveClick(ActionDialog actionDialog) {
+                                actionDialog.dismiss();
+                                if (uriString == null) {
+                                    Log.i(TAG, "URI_IS_NULL_FROM_SETTINGS_FRAGMENT");
+                                    Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
+
+                                    String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+
+                                    Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
+
+                                    String scheme = uri.toString();
+
+                                    Log.i(TAG, "INITIAL_URI scheme: " + scheme);
+
+                                    scheme = scheme.replace("/root/", "/document/");
+
+                                    scheme += "%3A" + startDir;
+
+                                    uri = Uri.parse(scheme);
+
+                                    intent.putExtra("android.provider.extra.INITIAL_URI", uri);
+
+
+                                    startActivityForResult(intent, requestCodeForPermission);
+                                }
+
+//                                requestNativePermissions(permissionList);
+                            }
+
+                            @Override
+                            public void negativeClick(ActionDialog actionDialog) {
+                                actionDialog.dismiss();
+//                                requestNativePermissions(permissionList);
+                            }
+                        });
+
+
+                actionDialog.showDialog();
+            }
+
+
+        }
+    }
+
     private WhatsappType whatsUpTypeChipGroupCheckedAction(int id) {
         WhatsappType whatsappType = null;
         if (R.id.normal_whatsup_type == id) {
-
-            SharedPreferences preferences = getContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
-            String uriString = preferences.getString(WHATSAPP_URIS, null);
-            StorageManager sm = (StorageManager) getContext().getSystemService(Context.STORAGE_SERVICE);
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-
-                if (uriString == null) {
-                    actionDialog = new ActionDialog(getResources().getString(R.string.external_file_access_title), getResources().getString(R.string.external_file_access_subject)
-                            , getResources().getString(R.string.external_file_access_positive), getResources().getString(R.string.external_file_access_negative), R.drawable.all_file_access,
-                            getActivity(),
-
-                            new DialogClickListener() {
-                                @Override
-                                public void positiveClick(ActionDialog actionDialog) {
-                                    Log.i(TAG, "*****!***");
-                                    actionDialog.dismiss();
-                                    Log.i(TAG, "***2*****");
-
-
-                                    if (uriString == null) {
-                                        Log.i(TAG, "URI_IS_NULL_FROM_SETTINGS_FRAGMENT");
-                                        Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
-
-                                        String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
-
-                                        Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
-
-                                        String scheme = uri.toString();
-
-                                        Log.i(TAG, "INITIAL_URI scheme: " + scheme);
-
-                                        scheme = scheme.replace("/root/", "/document/");
-
-                                        scheme += "%3A" + startDir;
-
-                                        uri = Uri.parse(scheme);
-
-                                        intent.putExtra("android.provider.extra.INITIAL_URI", uri);
-
-
-                                        startActivityForResult(intent, REQUEST_SAF);
-                                    }
-
-//                                requestNativePermissions(permissionList);
-                                }
-
-                                @Override
-                                public void negativeClick(ActionDialog actionDialog) {
-                                    actionDialog.dismiss();
-//                                requestNativePermissions(permissionList);
-                                }
-                            });
-
-
-                    actionDialog.showDialog();
-                }
-
-                    Log.i(TAG, "********");
-
-                    whatsappType = WhatsappType.NormalWhatsapp;
-                    Bundle buttonBundles = new Bundle();
-                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                    mFirebaseAnalytics.logEvent("btn_in_today_N_status_whatsup", buttonBundles);
-
-            }
-            if (R.id.business_whatsup_type == id) {
-                whatsappType = WhatsappType.NormalWhatsapp;
-                Bundle buttonBundles = new Bundle();
-                buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("btn_in_today_B_status_whatsup", buttonBundles);
-            }
-            if (R.id.gb_whatsup_type == id) {
-                whatsappType = WhatsappType.GBWhatsapp;
-                Bundle buttonBundles = new Bundle();
-                buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
-                mFirebaseAnalytics.logEvent("btn_in_today_GB_status_whatsup", buttonBundles);
-            }
+            whatsappType = NormalWhatsapp;
+            checkPermissionExists(whatsappType);
+            Bundle buttonBundles = new Bundle();
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
+            mFirebaseAnalytics.logEvent("btn_in_today_N_status_whatsup", buttonBundles);
 
         }
+        if (R.id.business_whatsup_type == id) {
+            whatsappType = NormalWhatsapp;
+            Bundle buttonBundles = new Bundle();
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
+            mFirebaseAnalytics.logEvent("btn_in_today_B_status_whatsup", buttonBundles);
+        }
+        if (R.id.gb_whatsup_type == id) {
+            whatsappType = WhatsappType.GBWhatsapp;
+            Bundle buttonBundles = new Bundle();
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
+            mFirebaseAnalytics.logEvent("btn_in_today_GB_status_whatsup", buttonBundles);
+        }
+
+
         return whatsappType;
     }
 
@@ -518,10 +525,12 @@ public class TodayStatusFragment extends Fragment {
                     Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
             );
 
-            SharedPreferences preferences = getActivity().getApplicationContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
-            SharedPreferences.Editor editor = preferences.edit();
-            editor.putString(WHATSAPP_URIS, uri.toString());
-            editor.apply();
+            if (requestCode == requestCodeForNormalWhatsapp) {
+                SharedPreferences preferences = getActivity().getApplicationContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+                SharedPreferences.Editor editor = preferences.edit();
+                editor.putString(NormalWhatsapp.toString(), uri.toString());
+                editor.apply();
+            }
 //            Log.i(TAG, "URI_IS_NOT_NULL" );
 //            prefs.edit().putString(PREF_URI, uri.toString()).apply()
 //            Toast.makeText(this, "OK, run the activity again", Toast.LENGTH_LONG).show();

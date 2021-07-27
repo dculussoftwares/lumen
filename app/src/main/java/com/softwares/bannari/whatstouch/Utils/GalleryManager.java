@@ -138,7 +138,7 @@ public class GalleryManager {
     public static ArrayList<MediaModel> getStatus(WhatsappType whatsupType, Context context) {
 
         SharedPreferences preferences = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
-        String uriString = preferences.getString(WHATSAPP_URIS, null);
+        String uriString = preferences.getString(whatsupType.toString(), null);
 
 
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
