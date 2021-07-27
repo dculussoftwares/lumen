@@ -21,7 +21,6 @@ import java.util.Arrays;
 
 import static android.content.Context.MODE_PRIVATE;
 import static com.softwares.bannari.whatstouch.MainActivity.uriPref;
-import static com.softwares.bannari.whatstouch.models.Constants.NORMAL_WHATSAPP_URIS;
 import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
 public class GalleryManager {

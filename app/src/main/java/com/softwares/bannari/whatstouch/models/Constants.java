@@ -19,9 +19,9 @@ public class Constants {
     public static String OLD_NORMAL_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp/Media/.Statuses/";
     public static String OLD_BUSINESS_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp Business/Media/.Statuses/";
     public static String OLD_GB_WHATSUP_PATH = ENVIRONMENT_PATH + "/GBWhatsApp/Media/.Statuses/";
-    public static String NEW_NORMAL_WHATSUP_PATH = ENVIRONMENT_PATH + "/Android/media/" + WHATSUP_PACKAGE + "/WhatsApp/Media/.Statuses/";
-    public static String NEW_BUSINESS_WHATSUP_PATH = ENVIRONMENT_PATH + "/Android/media/" + WHATSUP_BUSINESS_PACKAGE + "/WhatsApp/Media/.Statuses/";
-    public static String NEW_GB_WHATSUP_PATH = ENVIRONMENT_PATH + "/Android/media/" + WHATSUP_GB_PACKAGE + "/WhatsApp/Media/.Statuses/";
+    public static String NEW_NORMAL_WHATSUP_PATH = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+    public static String NEW_BUSINESS_WHATSUP_PATH = ENVIRONMENT_PATH + "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp Business%2FMedia%2F.Statuses";
+    public static String NEW_GB_WHATSUP_PATH = ENVIRONMENT_PATH + "Android%2Fmedia%2Fcom.whatsapp%2FGBWhatsApp%2FMedia%2F.Statuses";
 
     public static String NORMAL_WHATSUP_PATHs = new File(Constants.OLD_NORMAL_WHATSUP_PATH).exists() ? Constants.OLD_NORMAL_WHATSUP_PATH : Constants.NEW_NORMAL_WHATSUP_PATH;
     public static String BUSINESS_WHATSUP_PATHs = new File(Constants.OLD_BUSINESS_WHATSUP_PATH).exists() ? Constants.OLD_BUSINESS_WHATSUP_PATH : Constants.NEW_BUSINESS_WHATSUP_PATH;

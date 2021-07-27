@@ -57,10 +57,10 @@ import java.io.File;
 import java.util.ArrayList;
 
 import static android.content.Context.MODE_PRIVATE;
-import static com.softwares.bannari.whatstouch.MainActivity.REQUEST_SAF;
 import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
-import static com.softwares.bannari.whatstouch.models.Constants.NORMAL_WHATSAPP_URIS;
 import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
+import static com.softwares.bannari.whatstouch.models.WhatsappType.BussinesWhatsapp;
+import static com.softwares.bannari.whatstouch.models.WhatsappType.GBWhatsapp;
 import static com.softwares.bannari.whatstouch.models.WhatsappType.NormalWhatsapp;
 
 public class TodayStatusFragment extends Fragment {
@@ -324,7 +324,7 @@ public class TodayStatusFragment extends Fragment {
 
     private void checkPermissionExists(WhatsappType whatsappType) {
 
-        requestCodeForPermission = requestCodeForNormalWhatsapp;
+
         SharedPreferences preferences = getContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
         String uriString = preferences.getString(whatsappType.toString(), null);
         StorageManager sm = (StorageManager) getContext().getSystemService(Context.STORAGE_SERVICE);
@@ -341,10 +341,18 @@ public class TodayStatusFragment extends Fragment {
                             public void positiveClick(ActionDialog actionDialog) {
                                 actionDialog.dismiss();
                                 if (uriString == null) {
-                                    Log.i(TAG, "URI_IS_NULL_FROM_SETTINGS_FRAGMENT");
                                     Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
-
-                                    String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+                                    String startDir = NormalWhatsapp.getNewStatusUriPath();
+                                    if (whatsappType == NormalWhatsapp) {
+                                        startDir = NormalWhatsapp.getNewStatusUriPath();
+                                        requestCodeForPermission = requestCodeForNormalWhatsapp;
+                                    } else if (whatsappType == BussinesWhatsapp) {
+                                        startDir = BussinesWhatsapp.getNewStatusUriPath();
+                                        requestCodeForPermission = requestCodeForBusinessWhatsapp;
+                                    } else if (whatsappType == GBWhatsapp) {
+                                        startDir = GBWhatsapp.getNewStatusUriPath();
+                                        requestCodeForPermission = requestCodeForGBWhatsapp;
+                                    }
 
                                     Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
 
@@ -393,13 +401,15 @@ public class TodayStatusFragment extends Fragment {
 
         }
         if (R.id.business_whatsup_type == id) {
-            whatsappType = NormalWhatsapp;
+            whatsappType = BussinesWhatsapp;
+            checkPermissionExists(whatsappType);
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_today_B_status_whatsup", buttonBundles);
         }
         if (R.id.gb_whatsup_type == id) {
-            whatsappType = WhatsappType.GBWhatsapp;
+            whatsappType = GBWhatsapp;
+            checkPermissionExists(whatsappType);
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_today_GB_status_whatsup", buttonBundles);
