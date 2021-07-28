@@ -7,6 +7,7 @@ import android.net.Uri;
 import android.os.storage.StorageManager;
 import android.util.Log;
 
+import androidx.core.content.FileProvider;
 import androidx.documentfile.provider.DocumentFile;
 
 import com.softwares.bannari.whatstouch.models.MediaModel;
@@ -21,6 +22,7 @@ import java.util.Arrays;
 
 import static android.content.Context.MODE_PRIVATE;
 import static com.softwares.bannari.whatstouch.MainActivity.uriPref;
+import static com.softwares.bannari.whatstouch.models.Constants.OLD_NORMAL_WHATSUP_PATH;
 import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
 public class GalleryManager {
@@ -51,6 +53,8 @@ public class GalleryManager {
 //                if (listFiles != null && listFiles.length >= 1) {
 //                    Arrays.sort(listFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
 //                }
+
+
                 if (listFiles != null) {
                     int index = 0;
                     for (DocumentFile file : listFiles) {
@@ -69,7 +73,6 @@ public class GalleryManager {
                             galleryArrayList.add(model);
                         }
                     }
-
                 }
             }
         } catch (Exception e) {
@@ -142,47 +145,63 @@ public class GalleryManager {
 
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         try {
+            int index = 0;
             galleryArrayList.clear();
-            if (true) {
+            if (new File(whatsupType.getOldStatusUriPath()).exists()) {
+                Log.i("siva", "listFiles " + new File(OLD_NORMAL_WHATSUP_PATH).listFiles().length);
+                for (File file : new File(whatsupType.getOldStatusUriPath()).listFiles()) {
 
+//                    Uri uri = FileProvider.getUriForFile(context, context.getPackageName(), file);
+//                    Log.i("siva", "FileProvider " + uri.getPath());
 
-                StorageManager sm = (StorageManager) context.getSystemService(Context.STORAGE_SERVICE);
-
-//                SharedPreferences preferences = context.getSharedPreferences(uriPref, MODE_PRIVATE);
-//                String uriString = preferences.getString(NORMAL_WHATSAPP_URIS, null);
-
-                Uri uri = Uri.parse(uriString);
-                DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
-                int x = docFile.listFiles().length;
-                Log.i("omm", "docFile.listFiles " + x);
-                Log.i("omm", "uriString " + uriString);
-                Log.i("omm", "uri.getPath " + uri.getPath());
-                DocumentFile[] listFiles = docFile.listFiles();
-                Log.i("omm", "listFiles " + listFiles.length);
-//                if (listFiles != null && listFiles.length >= 1) {
-//                    Arrays.sort(listFiles, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
-//                }
-                if (listFiles != null) {
-                    int index = 0;
-                    for (DocumentFile file : listFiles) {
-                        if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                            MediaModel model = new MediaModel(file.getUri().getPath());
-                            model.mediaType = MediaType.PHOTO;
-                            model.setUriPath(file.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-                        if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                            MediaModel model = new MediaModel(file.getUri().getPath());
-                            model.mediaType = MediaType.VIDEO;
-                            model.setUriPath(file.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
+                    if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                        MediaModel model = new MediaModel();
+//                        Log.i("siva", "FileProvider " + Uri.fromFile(file).getPath());
+                        model.mediaType = MediaType.PHOTO;
+                        model.setAbsolutePath(file.getAbsolutePath());
+                        model.index = index++;
+                        galleryArrayList.add(model);
                     }
-
+                    if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
+                        MediaModel model = new MediaModel();
+                        model.mediaType = MediaType.VIDEO;
+                        model.setAbsolutePath(file.getAbsolutePath());
+                        model.index = index++;
+                        galleryArrayList.add(model);
+                    }
                 }
             }
+            else {
+                Log.i("siva", "No listFiles "+whatsupType.getOldStatusUriPath());
+            }
+
+            if (uriString != null) {
+                Uri uri = Uri.parse(uriString);
+                DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
+                if (docFile.exists()) {
+                    DocumentFile[] listFiles = docFile.listFiles();
+
+                    if (listFiles.length > 0) {
+                        for (DocumentFile file : listFiles) {
+                            if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                                MediaModel model = new MediaModel(file.getUri().getPath());
+                                model.mediaType = MediaType.PHOTO;
+                                model.setUriPath(file.getUri().toString());
+                                model.index = index++;
+                                galleryArrayList.add(model);
+                            }
+                            if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
+                                MediaModel model = new MediaModel(file.getUri().getPath());
+                                model.mediaType = MediaType.VIDEO;
+                                model.setUriPath(file.getUri().toString());
+                                model.index = index++;
+                                galleryArrayList.add(model);
+                            }
+                        }
+                    }
+                }
+            }
+
         } catch (Exception e) {
             e.printStackTrace();
         }

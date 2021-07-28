@@ -68,6 +68,4 @@ public class ActionDialog {
         noButton.setText(negativeButtonMessage);
         noButton.setOnClickListener(v -> dialogClickListener.negativeClick(this));
     }
-
-
 }

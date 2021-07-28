@@ -1,17 +1,25 @@
 package com.softwares.bannari.whatstouch.models;
 
 
-import android.net.Uri;
-
 import java.io.Serializable;
 import java.util.Objects;
 
 public class MediaModel implements Serializable {
     public MediaType mediaType;
-    public final String path;
+    public  String path;
     public String folderPath;
     public String uriPath;
-    public boolean isSelected=false;
+
+    public String getAbsolutePath() {
+        return absolutePath;
+    }
+
+    public void setAbsolutePath(String absolutePath) {
+        this.absolutePath = absolutePath;
+    }
+
+    public String absolutePath;
+    public boolean isSelected = false;
     public int index;
 //    public Uri uri;
 
@@ -29,6 +37,10 @@ public class MediaModel implements Serializable {
 
     public MediaModel(String path) {
         this.path = path;
+    }
+
+    public MediaModel() {
+
     }
 
     public String getPath() {

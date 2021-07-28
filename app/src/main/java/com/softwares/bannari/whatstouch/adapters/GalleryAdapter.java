@@ -125,7 +125,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 //        Bitmap bitmap = BitmapFactory.decodeStream(is);
 //
 //        Glide.with(context).load(mediaModel.getUri()).apply((BaseRequestOptions<?>) RequestOptions.diskCacheStrategyOf(DiskCacheStrategy.NONE)).into(galleryViewHolder.imageView);
-        Glide.with(context).asBitmap().apply(centerCrop).load(Uri.parse(mediaModel.getUriPath())).transition(BitmapTransitionOptions.withCrossFade()).into(galleryViewHolder.imageView);
+        Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.absolutePath != null ? mediaModel.absolutePath : Uri.parse(mediaModel.getUriPath())).transition(BitmapTransitionOptions.withCrossFade()).into(galleryViewHolder.imageView);
 
 
 //        Glide.with(context).asBitmap().load(mediaModel.getPath()).apply((BaseRequestOptions<?>) ((RequestOptions) ((RequestOptions) ((RequestOptions) ((RequestOptions) ((RequestOptions) new RequestOptions()
