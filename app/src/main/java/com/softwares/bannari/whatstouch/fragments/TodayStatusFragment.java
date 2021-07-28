@@ -478,13 +478,13 @@ public class TodayStatusFragment extends Fragment {
                 mFirebaseAnalytics.logEvent("btn_in_today_status_all_media", buttonBundles);
             }
             if (R.id.photos_media_type == id) {
-                galleryArrayList = GalleryManager.getStatus(whatsappType, getContext());
+                galleryArrayList = GalleryManager.getPhotoStatus(whatsappType, getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_photos_media", buttonBundles);
             }
             if (R.id.vedio_media_type == id) {
-                galleryArrayList = GalleryManager.getStatus(whatsappType, getContext());
+                galleryArrayList = GalleryManager.getVedioStatus(whatsappType, getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_video_media", buttonBundles);

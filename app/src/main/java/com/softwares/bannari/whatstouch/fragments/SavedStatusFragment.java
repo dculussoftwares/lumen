@@ -290,13 +290,15 @@ public class SavedStatusFragment extends Fragment {
             mFirebaseAnalytics.logEvent("btn_in_saved_status_all_media_type", buttonBundles);
         }
         if (R.id.photos_media_type == id) {
-            galleryArrayList = GalleryManager.getPhotoStatus(STATUS_PATH);
+            galleryArrayList = GalleryManager.getVedioStatus(STATUS_PATH);
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_saved_status_photos_media_type", buttonBundles);
         }
         if (R.id.vedio_media_type == id) {
             galleryArrayList = GalleryManager.getVedioStatus(STATUS_PATH);
+            //getVedioStatus
+//            galleryArrayList = GalleryManager.getVedioStatus(STATUS_PATH,getContext());
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_saved_status_video_media_type", buttonBundles);
