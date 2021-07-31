@@ -175,7 +175,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             galleryViewHolder.un_selected_media.setVisibility(View.GONE);
             Object mediaModel = totalDataList.get(position);
             if ((mediaModel instanceof MediaModel)) {
-                multiSelectionListners.selectedItem(((MediaModel) mediaModel).path);
+                multiSelectionListners.selectedItem(((MediaModel) mediaModel).getUriPath());
             }
         } else {
             galleryViewHolder.selected_media.setVisibility(View.GONE);
@@ -184,7 +184,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
             Object mediaModel = totalDataList.get(position);
             if ((mediaModel instanceof MediaModel)) {
-                multiSelectionListners.removedItem(((MediaModel) mediaModel).path);
+                multiSelectionListners.removedItem(((MediaModel) mediaModel).uriPath);
             }
 
         }

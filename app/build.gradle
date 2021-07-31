@@ -87,7 +87,8 @@ dependencies {
     implementation 'org.aviran.cookiebar2:cookiebar2:1.1.4'
     implementation 'eu.dkaratzas:android-inapp-update:1.0.5'
     implementation 'com.akexorcist:localization:1.2.6'
-
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.3.7'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.5'
 
 }
 repositories {
