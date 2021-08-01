@@ -1,13 +1,17 @@
 package com.softwares.bannari.whatstouch.Utils;
 
 
+import static android.content.Context.MODE_PRIVATE;
+import static com.softwares.bannari.whatstouch.MainActivity.uriPref;
+import static com.softwares.bannari.whatstouch.models.Constants.OLD_NORMAL_WHATSUP_PATH;
+import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.storage.StorageManager;
 import android.util.Log;
 
-import androidx.core.content.FileProvider;
 import androidx.documentfile.provider.DocumentFile;
 
 import com.softwares.bannari.whatstouch.models.MediaModel;
@@ -19,11 +23,6 @@ import org.apache.commons.io.comparator.LastModifiedFileComparator;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
-
-import static android.content.Context.MODE_PRIVATE;
-import static com.softwares.bannari.whatstouch.MainActivity.uriPref;
-import static com.softwares.bannari.whatstouch.models.Constants.OLD_NORMAL_WHATSUP_PATH;
-import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
 public class GalleryManager {
 
@@ -180,11 +179,13 @@ public class GalleryManager {
                                 model.setUriPath(file.getUri().toString());
                                 model.index = index++;
                                 galleryArrayList.add(model);
+
                             }
                             if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                                 MediaModel model = new MediaModel(file.getUri().getPath());
                                 model.mediaType = MediaType.VIDEO;
                                 model.setUriPath(file.getUri().toString());
+                                model.setMp4Path(file.getUri());
                                 model.index = index++;
                                 galleryArrayList.add(model);
                             }
@@ -235,6 +236,7 @@ public class GalleryManager {
 
                     if (listFiles.length > 0) {
                         for (DocumentFile file : listFiles) {
+
                             if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                                 MediaModel model = new MediaModel(file.getUri().getPath());
                                 model.mediaType = MediaType.PHOTO;

@@ -3,6 +3,7 @@ package com.softwares.bannari.whatstouch.fragments;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
@@ -158,7 +159,7 @@ public class SavedStatusFragment extends Fragment {
 
             @SuppressLint("SetTextI18n")
             @Override
-            public void selectedItem(String path) {
+            public void selectedItem(String path, Uri uri) {
 
                 selectedMediaPath.add(path);
                 noOfSelectedItem.setText(selectedMediaPath.size() + " " + getString(R.string.selected));
@@ -167,7 +168,7 @@ public class SavedStatusFragment extends Fragment {
 
             @SuppressLint("SetTextI18n")
             @Override
-            public void removedItem(String path) {
+            public void removedItem(String path, Uri uri) {
                 selectedMediaPath.remove(path);
                 noOfSelectedItem.setText(selectedMediaPath.size() + " " + getString(R.string.selected));
             }

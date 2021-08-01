@@ -7,6 +7,7 @@ import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.StrictMode;
+import android.util.Log;
 
 import com.softwares.bannari.whatstouch.R;
 
@@ -126,6 +127,7 @@ public class Util {
     }
 
     public static Bitmap.CompressFormat getImageFormat(String type) {
+
 
         if (type.equals(Bitmap.CompressFormat.PNG.name())) {
             return Bitmap.CompressFormat.PNG;
