@@ -21,7 +21,8 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.ArrayList;
 
-import static android.graphics.Bitmap.CompressFormat.PNG;
+import static com.softwares.bannari.whatstouch.Utils.Util.getImageExtension;
+import static com.softwares.bannari.whatstouch.Utils.Util.getImageFormat;
 
 public class CopyJobIntentService extends JobIntentService {
     static final int JOB_ID = 1000;
@@ -60,12 +61,13 @@ public class CopyJobIntentService extends JobIntentService {
             try {
                 Bitmap bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), uri);
                 Uri collection = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
-                File fx = new File(Environment.DIRECTORY_PICTURES);
-                String dirDest = fx.getName();
+
+                File fx = new File(Environment.DIRECTORY_PICTURES, getApplicationContext().getString(R.string.app_name));
+
                 long date = System.currentTimeMillis();
                 String extension = getImageExtension(format);
-                String x = dirDest + File.separator;
-                Log.i("Omm", "saveImage: " + x);
+
+                Log.i("Omm", "saveImage: " + fx.toString());
                 ContentValues newImage = new ContentValues();
 
 
@@ -76,7 +78,7 @@ public class CopyJobIntentService extends JobIntentService {
                 newImage.put(MediaStore.MediaColumns.SIZE, bitmap.getByteCount());
                 newImage.put(MediaStore.MediaColumns.WIDTH, bitmap.getWidth());
                 newImage.put(MediaStore.MediaColumns.HEIGHT, bitmap.getHeight());
-                newImage.put(MediaStore.MediaColumns.RELATIVE_PATH, x);
+                newImage.put(MediaStore.MediaColumns.RELATIVE_PATH, fx.toString());
                 newImage.put(MediaStore.Images.Media.IS_PENDING, 1);
 
 //                FileOperations.saveImage(mContext,uri);
@@ -88,7 +90,6 @@ public class CopyJobIntentService extends JobIntentService {
                 newImage.clear();
                 newImage.put(MediaStore.Images.Media.IS_PENDING, 0);
                 getContentResolver().update(newImageUri, newImage, null, null);
-//                outputStream.write;
 
             } catch (IOException e) {
                 e.printStackTrace();
@@ -99,52 +100,8 @@ public class CopyJobIntentService extends JobIntentService {
 
     }
 
-    private String getImageExtension(Bitmap.CompressFormat format) {
-
-        switch (format) {
-            case PNG: {
-                return IMAGE_EXTENSION_PNG;
-            }
-            case JPEG: {
-                return IMAGE_EXTENSION_JPG;
-            }
-            default:
-                return IMAGE_EXTENSION_JPG;
-
-        }
-    }
-
-    private Bitmap.CompressFormat getImageFormat(String type) {
-
-        if (type.equals(Bitmap.CompressFormat.PNG.name())) {
-            return Bitmap.CompressFormat.PNG;
-        } else if (type.equals(Bitmap.CompressFormat.JPEG.name())) {
-            return Bitmap.CompressFormat.JPEG;
-        } else if (type.equals(Bitmap.CompressFormat.WEBP.name())) {
-            return Bitmap.CompressFormat.WEBP;
-        } else {
-            return Bitmap.CompressFormat.JPEG;
-        }
 
 
-    }
 
-/*
-* fun getImageFormat(type: String): Bitmap.CompressFormat {
-  return when (type) {
-    Bitmap.CompressFormat.PNG.name -> {
-      Bitmap.CompressFormat.PNG
-    }
-    Bitmap.CompressFormat.JPEG.name -> {
-      Bitmap.CompressFormat.JPEG
-    }
-    Bitmap.CompressFormat.WEBP.name -> {
-      Bitmap.CompressFormat.WEBP
-    }
-    else -> {
-      Bitmap.CompressFormat.JPEG
-    }
-  }
-}*/
 
 }

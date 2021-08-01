@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.StrictMode;
 
@@ -19,6 +20,8 @@ import java.util.List;
 public class Util {
 
     private static final String PREFERENCES_FILE = "whatstouch_settings";
+    static final String IMAGE_EXTENSION_JPG = "jpg";
+    static final String IMAGE_EXTENSION_PNG = "png";
 
     public static void shareMultipleFiles(String path, Activity activity) {
 
@@ -89,7 +92,7 @@ public class Util {
     }
 
     public static void deleteFiles(File fileOrDirectory) {
-        if(fileOrDirectory.exists()){
+        if (fileOrDirectory.exists()) {
             fileOrDirectory.delete();
         }
     }
@@ -104,5 +107,36 @@ public class Util {
         SharedPreferences.Editor editor = sharedPref.edit();
         editor.putString(settingName, settingValue);
         editor.apply();
+    }
+
+
+    public static String getImageExtension(Bitmap.CompressFormat format) {
+
+        switch (format) {
+            case PNG: {
+                return IMAGE_EXTENSION_PNG;
+            }
+            case JPEG: {
+                return IMAGE_EXTENSION_JPG;
+            }
+            default:
+                return IMAGE_EXTENSION_JPG;
+
+        }
+    }
+
+    public static Bitmap.CompressFormat getImageFormat(String type) {
+
+        if (type.equals(Bitmap.CompressFormat.PNG.name())) {
+            return Bitmap.CompressFormat.PNG;
+        } else if (type.equals(Bitmap.CompressFormat.JPEG.name())) {
+            return Bitmap.CompressFormat.JPEG;
+        } else if (type.equals(Bitmap.CompressFormat.WEBP.name())) {
+            return Bitmap.CompressFormat.WEBP;
+        } else {
+            return Bitmap.CompressFormat.JPEG;
+        }
+
+
     }
 }
