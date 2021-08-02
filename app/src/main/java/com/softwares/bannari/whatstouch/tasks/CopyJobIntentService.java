@@ -23,7 +23,9 @@ import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.io.FileInputStream;
-import  com.anggrayudi.storage.*;
+
+import com.anggrayudi.storage.*;
+
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -68,7 +70,7 @@ public class CopyJobIntentService extends JobIntentService {
         //String uriPath=uriPathList
         for (int i = 0; i < uriPathList.size(); i++) {
             String uriPath = uriPathList.get(i);
-            Uri uriMaster=uriList.get(i);
+            Uri uriMaster = uriList.get(i);
             Log.i(TAG, uriPath);
             Uri uri = (Uri.parse(uriPath));
 //            File f = new File(uri.getPath());
@@ -117,14 +119,14 @@ public class CopyJobIntentService extends JobIntentService {
 
             } else {
 
-                File x=new File(uriMaster.getPath());
-                if(x.exists()) {
+//                String uriPath = uriPathList.get(i);
+                File x = new File(Uri.parse(uriPath).getPath());
+                if (x.exists()) {
                     Log.i(TAG, "onHandleWork: yes");
+                } else {
+                    Log.i(TAG, "onHandleWork: no" + uriMaster.getPath());
                 }
-                else {
-                    Log.i(TAG, "onHandleWork: no"+uriMaster.getPath());
-                }
-                addVideoToGallery(x,uriMaster);
+                addVideoToGallery(x, uriMaster);
 
 //                Uri uriSavedVideo;
 //                File createdvideo = null;
@@ -228,7 +230,7 @@ public class CopyJobIntentService extends JobIntentService {
     }
 
 
-    private void addVideoToGallery(File videoFile,Uri uri) {
+    private void addVideoToGallery(File videoFile, Uri uri) {
         Uri uriSavedVideo;
         File createdvideo = null;
         ContentResolver resolver = getContentResolver();
@@ -240,15 +242,19 @@ public class CopyJobIntentService extends JobIntentService {
         valuesvideos = new ContentValues();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            valuesvideos.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES);
+            File fx = new File(Environment.DIRECTORY_MOVIES, getApplicationContext().getString(R.string.app_name)+File.separator+"VideoStatus");
+            Log.i(TAG, "addVideoToGallery: "+fx.toString());
+            valuesvideos.put(MediaStore.Video.Media.RELATIVE_PATH, fx.toString());
             valuesvideos.put(MediaStore.Video.Media.TITLE, videoFileName);
             valuesvideos.put(MediaStore.Video.Media.DISPLAY_NAME, videoFileName);
             valuesvideos.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
             valuesvideos.put(MediaStore.Video.Media.DATE_ADDED, System.currentTimeMillis() / 1000);
             Uri collection = MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
             uriSavedVideo = resolver.insert(collection, valuesvideos);
-        } else {
-            String directory = Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + Environment.DIRECTORY_MOVIES;
+        }
+        else
+            {
+            String directory = Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + Environment.DIRECTORY_MOVIES + File.separator + getApplicationContext().getString(R.string.app_name);
             createdvideo = new File(directory, videoFileName);
             valuesvideos.put(MediaStore.Video.Media.TITLE, videoFileName);
             valuesvideos.put(MediaStore.Video.Media.DISPLAY_NAME, videoFileName);
