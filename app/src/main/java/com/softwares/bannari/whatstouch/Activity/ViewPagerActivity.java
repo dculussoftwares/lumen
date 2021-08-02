@@ -175,7 +175,7 @@ public class ViewPagerActivity extends LocalizationActivity {
 
         profileLayout.setOnClickListener(view -> {
             profile.startAnimation(myAnim);
-            Uri uri = FileProvider.getUriForFile(ViewPagerActivity.this, BuildConfig.APPLICATION_ID + ".provider", new File(showArray.get(viewPager.getCurrentItem()).getPath()));
+            Uri uri = Uri.parse(showArray.get(viewPager.getCurrentItem()).getUriPath());
             Intent intents = new Intent(Intent.ACTION_ATTACH_DATA);
             intents.setDataAndType(uri, "image/jpg");
             intents.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
