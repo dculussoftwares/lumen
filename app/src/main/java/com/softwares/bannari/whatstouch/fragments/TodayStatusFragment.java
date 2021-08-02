@@ -80,7 +80,7 @@ public class TodayStatusFragment extends Fragment {
     private FirebaseAnalytics mFirebaseAnalytics;
     CardView removeAllSection, deleteAllSelection, downloadAllSection, shareAllSelection;
     public ArrayList<String> selectedMediaPath = new ArrayList<>();
-    public ArrayList<Uri> uriPath = new ArrayList<>();
+
     View selectionActionBar;
     MultiSelectionListners multiSelectionListners;
     String TAG = "TodayStatus";
@@ -221,7 +221,7 @@ public class TodayStatusFragment extends Fragment {
         removeAllSection.setOnClickListener(v -> {
             galleryAdapter.removeAllItems();
             selectedMediaPath.clear();
-            uriPath.clear();
+
             WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
             loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
             loadGalleryTask.execute();
@@ -232,12 +232,12 @@ public class TodayStatusFragment extends Fragment {
         });
         downloadAllSection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-                new DownloadService(selectedMediaPath, uriPath,getContext()).download();
+                new DownloadService(selectedMediaPath,getContext()).download();
                 WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
                 loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
                 loadGalleryTask.execute();
                 selectedMediaPath.clear();
-                uriPath.clear();
+
             }
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
@@ -246,7 +246,7 @@ public class TodayStatusFragment extends Fragment {
         shareAllSelection.setOnClickListener(v -> {
             Util.shareMultipleWithPath(selectedMediaPath, getActivity());
             selectedMediaPath.clear();
-            uriPath.clear();
+
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_share_all_in_today_status", buttonBundles);
@@ -271,19 +271,19 @@ public class TodayStatusFragment extends Fragment {
 
             @SuppressLint("SetTextI18n")
             @Override
-            public void selectedItem(String path,Uri uri) {
+            public void selectedItem(String path) {
 
                 selectedMediaPath.add(path);
-                uriPath.add(uri);
+
                 noOfSelectedItem.setText(selectedMediaPath.size() + " " + getString(R.string.selected));
 
             }
 
             @SuppressLint("SetTextI18n")
             @Override
-            public void removedItem(String path,Uri uri) {
+            public void removedItem(String path) {
                 selectedMediaPath.remove(path);
-                uriPath.remove(uri);
+
                 noOfSelectedItem.setText(selectedMediaPath.size() + " " + getString(R.string.selected));
             }
 

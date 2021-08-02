@@ -118,14 +118,14 @@ public class SavedStatusFragment extends Fragment {
             mFirebaseAnalytics.logEvent("btn_application_link_share", buttonBundles);
         });
         mediaTypeChipGroup.setOnCheckedChangeListener((group, checkedId) -> {
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty,selectionActionBar);
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
             loadGalleryTask.execute();
         });
 
         removeAllSection.setOnClickListener(v -> {
             galleryAdapter.removeAllItems();
             selectedMediaPath.clear();
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty,selectionActionBar);
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
             loadGalleryTask.execute();
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
@@ -146,7 +146,7 @@ public class SavedStatusFragment extends Fragment {
                     Util.deleteFiles(new File(path));
                 }
             }
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty,selectionActionBar);
+            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
             loadGalleryTask.execute();
             selectedMediaPath.clear();
             Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
@@ -159,7 +159,7 @@ public class SavedStatusFragment extends Fragment {
 
             @SuppressLint("SetTextI18n")
             @Override
-            public void selectedItem(String path, Uri uri) {
+            public void selectedItem(String path) {
 
                 selectedMediaPath.add(path);
                 noOfSelectedItem.setText(selectedMediaPath.size() + " " + getString(R.string.selected));
@@ -168,7 +168,7 @@ public class SavedStatusFragment extends Fragment {
 
             @SuppressLint("SetTextI18n")
             @Override
-            public void removedItem(String path, Uri uri) {
+            public void removedItem(String path) {
                 selectedMediaPath.remove(path);
                 noOfSelectedItem.setText(selectedMediaPath.size() + " " + getString(R.string.selected));
             }
@@ -195,7 +195,7 @@ public class SavedStatusFragment extends Fragment {
     public void onResume() {
         super.onResume();
         selectionActionBar.setVisibility(View.GONE);
-        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty,selectionActionBar);
+        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
         loadGalleryTask.execute();
         loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
         loadAdsTask.execute();
@@ -219,7 +219,7 @@ public class SavedStatusFragment extends Fragment {
         ProgressBar galleryLoadingProgressBar;
         TextView shotsCount;
         ArrayList galleryList = new ArrayList<>();
-        View todayStatusEmpty,selectionAction;
+        View todayStatusEmpty, selectionAction;
         OnClick onClick = (OnClick) position -> {
 
             Bundle bundle = new Bundle();
@@ -233,14 +233,14 @@ public class SavedStatusFragment extends Fragment {
         Method method = new Method(((getActivity())), onClick);
 
 
-        public LoadGalleryTask(ChipGroup mediaTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty,View selectionAction) {
+        public LoadGalleryTask(ChipGroup mediaTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty, View selectionAction) {
             this.mediaTypeChipGroup = mediaTypeChipGroup;
 
             this.galleryRecyclerView = galleryRecyclerView;
             this.galleryLoadingProgressBar = galleryLoadingProgressBar;
             this.shotsCount = shotsCount;
             this.todayStatusEmpty = todayStatusEmpty;
-            this.selectionAction=selectionAction;
+            this.selectionAction = selectionAction;
         }
 
         @Override
@@ -285,7 +285,7 @@ public class SavedStatusFragment extends Fragment {
     private ArrayList mediaTypeChipGroupCheckedAction(int id, String STATUS_PATH) {
         ArrayList galleryArrayList = new ArrayList<>();
         if (R.id.all_media_type == id) {
-            galleryArrayList = GalleryManager.getStatus(STATUS_PATH,getContext());
+            galleryArrayList = GalleryManager.getStatus(STATUS_PATH, getContext());
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_saved_status_all_media_type", buttonBundles);

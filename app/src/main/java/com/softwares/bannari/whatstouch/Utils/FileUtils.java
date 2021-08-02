@@ -25,6 +25,17 @@ import java.io.OutputStream;
 public class FileUtils {
     private static final String TAG = "FileUtils";
 
+    public static void addToGallery(String uriPath,Context context) {
+        Uri uri = (Uri.parse(uriPath));
+        String type = context.getContentResolver().getType(uri);
+        if (!type.equals("video/mp4")) {
+            FileUtils.addImageToGallery(uri, context);
+        } else {
+            FileUtils.addVideoToGallery(Uri.parse(uriPath), context);
+
+        }
+    }
+
     public static void addVideoToGallery(Uri uri, Context context) {
         File videoFile = new File(uri.getPath());
         Uri uriSavedVideo;
