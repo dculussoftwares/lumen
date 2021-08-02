@@ -11,15 +11,7 @@ public class MediaModel implements Serializable {
     public  String path;
     public String folderPath;
     public String uriPath;
-    public Uri mp4Path;
 
-    public Uri getMp4Path() {
-        return mp4Path;
-    }
-
-    public void setMp4Path(Uri mp4Path) {
-        this.mp4Path = mp4Path;
-    }
 
     public String getAbsolutePath() {
         return absolutePath;

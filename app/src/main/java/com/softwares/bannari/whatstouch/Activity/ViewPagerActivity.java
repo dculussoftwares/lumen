@@ -41,6 +41,7 @@ import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
+import com.softwares.bannari.whatstouch.tasks.DownloadService;
 
 import org.apache.commons.io.FileUtils;
 
@@ -140,7 +141,12 @@ public class ViewPagerActivity extends LocalizationActivity {
 
         downloadLayout.setOnClickListener(view -> {
             download.startAnimation(myAnim);
-            new Download().execute();
+//            new Download().execute();
+            ArrayList<String> selectedMedia = new ArrayList();
+            selectedMedia.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
+            new DownloadService(selectedMedia, getApplicationContext()).download();
+
+
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent("btn_in_view_pager_download", buttonBundles);
         });

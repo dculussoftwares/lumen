@@ -185,7 +185,6 @@ public class GalleryManager {
                                 MediaModel model = new MediaModel(file.getUri().getPath());
                                 model.mediaType = MediaType.VIDEO;
                                 model.setUriPath(file.getUri().toString());
-                                model.setMp4Path(file.getUri());
                                 model.index = index++;
                                 galleryArrayList.add(model);
                             }
