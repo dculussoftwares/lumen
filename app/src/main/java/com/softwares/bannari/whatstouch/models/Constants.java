@@ -57,6 +57,10 @@ public class Constants {
     public static final String BUSINESS_WHATSAPP_URIS = "BusinessWhatsAppUris";
     public static final String GB_WHATSAPP_URIS = "GBWhatsAppUris";
 
+    public static final String DOWNLOAD_JOB_ACTION = "DOWNLOAD_JOB";
+    public static  final String DELETE_JOB_ACTION = "DELETE_JOB";
+    public static  final String FILE_INTENT_SERVICE = "JOB_INTENT_SERVICE";
+
     static {
         String sb = Environment.getExternalStorageDirectory() +
                 File.separator +

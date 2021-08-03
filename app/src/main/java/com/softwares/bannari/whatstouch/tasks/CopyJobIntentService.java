@@ -1,5 +1,9 @@
 package com.softwares.bannari.whatstouch.tasks;
 
+import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_ACTION;
+import static com.softwares.bannari.whatstouch.models.Constants.DOWNLOAD_JOB_ACTION;
+import static com.softwares.bannari.whatstouch.models.Constants.FILE_INTENT_SERVICE;
+
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -11,6 +15,7 @@ import androidx.core.app.JobIntentService;
 import org.jetbrains.annotations.NotNull;
 
 import com.softwares.bannari.whatstouch.Utils.FileUtils;
+import com.softwares.bannari.whatstouch.models.Constants;
 
 import java.util.ArrayList;
 
@@ -18,7 +23,7 @@ public class CopyJobIntentService extends JobIntentService {
     static final int JOB_ID = 1000;
     static final String TAG = "amman";
 
-    static void enqueueWork(Context context, Intent work) {
+    public static void enqueueWork(Context context, Intent work) {
         enqueueWork(context, CopyJobIntentService.class, JOB_ID, work);
     }
 
@@ -33,10 +38,23 @@ public class CopyJobIntentService extends JobIntentService {
     @Override
     protected void onHandleWork(@NonNull @NotNull Intent intent) {
         uriPathList = (ArrayList<String>) intent.getSerializableExtra("paths");
-        for (String uriPath : uriPathList) {
-            Log.i(TAG, uriPath);
-            FileUtils.addToGallery(uriPath, getApplicationContext());
+        String action =  intent.getStringExtra(FILE_INTENT_SERVICE);
+        switch (action){
+            case  DOWNLOAD_JOB_ACTION: {
+                for (String uriPath : uriPathList) {
+                    Log.i(TAG, uriPath);
+                    FileUtils.addToGallery(uriPath, getApplicationContext());
+                }
+                break;
+            }
+            case  DELETE_JOB_ACTION: {
+                for (String uriPath : uriPathList) {
+                    Log.i(TAG,"deleteUriPath"+ uriPath);
+                    FileUtils.deleteAssetsInGallery(uriPath, getApplicationContext());
+                }
+            }
         }
+
 
     }
 

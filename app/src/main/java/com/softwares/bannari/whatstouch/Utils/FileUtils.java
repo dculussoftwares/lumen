@@ -14,6 +14,8 @@ import android.os.ParcelFileDescriptor;
 import android.provider.MediaStore;
 import android.util.Log;
 
+import androidx.documentfile.provider.DocumentFile;
+
 import com.softwares.bannari.whatstouch.R;
 
 import java.io.File;
@@ -25,7 +27,7 @@ import java.io.OutputStream;
 public class FileUtils {
     private static final String TAG = "FileUtils";
 
-    public static void addToGallery(String uriPath,Context context) {
+    public static void addToGallery(String uriPath, Context context) {
         Uri uri = (Uri.parse(uriPath));
         String type = context.getContentResolver().getType(uri);
         if (!type.equals("video/mp4")) {
@@ -139,5 +141,14 @@ public class FileUtils {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public static void deleteAssetsInGallery(String uriPath, Context context) {
+        Log.i(TAG,"deleteUriPath *"+ uriPath);
+//        context.getContentResolver().delete(Uri.parse(uriPath), null, null);
+
+        DocumentFile srcDoc = DocumentFile.fromSingleUri(context,Uri.parse(uriPath));
+        srcDoc.delete();
+
     }
 }

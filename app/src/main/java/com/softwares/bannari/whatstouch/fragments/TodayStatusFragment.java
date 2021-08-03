@@ -1,5 +1,12 @@
 package com.softwares.bannari.whatstouch.fragments;
 
+import static android.content.Context.MODE_PRIVATE;
+import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
+import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
+import static com.softwares.bannari.whatstouch.models.WhatsappType.BusinessWhatsapp;
+import static com.softwares.bannari.whatstouch.models.WhatsappType.GBWhatsapp;
+import static com.softwares.bannari.whatstouch.models.WhatsappType.NormalWhatsapp;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
@@ -12,6 +19,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.storage.StorageManager;
 import android.preference.PreferenceManager;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -47,20 +55,14 @@ import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
 import com.softwares.bannari.whatstouch.models.WhatsappType;
+import com.softwares.bannari.whatstouch.tasks.DeleteCopyJobIntentService;
+import com.softwares.bannari.whatstouch.tasks.DeleteService;
 import com.softwares.bannari.whatstouch.tasks.DownloadService;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
 import org.aviran.cookiebar2.CookieBar;
 
-import java.io.File;
 import java.util.ArrayList;
-
-import static android.content.Context.MODE_PRIVATE;
-import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
-import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
-import static com.softwares.bannari.whatstouch.models.WhatsappType.BusinessWhatsapp;
-import static com.softwares.bannari.whatstouch.models.WhatsappType.GBWhatsapp;
-import static com.softwares.bannari.whatstouch.models.WhatsappType.NormalWhatsapp;
 
 public class TodayStatusFragment extends Fragment {
     GalleryAdapter galleryAdapter;
@@ -232,7 +234,7 @@ public class TodayStatusFragment extends Fragment {
         });
         downloadAllSection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-                new DownloadService(selectedMediaPath,getContext()).download();
+                new DownloadService(selectedMediaPath, getContext()).download();
                 WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
                 loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
                 loadGalleryTask.execute();
@@ -253,9 +255,19 @@ public class TodayStatusFragment extends Fragment {
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-                for (String path : selectedMediaPath) {
-                    Util.deleteFiles(new File(path));
-                }
+//                for (String path : selectedMediaPath) {
+//                    Util.deleteFiles(new File(path));
+//                }
+
+                Log.i(TAG,"deleteUriPath called");
+                Intent i = new Intent(getContext(), DeleteCopyJobIntentService.class);  //is any of that needed?  idk.
+                //note, putExtra remembers type and I need this to be an integer.  so get an integer first.
+                i.putExtra("paths", selectedMediaPath);  //should do error checking here!
+
+                new DeleteService(selectedMediaPath, getContext()).delete();
+                galleryAdapter.notifyDataSetChanged();
+//                DeleteCopyJobIntentService.enqueueWork(getContext(), i);
+
             }
             WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
             loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
@@ -470,7 +482,7 @@ public class TodayStatusFragment extends Fragment {
             if (animationOption) {
                 galleryRecyclerView.setLayoutAnimation(animationController);
             }
-            galleryAdapter.notifyDataSetChanged();
+
 
         }
 
