@@ -35,7 +35,7 @@ public class DeleteCopyJobIntentService extends JobIntentService {
         uriPathList = (ArrayList<String>) intent.getSerializableExtra("paths");
         uriPathList = (ArrayList<String>) intent.getSerializableExtra("actions");
         for (String uriPath : uriPathList) {
-            Log.i(TAG,"deleteUriPath"+ uriPath);
+            Log.i(TAG, "deleteUriPath" + uriPath);
             FileUtils.deleteAssetsInGallery(uriPath, getApplicationContext());
         }
 

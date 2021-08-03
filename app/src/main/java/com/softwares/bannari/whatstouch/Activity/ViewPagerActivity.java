@@ -41,6 +41,7 @@ import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
+import com.softwares.bannari.whatstouch.tasks.DeleteService;
 import com.softwares.bannari.whatstouch.tasks.DownloadService;
 
 import org.apache.commons.io.FileUtils;
@@ -162,6 +163,9 @@ public class ViewPagerActivity extends LocalizationActivity {
             if (showArray.size() != 0) {
                 File files = new File(showArray.get(viewPager.getCurrentItem()).getPath());
                 files.delete();
+                ArrayList<String> mediaArrayList = new ArrayList<>();
+                mediaArrayList.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
+                new DeleteService(mediaArrayList, getApplicationContext()).delete();
                 showArray.remove(viewPager.getCurrentItem());
                 showAdapter.notifyDataSetChanged();
                 if (showArray.size() == 0) {

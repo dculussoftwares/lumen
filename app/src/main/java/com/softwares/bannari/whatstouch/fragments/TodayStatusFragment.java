@@ -34,6 +34,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.LifecycleObserver;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -64,7 +65,7 @@ import org.aviran.cookiebar2.CookieBar;
 
 import java.util.ArrayList;
 
-public class TodayStatusFragment extends Fragment {
+public class TodayStatusFragment extends Fragment implements LifecycleObserver {
     GalleryAdapter galleryAdapter;
     ChipGroup mediaTypeChipGroup;
     ChipGroup whatsUpTypeChipGroup;
@@ -135,6 +136,8 @@ public class TodayStatusFragment extends Fragment {
 
 
     }
+
+
 
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
@@ -244,6 +247,7 @@ public class TodayStatusFragment extends Fragment {
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_download_all_in_today_status", buttonBundles);
+
         });
         shareAllSelection.setOnClickListener(v -> {
             Util.shareMultipleWithPath(selectedMediaPath, getActivity());
@@ -255,17 +259,11 @@ public class TodayStatusFragment extends Fragment {
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-//                for (String path : selectedMediaPath) {
-//                    Util.deleteFiles(new File(path));
-//                }
-
-                Log.i(TAG,"deleteUriPath called");
-                Intent i = new Intent(getContext(), DeleteCopyJobIntentService.class);  //is any of that needed?  idk.
-                //note, putExtra remembers type and I need this to be an integer.  so get an integer first.
-                i.putExtra("paths", selectedMediaPath);  //should do error checking here!
-
+                Log.i(TAG,"*1deleteUriPath called"+selectedMediaPath.size());
                 new DeleteService(selectedMediaPath, getContext()).delete();
+                Log.i(TAG,"*2deleteUriPath called"+selectedMediaPath.size());
                 galleryAdapter.notifyDataSetChanged();
+                Log.i(TAG,"*3deleteUriPath called"+selectedMediaPath.size());
 //                DeleteCopyJobIntentService.enqueueWork(getContext(), i);
 
             }
@@ -475,6 +473,7 @@ public class TodayStatusFragment extends Fragment {
                 todayStatusEmpty.setVisibility(View.GONE);
             }
             galleryRecyclerView.setAdapter(galleryAdapter);
+            galleryAdapter.notifyDataSetChanged();
             SharedPreferences sharedPref =
                     PreferenceManager.getDefaultSharedPreferences(getContext());
             boolean animationOption = sharedPref.getBoolean
@@ -488,20 +487,25 @@ public class TodayStatusFragment extends Fragment {
 
 
         private ArrayList mediaTypeChipGroupCheckedAction(int id, WhatsappType whatsappType) {
+            Log.i("omm","***"+whatsappType.toString());
+
             ArrayList galleryArrayList = new ArrayList<>();
             if (R.id.all_media_type == id) {
+                Log.i("omm","***All"+whatsappType.toString());
                 galleryArrayList = GalleryManager.getStatus(whatsappType, getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_all_media", buttonBundles);
             }
             if (R.id.photos_media_type == id) {
+                Log.i("omm","***Photo"+whatsappType.toString());
                 galleryArrayList = GalleryManager.getPhotoStatus(whatsappType, getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_photos_media", buttonBundles);
             }
             if (R.id.vedio_media_type == id) {
+                Log.i("omm","***Video"+whatsappType.toString());
                 galleryArrayList = GalleryManager.getVedioStatus(whatsappType, getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
