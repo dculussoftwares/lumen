@@ -61,7 +61,7 @@ public class Util {
         }
         ArrayList<Uri> uris = new ArrayList<>();
         for (String file : files) {
-            uris.add(Uri.fromFile(new File(file)));
+            uris.add(Uri.parse(file));
         }
         startShareIntent(activity, uris);
     }

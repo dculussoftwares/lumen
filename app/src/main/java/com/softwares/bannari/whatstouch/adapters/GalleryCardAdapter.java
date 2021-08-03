@@ -110,7 +110,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         });
 
         if (mediaModel.folderPath == null || mediaModel.folderPath.length() == 0) {
-            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> method.share(mediaModel.getPath(), mediaModel.mediaType));
+            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> method.share(mediaModel.getUriPath(), mediaModel.mediaType));
         } else {
             latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> Util.shareMultipleFiles(mediaModel.folderPath, (Activity) context));
         }

@@ -153,7 +153,7 @@ public class ViewPagerActivity extends LocalizationActivity {
         repostLayout.setOnClickListener(view -> {
             repost.startAnimation(myAnim);
             MediaModel mediaModel = showArray.get(viewPager.getCurrentItem());
-            method.share(mediaModel.getPath(), mediaModel.mediaType);
+            method.share(mediaModel.getUriPath(), mediaModel.mediaType);
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent("btn_in_view_pager_repost", buttonBundles);
         });
