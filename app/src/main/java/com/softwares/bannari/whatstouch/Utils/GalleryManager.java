@@ -4,13 +4,21 @@ package com.softwares.bannari.whatstouch.Utils;
 import static android.content.Context.MODE_PRIVATE;
 import static com.softwares.bannari.whatstouch.MainActivity.uriPref;
 import static com.softwares.bannari.whatstouch.models.Constants.OLD_NORMAL_WHATSUP_PATH;
+import static com.softwares.bannari.whatstouch.models.Constants.SAVED_STATUS_IMAGES_PATH;
+import static com.softwares.bannari.whatstouch.models.Constants.SAVED_STATUS_VIDEO_PATH;
 import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
+import android.content.ContentResolver;
+import android.content.ContentUris;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.database.Cursor;
 import android.net.Uri;
+import android.os.Build;
 import android.os.storage.StorageManager;
+import android.provider.MediaStore;
 import android.util.Log;
+import android.webkit.MimeTypeMap;
 
 import androidx.documentfile.provider.DocumentFile;
 
@@ -23,6 +31,7 @@ import org.apache.commons.io.comparator.LastModifiedFileComparator;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Random;
 
 public class GalleryManager {
 
@@ -312,4 +321,98 @@ public class GalleryManager {
         return galleryArrayList;
     }
 
+    public static ArrayList getSavedPhotoStatus(String status_path, Context context) {
+
+        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
+
+        Log.i("siva", "listFiles " + new File(SAVED_STATUS_IMAGES_PATH).listFiles().length);
+        int index = 0;
+        for (File file : new File(SAVED_STATUS_IMAGES_PATH).listFiles()) {
+
+            if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                MediaModel model = new MediaModel();
+                model.mediaType = MediaType.PHOTO;
+                DocumentFile documentFile = DocumentFile.fromFile(file);
+                model.setUriPath(documentFile.getUri().toString());
+                model.index = index++;
+                galleryArrayList.add(model);
+            }
+        }
+
+        for (File file : new File(SAVED_STATUS_VIDEO_PATH).listFiles()) {
+
+            if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                MediaModel model = new MediaModel();
+                model.mediaType = MediaType.PHOTO;
+                DocumentFile documentFile = DocumentFile.fromFile(file);
+                model.setUriPath(documentFile.getUri().toString());
+                model.index = index++;
+                galleryArrayList.add(model);
+            }
+        }
+
+
+        return galleryArrayList;
+    }
+
+    public static String getMimeType(Context context, Uri uri) {
+        String mimeType = null;
+        if (ContentResolver.SCHEME_CONTENT.equals(uri.getScheme())) {
+            ContentResolver cr = context.getContentResolver();
+            mimeType = cr.getType(uri);
+        } else {
+            String fileExtension = MimeTypeMap.getFileExtensionFromUrl(uri
+                    .toString());
+            mimeType = MimeTypeMap.getSingleton().getMimeTypeFromExtension(
+                    fileExtension.toLowerCase());
+        }
+        return mimeType;
+    }
+
 }
+
+
+//SAVED_STATUS_IMAGES_PATH
+
+//        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
+//        Cursor mediaCursor = context.getContentResolver().query(
+//                MediaStore.Files.getContentUri("external"),
+//                null,
+//                MediaStore.MediaColumns.RELATIVE_PATH + " like ? ",
+//                new String[]{"%WhatsTouch%"},
+//                null);
+//
+////        Cursor mediaCursor =  context.getContentResolver().query(
+////                MediaStore.Files.getContentUri("external"),
+////                null,
+////                MediaStore.Files.FileColumns.MEDIA_TYPE + " = " + MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE,
+////                new String[]{"%WhatsTouch%"},
+////                MediaStore.Files.FileColumns.DATE_MODIFIED + " DESC"
+////        );
+//
+//
+//        int index = 0;
+//        mediaCursor.getCount();
+//        Log.i("Omm", "***counr" +  mediaCursor.getCount());
+//        while (mediaCursor.moveToNext()) {
+//            final int random = new Random().nextInt(61) + 20;
+//            Log.i("Omm", "***" + System.currentTimeMillis() + random);
+//            Uri uri =
+//                    ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, mediaCursor.getInt(mediaCursor.getColumnIndex(MediaStore.Images.ImageColumns._ID)));
+//
+//            Log.i("amman", uri.getPath());
+//
+//            MediaModel model = new MediaModel(uri.getPath());
+//            model.mediaType = MediaType.PHOTO;
+//            model.setUriPath(uri.toString());
+//            model.index = index++;
+//            galleryArrayList.add(model);
+////
+////            if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+////                MediaModel model = new MediaModel(file.getUri().getPath());
+////                model.mediaType = MediaType.PHOTO;
+////                model.setUriPath(file.getUri().toString());
+////                model.index = index++;
+////                galleryArrayList.add(model);
+////            }
+//        }

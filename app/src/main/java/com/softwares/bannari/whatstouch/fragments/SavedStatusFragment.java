@@ -285,13 +285,13 @@ public class SavedStatusFragment extends Fragment {
     private ArrayList mediaTypeChipGroupCheckedAction(int id, String STATUS_PATH) {
         ArrayList galleryArrayList = new ArrayList<>();
         if (R.id.all_media_type == id) {
-            galleryArrayList = GalleryManager.getStatus(STATUS_PATH, getContext());
+            galleryArrayList = GalleryManager.getSavedPhotoStatus(STATUS_PATH,getContext());
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_saved_status_all_media_type", buttonBundles);
         }
         if (R.id.photos_media_type == id) {
-            galleryArrayList = GalleryManager.getVedioStatus(STATUS_PATH);
+            galleryArrayList = GalleryManager.getSavedPhotoStatus(STATUS_PATH,getContext());
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_saved_status_photos_media_type", buttonBundles);
