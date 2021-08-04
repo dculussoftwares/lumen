@@ -129,9 +129,6 @@ public class GalleryManager {
     }
 
 
-
-
-
     public static ArrayList<MediaModel> getStatus(WhatsappType whatsupType, Context context) {
 
         SharedPreferences preferences = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
@@ -149,14 +146,18 @@ public class GalleryManager {
                     if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                         MediaModel model = new MediaModel();
                         model.mediaType = MediaType.PHOTO;
-                        model.setAbsolutePath(file.getAbsolutePath());
+//                        model.setAbsolutePath(file.getAbsolutePath());
+                        DocumentFile documentFile = DocumentFile.fromFile(file);
+                        model.setUriPath(documentFile.getUri().toString());
                         model.index = index++;
                         galleryArrayList.add(model);
                     }
                     if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                         MediaModel model = new MediaModel();
                         model.mediaType = MediaType.VIDEO;
-                        model.setAbsolutePath(file.getAbsolutePath());
+//                        model.setAbsolutePath(file.getAbsolutePath());
+                        DocumentFile documentFile = DocumentFile.fromFile(file);
+                        model.setUriPath(documentFile.getUri().toString());
                         model.index = index++;
                         galleryArrayList.add(model);
                     }
@@ -217,7 +218,9 @@ public class GalleryManager {
                     if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                         MediaModel model = new MediaModel();
                         model.mediaType = MediaType.PHOTO;
-                        model.setAbsolutePath(file.getAbsolutePath());
+//                        model.setAbsolutePath(file.getAbsolutePath());
+                        DocumentFile documentFile = DocumentFile.fromFile(file);
+                        model.setUriPath(documentFile.getUri().toString());
                         model.index = index++;
                         galleryArrayList.add(model);
                     }
@@ -272,7 +275,9 @@ public class GalleryManager {
                     if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                         MediaModel model = new MediaModel();
                         model.mediaType = MediaType.VIDEO;
-                        model.setAbsolutePath(file.getAbsolutePath());
+//                        model.setAbsolutePath(file.getAbsolutePath());
+                        DocumentFile documentFile = DocumentFile.fromFile(file);
+                        model.setUriPath(documentFile.getUri().toString());
                         model.index = index++;
                         galleryArrayList.add(model);
                     }
