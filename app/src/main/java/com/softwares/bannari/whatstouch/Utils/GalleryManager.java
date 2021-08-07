@@ -388,10 +388,10 @@ public class GalleryManager {
 
         for (File file : new File(SAVED_STATUS_VIDEO_PATH).listFiles()) {
 
-            if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+            if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                 MediaModel model = new MediaModel();
-                model.mediaType = MediaType.PHOTO;
                 DocumentFile documentFile = DocumentFile.fromFile(file);
+                model.mediaType = MediaType.VIDEO;
                 model.setUriPath(documentFile.getUri().toString());
                 model.index = index++;
                 galleryArrayList.add(model);

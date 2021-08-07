@@ -66,6 +66,9 @@ public class Constants {
     public static final String DELETE_JOB_ACTION = "DELETE_JOB";
     public static final String FILE_INTENT_SERVICE = "JOB_INTENT_SERVICE";
 
+
+
+
     static {
         String sb = Environment.getExternalStorageDirectory() +
                 File.separator +

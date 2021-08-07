@@ -486,7 +486,7 @@ public class VideoSlicerFragment extends Fragment {
                                             mFirebaseAnalytics.logEvent("slicer_action", bundle);
                                         }
                                     });
-                                    Log.i("kali",data.getData().getPath());
+                                    Log.i("kali", data.getData().getPath());
                                     splitter.split(outputPath, Double.parseDouble(duration), data.getData(), getContext());
                                 } catch (Exception e) {
                                     Toast.makeText(getActivity(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show();

@@ -27,6 +27,8 @@ public class DeleteService {
         Intent i = new Intent(context, CopyJobIntentService.class);
         i.putExtra("paths", paths);
         i.putExtra(FILE_INTENT_SERVICE, DELETE_JOB_ACTION);
+
+
         CopyJobIntentService.enqueueWork(context, i);
         Toast.makeText(context, context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
 

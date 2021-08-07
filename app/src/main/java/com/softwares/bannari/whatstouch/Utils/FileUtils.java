@@ -2,11 +2,9 @@ package com.softwares.bannari.whatstouch.Utils;
 
 import static com.softwares.bannari.whatstouch.Utils.Util.getImageExtension;
 import static com.softwares.bannari.whatstouch.Utils.Util.getImageFormat;
-import static com.softwares.bannari.whatstouch.models.Constants.OLD_NORMAL_WHATSUP_PATH;
 import static com.softwares.bannari.whatstouch.models.Constants.SAVED_STATUS_IMAGES_PATH;
 
 import android.content.ContentResolver;
-import android.content.ContentUris;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -155,32 +153,33 @@ public class FileUtils {
     }
 
     public static void deleteAssetsInGallery(String uriPath, Context context) {
-        Log.i(TAG, "deleteUriPath *" + uriPath);
-//        context.getContentResolver().delete(Uri.parse(uriPath), null, null);
-//        new File(uriPath).delete();
-//        x.delete();
-
-//        deleteFileUsingDisplayName(context,uriPath);
-
-//        DocumentFile srcDoc = DocumentFile.fromSingleUri(context, Uri.parse(uriPath));
-//        srcDoc.delete();
-//        Uri parse = Uri.parse(uriPath);
-        final String absolutePath = new File(Uri.parse(uriPath).getPath()).getAbsolutePath();
-        deleteFileFromMediaStore(context,absolutePath);
+        Log.i(TAG, "sivaUriPath *" + uriPath);
+        if (uriPath.startsWith("content")) {
+            DocumentFile srcDoc = DocumentFile.fromSingleUri(context, Uri.parse(uriPath));
+            srcDoc.delete();
+        } else if (uriPath.startsWith("file")) {
+            final String absolutePath = new File(Uri.parse(uriPath).getPath()).getAbsolutePath();
+            deleteFileFromMediaStore(context, absolutePath);
+        }
 
     }
 
 
     public static boolean deleteFileFromMediaStore(
-            Context context, String fileFullPath)
-    {
+            Context context, String fileFullPath) {
         File file = new File(fileFullPath);
 
         String absolutePath, canonicalPath;
-        try { absolutePath = file.getAbsolutePath(); }
-        catch (Exception ex) { absolutePath = null; }
-        try { canonicalPath = file.getCanonicalPath(); }
-        catch (Exception ex) { canonicalPath = null; }
+        try {
+            absolutePath = file.getAbsolutePath();
+        } catch (Exception ex) {
+            absolutePath = null;
+        }
+        try {
+            canonicalPath = file.getCanonicalPath();
+        } catch (Exception ex) {
+            canonicalPath = null;
+        }
 
         ArrayList<String> paths = new ArrayList<>();
 
@@ -195,17 +194,17 @@ public class FileUtils {
 
         boolean deleted = false;
 
-        for (String path : paths)
-        {
+        for (String path : paths) {
             int result = resolver.delete(uri,
                     MediaStore.Files.FileColumns.DATA + "=?",
-                    new String[] { path });
+                    new String[]{path});
 
             if (result != 0) deleted = true;
         }
 
         return deleted;
     }
+
     public static boolean deleteFileUsingDisplayName(Context context, String displayName) {
 
         Uri uri = Uri.parse(displayName);
