@@ -83,7 +83,7 @@
         </receiver>
 
         <service
-            android:name=".tasks.CopyJobIntentService"
+            android:name=".tasks.FileJobIntentService"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE"/>
     </application>

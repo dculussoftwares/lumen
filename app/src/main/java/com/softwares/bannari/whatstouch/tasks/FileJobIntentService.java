@@ -17,12 +17,12 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 
-public class CopyJobIntentService extends JobIntentService {
+public class FileJobIntentService extends JobIntentService {
     static final int JOB_ID = 1000;
     static final String TAG = "amman";
 
     public static void enqueueWork(Context context, Intent work) {
-        enqueueWork(context, CopyJobIntentService.class, JOB_ID, work);
+        enqueueWork(context, FileJobIntentService.class, JOB_ID, work);
     }
 
     ArrayList<String> uriPathList = new ArrayList<>();

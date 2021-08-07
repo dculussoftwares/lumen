@@ -32,7 +32,6 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.Activity.ViewPagerActivity;
 import com.softwares.bannari.whatstouch.Interface.OnClick;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.FileUtils;
 import com.softwares.bannari.whatstouch.Utils.GalleryManager;
 import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;

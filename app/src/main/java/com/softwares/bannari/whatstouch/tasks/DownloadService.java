@@ -22,10 +22,10 @@ public class DownloadService {
     }
 
     public void download() {
-        Intent i = new Intent(context, CopyJobIntentService.class);
+        Intent i = new Intent(context, FileJobIntentService.class);
         i.putExtra("paths", paths);
         i.putExtra(FILE_INTENT_SERVICE, DOWNLOAD_JOB_ACTION);
-        CopyJobIntentService.enqueueWork(context, i);
+        FileJobIntentService.enqueueWork(context, i);
         Toast.makeText(context, context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
 
 

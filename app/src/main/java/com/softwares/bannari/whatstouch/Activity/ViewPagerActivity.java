@@ -20,7 +20,6 @@ import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.FileProvider;
 import androidx.viewpager.widget.ViewPager;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
@@ -161,11 +160,13 @@ public class ViewPagerActivity extends LocalizationActivity {
         deleteLayout.setOnClickListener(view -> {
             delete.startAnimation(myAnim);
             if (showArray.size() != 0) {
-                File files = new File(showArray.get(viewPager.getCurrentItem()).getPath());
-                files.delete();
+//                File files = new File(showArray.get(viewPager.getCurrentItem()).getPath());
+//                files.delete();
                 ArrayList<String> mediaArrayList = new ArrayList<>();
                 mediaArrayList.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
+                Log.i("lpkm","omom");
                 new DeleteService(mediaArrayList, getApplicationContext()).delete();
+                Log.i("lpkm","omom");
                 showArray.remove(viewPager.getCurrentItem());
                 showAdapter.notifyDataSetChanged();
                 if (showArray.size() == 0) {
