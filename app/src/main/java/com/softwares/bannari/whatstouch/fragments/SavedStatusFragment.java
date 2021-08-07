@@ -3,8 +3,8 @@ package com.softwares.bannari.whatstouch.fragments;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.view.LayoutInflater;
@@ -19,6 +19,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
@@ -31,16 +32,18 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.Activity.ViewPagerActivity;
 import com.softwares.bannari.whatstouch.Interface.OnClick;
 import com.softwares.bannari.whatstouch.R;
+import com.softwares.bannari.whatstouch.Utils.FileUtils;
 import com.softwares.bannari.whatstouch.Utils.GalleryManager;
 import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
 import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
+import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
+import com.softwares.bannari.whatstouch.tasks.DeleteService;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
-import java.io.File;
 import java.util.ArrayList;
 
 public class SavedStatusFragment extends Fragment {
@@ -142,10 +145,9 @@ public class SavedStatusFragment extends Fragment {
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-                for (String path : selectedMediaPath) {
-                    Util.deleteFiles(new File(path));
-                }
+                new DeleteService(selectedMediaPath, getContext()).delete();
             }
+
             loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
             loadGalleryTask.execute();
             selectedMediaPath.clear();
@@ -253,7 +255,9 @@ public class SavedStatusFragment extends Fragment {
         @Override
         protected Void doInBackground(Void... voids) {
             String STATUS_PATH = Constants.STATUS_SAVING_PATH;
-            galleryList = mediaTypeChipGroupCheckedAction(mediaTypeChipGroup.getCheckedChipId(), STATUS_PATH);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                galleryList = mediaTypeChipGroupCheckedAction(mediaTypeChipGroup.getCheckedChipId(), STATUS_PATH);
+            }
             return null;
         }
 
@@ -282,24 +286,23 @@ public class SavedStatusFragment extends Fragment {
         }
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     private ArrayList mediaTypeChipGroupCheckedAction(int id, String STATUS_PATH) {
-        ArrayList galleryArrayList = new ArrayList<>();
+        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         if (R.id.all_media_type == id) {
-            galleryArrayList = GalleryManager.getSavedPhotoStatus(STATUS_PATH,getContext());
+            galleryArrayList = GalleryManager.getSavedAllStatus();
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_saved_status_all_media_type", buttonBundles);
         }
         if (R.id.photos_media_type == id) {
-            galleryArrayList = GalleryManager.getSavedPhotoStatus(STATUS_PATH,getContext());
+            galleryArrayList = GalleryManager.getSavedPhotoStatus();
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_saved_status_photos_media_type", buttonBundles);
         }
         if (R.id.vedio_media_type == id) {
-            galleryArrayList = GalleryManager.getVedioStatus(STATUS_PATH);
-            //getVedioStatus
-//            galleryArrayList = GalleryManager.getVedioStatus(STATUS_PATH,getContext());
+            galleryArrayList = GalleryManager.getSavedVideoStatus();
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_saved_status_video_media_type", buttonBundles);

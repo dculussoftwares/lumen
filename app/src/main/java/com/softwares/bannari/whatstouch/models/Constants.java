@@ -27,8 +27,10 @@ public class Constants {
     public static String BUSINESS_WHATSUP_PATHs = new File(Constants.OLD_BUSINESS_WHATSUP_PATH).exists() ? Constants.OLD_BUSINESS_WHATSUP_PATH : Constants.NEW_BUSINESS_WHATSUP_PATH;
     public static String GB_WHATSUP_PATHs = new File(Constants.OLD_GB_WHATSUP_PATH).exists() ? Constants.OLD_GB_WHATSUP_PATH : Constants.NEW_GB_WHATSUP_PATH;
 
-    public static String SAVED_STATUS_IMAGES_PATH = ENVIRONMENT_PATH + "/Pictures/WhatsTouch/";
-    public static String SAVED_STATUS_VIDEO_PATH = ENVIRONMENT_PATH + "/Movies/WhatsTouch/VideoStatus";
+    public static String SAVED_STATUS_IMAGES_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_PICTURES + File.separator + APP_NAME + File.separator;
+    public static String SAVED_STATUS_VIDEO_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "VideoStatus/";
+
+    //Environment.DIRECTORY_MOVIES, context.getString(R.string.app_name) + File.separator + "VideoStatus"
 
     public static String STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
     public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/Sliced Videos/";
@@ -61,8 +63,8 @@ public class Constants {
     public static final String GB_WHATSAPP_URIS = "GBWhatsAppUris";
 
     public static final String DOWNLOAD_JOB_ACTION = "DOWNLOAD_JOB";
-    public static  final String DELETE_JOB_ACTION = "DELETE_JOB";
-    public static  final String FILE_INTENT_SERVICE = "JOB_INTENT_SERVICE";
+    public static final String DELETE_JOB_ACTION = "DELETE_JOB";
+    public static final String FILE_INTENT_SERVICE = "JOB_INTENT_SERVICE";
 
     static {
         String sb = Environment.getExternalStorageDirectory() +

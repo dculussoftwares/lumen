@@ -177,6 +177,7 @@ public class GalleryManager {
 
             if (uriString != null) {
                 Uri uri = Uri.parse(uriString);
+                Log.i("siva", "No listFiles " + uriString);
                 DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
                 if (docFile.exists()) {
                     DocumentFile[] listFiles = docFile.listFiles();
@@ -321,7 +322,7 @@ public class GalleryManager {
         return galleryArrayList;
     }
 
-    public static ArrayList getSavedPhotoStatus(String status_path, Context context) {
+    public static ArrayList getSavedAllStatus() {
 
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
 
@@ -338,6 +339,52 @@ public class GalleryManager {
                 galleryArrayList.add(model);
             }
         }
+
+        for (File file : new File(SAVED_STATUS_VIDEO_PATH).listFiles()) {
+
+            if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
+                MediaModel model = new MediaModel();
+                DocumentFile documentFile = DocumentFile.fromFile(file);
+                model.mediaType = MediaType.VIDEO;
+                model.setUriPath(documentFile.getUri().toString());
+                model.index = index++;
+                galleryArrayList.add(model);
+            }
+        }
+
+
+        return galleryArrayList;
+    }
+
+
+    public static ArrayList getSavedPhotoStatus() {
+
+        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
+
+        Log.i("siva", "listFiles " + new File(SAVED_STATUS_IMAGES_PATH).listFiles().length);
+        int index = 0;
+        for (File file : new File(SAVED_STATUS_IMAGES_PATH).listFiles()) {
+
+            if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                MediaModel model = new MediaModel();
+                model.mediaType = MediaType.PHOTO;
+                DocumentFile documentFile = DocumentFile.fromFile(file);
+                model.setUriPath(documentFile.getUri().toString());
+                model.index = index++;
+                galleryArrayList.add(model);
+            }
+        }
+
+
+        return galleryArrayList;
+    }
+
+    public static ArrayList getSavedVideoStatus() {
+
+        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
+
+
+        int index = 0;
 
         for (File file : new File(SAVED_STATUS_VIDEO_PATH).listFiles()) {
 
