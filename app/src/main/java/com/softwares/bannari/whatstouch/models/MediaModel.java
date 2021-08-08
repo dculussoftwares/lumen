@@ -12,6 +12,16 @@ public class MediaModel implements Serializable {
     public String folderPath;
     public String uriPath;
 
+    public String getLegacyPath() {
+        return legacyPath;
+    }
+
+    public void setLegacyPath(String legacyPath) {
+        this.legacyPath = legacyPath;
+    }
+
+    public String legacyPath;
+
 
     public String getAbsolutePath() {
         return absolutePath;
@@ -39,6 +49,10 @@ public class MediaModel implements Serializable {
 //    }
 
     public MediaModel(String path) {
+        this.path = path;
+    }
+
+    public void setPath(String path) {
         this.path = path;
     }
 
