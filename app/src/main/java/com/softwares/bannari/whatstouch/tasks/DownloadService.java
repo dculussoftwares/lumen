@@ -5,8 +5,6 @@ import static com.softwares.bannari.whatstouch.models.Constants.FILE_INTENT_SERV
 
 import android.content.Context;
 import android.content.Intent;
-import android.os.Build;
-import android.util.Log;
 import android.widget.Toast;
 
 import com.softwares.bannari.whatstouch.R;
@@ -24,26 +22,13 @@ public class DownloadService {
     }
 
     public void download() {
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-            Intent i = new Intent(context, FileJobIntentService.class);
-            i.putExtra("paths", paths);
-            i.putExtra(FILE_INTENT_SERVICE, DOWNLOAD_JOB_ACTION);
-            FileJobIntentService.enqueueWork(context, i);
-            Toast.makeText(context, context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
-        } else {
-            Log.i("Omm","Omm");
-            Intent intent = new Intent(context, CopyService.class);
-            intent.putExtra("paths", paths);
-            for (String x:paths
-                 ) {
-                Log.i("omm",x);
-
-            }
-            context.startService(intent);
-            Toast.makeText(context,context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
+        Intent i = new Intent(context, FileJobIntentService.class);
+        i.putExtra("paths", paths);
+        i.putExtra(FILE_INTENT_SERVICE, DOWNLOAD_JOB_ACTION);
+        FileJobIntentService.enqueueWork(context, i);
+        Toast.makeText(context, context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
 
 
-        }
     }
 
 }

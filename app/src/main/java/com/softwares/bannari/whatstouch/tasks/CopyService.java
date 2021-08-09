@@ -3,9 +3,12 @@ package com.softwares.bannari.whatstouch.tasks;
 import android.annotation.SuppressLint;
 import android.app.IntentService;
 import android.content.Intent;
+import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
+import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.models.Constants;
 
 import java.io.File;

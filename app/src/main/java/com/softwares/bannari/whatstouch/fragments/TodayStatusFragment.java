@@ -137,6 +137,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
     }
 
 
+
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
@@ -257,11 +258,11 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-                Log.i(TAG, "*1deleteUriPath called" + selectedMediaPath.size());
+                Log.i(TAG,"*1deleteUriPath called"+selectedMediaPath.size());
                 new DeleteService(selectedMediaPath, getContext()).delete();
-                Log.i(TAG, "*2deleteUriPath called" + selectedMediaPath.size());
+                Log.i(TAG,"*2deleteUriPath called"+selectedMediaPath.size());
                 galleryAdapter.notifyDataSetChanged();
-                Log.i(TAG, "*3deleteUriPath called" + selectedMediaPath.size());
+                Log.i(TAG,"*3deleteUriPath called"+selectedMediaPath.size());
 //                DeleteCopyJobIntentService.enqueueWork(getContext(), i);
 
             }
@@ -282,6 +283,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
             public void selectedItem(String path) {
 
                 selectedMediaPath.add(path);
+
                 noOfSelectedItem.setText(selectedMediaPath.size() + " " + getString(R.string.selected));
 
             }
@@ -290,6 +292,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
             @Override
             public void removedItem(String path) {
                 selectedMediaPath.remove(path);
+
                 noOfSelectedItem.setText(selectedMediaPath.size() + " " + getString(R.string.selected));
             }
 
@@ -483,25 +486,25 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
 
 
         private ArrayList mediaTypeChipGroupCheckedAction(int id, WhatsappType whatsappType) {
-            Log.i("omm", "***" + whatsappType.toString());
+            Log.i("omm","***"+whatsappType.toString());
 
             ArrayList galleryArrayList = new ArrayList<>();
             if (R.id.all_media_type == id) {
-                Log.i("omm", "***All" + whatsappType.toString());
+                Log.i("omm","***All"+whatsappType.toString());
                 galleryArrayList = GalleryManager.getStatus(whatsappType, getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_all_media", buttonBundles);
             }
             if (R.id.photos_media_type == id) {
-                Log.i("omm", "***Photo" + whatsappType.toString());
+                Log.i("omm","***Photo"+whatsappType.toString());
                 galleryArrayList = GalleryManager.getPhotoStatus(whatsappType, getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_photos_media", buttonBundles);
             }
             if (R.id.vedio_media_type == id) {
-                Log.i("omm", "***Video" + whatsappType.toString());
+                Log.i("omm","***Video"+whatsappType.toString());
                 galleryArrayList = GalleryManager.getVedioStatus(whatsappType, getContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
