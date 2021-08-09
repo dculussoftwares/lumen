@@ -5,6 +5,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -175,7 +176,13 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             galleryViewHolder.un_selected_media.setVisibility(View.GONE);
             Object mediaModel = totalDataList.get(position);
             if ((mediaModel instanceof MediaModel)) {
-                multiSelectionListners.selectedItem(((MediaModel) mediaModel).getUriPath());
+                if(Build.VERSION.SDK_INT>Build.VERSION_CODES.Q){
+                    multiSelectionListners.selectedItem(((MediaModel) mediaModel).getUriPath());
+                }
+                else {
+                    multiSelectionListners.selectedItem(((MediaModel) mediaModel).getLegacyPath());
+                }
+
             }
         } else {
             galleryViewHolder.selected_media.setVisibility(View.GONE);
