@@ -31,18 +31,11 @@ public class DownloadService {
             FileJobIntentService.enqueueWork(context, i);
             Toast.makeText(context, context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
         } else {
-            Log.i("Omm","Omm");
+
             Intent intent = new Intent(context, CopyService.class);
             intent.putExtra("paths", paths);
-            for (String x:paths
-                 ) {
-                Log.i("omm",x);
-
-            }
             context.startService(intent);
-            Toast.makeText(context,context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
-
-
+            Toast.makeText(context, context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
         }
     }
 

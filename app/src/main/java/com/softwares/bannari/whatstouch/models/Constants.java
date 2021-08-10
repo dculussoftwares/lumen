@@ -33,6 +33,7 @@ public class Constants {
     //Environment.DIRECTORY_MOVIES, context.getString(R.string.app_name) + File.separator + "VideoStatus"
 
     public static String STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
+    public static String STATUS_SAVING_PATH2 = ENVIRONMENT_PATH + "/" + APP_NAME ;
     public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/Sliced Videos/";
     public static String VIDEO_CUT_FOLDER_NAME = "Slice_";
     public static String VIDEO_CUT_TOAST_MSG = "Saved to ";

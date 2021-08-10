@@ -427,6 +427,7 @@ public class VideoSlicerFragment extends Fragment {
                     totalParts = times;
                     totalVideoProgress.setMaxProgress(times);
                     lastSelectedFile = outputPath;
+                    Log.i("Omm**", outputPath);
                     File file = new File(outputPath);
                     if (!file.exists()) {
                         file.mkdir();

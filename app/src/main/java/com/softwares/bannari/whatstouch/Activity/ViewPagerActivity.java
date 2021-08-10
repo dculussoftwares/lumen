@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -143,7 +144,13 @@ public class ViewPagerActivity extends LocalizationActivity {
             download.startAnimation(myAnim);
 //            new Download().execute();
             ArrayList<String> selectedMedia = new ArrayList();
-            selectedMedia.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
+            if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+
+                selectedMedia.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
+            } else {
+                selectedMedia.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
+            }
+
             new DownloadService(selectedMedia, getApplicationContext()).download();
 
 
@@ -164,9 +171,9 @@ public class ViewPagerActivity extends LocalizationActivity {
 //                files.delete();
                 ArrayList<String> mediaArrayList = new ArrayList<>();
                 mediaArrayList.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
-                Log.i("lpkm","omom");
+                Log.i("lpkm", "omom");
                 new DeleteService(mediaArrayList, getApplicationContext()).delete();
-                Log.i("lpkm","omom");
+                Log.i("lpkm", "omom");
                 showArray.remove(viewPager.getCurrentItem());
                 showAdapter.notifyDataSetChanged();
                 if (showArray.size() == 0) {

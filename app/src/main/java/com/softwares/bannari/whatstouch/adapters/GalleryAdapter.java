@@ -126,7 +126,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 //        Bitmap bitmap = BitmapFactory.decodeStream(is);
 //
 //        Glide.with(context).load(mediaModel.getUri()).apply((BaseRequestOptions<?>) RequestOptions.diskCacheStrategyOf(DiskCacheStrategy.NONE)).into(galleryViewHolder.imageView);
-        Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.absolutePath != null ? mediaModel.absolutePath : Uri.parse(mediaModel.getUriPath())).transition(BitmapTransitionOptions.withCrossFade()).into(galleryViewHolder.imageView);
+        Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getLegacyPath() != null ? mediaModel.getLegacyPath() : Uri.parse(mediaModel.getUriPath())).transition(BitmapTransitionOptions.withCrossFade()).into(galleryViewHolder.imageView);
 
 
 //        Glide.with(context).asBitmap().load(mediaModel.getPath()).apply((BaseRequestOptions<?>) ((RequestOptions) ((RequestOptions) ((RequestOptions) ((RequestOptions) ((RequestOptions) new RequestOptions()
@@ -176,10 +176,9 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
             galleryViewHolder.un_selected_media.setVisibility(View.GONE);
             Object mediaModel = totalDataList.get(position);
             if ((mediaModel instanceof MediaModel)) {
-                if(Build.VERSION.SDK_INT>Build.VERSION_CODES.Q){
+                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
                     multiSelectionListners.selectedItem(((MediaModel) mediaModel).getUriPath());
-                }
-                else {
+                } else {
                     multiSelectionListners.selectedItem(((MediaModel) mediaModel).getLegacyPath());
                 }
 
