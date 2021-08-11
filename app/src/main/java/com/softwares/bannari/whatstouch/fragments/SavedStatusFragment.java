@@ -136,11 +136,14 @@ public class SavedStatusFragment extends Fragment {
         });
         downloadAllSection.setVisibility(View.GONE);
         shareAllSelection.setOnClickListener(v -> {
+
+
             Util.shareMultipleWithPath(selectedMediaPath, getActivity());
             selectedMediaPath.clear();
+
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
-            mFirebaseAnalytics.logEvent("btn_share_all_in_saved_status", buttonBundles);
+            mFirebaseAnalytics.logEvent("btn_share_all_in_today_status", buttonBundles);
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
