@@ -270,7 +270,7 @@ public class ViewPagerActivity extends LocalizationActivity {
                 } else {
                     fname = "unknown-" + localName + ".jpg";
                 }
-                savingPath = Constants.STATUS_SAVING_PATH + fname;
+                savingPath = Constants.OLD_STATUS_SAVING_PATH + fname;
                 File desination = new File(savingPath);
                 FileUtils.copyFile(source, desination);
                 try {

@@ -27,12 +27,12 @@ public class Constants {
     public static String BUSINESS_WHATSUP_PATHs = new File(Constants.OLD_BUSINESS_WHATSUP_PATH).exists() ? Constants.OLD_BUSINESS_WHATSUP_PATH : Constants.NEW_BUSINESS_WHATSUP_PATH;
     public static String GB_WHATSUP_PATHs = new File(Constants.OLD_GB_WHATSUP_PATH).exists() ? Constants.OLD_GB_WHATSUP_PATH : Constants.NEW_GB_WHATSUP_PATH;
 
-    public static String SAVED_STATUS_IMAGES_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_PICTURES + File.separator + APP_NAME + File.separator;
-    public static String SAVED_STATUS_VIDEO_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "VideoStatus/";
+    public static String NEW_SAVED_STATUS_IMAGES_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_PICTURES + File.separator + APP_NAME + File.separator;
+    public static String NEW_SAVED_STATUS_VIDEO_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "VideoStatus/";
 
     //Environment.DIRECTORY_MOVIES, context.getString(R.string.app_name) + File.separator + "VideoStatus"
 
-    public static String STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
+    public static String OLD_STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
     public static String STATUS_SAVING_PATH2 = ENVIRONMENT_PATH + "/" + APP_NAME ;
     public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/Sliced Videos/";
     public static String VIDEO_CUT_FOLDER_NAME = "Slice_";

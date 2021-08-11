@@ -3,7 +3,6 @@ package com.softwares.bannari.whatstouch.tasks;
 import android.annotation.SuppressLint;
 import android.app.IntentService;
 import android.content.Intent;
-import android.util.Log;
 
 import androidx.annotation.Nullable;
 
@@ -47,10 +46,10 @@ public class CopyService extends IntentService {
             } else {
                 fname = "unknown-" + localName + ".jpg";
             }
-            savingPath = Constants.STATUS_SAVING_PATH + i + random.nextInt() + fname;
+            savingPath = Constants.OLD_STATUS_SAVING_PATH + i + random.nextInt() + fname;
 
 
-            File file = new File(Constants.STATUS_SAVING_PATH);
+            File file = new File(Constants.OLD_STATUS_SAVING_PATH);
             if (!file.exists()) {
                 file.mkdir();
             }

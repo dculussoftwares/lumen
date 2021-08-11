@@ -2,7 +2,7 @@ package com.softwares.bannari.whatstouch.Utils;
 
 import static com.softwares.bannari.whatstouch.Utils.Util.getImageExtension;
 import static com.softwares.bannari.whatstouch.Utils.Util.getImageFormat;
-import static com.softwares.bannari.whatstouch.models.Constants.SAVED_STATUS_IMAGES_PATH;
+import static com.softwares.bannari.whatstouch.models.Constants.NEW_SAVED_STATUS_IMAGES_PATH;
 
 import android.content.ContentResolver;
 import android.content.ContentValues;
@@ -310,10 +310,10 @@ public class FileUtils {
     public static ArrayList<MediaModel> getImageFolderLists(Context context) {
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
 
-        if (new File(SAVED_STATUS_IMAGES_PATH).exists()) {
-            Log.i("siva", "listFiles " + new File(SAVED_STATUS_IMAGES_PATH).listFiles().length);
+        if (new File(NEW_SAVED_STATUS_IMAGES_PATH).exists()) {
+            Log.i("siva", "listFiles " + new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles().length);
             int index = 0;
-            for (File file : new File(SAVED_STATUS_IMAGES_PATH).listFiles()) {
+            for (File file : new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles()) {
 
                 if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                     MediaModel model = new MediaModel();

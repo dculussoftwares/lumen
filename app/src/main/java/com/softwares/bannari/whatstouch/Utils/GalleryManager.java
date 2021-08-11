@@ -2,23 +2,17 @@ package com.softwares.bannari.whatstouch.Utils;
 
 
 import static android.content.Context.MODE_PRIVATE;
-import static com.softwares.bannari.whatstouch.MainActivity.uriPref;
 import static com.softwares.bannari.whatstouch.models.Constants.OLD_NORMAL_WHATSUP_PATH;
-import static com.softwares.bannari.whatstouch.models.Constants.SAVED_STATUS_IMAGES_PATH;
-import static com.softwares.bannari.whatstouch.models.Constants.SAVED_STATUS_VIDEO_PATH;
+import static com.softwares.bannari.whatstouch.models.Constants.NEW_SAVED_STATUS_IMAGES_PATH;
+import static com.softwares.bannari.whatstouch.models.Constants.NEW_SAVED_STATUS_VIDEO_PATH;
+import static com.softwares.bannari.whatstouch.models.Constants.OLD_STATUS_SAVING_PATH;
 import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
-import android.content.ContentResolver;
-import android.content.ContentUris;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
-import android.os.storage.StorageManager;
-import android.provider.MediaStore;
 import android.util.Log;
-import android.webkit.MimeTypeMap;
 
 import androidx.documentfile.provider.DocumentFile;
 
@@ -26,12 +20,8 @@ import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.WhatsappType;
 
-import org.apache.commons.io.comparator.LastModifiedFileComparator;
-
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Random;
 
 public class GalleryManager {
     public static ArrayList<MediaModel> getStatus(WhatsappType whatsupType, Context context) {
@@ -224,30 +214,56 @@ public class GalleryManager {
     public static ArrayList getSavedAllStatus() {
 
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
-
-        Log.i("siva", "listFiles " + new File(SAVED_STATUS_IMAGES_PATH).listFiles().length);
         int index = 0;
-        for (File file : new File(SAVED_STATUS_IMAGES_PATH).listFiles()) {
+        Log.i("siva", "listFiles** " + new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles().length);
 
-            if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                MediaModel model = new MediaModel();
-                model.mediaType = MediaType.PHOTO;
-                DocumentFile documentFile = DocumentFile.fromFile(file);
-                model.setUriPath(documentFile.getUri().toString());
-                model.index = index++;
-                galleryArrayList.add(model);
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+            for (File file : new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles()) {
+
+                if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                    MediaModel model = new MediaModel();
+                    model.mediaType = MediaType.PHOTO;
+                    DocumentFile documentFile = DocumentFile.fromFile(file);
+                    model.setUriPath(documentFile.getUri().toString());
+                    model.index = index++;
+                    galleryArrayList.add(model);
+                }
             }
-        }
 
-        for (File file : new File(SAVED_STATUS_VIDEO_PATH).listFiles()) {
+            for (File file : new File(NEW_SAVED_STATUS_VIDEO_PATH).listFiles()) {
 
-            if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                MediaModel model = new MediaModel();
-                DocumentFile documentFile = DocumentFile.fromFile(file);
-                model.mediaType = MediaType.VIDEO;
-                model.setUriPath(documentFile.getUri().toString());
-                model.index = index++;
-                galleryArrayList.add(model);
+                if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
+                    MediaModel model = new MediaModel();
+                    DocumentFile documentFile = DocumentFile.fromFile(file);
+                    model.mediaType = MediaType.VIDEO;
+                    model.setUriPath(documentFile.getUri().toString());
+                    model.index = index++;
+                    galleryArrayList.add(model);
+                }
+            }
+        } else {
+            for (File file : new File(OLD_STATUS_SAVING_PATH).listFiles()) {
+
+                if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                    MediaModel model = new MediaModel();
+                    model.mediaType = MediaType.PHOTO;
+                    DocumentFile documentFile = DocumentFile.fromFile(file);
+                    model.setUriPath(documentFile.getUri().toString());
+                    model.index = index++;
+                    galleryArrayList.add(model);
+                }
+            }
+
+            for (File file : new File(OLD_STATUS_SAVING_PATH).listFiles()) {
+
+                if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
+                    MediaModel model = new MediaModel();
+                    DocumentFile documentFile = DocumentFile.fromFile(file);
+                    model.mediaType = MediaType.VIDEO;
+                    model.setUriPath(documentFile.getUri().toString());
+                    model.index = index++;
+                    galleryArrayList.add(model);
+                }
             }
         }
 
@@ -259,18 +275,32 @@ public class GalleryManager {
 
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
 
-        Log.i("siva", "listFiles " + new File(SAVED_STATUS_IMAGES_PATH).listFiles().length);
+        Log.i("siva", "listFiles " + new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles().length);
         int index = 0;
-        for (File file : new File(SAVED_STATUS_IMAGES_PATH).listFiles()) {
-
-            if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                MediaModel model = new MediaModel();
-                model.mediaType = MediaType.PHOTO;
-                DocumentFile documentFile = DocumentFile.fromFile(file);
-                model.setUriPath(documentFile.getUri().toString());
-                model.index = index++;
-                galleryArrayList.add(model);
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+            for (File file : new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles()) {
+                if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                    MediaModel model = new MediaModel();
+                    model.mediaType = MediaType.PHOTO;
+                    DocumentFile documentFile = DocumentFile.fromFile(file);
+                    model.setUriPath(documentFile.getUri().toString());
+                    model.index = index++;
+                    galleryArrayList.add(model);
+                }
             }
+        } else {
+
+            for (File file : new File(OLD_STATUS_SAVING_PATH).listFiles()) {
+                if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                    MediaModel model = new MediaModel();
+                    model.mediaType = MediaType.PHOTO;
+                    DocumentFile documentFile = DocumentFile.fromFile(file);
+                    model.setUriPath(documentFile.getUri().toString());
+                    model.index = index++;
+                    galleryArrayList.add(model);
+                }
+            }
+
         }
 
 
@@ -284,15 +314,30 @@ public class GalleryManager {
 
         int index = 0;
 
-        for (File file : new File(SAVED_STATUS_VIDEO_PATH).listFiles()) {
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+            for (File file : new File(NEW_SAVED_STATUS_VIDEO_PATH).listFiles()) {
 
-            if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                MediaModel model = new MediaModel();
-                DocumentFile documentFile = DocumentFile.fromFile(file);
-                model.mediaType = MediaType.VIDEO;
-                model.setUriPath(documentFile.getUri().toString());
-                model.index = index++;
-                galleryArrayList.add(model);
+                if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
+                    MediaModel model = new MediaModel();
+                    DocumentFile documentFile = DocumentFile.fromFile(file);
+                    model.mediaType = MediaType.VIDEO;
+                    model.setUriPath(documentFile.getUri().toString());
+                    model.index = index++;
+                    galleryArrayList.add(model);
+                }
+            }
+
+        } else {
+            for (File file : new File(OLD_STATUS_SAVING_PATH).listFiles()) {
+
+                if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
+                    MediaModel model = new MediaModel();
+                    DocumentFile documentFile = DocumentFile.fromFile(file);
+                    model.mediaType = MediaType.VIDEO;
+                    model.setUriPath(documentFile.getUri().toString());
+                    model.index = index++;
+                    galleryArrayList.add(model);
+                }
             }
         }
 

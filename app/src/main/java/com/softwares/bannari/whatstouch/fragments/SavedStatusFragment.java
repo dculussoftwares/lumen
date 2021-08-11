@@ -253,10 +253,10 @@ public class SavedStatusFragment extends Fragment {
 
         @Override
         protected Void doInBackground(Void... voids) {
-            String STATUS_PATH = Constants.STATUS_SAVING_PATH;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                galleryList = mediaTypeChipGroupCheckedAction(mediaTypeChipGroup.getCheckedChipId(), STATUS_PATH);
-            }
+            String STATUS_PATH = Constants.OLD_STATUS_SAVING_PATH;
+
+            galleryList = mediaTypeChipGroupCheckedAction(mediaTypeChipGroup.getCheckedChipId(), STATUS_PATH);
+
             return null;
         }
 
@@ -285,7 +285,7 @@ public class SavedStatusFragment extends Fragment {
         }
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.O)
+
     private ArrayList mediaTypeChipGroupCheckedAction(int id, String STATUS_PATH) {
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         if (R.id.all_media_type == id) {
