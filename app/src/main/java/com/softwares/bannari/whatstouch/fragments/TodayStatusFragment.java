@@ -258,29 +258,18 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-
-//                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-                    new DeleteService(selectedMediaPath, getContext()).delete();
-//                } else {
-//                    for (String path : selectedMediaPath) {
-//                        Util.deleteRecursive(new File(path));
-//                    }
-//                }
-
-
+                new DeleteService(selectedMediaPath, getContext()).delete();
                 galleryAdapter.notifyDataSetChanged();
-
-//                DeleteCopyJobIntentService.enqueueWork(getContext(), i);
-
+                WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
+                loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
+                loadGalleryTask.execute();
+                selectedMediaPath.clear();
+                Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
+                Bundle buttonBundles = new Bundle();
+                buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+                mFirebaseAnalytics.logEvent("btn_delete_all_in_today_status", buttonBundles);
             }
-            WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
-            loadGalleryTask.execute();
-            selectedMediaPath.clear();
-            Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
-            Bundle buttonBundles = new Bundle();
-            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
-            mFirebaseAnalytics.logEvent("btn_delete_all_in_today_status", buttonBundles);
+
         });
 
         multiSelectionListners = new MultiSelectionListners() {

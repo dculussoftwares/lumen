@@ -7,6 +7,7 @@ import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,6 +41,7 @@ import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
+import com.softwares.bannari.whatstouch.models.WhatsappType;
 import com.softwares.bannari.whatstouch.tasks.DeleteService;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
@@ -148,22 +150,19 @@ public class SavedStatusFragment extends Fragment {
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-                    new DeleteService(selectedMediaPath, getContext()).delete();
-                } else {
-                    for (String path : selectedMediaPath) {
-                        Util.deleteRecursive(new File(path));
-                    }
-                }
+                new DeleteService(selectedMediaPath, getContext()).delete();
+
+                galleryAdapter.notifyDataSetChanged();
+                loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
+                loadGalleryTask.execute();
+                selectedMediaPath.clear();
+                Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
+                Bundle buttonBundles = new Bundle();
+                buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+                mFirebaseAnalytics.logEvent("btn_delete_all_in_saved_status", buttonBundles);
+
             }
 
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
-            loadGalleryTask.execute();
-            selectedMediaPath.clear();
-            Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
-            Bundle buttonBundles = new Bundle();
-            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
-            mFirebaseAnalytics.logEvent("btn_delete_all_in_saved_status", buttonBundles);
         });
 
         multiSelectionListners = new MultiSelectionListners() {
@@ -299,6 +298,7 @@ public class SavedStatusFragment extends Fragment {
     private ArrayList mediaTypeChipGroupCheckedAction(int id, String STATUS_PATH) {
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         if (R.id.all_media_type == id) {
+            Log.i("omm","**");
             galleryArrayList = GalleryManager.getSavedAllStatus();
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
