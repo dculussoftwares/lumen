@@ -145,10 +145,9 @@ public class ViewPagerActivity extends LocalizationActivity {
 //            new Download().execute();
             ArrayList<String> selectedMedia = new ArrayList();
             if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-
                 selectedMedia.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
             } else {
-                selectedMedia.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
+                selectedMedia.add(showArray.get(viewPager.getCurrentItem()).getLegacyPath());
             }
 
             new DownloadService(selectedMedia, getApplicationContext()).download();
@@ -167,10 +166,13 @@ public class ViewPagerActivity extends LocalizationActivity {
         deleteLayout.setOnClickListener(view -> {
             delete.startAnimation(myAnim);
             if (showArray.size() != 0) {
-//                File files = new File(showArray.get(viewPager.getCurrentItem()).getPath());
-//                files.delete();
+
                 ArrayList<String> mediaArrayList = new ArrayList<>();
-                mediaArrayList.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
+                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+                    mediaArrayList.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
+                } else {
+                    mediaArrayList.add(showArray.get(viewPager.getCurrentItem()).getLegacyPath());
+                }
                 Log.i("lpkm", "omom");
                 new DeleteService(mediaArrayList, getApplicationContext()).delete();
                 Log.i("lpkm", "omom");

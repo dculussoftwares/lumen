@@ -259,13 +259,13 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
 
-                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+//                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
                     new DeleteService(selectedMediaPath, getContext()).delete();
-                } else {
-                    for (String path : selectedMediaPath) {
-                        Util.deleteRecursive(new File(path));
-                    }
-                }
+//                } else {
+//                    for (String path : selectedMediaPath) {
+//                        Util.deleteRecursive(new File(path));
+//                    }
+//                }
 
 
                 galleryAdapter.notifyDataSetChanged();
