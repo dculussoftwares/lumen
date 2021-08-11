@@ -62,6 +62,7 @@ import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
 import org.aviran.cookiebar2.CookieBar;
 
+import java.io.File;
 import java.util.ArrayList;
 
 public class TodayStatusFragment extends Fragment implements LifecycleObserver {
@@ -257,11 +258,18 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-                Log.i(TAG, "*1deleteUriPath called" + selectedMediaPath.size());
-                new DeleteService(selectedMediaPath, getContext()).delete();
-                Log.i(TAG, "*2deleteUriPath called" + selectedMediaPath.size());
+
+                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+                    new DeleteService(selectedMediaPath, getContext()).delete();
+                } else {
+                    for (String path : selectedMediaPath) {
+                        Util.deleteRecursive(new File(path));
+                    }
+                }
+
+
                 galleryAdapter.notifyDataSetChanged();
-                Log.i(TAG, "*3deleteUriPath called" + selectedMediaPath.size());
+
 //                DeleteCopyJobIntentService.enqueueWork(getContext(), i);
 
             }

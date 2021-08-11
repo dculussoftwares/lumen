@@ -43,6 +43,7 @@ import com.softwares.bannari.whatstouch.models.ViewPagerModel;
 import com.softwares.bannari.whatstouch.tasks.DeleteService;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
+import java.io.File;
 import java.util.ArrayList;
 
 public class SavedStatusFragment extends Fragment {
@@ -147,7 +148,13 @@ public class SavedStatusFragment extends Fragment {
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-                new DeleteService(selectedMediaPath, getContext()).delete();
+                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+                    new DeleteService(selectedMediaPath, getContext()).delete();
+                } else {
+                    for (String path : selectedMediaPath) {
+                        Util.deleteRecursive(new File(path));
+                    }
+                }
             }
 
             loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
