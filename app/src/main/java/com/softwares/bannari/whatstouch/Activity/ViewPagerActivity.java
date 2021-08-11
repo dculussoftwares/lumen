@@ -21,6 +21,7 @@ import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.FileProvider;
 import androidx.viewpager.widget.ViewPager;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
@@ -189,12 +190,19 @@ public class ViewPagerActivity extends LocalizationActivity {
 
         profileLayout.setOnClickListener(view -> {
             profile.startAnimation(myAnim);
-            Uri uri = Uri.parse(showArray.get(viewPager.getCurrentItem()).getUriPath());
+            Uri uri;
+            if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+                uri = Uri.parse(showArray.get(viewPager.getCurrentItem()).getUriPath());
+            } else {
+                uri = FileProvider.getUriForFile(ViewPagerActivity.this, BuildConfig.APPLICATION_ID + ".provider", new File(showArray.get(viewPager.getCurrentItem()).getLegacyPath()));
+
+            }
             Intent intents = new Intent(Intent.ACTION_ATTACH_DATA);
             intents.setDataAndType(uri, "image/jpg");
             intents.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             intents.putExtra("mimeType", "image/jpg");
             startActivityForResult(Intent.createChooser(intents, "Set image as"), 200);
+
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent("btn_in_view_pager_profile", buttonBundles);
         });
