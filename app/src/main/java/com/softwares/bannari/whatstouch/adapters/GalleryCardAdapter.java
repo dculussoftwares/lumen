@@ -2,6 +2,8 @@ package com.softwares.bannari.whatstouch.adapters;
 
 import android.app.Activity;
 import android.content.Context;
+import android.net.Uri;
+import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,6 +23,7 @@ import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.Method;
+import com.softwares.bannari.whatstouch.tasks.DeleteService;
 import com.softwares.bannari.whatstouch.viewholders.AdTemplateViewHolderCard;
 import com.softwares.bannari.whatstouch.viewholders.LatestUpdatesGalleryViewHolders;
 
@@ -92,7 +95,9 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
 
         RequestOptions centerCrop = new RequestOptions().override(latestUpdatesGalleryViewHolders.olderCutsThumbnail.getWidth(), latestUpdatesGalleryViewHolders.olderCutsThumbnail.getHeight()).centerCrop();
-        Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getPath()).transition(BitmapTransitionOptions.withCrossFade()).into(latestUpdatesGalleryViewHolders.olderCutsThumbnail);
+//        Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getPath()).transition(BitmapTransitionOptions.withCrossFade()).into(latestUpdatesGalleryViewHolders.olderCutsThumbnail);
+        Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getLegacyPath() != null ? mediaModel.getLegacyPath() : Uri.parse(mediaModel.getUriPath())).transition(BitmapTransitionOptions.withCrossFade()).into(latestUpdatesGalleryViewHolders.olderCutsThumbnail);
+
 
         latestUpdatesGalleryViewHolders.olderCutsThumbnail.setOnClickListener(view -> {
             method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList);
@@ -105,12 +110,36 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 Util.deleteFiles(new File(mediaModel.path));
 
             }
+
+            ArrayList<String> selectedMedia = new ArrayList<>();
+            if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+                selectedMedia.add(mediaModel.getUriPath());
+            } else {
+                selectedMedia.add(mediaModel.getLegacyPath());
+            }
+
+            new DeleteService(selectedMedia, context).delete();
+
             totalDataList.remove(position);
             notifyDataSetChanged();
         });
 
         if (mediaModel.folderPath == null || mediaModel.folderPath.length() == 0) {
-            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> method.share(mediaModel.getUriPath(), mediaModel.mediaType));
+            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> {
+//                method.share(mediaModel.getUriPath(), mediaModel.mediaType);
+
+
+                final ArrayList<String> selectedPaths = new ArrayList<>();
+
+                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+                    selectedPaths.add(mediaModel.getUriPath());
+                } else {
+                    selectedPaths.add(mediaModel.getLegacyPath());
+                }
+
+
+                Util.shareMultipleWithPath(selectedPaths, (Activity) context);
+            });
         } else {
             latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> Util.shareMultipleFiles(mediaModel.folderPath, (Activity) context));
         }

@@ -174,9 +174,9 @@ public class ViewPagerActivity extends LocalizationActivity {
                 } else {
                     mediaArrayList.add(showArray.get(viewPager.getCurrentItem()).getLegacyPath());
                 }
-                Log.i("lpkm", "omom");
+
                 new DeleteService(mediaArrayList, getApplicationContext()).delete();
-                Log.i("lpkm", "omom");
+
                 showArray.remove(viewPager.getCurrentItem());
                 showAdapter.notifyDataSetChanged();
                 if (showArray.size() == 0) {

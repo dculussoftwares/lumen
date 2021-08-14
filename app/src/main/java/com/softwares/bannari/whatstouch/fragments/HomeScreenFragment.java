@@ -42,6 +42,7 @@ import com.softwares.bannari.whatstouch.Interface.OnClick;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.AppUtil;
 import com.softwares.bannari.whatstouch.Utils.CustomLinearLayoutManager;
+import com.softwares.bannari.whatstouch.Utils.GalleryManager;
 import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.adapters.ApplicationAdsAdapter;
 import com.softwares.bannari.whatstouch.adapters.ApplicationUsageAdapter;
@@ -55,6 +56,7 @@ import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
+import com.softwares.bannari.whatstouch.models.WhatsappType;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
 import org.apache.commons.io.comparator.LastModifiedFileComparator;
@@ -202,23 +204,24 @@ public class HomeScreenFragment extends Fragment {
         final Runnable applicationAdsRunnable = new Runnable() {
             int count = 0;
             boolean flag = true;
+
             @Override
             public void run() {
-                if(count < applicationAdsAdapter.getItemCount()){
-                    if(count==applicationAdsAdapter.getItemCount()-1){
+                if (count < applicationAdsAdapter.getItemCount()) {
+                    if (count == applicationAdsAdapter.getItemCount() - 1) {
                         flag = false;
-                    }else if(count == 0){
+                    } else if (count == 0) {
                         flag = true;
                     }
-                    if(flag) count++;
-                    else count=0;
+                    if (flag) count++;
+                    else count = 0;
 
                     applicationAdsRecyclerView.smoothScrollToPosition(count);
-                    applicationAdsHandler.postDelayed(this,speedScroll);
+                    applicationAdsHandler.postDelayed(this, speedScroll);
                 }
             }
         };
-        applicationAdsHandler.postDelayed(applicationAdsRunnable,speedScroll);
+        applicationAdsHandler.postDelayed(applicationAdsRunnable, speedScroll);
         applicationAdsRecyclerView.setLayoutManager(new CustomLinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
         applicationAdsRecyclerView.setAdapter(applicationAdsAdapter);
         applicationAdsIndicator.attachToRecyclerView(applicationAdsRecyclerView);
@@ -230,23 +233,24 @@ public class HomeScreenFragment extends Fragment {
         final Runnable applicationUsagePreviewRunnable = new Runnable() {
             int count = 0;
             boolean flag = true;
+
             @Override
             public void run() {
-                if(count < applicationUsagePreviewAdapter.getItemCount()){
-                    if(count==applicationUsagePreviewAdapter.getItemCount()-1){
+                if (count < applicationUsagePreviewAdapter.getItemCount()) {
+                    if (count == applicationUsagePreviewAdapter.getItemCount() - 1) {
                         flag = false;
-                    }else if(count == 0){
+                    } else if (count == 0) {
                         flag = true;
                     }
-                    if(flag) count++;
-                    else count=0;
+                    if (flag) count++;
+                    else count = 0;
 
                     appUsagePreviewRecyclerView.smoothScrollToPosition(count);
-                    applicationAdsHandler.postDelayed(this,speedScroll);
+                    applicationAdsHandler.postDelayed(this, speedScroll);
                 }
             }
         };
-        applicationUsagePreviewHandler.postDelayed(applicationUsagePreviewRunnable,speedScroll);
+        applicationUsagePreviewHandler.postDelayed(applicationUsagePreviewRunnable, speedScroll);
         appUsagePreviewRecyclerView.setLayoutManager(new CustomLinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
         appUsagePreviewRecyclerView.setAdapter(applicationUsagePreviewAdapter);
         applicationUsagePreviewAdapter.notifyDataSetChanged();
@@ -469,39 +473,9 @@ public class HomeScreenFragment extends Fragment {
         @RequiresApi(api = Build.VERSION_CODES.N)
         @Override
         protected String doInBackground(Void... voids) {
-            lastUpdatesFileFromNormalWhatsup = new File(Constants.NORMAL_WHATSUP_PATHs).listFiles();
-            lastUpdatesFileFromGBWhatsup = new File(Constants.GB_WHATSUP_PATHs).listFiles();
-            lastUpdatesFileFromBusinessWhatsup = new File(Constants.BUSINESS_WHATSUP_PATHs).listFiles();
-            lastUpdatesArrayList.clear();
-            if (lastUpdatesFileFromNormalWhatsup != null) {
-                lastUpdatesArrayList.addAll(Arrays.asList(lastUpdatesFileFromNormalWhatsup));
-            }
-            if (lastUpdatesFileFromGBWhatsup != null) {
-                lastUpdatesArrayList.addAll(Arrays.asList(lastUpdatesFileFromGBWhatsup));
-            }
-            if (lastUpdatesFileFromBusinessWhatsup != null) {
-                lastUpdatesArrayList.addAll(Arrays.asList(lastUpdatesFileFromBusinessWhatsup));
-            }
-            if (lastUpdatesArrayList != null && lastUpdatesArrayList.size() > 0) {
-//                lastUpdatesArrayList.sort(LastModifiedFileComparator.LASTMODIFIED_REVERSE);
-                Collections.sort(lastUpdatesArrayList, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
-                lastUpdatesGalleryArraylist.clear();
-                int index = 0;
-                for (File file : lastUpdatesArrayList) {
-                    if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                        MediaModel model = new MediaModel(file.getAbsolutePath());
-                        model.mediaType = MediaType.PHOTO;
-                        model.index = index++;
-                        lastUpdatesGalleryArraylist.add(model);
-                    }
-                    if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                        MediaModel model = new MediaModel(file.getAbsolutePath());
-                        model.mediaType = MediaType.VIDEO;
-                        model.index = index++;
-                        lastUpdatesGalleryArraylist.add(model);
-                    }
-                }
-            }
+            lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.NormalWhatsapp, getContext()));
+            lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.BusinessWhatsapp, getContext()));
+            lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.GBWhatsapp, getContext()));
             OnClick onClick = (OnClick) position -> {
 
                 Intent intent = new Intent(getActivity(), ViewPagerActivity.class);
