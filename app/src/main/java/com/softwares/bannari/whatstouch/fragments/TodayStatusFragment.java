@@ -383,21 +383,24 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         WhatsappType whatsappType = null;
         if (R.id.normal_whatsup_type == id) {
             whatsappType = NormalWhatsapp;
-            checkPermissionExists(whatsappType);
+            if (Constants.getConstants(getContext()).isNormalWhatsupInstalled)
+                checkPermissionExists(whatsappType);
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_today_N_status_whatsup", buttonBundles);
         }
         if (R.id.business_whatsup_type == id) {
             whatsappType = BusinessWhatsapp;
-            checkPermissionExists(whatsappType);
+            if (Constants.getConstants(getContext()).isWhatsupBusinessInstalled)
+                checkPermissionExists(whatsappType);
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_today_B_status_whatsup", buttonBundles);
         }
         if (R.id.gb_whatsup_type == id) {
             whatsappType = GBWhatsapp;
-            checkPermissionExists(whatsappType);
+            if (Constants.getConstants(getContext()).isGBWhatsupInstalled)
+                checkPermissionExists(whatsappType);
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
             mFirebaseAnalytics.logEvent("btn_in_today_GB_status_whatsup", buttonBundles);
