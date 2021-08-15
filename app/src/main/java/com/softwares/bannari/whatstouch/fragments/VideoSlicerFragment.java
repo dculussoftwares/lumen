@@ -348,7 +348,8 @@ public class VideoSlicerFragment extends Fragment {
                 for (File cutVideoFolder : cutVideoFolderList) {
                     cutVideoList = new File(cutVideoFolder.getAbsolutePath()).listFiles();
                     if (cutVideoList != null && cutVideoList.length > 0) {
-                        MediaModel model = new MediaModel(cutVideoList[0].getAbsolutePath());
+                        MediaModel model = new MediaModel();
+                        model.setLegacyPath(cutVideoList[0].getAbsolutePath());
                         model.mediaType = MediaType.VIDEO;
                         model.folderPath = cutVideoFolder.getAbsolutePath();
                         model.index = index++;

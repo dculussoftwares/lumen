@@ -34,7 +34,8 @@ public class Constants {
 
     public static String OLD_STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
     public static String STATUS_SAVING_PATH2 = ENVIRONMENT_PATH + "/" + APP_NAME ;
-    public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/Sliced Videos/";
+//    public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/Sliced Videos/";
+    public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "SlicedVideos/";;
     public static String VIDEO_CUT_FOLDER_NAME = "Slice_";
     public static String VIDEO_CUT_TOAST_MSG = "Saved to ";
     public static String VIEW_PAGER_MODEL = "ViewPagerModel";

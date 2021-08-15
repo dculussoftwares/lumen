@@ -58,9 +58,10 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
                 ads.add(unifiedNativeAd);
                 if (!getAdLoader().isLoading()) {
-                    if (ads.size() >= 1) totalDataList.add(0, ads.get(0));
-                    if (mediaModelList.size() >= 3 && ads.size() >= 2)
-                        totalDataList.add(3, ads.get(1));
+                    if (ads.size() >= 1 && totalDataList.size() >= 3)
+                        totalDataList.add(0, ads.get(0));
+                    if (mediaModelList.size() >= 3 && ads.size() >= 2 && totalDataList.size() >= 3)
+                        totalDataList.add(2, ads.get(1));
                     notifyDataSetChanged();
                 }
 
@@ -95,7 +96,6 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
 
         RequestOptions centerCrop = new RequestOptions().override(latestUpdatesGalleryViewHolders.olderCutsThumbnail.getWidth(), latestUpdatesGalleryViewHolders.olderCutsThumbnail.getHeight()).centerCrop();
-//        Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getPath()).transition(BitmapTransitionOptions.withCrossFade()).into(latestUpdatesGalleryViewHolders.olderCutsThumbnail);
         Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getLegacyPath() != null ? mediaModel.getLegacyPath() : Uri.parse(mediaModel.getUriPath())).transition(BitmapTransitionOptions.withCrossFade()).into(latestUpdatesGalleryViewHolders.olderCutsThumbnail);
 
 
