@@ -243,30 +243,6 @@ public class GalleryManager {
             }
         } else {
 
-
-//            for (File file : new File(OLD_STATUS_SAVING_PATH).listFiles()) {
-//
-//                if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-//                    MediaModel model = new MediaModel();
-//                    model.mediaType = MediaType.PHOTO;
-//                    DocumentFile documentFile = DocumentFile.fromFile(file);
-//                    model.setUriPath(documentFile.getUri().toString());
-//                    model.index = index++;
-//                    galleryArrayList.add(model);
-//                }
-//            }
-//
-//            for (File file : new File(OLD_STATUS_SAVING_PATH).listFiles()) {
-//
-//                if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-//                    MediaModel model = new MediaModel();
-//                    DocumentFile documentFile = DocumentFile.fromFile(file);
-//                    model.mediaType = MediaType.VIDEO;
-//                    model.setUriPath(documentFile.getUri().toString());
-//                    model.index = index++;
-//                    galleryArrayList.add(model);
-//                }
-//            }
             for (File file : new File(OLD_STATUS_SAVING_PATH).listFiles()) {
 
                 if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
@@ -282,7 +258,6 @@ public class GalleryManager {
                 if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                     MediaModel model = new MediaModel();
                     model.mediaType = MediaType.VIDEO;
-//                        model.setAbsolutePath(file.getAbsolutePath());
                     model.setLegacyPath(file.getAbsolutePath());
                     DocumentFile documentFile = DocumentFile.fromFile(file);
                     model.setUriPath(documentFile.getUri().toString());

@@ -22,6 +22,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
+import androidx.documentfile.provider.DocumentFile;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -349,11 +350,25 @@ public class VideoSlicerFragment extends Fragment {
                     cutVideoList = new File(cutVideoFolder.getAbsolutePath()).listFiles();
                     if (cutVideoList != null && cutVideoList.length > 0) {
                         MediaModel model = new MediaModel();
-                        model.setLegacyPath(cutVideoList[0].getAbsolutePath());
                         model.mediaType = MediaType.VIDEO;
                         model.folderPath = cutVideoFolder.getAbsolutePath();
+                        model.setLegacyPath(cutVideoList[0].getAbsolutePath());
+                        DocumentFile documentFile = DocumentFile.fromFile(cutVideoList[0]);
+                        model.setUriPath(documentFile.getUri().toString());
                         model.index = index++;
                         olderCutsArrayList.add(model);
+
+                        /*
+                        * if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
+                    MediaModel model = new MediaModel();
+                    model.mediaType = MediaType.VIDEO;
+                    model.setLegacyPath(file.getAbsolutePath());
+                    DocumentFile documentFile = DocumentFile.fromFile(file);
+                    model.setUriPath(documentFile.getUri().toString());
+                    model.index = index++;
+                    galleryArrayList.add(model);
+                }
+                        * */
                     }
                 }
 
@@ -362,7 +377,10 @@ public class VideoSlicerFragment extends Fragment {
                     cuttedVideoArrayList.clear();
                     if (cuttedVideoList != null) {
                         for (File cutVideo : cuttedVideoList) {
-                            MediaModel mediaModel = new MediaModel(cutVideo.getAbsolutePath());
+                            MediaModel mediaModel = new MediaModel();
+                            mediaModel.setLegacyPath(cutVideo.getAbsolutePath());
+                            DocumentFile documentFile = DocumentFile.fromFile(cutVideo);
+                            mediaModel.setUriPath(documentFile.getUri().toString());
                             mediaModel.mediaType = MediaType.VIDEO;
                             cuttedVideoArrayList.add(mediaModel);
                         }

@@ -3,6 +3,7 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="app/src/main/res/drawable/splash_screen.xml" value="0.18333333333333332" />
         <entry key="app/src/main/res/layout/select_action_card.xml" value="0.21979166666666666" />
       </map>
     </option>
