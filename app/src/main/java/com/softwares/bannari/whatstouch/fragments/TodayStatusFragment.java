@@ -341,7 +341,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
 
             if (uriString == null) {
                 actionDialog = new ActionDialog(getResources().getString(R.string.external_file_access_title), getResources().getString(R.string.external_file_access_subject)
-                        , getResources().getString(R.string.external_file_access_positive), getResources().getString(R.string.external_file_access_negative), R.drawable.all_file_access,
+                        , getResources().getString(R.string.external_file_access_positive), getResources().getString(R.string.external_file_access_negative), R.drawable.documenturipermission,
                         getActivity(), new DialogClickListener() {
                     @Override
                     public void positiveClick(ActionDialog actionDialog) {
