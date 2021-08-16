@@ -46,6 +46,7 @@
     <string name="hide_navigation_menu_key" translatable="false">HIDE_NAVIGATION_KEY</string>
     <string name="disable_animation_key" translatable="false">DISABLE_ANIMATION_KEY</string>
     <string name="daily_notification_key" translatable="false">DAILY_NOTIFICATION_KEY</string>
+    <string name="dont_ask_again_for_usage_access" translatable="false">DONT_ASK_AGAIN_FOR_USAGE_ACCESS</string>
 
     <!--DIA LOUGE S-->
 
@@ -137,4 +138,5 @@
     <string name="external_file_access_subject">As per Android 10+, device policy we need file access</string>
     <string name="external_file_access_positive">Grant</string>
     <string name="external_file_access_negative">No</string>
+    <string name="dont_ask_again">Don\'t ask again</string>
 </resources>

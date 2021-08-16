@@ -13,16 +13,13 @@ import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.storage.StorageManager;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
-import androidx.documentfile.provider.DocumentFile;
 import androidx.fragment.app.Fragment;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
@@ -260,7 +257,13 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         Permissions.check(this, permissionList.toArray(new String[permissionList.size()]), rationale, options, new PermissionHandler() {
             @Override
             public void onGranted() {
-                if (!Monitor.hasUsagePermission()) {
+
+                sharedPref =
+                        PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+                boolean monitorDialogVisibility = sharedPref.getBoolean
+                        (getResources().getString(R.string.dont_ask_again_for_usage_access), false);
+                if (!Monitor.hasUsagePermission() && !monitorDialogVisibility) {
+
                     ActionDialog actionDialog = new ActionDialog(getResources().getString(R.string.usage_access_title), getResources().getString(R.string.usage_access_subject)
                             , getResources().getString(R.string.usage_access_positive), getResources().getString(R.string.usage_access_negative), R.drawable.usageaccesshelper, MainActivity.this,
 
@@ -275,7 +278,18 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
                                 public void negativeClick(ActionDialog actionDialog) {
                                     actionDialog.dismiss();
                                 }
-                            });
+
+                                @Override
+                                public void doNotAskAgain(boolean status) {
+                                    Log.i("Omm", status + "");
+                                    SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+                                    SharedPreferences.Editor editor = prefs.edit();
+                                    editor.putBoolean(getResources().getString(R.string.dont_ask_again_for_usage_access), status);
+                                    editor.commit();
+                                }
+
+
+                            }, true);
                     actionDialog.showDialog();
 
                 }

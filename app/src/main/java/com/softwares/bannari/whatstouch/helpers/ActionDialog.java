@@ -2,8 +2,10 @@ package com.softwares.bannari.whatstouch.helpers;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.view.View;
 import android.view.Window;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -15,8 +17,10 @@ public class ActionDialog {
     private TextView alertTitle;
     private TextView tvSubtitle;
     private ImageView helperImage;
+    CheckBox doNotAskAgainCB;
     private final String positiveButtonMessage;
     private final String negativeButtonMessage;
+    private boolean doNotAskAgainVisibility;
     Button yesButton, noButton;
     DialogClickListener dialogClickListener;
 
@@ -25,11 +29,12 @@ public class ActionDialog {
 
 
     public ActionDialog(String alertTitle, String alertSubject, String positiveButtonMessage,
-                        String negativeButtonMessage, int resourseId, Activity activity, DialogClickListener dialogClickListener) {
+                        String negativeButtonMessage, int resourseId, Activity activity, DialogClickListener dialogClickListener, boolean doNotAskAgainVisibility) {
         this.activity = activity;
         this.dialogClickListener = dialogClickListener;
         this.positiveButtonMessage = positiveButtonMessage;
         this.negativeButtonMessage = negativeButtonMessage;
+        this.doNotAskAgainVisibility = doNotAskAgainVisibility;
         setDialog();
         findViews();
         setData(alertTitle, alertSubject, resourseId);
@@ -57,6 +62,7 @@ public class ActionDialog {
         yesButton = dialog.findViewById(R.id.dialog_positive_action);
         noButton = dialog.findViewById(R.id.dialog_negative_action);
         helperImage = dialog.findViewById(R.id.custom_dialog_image);
+        doNotAskAgainCB = dialog.findViewById(R.id.do_not_ask_again);
     }
 
     private void setData(String title, String subtitle, int resourseId) {
@@ -67,5 +73,7 @@ public class ActionDialog {
         yesButton.setOnClickListener(v -> dialogClickListener.positiveClick(this));
         noButton.setText(negativeButtonMessage);
         noButton.setOnClickListener(v -> dialogClickListener.negativeClick(this));
+        doNotAskAgainCB.setVisibility(doNotAskAgainVisibility ? View.VISIBLE : View.GONE);
+        doNotAskAgainCB.setOnClickListener(v -> dialogClickListener.doNotAskAgain(doNotAskAgainCB.isChecked()));
     }
 }

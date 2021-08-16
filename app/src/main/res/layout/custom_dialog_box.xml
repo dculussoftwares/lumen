@@ -75,4 +75,13 @@
 
     </Button>
 
+
+    <CheckBox
+        android:id="@+id/do_not_ask_again"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/dont_ask_again"
+        app:buttonTint="@color/sky_blue" />
+
+
 </LinearLayout>

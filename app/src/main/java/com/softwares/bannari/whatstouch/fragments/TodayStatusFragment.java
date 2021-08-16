@@ -62,7 +62,6 @@ import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
 import org.aviran.cookiebar2.CookieBar;
 
-import java.io.File;
 import java.util.ArrayList;
 
 public class TodayStatusFragment extends Fragment implements LifecycleObserver {
@@ -373,7 +372,12 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
                     public void negativeClick(ActionDialog actionDialog) {
                         actionDialog.dismiss();
                     }
-                });
+
+                    @Override
+                    public void doNotAskAgain(boolean status) {
+                        Log.i("Omm", status+"");
+                    }
+                }, false);
                 actionDialog.showDialog();
             }
         }

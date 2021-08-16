@@ -122,5 +122,6 @@
     <string name="external_file_access_subject">கூகிள் ஆண்ட்ராய்டு 10+ சாதனக் கொள்கையின்படி, எங்களுக்கு கோப்பு அணுகளுக்கு அனுமதி தேவை</string>
     <string name="external_file_access_positive">வழங்குகள்</string>
     <string name="external_file_access_negative">இல்லை</string>
+    <string name="dont_ask_again">மீண்டும் கேட்க வேண்டாம்</string>
 
 </resources>
