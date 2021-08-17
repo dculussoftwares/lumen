@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
     <!--    <color name="black">#FF000000</color>-->
 <!--    <color name="white">#FFFFFFFF</color>-->
 
@@ -55,13 +53,8 @@
     <color name="selection_dark_line_color">#FFFFFF</color>
     <color name="check_box_color">@color/sky_blue</color>
 
-    <color name="blackNavy">#10101C</color>
     <color name="next_1">#8B88DC</color>
     <color name="next_2">#0183C5</color>
-    <color name="next_3">#2F6DFF</color>
-    <color name="next_4">#5FA091</color>
-    <color name="dark_navy">#0E2132</color>
-
 
 
 </resources>

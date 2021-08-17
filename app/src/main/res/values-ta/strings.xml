@@ -103,8 +103,6 @@
     <string name="language">மொழி</string>
     <string name="change_language">மொழியை மாற்றுங்கள்</string>
 
-    <string name="demo_content">Lorem ipsum dolor sit amet, consectetur\n adipiscing elit. Vivamus sodales faucibus\n dapibus. Etiam mattis leo quis laoreet dictum.</string>
-    <string name="demo_title">Lorem Ipsum</string>
     <string name="next">அடுத்தது</string>
     <string name="save_whatsup_status">வாட்ஸ்அப் ஸ்டேட்டஸ்களை சேமிக்கலாம்</string>
     <string name="save_status_desc">நீங்கள் இயல்பான வாட்ஸ்அப், பிசினஸ் வாட்ஸ்அப் மற்றும் ஜிபி வாட்ஸ்அப்-ளிடம் இருந்து ஸ்டேட்டஸ்களை சேமிக்கலாம்</string>

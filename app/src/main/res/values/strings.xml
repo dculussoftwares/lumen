@@ -106,8 +106,6 @@
     <string name="language">Language</string>
     <string name="change_language">Change Language</string>
 
-    <string name="demo_content">Lorem ipsum dolor sit amet, consectetur\n adipiscing elit. Vivamus sodales faucibus\n dapibus. Etiam mattis leo quis laoreet dictum.</string>
-    <string name="demo_title">Lorem Ipsum</string>
     <string name="next">Next</string>
 
     <string name="tamil" translatable="false">தமிழ்/Tamil</string>
