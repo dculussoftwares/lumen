@@ -44,7 +44,7 @@ public class Constants {
     public static String VIEW_ALL_URL = "https://play.google.com/store/apps/developer?id=Natheeshkumar";
     private static Constants single_instance = null;
     private static PackageManager pm;
-    public static int DEFAULT_VIDEO_CUT_LENGTH = 30;
+    public static int DEFAULT_VIDEO_CUT_LENGTH = 29;
     public static int ADS_BASE_CONSTANT = 8;
 
     public static final int REVIEW_MINIMUM_LAUNCH_TIMES = 5;
