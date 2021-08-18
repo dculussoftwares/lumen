@@ -215,11 +215,11 @@ public class GalleryManager {
 
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         int index = 0;
-        Log.i("siva", "listFiles** " + new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles().length);
+
 
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
             for (File file : new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles()) {
-
+                Log.i("siva", "listFiles** " + new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles().length);
                 if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                     MediaModel model = new MediaModel();
                     model.mediaType = MediaType.PHOTO;
@@ -276,7 +276,7 @@ public class GalleryManager {
 
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
 
-        Log.i("siva", "listFiles " + new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles().length);
+
         int index = 0;
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
             for (File file : new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles()) {
