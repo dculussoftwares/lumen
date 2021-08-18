@@ -9,8 +9,10 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.documentfile.provider.DocumentFile;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.anggrayudi.storage.file.DocumentFileUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
 import com.bumptech.glide.request.RequestOptions;
@@ -104,19 +106,34 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         });
 
         latestUpdatesGalleryViewHolders.galleryViewDeleteBtn.setOnClickListener(v -> {
-            if (mediaModel.folderPath != null) {
-                Util.deleteFiles(new File(mediaModel.folderPath));
-            } else if (mediaModel.path != null) {
-                Util.deleteFiles(new File(mediaModel.path));
-
-            }
-
+//            if (mediaModel.setLegacyFolderPath != null) {
+//                Util.deleteFiles(new File(mediaModel.setLegacyFolderPath));
+//            } else if (mediaModel.path != null) {
+//                Util.deleteFiles(new File(mediaModel.path));
+//
+//            }
             ArrayList<String> selectedMedia = new ArrayList<>();
-            if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-                selectedMedia.add(mediaModel.getUriPath());
-            } else {
-                selectedMedia.add(mediaModel.getLegacyPath());
+
+            if (mediaModel.setLegacyFolderPath != null) {
+
+                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+                    selectedMedia.add(mediaModel.getFolderUriPath());
+                } else {
+                    selectedMedia.add(mediaModel.setLegacyFolderPath);
+                }
+
+            } else if (mediaModel.getUriPath() != null || mediaModel.getLegacyPath() != null) {
+
+                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+                    selectedMedia.add(mediaModel.getUriPath());
+                } else {
+                    selectedMedia.add(mediaModel.getLegacyPath());
+                }
+
             }
+
+            final DocumentFile documentFile = DocumentFile.fromSingleUri(context, Uri.parse(mediaModel.getFolderUriPath()));
+            DocumentFileUtils.deleteRecursively(documentFile,context);
 
             new DeleteService(selectedMedia, context).delete();
 
@@ -124,7 +141,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             notifyDataSetChanged();
         });
 
-        if (mediaModel.folderPath == null || mediaModel.folderPath.length() == 0) {
+        if (mediaModel.setLegacyFolderPath == null || mediaModel.setLegacyFolderPath.length() == 0) {
             latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> {
 //                method.share(mediaModel.getUriPath(), mediaModel.mediaType);
 
@@ -141,7 +158,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 Util.shareMultipleWithPath(selectedPaths, (Activity) context);
             });
         } else {
-            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> Util.shareMultipleFiles(mediaModel.folderPath, (Activity) context));
+            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> Util.shareMultipleFiles(mediaModel.setLegacyFolderPath, (Activity) context));
         }
         if (mediaModel.mediaType == MediaType.PHOTO) {
             latestUpdatesGalleryViewHolders.galleryViewPlayBtn.setVisibility(View.GONE);

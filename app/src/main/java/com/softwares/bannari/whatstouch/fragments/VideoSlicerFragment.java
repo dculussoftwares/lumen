@@ -27,6 +27,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.anggrayudi.storage.file.DocumentFileUtils;
 import com.github.ybq.android.spinkit.style.Wave;
 import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.firebase.analytics.FirebaseAnalytics;
@@ -50,7 +51,6 @@ import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 import org.apache.commons.io.comparator.LastModifiedFileComparator;
 
 import java.io.File;
-import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -351,10 +351,15 @@ public class VideoSlicerFragment extends Fragment {
                     if (cutVideoList != null && cutVideoList.length > 0) {
                         MediaModel model = new MediaModel();
                         model.mediaType = MediaType.VIDEO;
-                        model.folderPath = cutVideoFolder.getAbsolutePath();
+
+                        model.setLegacyFolderPath = cutVideoFolder.getAbsolutePath();
+                        DocumentFile documentFolder = DocumentFile.fromFile(cutVideoFolder);
+                        model.setFolderUriPath(documentFolder.getUri().toString());
+
                         model.setLegacyPath(cutVideoList[0].getAbsolutePath());
                         DocumentFile documentFile = DocumentFile.fromFile(cutVideoList[0]);
                         model.setUriPath(documentFile.getUri().toString());
+
                         model.index = index++;
                         olderCutsArrayList.add(model);
 
