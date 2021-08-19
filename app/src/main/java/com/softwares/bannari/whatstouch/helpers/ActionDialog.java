@@ -28,6 +28,7 @@ public class ActionDialog {
     private Dialog dialog;
 
 
+
     public ActionDialog(String alertTitle, String alertSubject, String positiveButtonMessage,
                         String negativeButtonMessage, int resourseId, Activity activity, DialogClickListener dialogClickListener, boolean doNotAskAgainVisibility) {
         this.activity = activity;

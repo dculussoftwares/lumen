@@ -56,6 +56,7 @@ import com.softwares.bannari.whatstouch.Utils.GalleryManager;
 import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
 import com.softwares.bannari.whatstouch.helpers.ActionDialog;
+import com.softwares.bannari.whatstouch.helpers.DeleteActionDialog;
 import com.softwares.bannari.whatstouch.helpers.DialogClickListener;
 import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
@@ -71,6 +72,7 @@ import org.aviran.cookiebar2.CookieBar;
 import java.util.ArrayList;
 
 public class TodayStatusFragment extends Fragment implements LifecycleObserver {
+    private DeleteActionDialog deleteActionDialog;
     GalleryAdapter galleryAdapter;
     ChipGroup mediaTypeChipGroup;
     ChipGroup whatsUpTypeChipGroup;
@@ -267,6 +269,9 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
                 new DeleteService(selectedMediaPath, getContext()).delete();
+                deleteActionDialog = new DeleteActionDialog("OMM", selectedMediaPath.size() + " item(s) selected ", selectedMediaPath.size(), getActivity());
+
+                deleteActionDialog.showDialog();
                 galleryAdapter.notifyDataSetChanged();
                 WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
                 loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
@@ -340,8 +345,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         }
         try {
             getActivity().unregisterReceiver(deleteBroadcastReciver);
-        }
-        catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
@@ -570,6 +574,12 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
                 Log.i("siva", deletedItemCount + "-");
                 Log.i("siva", deleteItemTotalCount + "-");
                 Log.i("siva", deleteState + "-");
+                if (deleteActionDialog != null) {
+                    deleteActionDialog.setProgressValue(deletedItemCount);
+                    if (deleteState == false) {
+                        deleteActionDialog.dismiss();
+                    }
+                }
             }
         }
     };
@@ -579,8 +589,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         super.onPause();
         try {
             getActivity().unregisterReceiver(deleteBroadcastReciver);
-        }
-        catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
