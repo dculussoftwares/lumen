@@ -269,13 +269,11 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
                 new DeleteService(selectedMediaPath, getContext()).delete();
-                deleteActionDialog = new DeleteActionDialog("OMM", selectedMediaPath.size() + " item(s) selected ", selectedMediaPath.size(), getActivity());
+                deleteActionDialog = new DeleteActionDialog(getString(R.string.deleting), selectedMediaPath.size() + " " + getString(R.string.items_selected), selectedMediaPath.size(), getActivity());
 
                 deleteActionDialog.showDialog();
                 galleryAdapter.notifyDataSetChanged();
-                WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
-                loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
-                loadGalleryTask.execute();
+
                 selectedMediaPath.clear();
                 Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
                 Bundle buttonBundles = new Bundle();
@@ -571,13 +569,13 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
                 int deletedItemCount = intent.getIntExtra(DELETE_JOB_PROGRESS_COUNT, 0);
                 int deleteItemTotalCount = intent.getIntExtra(DELETE_JOB_PROGRESS_TOTAL_COUNT, 0);
                 boolean deleteState = intent.getBooleanExtra(DELETE_JOB_ACTION_STATUS, false);
-                Log.i("siva", deletedItemCount + "-");
-                Log.i("siva", deleteItemTotalCount + "-");
-                Log.i("siva", deleteState + "-");
                 if (deleteActionDialog != null) {
                     deleteActionDialog.setProgressValue(deletedItemCount);
                     if (deleteState == false) {
                         deleteActionDialog.dismiss();
+                        WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
+                        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
+                        loadGalleryTask.execute();
                     }
                 }
             }

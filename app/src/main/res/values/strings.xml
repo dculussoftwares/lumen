@@ -137,4 +137,6 @@
     <string name="external_file_access_positive">Grant</string>
     <string name="external_file_access_negative">No</string>
     <string name="dont_ask_again">Don\'t ask again</string>
+    <string name="deleting">Deleting</string>
+    <string name="items_selected">\"item(s) selected\"</string>
 </resources>
