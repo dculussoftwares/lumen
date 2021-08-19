@@ -33,9 +33,10 @@ public class Constants {
     //Environment.DIRECTORY_MOVIES, context.getString(R.string.app_name) + File.separator + "VideoStatus"
 
     public static String OLD_STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
-    public static String STATUS_SAVING_PATH2 = ENVIRONMENT_PATH + "/" + APP_NAME ;
-//    public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/Sliced Videos/";
-    public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "SlicedVideos/";;
+    public static String STATUS_SAVING_PATH2 = ENVIRONMENT_PATH + "/" + APP_NAME;
+    //    public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/Sliced Videos/";
+    public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "SlicedVideos/";
+    ;
     public static String VIDEO_CUT_FOLDER_NAME = "Slice_";
     public static String VIDEO_CUT_TOAST_MSG = "Saved to ";
     public static String VIEW_PAGER_MODEL = "ViewPagerModel";
@@ -65,10 +66,12 @@ public class Constants {
     public static final String GB_WHATSAPP_URIS = "GBWhatsAppUris";
 
     public static final String DOWNLOAD_JOB_ACTION = "DOWNLOAD_JOB";
-    public static final String DELETE_JOB_ACTION = "DELETE_JOB";
-    public static final String FILE_INTENT_SERVICE = "JOB_INTENT_SERVICE";
-
-
+    public static final String DELETE_JOB_ACTION = "DELETE_JOB_ACTION";
+    public static final String DELETE_JOB_ACTION_STATUS = "DELETE_JOB_ACTION_STATUS";
+    public static final String DELETE_JOB_ACTION_END = "DELETE_JOB_ACTION_END";
+    public static final String DELETE_JOB_PROGRESS_ACTION = "DELETE_JOB_PROGRESS_ACTION";
+    public static final String DELETE_JOB_PROGRESS_COUNT = "DELETE_JOB_PROGRESS_COUNT";
+    public static final String DELETE_JOB_PROGRESS_TOTAL_COUNT = "DELETE_JOB_PROGRESS_TOTAL_COUNT";
 
 
     static {

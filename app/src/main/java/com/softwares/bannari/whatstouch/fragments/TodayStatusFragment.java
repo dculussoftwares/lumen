@@ -2,14 +2,20 @@ package com.softwares.bannari.whatstouch.fragments;
 
 import static android.content.Context.MODE_PRIVATE;
 import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
+import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_ACTION_STATUS;
+import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_ACTION;
+import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_COUNT;
+import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_TOTAL_COUNT;
 import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 import static com.softwares.bannari.whatstouch.models.WhatsappType.BusinessWhatsapp;
 import static com.softwares.bannari.whatstouch.models.WhatsappType.GBWhatsapp;
 import static com.softwares.bannari.whatstouch.models.WhatsappType.NormalWhatsapp;
 
 import android.annotation.SuppressLint;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -95,6 +101,9 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        getActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
+
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
         Bundle bundle = new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "TodayStatusScreen");
@@ -316,6 +325,8 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         loadGalleryTask.execute();
         loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
         loadAdsTask.execute();
+
+        getActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
     }
 
     @Override
@@ -326,6 +337,12 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         }
         if (loadAdsTask != null) {
             loadAdsTask.cancel(true);
+        }
+        try {
+            getActivity().unregisterReceiver(deleteBroadcastReciver);
+        }
+        catch (Exception e){
+            e.printStackTrace();
         }
     }
 
@@ -375,7 +392,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
 
                     @Override
                     public void doNotAskAgain(boolean status) {
-                        Log.i("Omm", status+"");
+                        Log.i("Omm", status + "");
                     }
                 }, false);
                 actionDialog.showDialog();
@@ -540,6 +557,31 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
             SharedPreferences.Editor editor = preferences.edit();
             editor.putString(GBWhatsapp.toString(), uri.toString());
             editor.apply();
+        }
+    }
+
+    private BroadcastReceiver deleteBroadcastReciver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent.getExtras() != null) {
+                int deletedItemCount = intent.getIntExtra(DELETE_JOB_PROGRESS_COUNT, 0);
+                int deleteItemTotalCount = intent.getIntExtra(DELETE_JOB_PROGRESS_TOTAL_COUNT, 0);
+                boolean deleteState = intent.getBooleanExtra(DELETE_JOB_ACTION_STATUS, false);
+                Log.i("siva", deletedItemCount + "-");
+                Log.i("siva", deleteItemTotalCount + "-");
+                Log.i("siva", deleteState + "-");
+            }
+        }
+    };
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        try {
+            getActivity().unregisterReceiver(deleteBroadcastReciver);
+        }
+        catch (Exception e){
+            e.printStackTrace();
         }
     }
 }

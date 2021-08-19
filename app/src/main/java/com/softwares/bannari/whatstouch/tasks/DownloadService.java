@@ -1,7 +1,7 @@
 package com.softwares.bannari.whatstouch.tasks;
 
 import static com.softwares.bannari.whatstouch.models.Constants.DOWNLOAD_JOB_ACTION;
-import static com.softwares.bannari.whatstouch.models.Constants.FILE_INTENT_SERVICE;
+
 
 import android.content.Context;
 import android.content.Intent;
@@ -27,7 +27,8 @@ public class DownloadService {
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
             Intent i = new Intent(context, FileJobIntentService.class);
             i.putExtra("paths", paths);
-            i.putExtra(FILE_INTENT_SERVICE, DOWNLOAD_JOB_ACTION);
+//            i.putExtra(FILE_INTENT_SERVICE, );
+            i.setAction(DOWNLOAD_JOB_ACTION);
             FileJobIntentService.enqueueWork(context, i);
             Toast.makeText(context, context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
         } else {

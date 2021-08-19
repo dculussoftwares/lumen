@@ -1,7 +1,6 @@
 package com.softwares.bannari.whatstouch.tasks;
 
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_ACTION;
-import static com.softwares.bannari.whatstouch.models.Constants.FILE_INTENT_SERVICE;
 
 import android.content.Context;
 import android.content.Intent;
@@ -25,8 +24,9 @@ public class DeleteService {
     public void delete() {
 
         Intent i = new Intent(context, FileJobIntentService.class);
+        i.setAction(DELETE_JOB_ACTION);
         i.putExtra("paths", paths);
-        i.putExtra(FILE_INTENT_SERVICE, DELETE_JOB_ACTION);
+
 
 
         FileJobIntentService.enqueueWork(context, i);
