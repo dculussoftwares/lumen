@@ -65,6 +65,7 @@ public class FileJobIntentService extends JobIntentService {
                 if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
                     for (int i = 0; i < uriPathList.size(); i++) {
                         FileUtils.deleteAssetsInGallery(uriPathList.get(i), getApplicationContext());
+
                         bundle.putInt(DELETE_JOB_PROGRESS_COUNT, i + 1);
                         sendBroadcast(new Intent().setAction(DELETE_JOB_PROGRESS_ACTION).putExtras(bundle));
                     }

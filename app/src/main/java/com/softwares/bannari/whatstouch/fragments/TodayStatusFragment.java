@@ -270,9 +270,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
             if (selectedMediaPath.size() != 0) {
                 new DeleteService(selectedMediaPath, getContext()).delete();
                 deleteActionDialog = new DeleteActionDialog(getString(R.string.deleting), selectedMediaPath.size() + " " + getString(R.string.items_selected), selectedMediaPath.size(), getActivity());
-
                 deleteActionDialog.showDialog();
-                galleryAdapter.notifyDataSetChanged();
 
                 selectedMediaPath.clear();
                 Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
@@ -567,7 +565,6 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         public void onReceive(Context context, Intent intent) {
             if (intent.getExtras() != null) {
                 int deletedItemCount = intent.getIntExtra(DELETE_JOB_PROGRESS_COUNT, 0);
-                int deleteItemTotalCount = intent.getIntExtra(DELETE_JOB_PROGRESS_TOTAL_COUNT, 0);
                 boolean deleteState = intent.getBooleanExtra(DELETE_JOB_ACTION_STATUS, false);
                 if (deleteActionDialog != null) {
                     deleteActionDialog.setProgressValue(deletedItemCount);
@@ -576,6 +573,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
                         WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
                         loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
                         loadGalleryTask.execute();
+                        galleryAdapter.notifyDataSetChanged();
                     }
                 }
             }

@@ -1,7 +1,14 @@
 package com.softwares.bannari.whatstouch.fragments;
 
+import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_ACTION_STATUS;
+import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_ACTION;
+import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_COUNT;
+
 import android.annotation.SuppressLint;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.os.AsyncTask;
 import android.os.Build;
@@ -36,6 +43,7 @@ import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.GalleryManager;
 import com.softwares.bannari.whatstouch.Utils.Util;
 import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
+import com.softwares.bannari.whatstouch.helpers.DeleteActionDialog;
 import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.MediaModel;
@@ -49,6 +57,7 @@ import java.io.File;
 import java.util.ArrayList;
 
 public class SavedStatusFragment extends Fragment {
+    private DeleteActionDialog deleteActionDialog;
     GalleryAdapter galleryAdapter;
     ChipGroup mediaTypeChipGroup;
     ProgressBar galleryLoadingProgressBar;
@@ -77,6 +86,7 @@ public class SavedStatusFragment extends Fragment {
         Bundle bundle = new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "SavedScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
+        getActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
     }
 
     @Nullable
@@ -152,9 +162,12 @@ public class SavedStatusFragment extends Fragment {
             if (selectedMediaPath.size() != 0) {
                 new DeleteService(selectedMediaPath, getContext()).delete();
 
+                deleteActionDialog = new DeleteActionDialog(getString(R.string.deleting), selectedMediaPath.size() + " " + getString(R.string.items_selected), selectedMediaPath.size(), getActivity());
+
+                deleteActionDialog.showDialog();
+
                 galleryAdapter.notifyDataSetChanged();
-                loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
-                loadGalleryTask.execute();
+
                 selectedMediaPath.clear();
                 Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
                 Bundle buttonBundles = new Bundle();
@@ -209,6 +222,7 @@ public class SavedStatusFragment extends Fragment {
         loadGalleryTask.execute();
         loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
         loadAdsTask.execute();
+        getActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
     }
 
     @Override
@@ -219,6 +233,11 @@ public class SavedStatusFragment extends Fragment {
         }
         if (loadAdsTask != null) {
             loadAdsTask.cancel(true);
+        }
+        try {
+            getActivity().unregisterReceiver(deleteBroadcastReciver);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
 
@@ -298,7 +317,7 @@ public class SavedStatusFragment extends Fragment {
     private ArrayList mediaTypeChipGroupCheckedAction(int id, String STATUS_PATH) {
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         if (R.id.all_media_type == id) {
-            Log.i("omm","**");
+            Log.i("omm", "**");
             galleryArrayList = GalleryManager.getSavedAllStatus();
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
@@ -319,6 +338,33 @@ public class SavedStatusFragment extends Fragment {
         return galleryArrayList;
     }
 
+    private BroadcastReceiver deleteBroadcastReciver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent.getExtras() != null) {
+                int deletedItemCount = intent.getIntExtra(DELETE_JOB_PROGRESS_COUNT, 0);
+                boolean deleteState = intent.getBooleanExtra(DELETE_JOB_ACTION_STATUS, false);
+                if (deleteActionDialog != null) {
+                    deleteActionDialog.setProgressValue(deletedItemCount);
+                    if (deleteState == false) {
+                        deleteActionDialog.dismiss();
+                        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
+                        loadGalleryTask.execute();
+                        galleryAdapter.notifyDataSetChanged();
+                    }
+                }
+            }
+        }
+    };
 
+    @Override
+    public void onPause() {
+        super.onPause();
+        try {
+            getActivity().unregisterReceiver(deleteBroadcastReciver);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
 
