@@ -32,6 +32,7 @@ import android.view.ViewGroup;
 import android.view.animation.AnimationUtils;
 import android.view.animation.LayoutAnimationController;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -82,6 +83,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
     private LayoutAnimationController animationController;
     private View todayStatusEmpty;
     TextView emptyMsgForTodayUpdates, noOfSelectedItem;
+
     LoadAdsTasks loadAdsTask;
     LoadGalleryTask loadGalleryTask;
     ImageButton shareBtn;
@@ -310,6 +312,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
                 }
             }
         };
+
     }
 
     @Override

@@ -26,6 +26,7 @@
     <string name="download">Download</string>
     <string name="share_to">Share to</string>
     <string name="saved_status">Saved Status</string>
+    <string name="saved_status_subject">View, Repost the saved status</string>
 
     <string name="application_name">Application Name</string>
     <string name="time_spent">Time Spent </string>
@@ -33,6 +34,7 @@
 
 
     <string name="video_spitter">Video Slicer</string>
+    <string name="video_spitter_subject">Put whole movie as status</string>
     <string name="cancel">Cancel</string>
     <string name="share_now">Share Now</string>
     <string name="older_cuts">Older cuts</string>

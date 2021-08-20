@@ -27,6 +27,8 @@
     <string name="download">பதிவிறக்கம்</string>
     <string name="share_to">பகிர்</string>
     <string name="saved_status">சேமித்த ஸ்டேட்டஸ்</string>
+    <string name="saved_status_subject">சேமித்த ஸ்டேட்டஸ் பார்க்கவும், மறுபதிவு செய்யவும்</string>
+
 
     <string name="application_name">செயலியின் பெயர்</string>
     <string name="time_spent">செலவிட்ட நேரம் </string>
@@ -34,6 +36,7 @@
 
 
     <string name="video_spitter">வீடியோ துண்டாக்கி</string>
+    <string name="video_spitter_subject">முழு திரைப்படத்தையும் ஸ்டேட்டஸாக வைக்கவும்</string>
     <string name="cancel">ரத்துசெய்</string>
     <string name="share_now">இப்போது பகிரவும்</string>
     <string name="older_cuts">பழைய வெட்டுக்கள்</string>

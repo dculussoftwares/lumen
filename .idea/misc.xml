@@ -4,6 +4,7 @@
     <option name="filePathToZoomLevelMap">
       <map>
         <entry key="../../../../../layout/custom_preview.xml" value="0.2640625" />
+        <entry key="app/src/main/res/drawable-mdpi/default_chart.xml" value="0.30520833333333336" />
         <entry key="app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.16666666666666666" />
         <entry key="app/src/main/res/drawable-xhdpi/onboarding_activity_button_3.xml" value="0.1" />
         <entry key="app/src/main/res/drawable-xhdpi/onboarding_activity_button_4.xml" value="0.1" />
@@ -20,6 +21,7 @@
         <entry key="app/src/main/res/layout/delete_dialog_box.xml" value="0.2296875" />
         <entry key="app/src/main/res/layout/features_list.xml" value="0.375" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.2708333333333333" />
+        <entry key="app/src/main/res/layout/fragment_saved_status.xml" value="0.19895833333333332" />
         <entry key="app/src/main/res/layout/fragment_today_status.xml" value="0.2708333333333333" />
         <entry key="app/src/main/res/layout/fragment_vedio.xml" value="0.2296875" />
         <entry key="app/src/main/res/layout/gallery_view.xml" value="0.2749094202898551" />

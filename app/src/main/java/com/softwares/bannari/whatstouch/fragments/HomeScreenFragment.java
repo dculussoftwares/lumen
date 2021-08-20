@@ -15,10 +15,12 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.RemoteException;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -86,6 +88,7 @@ public class HomeScreenFragment extends Fragment {
     ApplicationUsageAdapter applicationUsageAdapter;
     List<ApplicationAdsModel> applicationAdsModelList;
     ArrayList<AppUsageModel> appUsageArrayList;
+    LinearLayout todayStatusFeatureList, savedStatusFeatureList, videoSlicerFeatureList;
     ArrayList<MediaModel> lastUpdatesGalleryArraylist;
     ApplicationUsagePreviewAdapter applicationUsagePreviewAdapter;
     ProgressBar latestUpdatesProgressBar;
@@ -143,6 +146,9 @@ public class HomeScreenFragment extends Fragment {
         lastUpdatesRecyclerView = view.findViewById(R.id.galleryViewRecyclerView);
         lastUpdatesIndicator = view.findViewById(R.id.galler_view_indicator);
         templateAdsView = view.findViewById(R.id.my_template);
+        todayStatusFeatureList = view.findViewById(R.id.today_status_from_feature_list);
+        savedStatusFeatureList = view.findViewById(R.id.saved_status_from_feature_list);
+        videoSlicerFeatureList = view.findViewById(R.id.video_slicer_from_feature_list);
 
     }
 
@@ -189,6 +195,16 @@ public class HomeScreenFragment extends Fragment {
         }
 
         latestUpdatesProgressBar.setIndeterminateDrawable(new Wave());
+
+        todayStatusFeatureList.setOnClickListener(v -> {
+            Log.i("Omm", "Clicked");
+        });
+        savedStatusFeatureList.setOnClickListener(v -> {
+            Log.i("Omm", "Clicked");
+        });
+        videoSlicerFeatureList.setOnClickListener(v -> {
+            Log.i("Omm", "Clicked");
+        });
     }
 
     @Override

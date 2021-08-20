@@ -38,8 +38,8 @@
                 android:layout_centerVertical="true"
                 android:layout_marginStart="10dp"
                 android:layout_toEndOf="@id/page_icon"
-                android:textColor="@color/headLine_text_color_1"
                 android:text="@string/video_spitter"
+                android:textColor="@color/headLine_text_color_1"
                 android:textSize="@dimen/title_text_size" />
 
             <ImageButton
