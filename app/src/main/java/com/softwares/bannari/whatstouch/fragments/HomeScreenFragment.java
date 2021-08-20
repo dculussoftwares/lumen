@@ -1,5 +1,7 @@
 package com.softwares.bannari.whatstouch.fragments;
 
+import static android.content.Context.MODE_PRIVATE;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -7,6 +9,7 @@ import android.app.usage.NetworkStats;
 import android.app.usage.NetworkStatsManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.Uri;
@@ -80,6 +83,7 @@ import retrofit2.Callback;
 import ru.tinkoff.scrollingpagerindicator.ScrollingPagerIndicator;
 
 import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
+import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
 
 public class HomeScreenFragment extends Fragment {
@@ -94,7 +98,7 @@ public class HomeScreenFragment extends Fragment {
     ApplicationUsagePreviewAdapter applicationUsagePreviewAdapter;
     ProgressBar latestUpdatesProgressBar;
     ScrollingPagerIndicator lastUpdatesIndicator;
-    TextView emptyMsgForLatestUpdates, viewAll;
+    TextView emptyMsgForLatestUpdates, viewAll, latestUpdatesTextView;
     APIInterface apiInterface;
     LatestUpdatesTask latestUpdatesTask;
     LoadAdsTasks loadAdsTask;
@@ -150,6 +154,8 @@ public class HomeScreenFragment extends Fragment {
         todayStatusFeatureList = view.findViewById(R.id.today_status_from_feature_list);
         savedStatusFeatureList = view.findViewById(R.id.saved_status_from_feature_list);
         videoSlicerFeatureList = view.findViewById(R.id.video_slicer_from_feature_list);
+        latestUpdatesTextView = view.findViewById(R.id.latestUpdatesTextView);
+
 
     }
 
@@ -476,6 +482,7 @@ public class HomeScreenFragment extends Fragment {
         GalleryCardAdapter galleryCardAdapter;
         ScrollingPagerIndicator lastUpdatesIndicator;
         ProgressBar latestUpdatesProgressBar;
+        boolean isWhatsappUriEnabled;
 
         public LatestUpdatesTask(Context context, RecyclerView lastUpdatesRecyclerView, ScrollingPagerIndicator lastUpdatesIndicator, ProgressBar latestUpdatesProgressBar) {
             this.context = context;
@@ -487,45 +494,61 @@ public class HomeScreenFragment extends Fragment {
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
+            isWhatsappUriEnabled = checkWhatsappUriEnabled();
             latestUpdatesProgressBar.setVisibility(View.VISIBLE);
+            if (!isWhatsappUriEnabled) {
+                latestUpdatesTextView.setVisibility(View.GONE);
+                latestUpdatesProgressBar.setVisibility(View.GONE);
+                lastUpdatesRecyclerView.setVisibility(View.GONE);
+                emptyMsgLayout.setVisibility(View.GONE);
+            }
+
+
         }
 
         @RequiresApi(api = Build.VERSION_CODES.N)
         @Override
         protected String doInBackground(Void... voids) {
-            lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.NormalWhatsapp, getContext()));
-            lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.BusinessWhatsapp, getContext()));
-            lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.GBWhatsapp, getContext()));
-            OnClick onClick = (OnClick) position -> {
+            if (isWhatsappUriEnabled) {
+                lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.NormalWhatsapp, getContext()));
+                lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.BusinessWhatsapp, getContext()));
+                lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.GBWhatsapp, getContext()));
 
-                Intent intent = new Intent(getActivity(), ViewPagerActivity.class);
-                intent.putExtra("GL", lastUpdatesGalleryArraylist);
-                intent.putExtra("position", position);
-                intent.putExtra(Constants.VIEW_PAGER_MODEL, new ViewPagerModel(true, true, true, true));
-                startActivity(intent);
-            };
-            Method method = new Method((getActivity()), onClick);
-            galleryCardAdapter = new GalleryCardAdapter(method, getContext());
-            galleryCardAdapter.setGallery(lastUpdatesGalleryArraylist);
+
+                OnClick onClick = (OnClick) position -> {
+
+                    Intent intent = new Intent(getActivity(), ViewPagerActivity.class);
+                    intent.putExtra("GL", lastUpdatesGalleryArraylist);
+                    intent.putExtra("position", position);
+                    intent.putExtra(Constants.VIEW_PAGER_MODEL, new ViewPagerModel(true, true, true, true));
+                    startActivity(intent);
+                };
+                Method method = new Method((getActivity()), onClick);
+                galleryCardAdapter = new GalleryCardAdapter(method, getContext());
+                galleryCardAdapter.setGallery(lastUpdatesGalleryArraylist);
+            }
             return null;
         }
 
         @Override
         protected void onPostExecute(String s) {
             super.onPostExecute(s);
-            lastUpdatesRecyclerView.setAdapter(galleryCardAdapter);
-            if (galleryCardAdapter != null) {
-                galleryCardAdapter.notifyDataSetChanged();
+            if (isWhatsappUriEnabled) {
+                lastUpdatesRecyclerView.setAdapter(galleryCardAdapter);
+                if (galleryCardAdapter != null) {
+                    galleryCardAdapter.notifyDataSetChanged();
+                }
+                lastUpdatesIndicator.attachToRecyclerView(lastUpdatesRecyclerView);
+                if (lastUpdatesGalleryArraylist == null || lastUpdatesGalleryArraylist.size() <= 0) {
+                    emptyMsgLayout.setVisibility(View.VISIBLE);
+                    lastUpdatesRecyclerView.setVisibility(View.GONE);
+
+                } else {
+                    emptyMsgLayout.setVisibility(View.GONE);
+                    lastUpdatesRecyclerView.setVisibility(View.VISIBLE);
+                }
+                latestUpdatesProgressBar.setVisibility(View.GONE);
             }
-            lastUpdatesIndicator.attachToRecyclerView(lastUpdatesRecyclerView);
-            if (lastUpdatesGalleryArraylist == null || lastUpdatesGalleryArraylist.size() <= 0) {
-                emptyMsgLayout.setVisibility(View.VISIBLE);
-                lastUpdatesRecyclerView.setVisibility(View.GONE);
-            } else {
-                emptyMsgLayout.setVisibility(View.GONE);
-                lastUpdatesRecyclerView.setVisibility(View.VISIBLE);
-            }
-            latestUpdatesProgressBar.setVisibility(View.GONE);
         }
 
     }
@@ -539,5 +562,14 @@ public class HomeScreenFragment extends Fragment {
                     .commit();
         }
     }
+
+    private boolean checkWhatsappUriEnabled() {
+        SharedPreferences preferences = getContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+        boolean uriStatus = (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty()) ||
+                (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty()) ||
+                (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty());
+        return uriStatus;
+    }
+
 
 }

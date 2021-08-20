@@ -9,10 +9,8 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
-import androidx.documentfile.provider.DocumentFile;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.anggrayudi.storage.file.DocumentFileUtils;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
 import com.bumptech.glide.request.RequestOptions;
@@ -29,7 +27,6 @@ import com.softwares.bannari.whatstouch.tasks.DeleteService;
 import com.softwares.bannari.whatstouch.viewholders.AdTemplateViewHolderCard;
 import com.softwares.bannari.whatstouch.viewholders.LatestUpdatesGalleryViewHolders;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
