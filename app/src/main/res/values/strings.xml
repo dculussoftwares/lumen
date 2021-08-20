@@ -13,6 +13,7 @@
     <string name="application_ads_install">Install</string>
     <string name="application_ads_review">4/5</string>
     <string name="today_status">Today Status</string>
+    <string name="today_status_subject">Save, Repost and Share</string>
     <string name="today_status_count">0</string>
     <string name="today_status_shots">shots</string>
     <string name="all">All</string>
