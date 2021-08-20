@@ -2,6 +2,7 @@ package com.softwares.bannari.whatstouch.fragments;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.usage.NetworkStats;
 import android.app.usage.NetworkStatsManager;
 import android.content.Context;
@@ -197,13 +198,16 @@ public class HomeScreenFragment extends Fragment {
         latestUpdatesProgressBar.setIndeterminateDrawable(new Wave());
 
         todayStatusFeatureList.setOnClickListener(v -> {
-            Log.i("Omm", "Clicked");
+
+            loadFragment(new TodayStatusFragment());
         });
         savedStatusFeatureList.setOnClickListener(v -> {
-            Log.i("Omm", "Clicked");
+
+            loadFragment(new SavedStatusFragment());
         });
         videoSlicerFeatureList.setOnClickListener(v -> {
-            Log.i("Omm", "Clicked");
+
+            loadFragment(new VideoSlicerFragment());
         });
     }
 
@@ -524,6 +528,16 @@ public class HomeScreenFragment extends Fragment {
             latestUpdatesProgressBar.setVisibility(View.GONE);
         }
 
+    }
+
+    private void loadFragment(Fragment fragment) {
+
+        if (fragment != null) {
+            getParentFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.main_frame_container, fragment)
+                    .commit();
+        }
     }
 
 }
