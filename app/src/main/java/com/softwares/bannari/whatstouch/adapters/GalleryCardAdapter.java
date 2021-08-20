@@ -132,8 +132,8 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
             }
 
-            final DocumentFile documentFile = DocumentFile.fromSingleUri(context, Uri.parse(mediaModel.getFolderUriPath()));
-            DocumentFileUtils.deleteRecursively(documentFile,context);
+//            final DocumentFile documentFile = DocumentFile.fromSingleUri(context, Uri.parse(mediaModel.getFolderUriPath()));
+//            DocumentFileUtils.deleteRecursively(documentFile,context);
 
             new DeleteService(selectedMedia, context).delete();
 
