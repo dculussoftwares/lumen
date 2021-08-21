@@ -3,6 +3,8 @@ package com.softwares.bannari.whatstouch.Utils;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 
+import com.softwares.bannari.whatstouch.BuildConfig;
+
 import java.util.Calendar;
 
 public class AppUtil {
@@ -39,7 +41,9 @@ public class AppUtil {
         return new long[]{cal.getTimeInMillis(), timeNow};
     }
 
-
+    public static boolean isDebug() {
+        return BuildConfig.DEBUG;
+    }
 
 }
 

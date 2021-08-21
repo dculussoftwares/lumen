@@ -134,6 +134,9 @@
     <string name="ads_native_main_screen" translatable="false">ca-app-pub-1763933782558190/1480891418</string>
     <string name="ads_interntial_view_gallery" translatable="false">ca-app-pub-1763933782558190/1226327270</string>
     <string name="ads_interntial_view_gallery_demo" translatable="false">/6499/example/interstitial</string>
+    <string name="ads_open_screen_ads_demo" translatable="false">ca-app-pub-3940256099942544/3419835294</string>
+    <string name="ads_open_screen_ads" translatable="false">ca-app-pub-1763933782558190/3118726276</string>
+
 
     <string name="external_file_access_title">File Access Required</string>
     <string name="external_file_access_subject">As per Android 10+, device policy we need file access</string>
@@ -142,4 +145,5 @@
     <string name="dont_ask_again">Don\'t ask again</string>
     <string name="deleting">Deleting</string>
     <string name="items_selected">\"item(s) selected\"</string>
+
 </resources>
