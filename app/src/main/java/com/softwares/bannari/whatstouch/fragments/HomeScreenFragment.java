@@ -564,11 +564,14 @@ public class HomeScreenFragment extends Fragment {
     }
 
     private boolean checkWhatsappUriEnabled() {
-        SharedPreferences preferences = getContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
-        boolean uriStatus = (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty()) ||
-                (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty()) ||
-                (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty());
-        return uriStatus;
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
+            SharedPreferences preferences = getContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+            boolean uriStatus = (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty()) ||
+                    (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty()) ||
+                    (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty());
+            return uriStatus;
+        }
+        return true;
     }
 
 
