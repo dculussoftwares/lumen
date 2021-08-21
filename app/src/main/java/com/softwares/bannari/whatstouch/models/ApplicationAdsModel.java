@@ -7,10 +7,20 @@ public class ApplicationAdsModel {
     String applicationBkgImg;
     String applicationIcon;
     boolean isFullScreenAd;
+
+    public boolean isGradientEnabled() {
+        return isGradientEnabled;
+    }
+
+    public void setGradientEnabled(boolean gradientEnabled) {
+        isGradientEnabled = gradientEnabled;
+    }
+
+    boolean isGradientEnabled;
     String buttonName;
     String appLink;
 
-    public ApplicationAdsModel(String applicationName, String applicationReview, String applicationBkgImg, String applicationIcon, boolean isFullScreenAd, String buttonName, String appLink, String appId) {
+    public ApplicationAdsModel(String applicationName, String applicationReview, String applicationBkgImg, String applicationIcon, boolean isFullScreenAd, String buttonName, String appLink, String appId,boolean isGradientEnabled) {
         this.applicationName = applicationName;
         this.applicationReview = applicationReview;
         this.applicationBkgImg = applicationBkgImg;
@@ -19,6 +29,7 @@ public class ApplicationAdsModel {
         this.buttonName=buttonName;
         this.appLink=appLink;
         this.appId=appId;
+        this.isGradientEnabled=isGradientEnabled;
     }
 
     public String getAppLink() {

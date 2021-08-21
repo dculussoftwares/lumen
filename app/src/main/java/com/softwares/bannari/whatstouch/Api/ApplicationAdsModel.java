@@ -21,6 +21,8 @@ public class ApplicationAdsModel {
     public String appLink;
     @SerializedName("isFullScreenAd")
     public boolean isFullScreenAd;
+    @SerializedName("isGradientEnabled")
+    public boolean isGradientEnabled;
     @SerializedName("appId")
     public String appId;
 
@@ -69,6 +71,11 @@ public class ApplicationAdsModel {
     public String getAppId() {
         return appId;
     }
+
+    public boolean isGradientEnabled() {
+        return isGradientEnabled;
+    }
+
 
 }
 

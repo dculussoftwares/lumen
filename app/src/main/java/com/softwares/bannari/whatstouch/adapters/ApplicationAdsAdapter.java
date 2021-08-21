@@ -66,8 +66,17 @@ public class ApplicationAdsAdapter extends RecyclerView.Adapter<ApplicationAdsAd
             holder.applicationNameTextView.setVisibility(View.GONE);
             holder.applicationReviewTextView.setVisibility(View.GONE);
         } else {
+
+            holder.applicationInstall.setVisibility(View.VISIBLE);
+            holder.applicationIcon.setVisibility(View.VISIBLE);
+            holder.applicationNameTextView.setVisibility(View.VISIBLE);
+            holder.applicationReviewTextView.setVisibility(View.VISIBLE);
+        }
+        if(application_ads.isGradientEnabled()){
             holder.applicationBkgImageView.setForeground(context.getDrawable(R.drawable.older_cuts_gradient));
         }
+
+
         holder.applicationAdCardNoTextView.setText(new StringBuilder().append(position + 1).append("/").append(applicationAdsModelList.size()));
         holder.applicationInstall.setOnClickListener(v -> {
             openBrowser(application_ads.getAppLink(), context);

@@ -108,6 +108,7 @@ public class HomeScreenFragment extends Fragment {
     ArrayList<String> appUsagePreviewArrayList;
     TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
+    LoadAdsFromWebTask loadAdsFromWebTask;
 
 
     public HomeScreenFragment() {
@@ -169,7 +170,7 @@ public class HomeScreenFragment extends Fragment {
             mFirebaseAnalytics.logEvent("btn_view_all", bundle);
         });
         applicationUsageEmptyMsgLayout.setVisibility(View.GONE);
-        applicationAdsModelList = loadApplicationAdsListFromWebAndLocal();
+
 
         appUsagePreviewArrayList = new ArrayList<>();
         appUsagePreviewArrayList.add(getURLForResource(R.drawable.usage_enable));
@@ -224,6 +225,7 @@ public class HomeScreenFragment extends Fragment {
         appUsageArrayList = new ArrayList<>();
         lastUpdatesGalleryArraylist = new ArrayList<>();
 
+        applicationAdsModelList = loadApplicationAdsListFromWebAndLocal();
 
         applicationAdsAdapter = new ApplicationAdsAdapter(applicationAdsModelList, getActivity());
         final Handler applicationAdsHandler = new Handler(Looper.getMainLooper());
@@ -250,6 +252,9 @@ public class HomeScreenFragment extends Fragment {
         applicationAdsHandler.postDelayed(applicationAdsRunnable, speedScroll);
         applicationAdsRecyclerView.setLayoutManager(new CustomLinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false));
         applicationAdsRecyclerView.setAdapter(applicationAdsAdapter);
+        loadAdsFromWebTask = new LoadAdsFromWebTask(applicationAdsModelList, applicationAdsAdapter);
+        loadAdsFromWebTask.execute();
+
         applicationAdsIndicator.attachToRecyclerView(applicationAdsRecyclerView);
 
 
@@ -321,6 +326,9 @@ public class HomeScreenFragment extends Fragment {
         if (loadAdsTask != null) {
             loadAdsTask.cancel(true);
         }
+        if (loadAdsFromWebTask != null) {
+            loadAdsFromWebTask.cancel(false);
+        }
     }
 
     @Override
@@ -331,6 +339,9 @@ public class HomeScreenFragment extends Fragment {
         }
         if (loadAdsTask != null) {
             loadAdsTask.cancel(true);
+        }
+        if (loadAdsFromWebTask != null) {
+            loadAdsFromWebTask.cancel(false);
         }
     }
 
@@ -445,32 +456,63 @@ public class HomeScreenFragment extends Fragment {
 
     public List<ApplicationAdsModel> loadApplicationAdsListFromWebAndLocal() {
         List<ApplicationAdsModel> applictionAdsLists = new ArrayList<>();
-        apiInterface = APIClient.getClient().create(APIInterface.class);
-        Call<ApplicationAdsListModel> call = apiInterface.getApplicationAds();
-        call.enqueue(new Callback<ApplicationAdsListModel>() {
-            @Override
-            public void onResponse(@NotNull Call<ApplicationAdsListModel> call, retrofit2.@NotNull Response<ApplicationAdsListModel> response) {
-                ApplicationAdsListModel resource = response.body();
-                for (com.softwares.bannari.whatstouch.Api.ApplicationAdsModel applicationAdsModel : resource.applicationList) {
-                    applictionAdsLists.add(0, new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(), applicationAdsModel.getAppId()));
-                    if (applicationAdsAdapter != null)
-                        applicationAdsAdapter.notifyDataSetChanged();
-                }
-
-            }
-
-            @Override
-            public void onFailure(@NotNull Call<ApplicationAdsListModel> call, @NotNull Throwable t) {
-
-            }
-
-
-        });
-        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_today), "", true, "", "", "IN_0001"));
-        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_video), "", true, "", "", "IN_0002"));
-        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_saved), "", true, "", "", "IN_0003"));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_today), "", true, "", "", "IN_0001", false));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_video), "", true, "", "", "IN_0002", false));
+        applictionAdsLists.add(new ApplicationAdsModel("", "", getURLForResource(R.drawable.in_ads_saved), "", true, "", "", "IN_0003", false));
 
         return applictionAdsLists;
+    }
+
+    public class LoadAdsFromWebTask extends AsyncTask<Void, Void, String> {
+        List<ApplicationAdsModel> applictionAdsLists;
+        ApplicationAdsAdapter applicationAdsAdapter;
+
+        public LoadAdsFromWebTask(List<ApplicationAdsModel> applictionAdsLists, ApplicationAdsAdapter applicationAdsAdapter) {
+            this.applictionAdsLists = applictionAdsLists;
+            this.applicationAdsAdapter = applicationAdsAdapter;
+        }
+
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+
+
+        }
+
+        @Override
+        protected String doInBackground(Void... voids) {
+            APIInterface apiInterface;
+            apiInterface = APIClient.getClient().create(APIInterface.class);
+            Call<ApplicationAdsListModel> call = apiInterface.getApplicationAds();
+            call.enqueue(new Callback<ApplicationAdsListModel>() {
+                @Override
+                public void onResponse(@NotNull Call<ApplicationAdsListModel> call, retrofit2.@NotNull Response<ApplicationAdsListModel> response) {
+                    ApplicationAdsListModel resource = response.body();
+                    for (com.softwares.bannari.whatstouch.Api.ApplicationAdsModel applicationAdsModel : resource.applicationList) {
+                        applictionAdsLists.add(0, new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(), applicationAdsModel.getAppId(), applicationAdsModel.isGradientEnabled()));
+                        if (applicationAdsAdapter != null)
+                            applicationAdsAdapter.notifyDataSetChanged();
+                    }
+
+                }
+
+                @Override
+                public void onFailure(@NotNull Call<ApplicationAdsListModel> call, @NotNull Throwable t) {
+
+                }
+
+
+            });
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String s) {
+            super.onPostExecute(s);
+
+
+        }
     }
 
     @SuppressLint("StaticFieldLeak")
@@ -552,6 +594,7 @@ public class HomeScreenFragment extends Fragment {
         }
 
     }
+
 
     private void loadFragment(Fragment fragment) {
 
