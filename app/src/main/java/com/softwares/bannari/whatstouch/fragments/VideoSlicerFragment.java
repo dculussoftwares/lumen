@@ -334,6 +334,7 @@ public class VideoSlicerFragment extends Fragment {
 
                 cutVideoFolderList = files;
             }
+            olderCutsProgressBar.setVisibility(View.VISIBLE);
 //            latestUpdatesProgressBar.setVisibility(View.VISIBLE);
 
 
@@ -418,6 +419,7 @@ public class VideoSlicerFragment extends Fragment {
         @Override
         protected void onPostExecute(String s) {
             super.onPostExecute(s);
+            olderCutsProgressBar.setVisibility(View.GONE);
             olderCutsRecyclerView.setAdapter(galleryCardAdapter);
             if (galleryCardAdapter != null) {
                 galleryCardAdapter.notifyDataSetChanged();
