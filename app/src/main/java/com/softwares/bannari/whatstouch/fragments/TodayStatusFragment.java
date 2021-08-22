@@ -469,8 +469,11 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-            galleryLoadingProgressBar.setVisibility(View.VISIBLE);
-            selectionAction.setVisibility(View.GONE);
+            requireActivity().runOnUiThread(()->{
+                galleryLoadingProgressBar.setVisibility(View.VISIBLE);
+                selectionAction.setVisibility(View.GONE);
+            });
+
         }
 
         @Override
@@ -482,26 +485,28 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         @Override
         protected void onPostExecute(Void aVoid) {
             super.onPostExecute(aVoid);
-            galleryLoadingProgressBar.setVisibility(View.GONE);
-            galleryAdapter = new GalleryAdapter(method, getContext(), multiSelectionListners);
-            galleryAdapter.setGallery(galleryList);
-            shotsCount.setText(String.valueOf(galleryList.size()));
-            if (galleryList.size() == 0) {
-                todayStatusEmpty.setVisibility(View.VISIBLE);
-            } else {
-                todayStatusEmpty.setVisibility(View.GONE);
-            }
-            galleryRecyclerView.setAdapter(galleryAdapter);
-            galleryAdapter.notifyDataSetChanged();
-            SharedPreferences sharedPref =
-                    PreferenceManager.getDefaultSharedPreferences(getContext());
-            boolean animationOption = sharedPref.getBoolean
-                    (getResources().getString(R.string.disable_animation_key), false);
-            if (animationOption) {
-                galleryRecyclerView.setLayoutAnimation(animationController);
-            }
+            requireActivity().runOnUiThread(()->{
+                galleryLoadingProgressBar.setVisibility(View.GONE);
+                galleryAdapter = new GalleryAdapter(method, getContext(), multiSelectionListners);
+                galleryAdapter.setGallery(galleryList);
+                shotsCount.setText(String.valueOf(galleryList.size()));
+                if (galleryList.size() == 0) {
+                    todayStatusEmpty.setVisibility(View.VISIBLE);
+                } else {
+                    todayStatusEmpty.setVisibility(View.GONE);
+                }
+                galleryRecyclerView.setAdapter(galleryAdapter);
 
+                galleryAdapter.notifyDataSetChanged();
 
+                SharedPreferences sharedPref =
+                        PreferenceManager.getDefaultSharedPreferences(getContext());
+                boolean animationOption = sharedPref.getBoolean
+                        (getResources().getString(R.string.disable_animation_key), false);
+                if (animationOption) {
+                    galleryRecyclerView.setLayoutAnimation(animationController);
+                }
+            });
         }
 
 

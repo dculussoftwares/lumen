@@ -456,13 +456,6 @@ public class HomeScreenFragment extends Fragment {
         }
 
         @Override
-        protected void onPreExecute() {
-            super.onPreExecute();
-
-
-        }
-
-        @Override
         protected String doInBackground(Void... voids) {
             APIInterface apiInterface;
             apiInterface = APIClient.getClient().create(APIInterface.class);
@@ -490,13 +483,6 @@ public class HomeScreenFragment extends Fragment {
 
             return null;
         }
-
-        @Override
-        protected void onPostExecute(String s) {
-            super.onPostExecute(s);
-
-
-        }
     }
 
     @SuppressLint("StaticFieldLeak")
@@ -519,14 +505,16 @@ public class HomeScreenFragment extends Fragment {
         protected void onPreExecute() {
             super.onPreExecute();
             isWhatsappUriEnabled = checkWhatsappUriEnabled();
-            latestUpdatesProgressBar.setVisibility(View.VISIBLE);
-            if (!isWhatsappUriEnabled) {
-                latestUpdatesTextView.setVisibility(View.GONE);
-                latestUpdatesProgressBar.setVisibility(View.GONE);
-                lastUpdatesRecyclerView.setVisibility(View.GONE);
+            requireActivity().runOnUiThread(() -> {
+                latestUpdatesProgressBar.setVisibility(View.VISIBLE);
+                if (!isWhatsappUriEnabled) {
+                    latestUpdatesTextView.setVisibility(View.GONE);
+                    latestUpdatesProgressBar.setVisibility(View.GONE);
+                    lastUpdatesRecyclerView.setVisibility(View.GONE);
 
-            }
-            emptyMsgLayout.setVisibility(View.GONE);
+                }
+                emptyMsgLayout.setVisibility(View.GONE);
+            });
         }
 
         @RequiresApi(api = Build.VERSION_CODES.N)
@@ -557,20 +545,22 @@ public class HomeScreenFragment extends Fragment {
         protected void onPostExecute(String s) {
             super.onPostExecute(s);
             if (isWhatsappUriEnabled) {
-                lastUpdatesRecyclerView.setAdapter(galleryCardAdapter);
-                if (galleryCardAdapter != null) {
-                    galleryCardAdapter.notifyDataSetChanged();
-                }
-                lastUpdatesIndicator.attachToRecyclerView(lastUpdatesRecyclerView);
-                if (lastUpdatesGalleryArraylist == null || lastUpdatesGalleryArraylist.size() <= 0) {
-                    emptyMsgLayout.setVisibility(View.VISIBLE);
-                    lastUpdatesRecyclerView.setVisibility(View.GONE);
+                requireActivity().runOnUiThread(() -> {
+                    lastUpdatesRecyclerView.setAdapter(galleryCardAdapter);
+                    if (galleryCardAdapter != null) {
+                        galleryCardAdapter.notifyDataSetChanged();
+                    }
+                    lastUpdatesIndicator.attachToRecyclerView(lastUpdatesRecyclerView);
+                    if (lastUpdatesGalleryArraylist == null || lastUpdatesGalleryArraylist.size() <= 0) {
+                        emptyMsgLayout.setVisibility(View.VISIBLE);
+                        lastUpdatesRecyclerView.setVisibility(View.GONE);
 
-                } else {
-                    emptyMsgLayout.setVisibility(View.GONE);
-                    lastUpdatesRecyclerView.setVisibility(View.VISIBLE);
-                }
-                latestUpdatesProgressBar.setVisibility(View.GONE);
+                    } else {
+                        emptyMsgLayout.setVisibility(View.GONE);
+                        lastUpdatesRecyclerView.setVisibility(View.VISIBLE);
+                    }
+                    latestUpdatesProgressBar.setVisibility(View.GONE);
+                });
             }
         }
 

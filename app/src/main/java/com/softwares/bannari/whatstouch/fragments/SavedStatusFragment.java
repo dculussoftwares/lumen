@@ -260,7 +260,6 @@ public class SavedStatusFragment extends Fragment {
 
         public LoadGalleryTask(ChipGroup mediaTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty, View selectionAction) {
             this.mediaTypeChipGroup = mediaTypeChipGroup;
-
             this.galleryRecyclerView = galleryRecyclerView;
             this.galleryLoadingProgressBar = galleryLoadingProgressBar;
             this.shotsCount = shotsCount;
@@ -271,13 +270,14 @@ public class SavedStatusFragment extends Fragment {
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-            galleryLoadingProgressBar.setVisibility(View.VISIBLE);
-            selectionAction.setVisibility(View.GONE);
+            requireActivity().runOnUiThread(() -> {
+                galleryLoadingProgressBar.setVisibility(View.VISIBLE);
+                selectionAction.setVisibility(View.GONE);
+            });
         }
 
         @Override
         protected Void doInBackground(Void... voids) {
-            String STATUS_PATH = Constants.OLD_STATUS_SAVING_PATH;
 
             galleryList = mediaTypeChipGroupCheckedAction(mediaTypeChipGroup.getCheckedChipId());
 
@@ -286,26 +286,28 @@ public class SavedStatusFragment extends Fragment {
 
         @Override
         protected void onPostExecute(Void aVoid) {
-            super.onPostExecute(aVoid);
-            galleryLoadingProgressBar.setVisibility(View.GONE);
-            galleryAdapter = new GalleryAdapter(method, getContext(), multiSelectionListners);
-            galleryAdapter.setGallery(galleryList);
-            shotsCount.setText(String.valueOf(galleryList.size()));
-            if (galleryList.size() == 0) {
-                todayStatusEmpty.setVisibility(View.VISIBLE);
-            } else {
-                todayStatusEmpty.setVisibility(View.GONE);
-            }
-            galleryRecyclerView.setAdapter(galleryAdapter);
-            SharedPreferences sharedPref =
-                    PreferenceManager.getDefaultSharedPreferences(getContext());
-            boolean animationOption = sharedPref.getBoolean
-                    (getResources().getString(R.string.disable_animation_key), false);
-            if (animationOption) {
-                galleryRecyclerView.setLayoutAnimation(animationController);
-            }
-            galleryAdapter.notifyDataSetChanged();
 
+            super.onPostExecute(aVoid);
+            requireActivity().runOnUiThread(() -> {
+                galleryLoadingProgressBar.setVisibility(View.GONE);
+                galleryAdapter = new GalleryAdapter(method, getContext(), multiSelectionListners);
+                galleryAdapter.setGallery(galleryList);
+                shotsCount.setText(String.valueOf(galleryList.size()));
+                if (galleryList.size() == 0) {
+                    todayStatusEmpty.setVisibility(View.VISIBLE);
+                } else {
+                    todayStatusEmpty.setVisibility(View.GONE);
+                }
+                galleryRecyclerView.setAdapter(galleryAdapter);
+                SharedPreferences sharedPref =
+                        PreferenceManager.getDefaultSharedPreferences(getContext());
+                boolean animationOption = sharedPref.getBoolean
+                        (getResources().getString(R.string.disable_animation_key), false);
+                if (animationOption) {
+                    galleryRecyclerView.setLayoutAnimation(animationController);
+                }
+                galleryAdapter.notifyDataSetChanged();
+            });
         }
     }
 

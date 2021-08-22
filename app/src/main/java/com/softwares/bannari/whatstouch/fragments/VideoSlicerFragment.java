@@ -94,7 +94,7 @@ public class VideoSlicerFragment extends Fragment {
     final Runnable runnable = () -> {
         try {
 
-           requireActivity().runOnUiThread(() -> {
+            requireActivity().runOnUiThread(() -> {
                 perVideoProgress.setCurrentProgress(0);
                 totalVideoProgress.setCurrentProgress(0);
                 activeProgressTheme();
@@ -334,9 +334,9 @@ public class VideoSlicerFragment extends Fragment {
 
                 cutVideoFolderList = files;
             }
-            olderCutsProgressBar.setVisibility(View.VISIBLE);
-//            latestUpdatesProgressBar.setVisibility(View.VISIBLE);
-
+            requireActivity().runOnUiThread(() -> {
+                olderCutsProgressBar.setVisibility(View.VISIBLE);
+            });
 
         }
 
@@ -415,12 +415,15 @@ public class VideoSlicerFragment extends Fragment {
         @Override
         protected void onPostExecute(String s) {
             super.onPostExecute(s);
-            olderCutsProgressBar.setVisibility(View.GONE);
-            olderCutsRecyclerView.setAdapter(galleryCardAdapter);
-            if (galleryCardAdapter != null) {
-                galleryCardAdapter.notifyDataSetChanged();
-                olderCutsIndicator.attachToRecyclerView(olderCutsRecyclerView);
-            }
+            requireActivity().runOnUiThread(() -> {
+                olderCutsProgressBar.setVisibility(View.GONE);
+                olderCutsRecyclerView.setAdapter(galleryCardAdapter);
+                if (galleryCardAdapter != null) {
+                    galleryCardAdapter.notifyDataSetChanged();
+                    olderCutsIndicator.attachToRecyclerView(olderCutsRecyclerView);
+                }
+            });
+
 //            latestUpdatesProgressBar.setVisibility(View.GONE);
         }
 
@@ -479,7 +482,7 @@ public class VideoSlicerFragment extends Fragment {
 
                                         @Override
                                         public void parts(long parts) {
-                                           requireActivity().runOnUiThread(() -> {
+                                            requireActivity().runOnUiThread(() -> {
 
                                                 if (!(parts < totalParts))
                                                     totalParts = parts;
@@ -493,7 +496,7 @@ public class VideoSlicerFragment extends Fragment {
                                         @Override
                                         public void completed() {
 
-                                           requireActivity().runOnUiThread(() -> {
+                                            requireActivity().runOnUiThread(() -> {
                                                 totalParts = 0;
                                                 perVideoProgress.setCurrentProgress(100);
                                                 perVideoProgress.setProgressTextAdapter(PERCENTAGE_TEXT_ADAPTER);
@@ -515,7 +518,9 @@ public class VideoSlicerFragment extends Fragment {
                                     Log.i("kali", data.getData().getPath());
                                     splitter.split(outputPath, Double.parseDouble(duration), data.getData(), getContext());
                                 } catch (Exception e) {
-                                    Toast.makeText(getActivity(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show();
+                                    requireActivity().runOnUiThread(() -> {
+                                        Toast.makeText(getActivity(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show();
+                                    });
                                     e.printStackTrace();
                                 }
 
@@ -523,7 +528,9 @@ public class VideoSlicerFragment extends Fragment {
                     );
                     thread.start();
                 } catch (Exception e) {
-                    Toast.makeText(getActivity(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show();
+                    requireActivity().runOnUiThread(() -> {
+                        Toast.makeText(getActivity(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show();
+                    });
                     Bundle bundle = new Bundle();
                     bundle.putString("result", "Failure");
                     mFirebaseAnalytics.logEvent("slicer_action", bundle);
