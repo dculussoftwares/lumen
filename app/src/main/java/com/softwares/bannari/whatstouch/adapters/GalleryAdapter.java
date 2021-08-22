@@ -55,39 +55,39 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
         totalDataList.clear();
         totalDataList.addAll(mediaModelList);
-        int size = mediaModelList.size();
-        if (size >= ADS_BASE_CONSTANT) {
-            int numOfAds = size / ADS_BASE_CONSTANT;
-            randomNumberArrayList.clear();
-
-            Random rand = new Random();
-            int res;
-            for (int i = 0; i < numOfAds; i++) {
-                int randomNum = rand.nextInt(ADS_BASE_CONSTANT);
-                if (randomNum == 0) {
-                    randomNum++;
-                }
-                res = randomNum + (i * ADS_BASE_CONSTANT);
-                randomNumberArrayList.add(res);
-            }
-            AdsManager adsManager = new AdsManager(context);
-            final List<UnifiedNativeAd> ads = new ArrayList<>();
-            adsManager.createUnifiedAds(numOfAds, BuildConfig.DEBUG ? R.string.ads_native_uid_demo : R.string.ads_native_uid_gallery, new AdUnifiedListening() {
-                @Override
-                public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
-                    ads.add(unifiedNativeAd);
-                    if (!getAdLoader().isLoading()) {
-                        for (int i = 0; i < randomNumberArrayList.size(); i++) {
-                            totalDataList.add(randomNumberArrayList.get(i), ads.get(i));
-                        }
-                        notifyDataSetChanged();
-                    }
-
-                }
-            });
-            notifyDataSetChanged();
-
-        }
+//        int size = mediaModelList.size();
+//        if (size >= ADS_BASE_CONSTANT) {
+//            int numOfAds = size / ADS_BASE_CONSTANT;
+//            randomNumberArrayList.clear();
+//
+//            Random rand = new Random();
+//            int res;
+//            for (int i = 0; i < numOfAds; i++) {
+//                int randomNum = rand.nextInt(ADS_BASE_CONSTANT);
+//                if (randomNum == 0) {
+//                    randomNum++;
+//                }
+//                res = randomNum + (i * ADS_BASE_CONSTANT);
+//                randomNumberArrayList.add(res);
+//            }
+//            AdsManager adsManager = new AdsManager(context);
+//            final List<UnifiedNativeAd> ads = new ArrayList<>();
+//            adsManager.createUnifiedAds(numOfAds, BuildConfig.DEBUG ? R.string.ads_native_uid_demo : R.string.ads_native_uid_gallery, new AdUnifiedListening() {
+//                @Override
+//                public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
+//                    ads.add(unifiedNativeAd);
+//                    if (!getAdLoader().isLoading()) {
+//                        for (int i = 0; i < randomNumberArrayList.size(); i++) {
+//                            totalDataList.add(randomNumberArrayList.get(i), ads.get(i));
+//                        }
+//                        notifyDataSetChanged();
+//                    }
+//
+//                }
+//            });
+//            notifyDataSetChanged();
+//
+//        }
 
 
     }
