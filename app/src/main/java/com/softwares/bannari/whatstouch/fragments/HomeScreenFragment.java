@@ -524,10 +524,9 @@ public class HomeScreenFragment extends Fragment {
                 latestUpdatesTextView.setVisibility(View.GONE);
                 latestUpdatesProgressBar.setVisibility(View.GONE);
                 lastUpdatesRecyclerView.setVisibility(View.GONE);
-                emptyMsgLayout.setVisibility(View.GONE);
+
             }
-
-
+            emptyMsgLayout.setVisibility(View.GONE);
         }
 
         @RequiresApi(api = Build.VERSION_CODES.N)

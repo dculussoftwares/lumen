@@ -20,7 +20,7 @@
         android:layout_centerHorizontal="true"
         android:layout_centerVertical="true"
         android:layout_gravity="center"
-        app:SpinKit_Color="@color/colorAccent" />
+        app:SpinKit_Color="@color/loading_wave" />
 
 </RelativeLayout>
     <ru.tinkoff.scrollingpagerindicator.ScrollingPagerIndicator

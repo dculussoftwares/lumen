@@ -17,6 +17,7 @@
         <entry key="app/src/main/res/drawable-xhdpi/onboarding_activity_ic_waves_4.xml" value="0.1" />
         <entry key="app/src/main/res/drawable/button_rounded.xml" value="0.2890625" />
         <entry key="app/src/main/res/drawable/splash_screen.xml" value="0.18333333333333332" />
+        <entry key="app/src/main/res/layout/activity_image_show.xml" value="0.21510416666666668" />
         <entry key="app/src/main/res/layout/activity_onboarding.xml" value="0.21510416666666668" />
         <entry key="app/src/main/res/layout/ad_template_small_card.xml" value="0.21979166666666666" />
         <entry key="app/src/main/res/layout/application_ads_cardview.xml" value="0.27291666666666664" />

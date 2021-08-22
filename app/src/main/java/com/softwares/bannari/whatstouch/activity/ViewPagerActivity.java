@@ -90,7 +90,7 @@ public class ViewPagerActivity extends LocalizationActivity {
 
 
         Sprite doubleBounce = new Wave();
-        doubleBounce.setColor(R.color.chip_active);
+        doubleBounce.setColor(R.color.loading_wave);
         ProgressBar progressBar = findViewById(R.id.viewpager_spinkit);
         progressBar.setIndeterminateDrawable(doubleBounce);
         progressBar.setVisibility(View.GONE);
