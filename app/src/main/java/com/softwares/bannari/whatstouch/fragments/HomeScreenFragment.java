@@ -1,10 +1,11 @@
 package com.softwares.bannari.whatstouch.fragments;
 
 import static android.content.Context.MODE_PRIVATE;
+import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
+import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.app.usage.NetworkStats;
 import android.app.usage.NetworkStatsManager;
 import android.content.Context;
@@ -19,7 +20,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.RemoteException;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -59,19 +59,15 @@ import com.softwares.bannari.whatstouch.models.AppUsageModel;
 import com.softwares.bannari.whatstouch.models.ApplicationAdsModel;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.MediaModel;
-import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
 import com.softwares.bannari.whatstouch.models.WhatsappType;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
-import org.apache.commons.io.comparator.LastModifiedFileComparator;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import bot.box.appusage.contract.PackageContracts;
@@ -81,9 +77,6 @@ import bot.box.appusage.utils.DurationRange;
 import retrofit2.Call;
 import retrofit2.Callback;
 import ru.tinkoff.scrollingpagerindicator.ScrollingPagerIndicator;
-
-import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
-import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
 
 public class HomeScreenFragment extends Fragment {
@@ -99,7 +92,6 @@ public class HomeScreenFragment extends Fragment {
     ProgressBar latestUpdatesProgressBar;
     ScrollingPagerIndicator lastUpdatesIndicator;
     TextView emptyMsgForLatestUpdates, viewAll, latestUpdatesTextView;
-    APIInterface apiInterface;
     LatestUpdatesTask latestUpdatesTask;
     LoadAdsTasks loadAdsTask;
     RMSwitch permissionSwitch;
@@ -204,18 +196,9 @@ public class HomeScreenFragment extends Fragment {
 
         latestUpdatesProgressBar.setIndeterminateDrawable(new Wave());
 
-        todayStatusFeatureList.setOnClickListener(v -> {
-
-            loadFragment(new TodayStatusFragment());
-        });
-        savedStatusFeatureList.setOnClickListener(v -> {
-
-            loadFragment(new SavedStatusFragment());
-        });
-        videoSlicerFeatureList.setOnClickListener(v -> {
-
-            loadFragment(new VideoSlicerFragment());
-        });
+        todayStatusFeatureList.setOnClickListener(v -> loadFragment(new TodayStatusFragment()));
+        savedStatusFeatureList.setOnClickListener(v -> loadFragment(new SavedStatusFragment()));
+        videoSlicerFeatureList.setOnClickListener(v -> loadFragment(new VideoSlicerFragment()));
     }
 
     @Override
@@ -519,7 +502,6 @@ public class HomeScreenFragment extends Fragment {
     public class LatestUpdatesTask extends AsyncTask<Void, Void, String> {
         Context context;
         RecyclerView lastUpdatesRecyclerView;
-        File[] lastUpdatesFileFromNormalWhatsup, lastUpdatesFileFromGBWhatsup, lastUpdatesFileFromBusinessWhatsup;
         ArrayList<File> lastUpdatesArrayList = new ArrayList();
         GalleryCardAdapter galleryCardAdapter;
         ScrollingPagerIndicator lastUpdatesIndicator;

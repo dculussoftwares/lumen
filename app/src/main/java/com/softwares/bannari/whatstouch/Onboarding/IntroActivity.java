@@ -128,13 +128,6 @@ public class IntroActivity extends LocalizationActivity implements AdapterView.O
             }
         });
 
-//        languageSpinner.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//
-//            }
-//        });
-//        languageSpinner.item
     }
 
     private boolean restorePreData() {

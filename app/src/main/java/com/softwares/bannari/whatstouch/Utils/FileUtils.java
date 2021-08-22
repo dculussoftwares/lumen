@@ -52,8 +52,6 @@ public class FileUtils {
         Uri uriSavedVideo;
         File createdvideo = null;
         ContentResolver resolver = context.getContentResolver();
-//        DocumentFileUtils.copyFileTo(DocumentFile.fromFile(videoFile),getApplicationContext(), new MediaFile());
-
         String path = videoFile.getAbsolutePath();
         String videoFileName = path.substring(path.lastIndexOf("/") + 1);
         ContentValues valuesvideos;

@@ -19,12 +19,4 @@ public enum WhatsappType {
         return oldStatusUriPath;
     }
 
-    public static WhatsappType toWhatsappType(String myEnumString) {
-        try {
-            return valueOf(myEnumString);
-        } catch (Exception ex) {
-            // For error cases
-            return NormalWhatsapp;
-        }
-    }
 }

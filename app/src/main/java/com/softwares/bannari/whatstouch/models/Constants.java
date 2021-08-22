@@ -22,25 +22,12 @@ public class Constants {
     public static String NEW_NORMAL_WHATSUP_PATH = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
     public static String NEW_BUSINESS_WHATSUP_PATH = "Android%2Fmedia%2Fcom.whatsapp.w4b%2FWhatsApp Business%2FMedia%2F.Statuses";
     public static String NEW_GB_WHATSUP_PATH = "Android%2Fmedia%2Fcom.gbwhatsapp%2FGBWhatsApp%2FMedia%2F.Statuses";
-
-    public static String NORMAL_WHATSUP_PATHs = new File(Constants.OLD_NORMAL_WHATSUP_PATH).exists() ? Constants.OLD_NORMAL_WHATSUP_PATH : Constants.NEW_NORMAL_WHATSUP_PATH;
-    public static String BUSINESS_WHATSUP_PATHs = new File(Constants.OLD_BUSINESS_WHATSUP_PATH).exists() ? Constants.OLD_BUSINESS_WHATSUP_PATH : Constants.NEW_BUSINESS_WHATSUP_PATH;
-    public static String GB_WHATSUP_PATHs = new File(Constants.OLD_GB_WHATSUP_PATH).exists() ? Constants.OLD_GB_WHATSUP_PATH : Constants.NEW_GB_WHATSUP_PATH;
-
     public static String NEW_SAVED_STATUS_IMAGES_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_PICTURES + File.separator + APP_NAME + File.separator;
     public static String NEW_SAVED_STATUS_VIDEO_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "VideoStatus/";
-
-    //Environment.DIRECTORY_MOVIES, context.getString(R.string.app_name) + File.separator + "VideoStatus"
-
     public static String OLD_STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
-    public static String STATUS_SAVING_PATH2 = ENVIRONMENT_PATH + "/" + APP_NAME;
-    //    public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/Sliced Videos/";
     public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "SlicedVideos/";
-    ;
     public static String VIDEO_CUT_FOLDER_NAME = "Slice_";
-    public static String VIDEO_CUT_TOAST_MSG = "Saved to ";
     public static String VIEW_PAGER_MODEL = "ViewPagerModel";
-    //    public static final String ADMOB_AD_UNIT_ID = "ca-app-pub-3940256099942544/2247696110";
     public static String API_URL = "https://raw.githubusercontent.com/bannari-softwares/whatstouch-api/master/v1/ApplicationAds/";
     public static String VIEW_ALL_URL = "https://play.google.com/store/apps/developer?id=Natheeshkumar";
     private static Constants single_instance = null;
@@ -61,9 +48,6 @@ public class Constants {
     public static final String ANALYTICS_BUTTON_EVENT = "BUTTON_PRESS_EVENT";
     public static final String ANALYTICS_API_ADS_CLICK_EVENT = "API_ADS_CLICK_EVENT";
     public static final String WHATSAPP_URIS = "WhatsAppUris";
-    public static final String NORMAL_WHATSAPP_URIS = "NormalWhatsAppUris";
-    public static final String BUSINESS_WHATSAPP_URIS = "BusinessWhatsAppUris";
-    public static final String GB_WHATSAPP_URIS = "GBWhatsAppUris";
 
     public static final String DOWNLOAD_JOB_ACTION = "DOWNLOAD_JOB";
     public static final String DELETE_JOB_ACTION = "DELETE_JOB_ACTION";

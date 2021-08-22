@@ -2,18 +2,14 @@ package com.softwares.bannari.whatstouch.ads;
 
 import static androidx.lifecycle.Lifecycle.Event.ON_START;
 
-import com.softwares.bannari.whatstouch.BuildConfig;
-
 import android.app.Activity;
 import android.app.Application;
-import android.content.Context;
 import android.os.Bundle;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LifecycleObserver;
-import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.OnLifecycleEvent;
 import androidx.lifecycle.ProcessLifecycleOwner;
 
@@ -25,12 +21,8 @@ import com.google.android.gms.ads.appopen.AppOpenAd;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.Utils.AppUtil;
 
-
 import java.util.Date;
 
-/**
- * Prefetches App Open Ads.
- */
 public class AppOpenManager implements LifecycleObserver, Application.ActivityLifecycleCallbacks {
     private static final String LOG_TAG = "AppOpenManager";
 
@@ -44,9 +36,6 @@ public class AppOpenManager implements LifecycleObserver, Application.ActivityLi
     private final MyApplication myApplication;
     private static boolean isShowingAd = false;
 
-    /**
-     * Constructor
-     */
     public AppOpenManager(MyApplication myApplication) {
         this.myApplication = myApplication;
         if (AppUtil.isDebug()) {
@@ -64,12 +53,9 @@ public class AppOpenManager implements LifecycleObserver, Application.ActivityLi
         Log.d(LOG_TAG, "onStart");
     }
 
-    /**
-     * Shows the ad if one isn't already showing.
-     */
+
     public void showAdIfAvailable() {
-        // Only show ad if there is not already an app open ad currently showing
-        // and an ad is available.
+
         if (!isShowingAd && isAdAvailable()) {
             Log.d(LOG_TAG, "Will show ad.");
 
@@ -115,11 +101,7 @@ public class AppOpenManager implements LifecycleObserver, Application.ActivityLi
 
         loadCallback =
                 new AppOpenAd.AppOpenAdLoadCallback() {
-                    /**
-                     * Called when an app open ad has loaded.
-                     *
-                     * @param ad the loaded app open ad.
-                     */
+
 
                     @Override
                     public void onAdLoaded(AppOpenAd ad) {
@@ -127,11 +109,7 @@ public class AppOpenManager implements LifecycleObserver, Application.ActivityLi
                         AppOpenManager.this.loadTime = (new Date()).getTime();
                     }
 
-                    /**
-                     * Called when an app open ad has failed to load.
-                     *
-                     * @param loadAdError the error.
-                     */
+
                     @Override
                     public void onAdFailedToLoad(LoadAdError loadAdError) {
                         // Handle the error.
@@ -144,18 +122,13 @@ public class AppOpenManager implements LifecycleObserver, Application.ActivityLi
                 AppOpenAd.APP_OPEN_AD_ORIENTATION_PORTRAIT, loadCallback);
     }
 
-    /**
-     * Creates and returns ad request.
-     */
     private AdRequest getAdRequest() {
         return new AdRequest.Builder().build();
     }
 
-    /**
-     * Utility method that checks if ad exists and can be shown.
-     */
+
     public boolean isAdAvailable() {
-//        return appOpenAd != null;
+
         return appOpenAd != null && wasLoadTimeLessThanNHoursAgo(4);
     }
 

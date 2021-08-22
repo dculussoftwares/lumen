@@ -7,7 +7,6 @@ import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.StrictMode;
-import android.util.Log;
 
 import com.softwares.bannari.whatstouch.R;
 
@@ -19,8 +18,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Util {
-
-    private static final String PREFERENCES_FILE = "whatstouch_settings";
     static final String IMAGE_EXTENSION_JPG = "jpg";
     static final String IMAGE_EXTENSION_PNG = "png";
 
@@ -31,10 +28,6 @@ public class Util {
         if (sortedByDate.length == 0) {
             return;
         }
-
-//        if (sortedByDate != null && sortedByDate.length > 1) {
-//            Arrays.sort(sortedByDate, (object1, object2) -> (int) (Math.min( object2.lastModified(),object1.lastModified())));
-//        }
         assert sortedByDate != null;
 
         Arrays.sort(sortedByDate, LastModifiedFileComparator.LASTMODIFIED_COMPARATOR);
@@ -78,7 +71,6 @@ public class Util {
         Intent intent = new Intent(Intent.ACTION_SEND);
 
         intent.setType("text/plain");
-//        intent.putExtra(android.content.Intent.EXTRA_SUBJECT, "subject");
         intent.putExtra(Intent.EXTRA_TEXT, shareBody);
 
         activity.startActivity(Intent.createChooser(intent, activity.getResources().getString(R.string.share_to)));
@@ -90,24 +82,6 @@ public class Util {
         Intent i = new Intent(Intent.ACTION_VIEW);
         i.setData(Uri.parse(url));
         context.startActivity(i);
-    }
-
-    public static void deleteFiles(File fileOrDirectory) {
-        if (fileOrDirectory.exists()) {
-            fileOrDirectory.delete();
-        }
-    }
-
-    public static String readSharedSetting(Context ctx, String settingName, String defaultValue) {
-        SharedPreferences sharedPref = ctx.getSharedPreferences(PREFERENCES_FILE, Context.MODE_PRIVATE);
-        return sharedPref.getString(settingName, defaultValue);
-    }
-
-    public static void saveSharedSetting(Context ctx, String settingName, String settingValue) {
-        SharedPreferences sharedPref = ctx.getSharedPreferences(PREFERENCES_FILE, Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPref.edit();
-        editor.putString(settingName, settingValue);
-        editor.apply();
     }
 
 

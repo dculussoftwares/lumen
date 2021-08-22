@@ -4,9 +4,9 @@ public class ScreenItem {
     String Title, Description;
     int ScreenImg;
 
-    public ScreenItem(String title, String description, int screenImg){
+    public ScreenItem(String title, String description, int screenImg) {
         Title = title;
-        Description =description;
+        Description = description;
         ScreenImg = screenImg;
     }
 
@@ -22,15 +22,9 @@ public class ScreenItem {
         return Description;
     }
 
-    public void setDescription(String description) {
-        Description = description;
-    }
 
     public int getScreenImg() {
         return ScreenImg;
     }
 
-    public void setScreenImg(int screenImg) {
-        ScreenImg = screenImg;
-    }
 }

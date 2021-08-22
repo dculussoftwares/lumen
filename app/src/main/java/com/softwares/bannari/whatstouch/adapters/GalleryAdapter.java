@@ -1,8 +1,8 @@
 package com.softwares.bannari.whatstouch.adapters;
 
+import static com.softwares.bannari.whatstouch.models.Constants.ADS_BASE_CONSTANT;
+
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -14,12 +14,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
-import com.bumptech.glide.request.BaseRequestOptions;
 import com.bumptech.glide.request.RequestOptions;
-import com.bumptech.glide.request.target.SimpleTarget;
-import com.bumptech.glide.request.transition.Transition;
 import com.google.android.gms.ads.formats.UnifiedNativeAd;
 import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
@@ -32,12 +28,9 @@ import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.viewholders.AdTemplateViewHolder;
 import com.softwares.bannari.whatstouch.viewholders.GalleryViewHolder;
 
-import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
-import static com.softwares.bannari.whatstouch.models.Constants.ADS_BASE_CONSTANT;
 
 public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private static final int TYPE_AD = 0;
@@ -121,23 +114,7 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         GalleryViewHolder galleryViewHolder = (GalleryViewHolder) holder;
         MediaModel mediaModel = (MediaModel) totalDataList.get(position);
         RequestOptions centerCrop = new RequestOptions().override(galleryViewHolder.imageView.getWidth(), galleryViewHolder.imageView.getHeight()).centerCrop();
-//
-//        InputStream is = context.getContentResolver().openInputStream(imageUri);
-//        Bitmap bitmap = BitmapFactory.decodeStream(is);
-//
-//        Glide.with(context).load(mediaModel.getUri()).apply((BaseRequestOptions<?>) RequestOptions.diskCacheStrategyOf(DiskCacheStrategy.NONE)).into(galleryViewHolder.imageView);
         Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getLegacyPath() != null ? mediaModel.getLegacyPath() : Uri.parse(mediaModel.getUriPath())).transition(BitmapTransitionOptions.withCrossFade()).into(galleryViewHolder.imageView);
-
-
-//        Glide.with(context).asBitmap().load(mediaModel.getPath()).apply((BaseRequestOptions<?>) ((RequestOptions) ((RequestOptions) ((RequestOptions) ((RequestOptions) ((RequestOptions) new RequestOptions()
-//                .placeholder((int) R.drawable.ic_image)).error((int) R.drawable.ic_image)).centerCrop()).dontAnimate()).fitCenter()).dontTransform()).thumbnail(0.1f).into(new SimpleTarget<Bitmap>(this) {
-//            public void onResourceReady(Bitmap bitmap, Transition<? super Bitmap> transition) {
-////                fileHolder.imageViewImageMedia.setImageBitmap(bitmap);
-//            }
-//        });
-
-//        Glide.with(context).load(mediaModel.getPath()).apply((BaseRequestOptions<?>) RequestOptions.diskCacheStrategyOf(DiskCacheStrategy.NONE)).into(imageView);
-
         if (mediaModel.mediaType == MediaType.PHOTO) {
             galleryViewHolder.imageViewPlay.setVisibility(View.GONE);
         } else if (mediaModel.mediaType == MediaType.VIDEO) {

@@ -11,7 +11,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
-import android.util.Log;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
@@ -143,7 +142,6 @@ public class ViewPagerActivity extends LocalizationActivity {
 
         downloadLayout.setOnClickListener(view -> {
             download.startAnimation(myAnim);
-//            new Download().execute();
             ArrayList<String> selectedMedia = new ArrayList();
             if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
                 selectedMedia.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
@@ -251,58 +249,6 @@ public class ViewPagerActivity extends LocalizationActivity {
     protected void onDestroy() {
         super.onDestroy();
         interstitialAdsHandler.removeCallbacks(interstitialAdsRunnable);
-    }
-
-    @SuppressLint("StaticFieldLeak")
-    public class Download extends AsyncTask<String, String, String> {
-
-        @Override
-        protected void onPreExecute() {
-            super.onPreExecute();
-            progressBar.setVisibility(View.VISIBLE);
-        }
-
-        @Override
-        protected String doInBackground(String... strings) {
-
-            try {
-                @SuppressLint("WrongThread") String mediaPathToBeSave = showArray.get(viewPager.getCurrentItem()).getPath();
-                File source = new File(mediaPathToBeSave);
-                Random generator = new Random();
-                final String localName = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
-                String fname, savingPath;
-                if (showArray.get(viewPager.getCurrentItem()).mediaType == MediaType.PHOTO) {
-                    fname = "Image-" + localName + ".jpg";
-
-                } else if (showArray.get(viewPager.getCurrentItem()).mediaType == MediaType.VIDEO) {
-                    fname = "Video-" + localName + ".mp4";
-
-                } else {
-                    fname = "unknown-" + localName + ".jpg";
-                }
-                savingPath = Constants.OLD_STATUS_SAVING_PATH + fname;
-                File desination = new File(savingPath);
-                FileUtils.copyFile(source, desination);
-                try {
-                    MediaScannerConnection.scanFile(getApplicationContext(), new String[]{desination.toString()},
-                            null,
-                            (path, uri) -> {
-                            });
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            return null;
-        }
-
-        @Override
-        protected void onPostExecute(String s) {
-            Toast.makeText(ViewPagerActivity.this, getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
-            progressBar.setVisibility(View.GONE);
-            super.onPostExecute(s);
-        }
     }
 
 }

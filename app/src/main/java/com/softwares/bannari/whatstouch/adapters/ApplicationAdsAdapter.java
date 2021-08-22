@@ -1,5 +1,7 @@
 package com.softwares.bannari.whatstouch.adapters;
 
+import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Build;
@@ -22,8 +24,6 @@ import com.softwares.bannari.whatstouch.models.ApplicationAdsModel;
 import com.softwares.bannari.whatstouch.models.Constants;
 
 import java.util.List;
-
-import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
 
 
 public class ApplicationAdsAdapter extends RecyclerView.Adapter<ApplicationAdsAdapter.Application_Ads_ViewHolder> {

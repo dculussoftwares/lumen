@@ -10,7 +10,6 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
@@ -23,9 +22,6 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.fragment.app.Fragment;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
-import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.initialization.InitializationStatus;
-import com.google.android.gms.ads.initialization.OnInitializationCompleteListener;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nabinbhandari.android.permissions.PermissionHandler;
@@ -58,16 +54,12 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
     BottomNavigationView navigation;
     private static final int REQ_CODE_VERSION_UPDATE = 530;
     private static final int REQUEST_ACTION_OPEN_DOCUMENT_TREE = 534;
-    public static final int REQUEST_SAF = 1337;
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
     SharedPreferences sharedPref;
     boolean isUserFirstTime;
     boolean requestPermission = true;
-    public static final String PREF_USER_FIRST_TIME = "user_first_time";
     public static final String TAG = "OMM";
-    public static final String uriPref = "uri";
-    Uri uri;
 
     @SuppressLint("NonConstantResourceId")
 
@@ -76,12 +68,6 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
     protected void onCreate(Bundle savedInstanceState) {
 
         super.onCreate(savedInstanceState);
-
-//        MobileAds.initialize(this, new OnInitializationCompleteListener() {
-//            @Override
-//            public void onInitializationComplete(InitializationStatus initializationStatus) {
-//            }
-//        });
 
         setStatusBar(this);
 
@@ -172,14 +158,12 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
                 .setMinimumLaunchTimesToShowAgain(Constants.REVIEW_MINIMUM_LAUNCH_TIMES_TO_SHOW_AGAIN)
                 .setMinimumDaysToShowAgain(Constants.REVIEW_MINIMUM_DAYS_TO_SHOW_AGAIN)
                 .setRatingThreshold(RatingThreshold.FOUR)
-//                .useGoogleInAppReview()
                 .setConfirmButtonClickListener((ConfirmButtonClickListener) v -> {
 
                     buttonBundles = new Bundle();
                     buttonBundles.putString("value", String.valueOf(v));
                     mFirebaseAnalytics.logEvent("in_app_ratings", buttonBundles);
 
-                    //SEND THIS TO GOOGLE ANALYTICS
                 })
                 .setMailSettingsForFeedbackDialog(new MailSettings(Constants.REVIEW_FEEDBACK_EMAIL_ADDRESS, Constants.REVIEW_FEEDBACK_EMAIL_SUBJECT, Constants.REVIEW_FEEDBACK_EMAIL_TEXT, Constants.REVIEW_FEEDBACK_EMAIL_ERROR))
                 .showIfMeetsConditions();
@@ -192,7 +176,6 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         Intent dailyNotifyRemainder = new Intent(MainActivity.this, DailyNotifiedBroadcast.class);
         PendingIntent pendingIntent = PendingIntent.getBroadcast(MainActivity.this, 0, dailyNotifyRemainder, 0);
         AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
-//        alarmManager.set(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + (10000), pendingIntent);//TESTING
 
         sharedPref =
                 PreferenceManager.getDefaultSharedPreferences(this);
@@ -238,9 +221,8 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
 
 
     public void requestAllPermission() {
-//        String[] permissions = new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.READ_PHONE_STATE};
 
-        ArrayList<String> permissionList = new ArrayList<String>();
+        ArrayList<String> permissionList = new ArrayList<>();
 
         permissionList.add(Manifest.permission.READ_PHONE_STATE);
         permissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
@@ -323,35 +305,15 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         super.onActivityResult(requestCode, resultCode, data);
         Log.i(TAG, "ACTIVITY RESULT_ACTIVITY");
 
-//        uri = data.getData();
-//        if (uri == null) {
-//            Toast.makeText(this, "Did not get a Uri??!?", Toast.LENGTH_LONG).show();
-//        } else {
-//            getContentResolver().takePersistableUriPermission(
-//                    uri,
-//                    Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-//            );
-//
-//            SharedPreferences preferences = getApplicationContext().getSharedPreferences(uriPref, MODE_PRIVATE);
-//            SharedPreferences.Editor editor = preferences.edit();
-//            editor.putString(uriPref, uri.toString());
-//            editor.apply();
-////            prefs.edit().putString(PREF_URI, uri.toString()).apply()
-//            Toast.makeText(this, "OK, run the activity again", Toast.LENGTH_LONG).show();
-//        }
-
-
         if (requestCode == REQ_CODE_VERSION_UPDATE) {
             if (resultCode != RESULT_OK) {
-                // If the update is cancelled or fails,
-                // you can request to start the update again.
+
             }
         }
 
         if (requestCode == REQUEST_ACTION_OPEN_DOCUMENT_TREE) {
             if (resultCode != RESULT_OK) {
-                // If the update is cancelled or fails,
-                // you can request to start the update again.
+
                 Log.d(TAG, "Activity Result");
             }
         } else {
@@ -395,41 +357,3 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         mFirebaseAnalytics.logEvent(lang, langBundles);
     }
 }
-
-
-//if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-//        StorageManager sm = (StorageManager) getApplicationContext().getSystemService(Context.STORAGE_SERVICE);
-//
-//        Intent intent = sm.getPrimaryStorageVolume().createOpenDocumentTreeIntent();
-//        String startDir = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
-//        //String startDir = "Download"; // Not choosable on an Android 11 device
-//        //String startDir = "DCIM";
-//        //String startDir = "DCIM/Camera";  // replace "/", "%2F"
-//        //String startDir = "DCIM%2FCamera";
-////                    String startDir = "Documents";
-//
-//
-//        Uri uri = intent.getParcelableExtra("android.provider.extra.INITIAL_URI");
-//
-//        String scheme = uri.toString();
-//
-//        Log.d(TAG, "INITIAL_URI scheme: " + scheme);
-//
-//        scheme = scheme.replace("/root/", "/document/");
-//
-//        scheme += "%3A" + startDir;
-//
-//        uri = Uri.parse(scheme);
-//
-////                    intent.putExtra(EXTRA_INITIAL_URI, uri);
-//
-//        Log.d(TAG, "uri: " + uri.toString());
-//
-//        DocumentFile file = DocumentFile.fromTreeUri(getApplicationContext(), uri);
-//        intent.putExtra(EXTRA_INITIAL_URI, file.getUri());
-//
-//        startActivityForResult(intent, REQUEST_ACTION_OPEN_DOCUMENT_TREE);
-//
-////                    Storage storage = new Storage(getApplicationContext());
-//
-//        }

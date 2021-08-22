@@ -2,7 +2,6 @@ package com.softwares.bannari.whatstouch.Utils;
 
 
 import static android.content.Context.MODE_PRIVATE;
-import static com.softwares.bannari.whatstouch.models.Constants.OLD_NORMAL_WHATSUP_PATH;
 import static com.softwares.bannari.whatstouch.models.Constants.NEW_SAVED_STATUS_IMAGES_PATH;
 import static com.softwares.bannari.whatstouch.models.Constants.NEW_SAVED_STATUS_VIDEO_PATH;
 import static com.softwares.bannari.whatstouch.models.Constants.OLD_STATUS_SAVING_PATH;
@@ -50,7 +49,6 @@ public class GalleryManager {
                         if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                             MediaModel model = new MediaModel();
                             model.mediaType = MediaType.VIDEO;
-//                        model.setAbsolutePath(file.getAbsolutePath());
                             model.setLegacyPath(file.getAbsolutePath());
                             DocumentFile documentFile = DocumentFile.fromFile(file);
                             model.setUriPath(documentFile.getUri().toString());
@@ -58,14 +56,11 @@ public class GalleryManager {
                             galleryArrayList.add(model);
                         }
                     }
-                } else {
-//                Log.i("siva", "No listFiles " + whatsupType.getOldStatusUriPath());
                 }
             }
 
             if (uriString != null) {
                 Uri uri = Uri.parse(uriString);
-//                Log.i("siva", "No listFiles " + uriString);
                 DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
                 if (docFile.exists()) {
                     final DocumentFile[] documentFiles = docFile.listFiles();
@@ -115,14 +110,12 @@ public class GalleryManager {
             if (new File(whatsupType.getOldStatusUriPath()).exists()) {
                 final File[] files = new File(whatsupType.getOldStatusUriPath()).listFiles();
                 if (files != null) {
-//                Log.i("siva", "listFiles " + new File(OLD_NORMAL_WHATSUP_PATH).listFiles().length);
                     for (File file : files) {
 
                         if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                             MediaModel model = new MediaModel();
                             model.mediaType = MediaType.PHOTO;
                             model.setLegacyPath(file.getAbsolutePath());
-//                        model.setAbsolutePath(file.getAbsolutePath());
                             DocumentFile documentFile = DocumentFile.fromFile(file);
                             model.setUriPath(documentFile.getUri().toString());
                             model.index = index++;
@@ -130,8 +123,6 @@ public class GalleryManager {
                         }
 
                     }
-                } else {
-//                Log.i("siva", "No listFiles " + whatsupType.getOldStatusUriPath());
                 }
             }
 
@@ -176,7 +167,6 @@ public class GalleryManager {
             if (new File(whatsupType.getOldStatusUriPath()).exists()) {
                 final File[] files = new File(whatsupType.getOldStatusUriPath()).listFiles();
                 if (files != null) {
-//                Log.i("siva", "listFiles " + new File(OLD_NORMAL_WHATSUP_PATH).listFiles().length);
                     for (File file : files) {
 
                         if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
@@ -190,8 +180,6 @@ public class GalleryManager {
                             galleryArrayList.add(model);
                         }
                     }
-                } else {
-//                Log.i("siva", "No listFiles " + whatsupType.getOldStatusUriPath());
                 }
             }
 
@@ -232,7 +220,6 @@ public class GalleryManager {
                 final File[] files = new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles();
                 if (files != null) {
                     for (File file : files) {
-//                Log.i("siva", "listFiles** " + new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles().length);
                         if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                             MediaModel model = new MediaModel();
                             model.mediaType = MediaType.PHOTO;
@@ -271,7 +258,6 @@ public class GalleryManager {
                         if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                             MediaModel model = new MediaModel();
                             model.mediaType = MediaType.PHOTO;
-//                        model.setAbsolutePath(file.getAbsolutePath());
                             model.setLegacyPath(file.getAbsolutePath());
                             DocumentFile documentFile = DocumentFile.fromFile(file);
                             model.setUriPath(documentFile.getUri().toString());
@@ -320,17 +306,7 @@ public class GalleryManager {
                 }
             }
         } else {
-//
-//            for (File file : new File(OLD_STATUS_SAVING_PATH).listFiles()) {
-//                if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-//                    MediaModel model = new MediaModel();
-//                    model.mediaType = MediaType.PHOTO;
-//                    DocumentFile documentFile = DocumentFile.fromFile(file);
-//                    model.setUriPath(documentFile.getUri().toString());
-//                    model.index = index++;
-//                    galleryArrayList.add(model);
-//                }
-//            }
+
             if (new File(OLD_STATUS_SAVING_PATH).exists()) {
                 final File[] files = new File(OLD_STATUS_SAVING_PATH).listFiles();
                 if (files != null) {
@@ -339,7 +315,6 @@ public class GalleryManager {
                         if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                             MediaModel model = new MediaModel();
                             model.mediaType = MediaType.PHOTO;
-//                        model.setAbsolutePath(file.getAbsolutePath());
                             model.setLegacyPath(file.getAbsolutePath());
                             DocumentFile documentFile = DocumentFile.fromFile(file);
                             model.setUriPath(documentFile.getUri().toString());
@@ -390,7 +365,6 @@ public class GalleryManager {
                         if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                             MediaModel model = new MediaModel();
                             model.mediaType = MediaType.VIDEO;
-//                        model.setAbsolutePath(file.getAbsolutePath());
                             model.setLegacyPath(file.getAbsolutePath());
                             DocumentFile documentFile = DocumentFile.fromFile(file);
                             model.setUriPath(documentFile.getUri().toString());

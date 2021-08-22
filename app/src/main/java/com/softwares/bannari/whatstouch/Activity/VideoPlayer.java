@@ -26,8 +26,6 @@ import com.softwares.bannari.whatstouch.R;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.io.File;
-
 public class VideoPlayer extends LocalizationActivity {
 
     private SimpleExoPlayer player;

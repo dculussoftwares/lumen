@@ -1,6 +1,5 @@
 package com.softwares.bannari.whatstouch.fragments;
 
-import android.app.Activity;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,7 +7,6 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.FragmentActivity;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
@@ -17,10 +15,6 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.helpers.ThemeHelper;
-
-import org.jetbrains.annotations.NotNull;
-
-import java.util.prefs.PreferenceChangeListener;
 
 public class SettingsFragment extends PreferenceFragmentCompat {
     FirebaseAnalytics mFirebaseAnalytics;

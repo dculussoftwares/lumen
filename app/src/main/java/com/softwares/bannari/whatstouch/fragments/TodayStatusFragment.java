@@ -5,7 +5,6 @@ import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_ACTION_STATUS;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_ACTION;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_COUNT;
-import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_TOTAL_COUNT;
 import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 import static com.softwares.bannari.whatstouch.models.WhatsappType.BusinessWhatsapp;
 import static com.softwares.bannari.whatstouch.models.WhatsappType.GBWhatsapp;
@@ -32,7 +31,6 @@ import android.view.ViewGroup;
 import android.view.animation.AnimationUtils;
 import android.view.animation.LayoutAnimationController;
 import android.widget.ImageButton;
-import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -95,7 +93,6 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
 
     View selectionActionBar;
     MultiSelectionListners multiSelectionListners;
-    String TAG = "TodayStatus";
     ActionDialog actionDialog;
     private int requestCodeForNormalWhatsapp = 1400;
     private int requestCodeForBusinessWhatsapp = 1401;
