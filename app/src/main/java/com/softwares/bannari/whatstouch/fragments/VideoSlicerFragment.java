@@ -26,6 +26,7 @@ import androidx.documentfile.provider.DocumentFile;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.github.ybq.android.spinkit.style.Wave;
 import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.firebase.analytics.FirebaseAnalytics;
@@ -328,7 +329,11 @@ public class VideoSlicerFragment extends Fragment {
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-            cutVideoFolderList = new File(Constants.CUT_VIDEO_SAVING_PATH).listFiles();
+            final File[] files = new File(Constants.CUT_VIDEO_SAVING_PATH).listFiles();
+            if (files != null) {
+
+                cutVideoFolderList = files;
+            }
 //            latestUpdatesProgressBar.setVisibility(View.VISIBLE);
 
 
