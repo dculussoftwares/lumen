@@ -16,8 +16,8 @@ import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.core.app.JobIntentService;
 
-import com.softwares.bannari.whatstouch.Utils.FileUtils;
-import com.softwares.bannari.whatstouch.Utils.Util;
+import com.softwares.bannari.whatstouch.utils.FileUtils;
+import com.softwares.bannari.whatstouch.utils.Util;
 
 import org.jetbrains.annotations.NotNull;
 

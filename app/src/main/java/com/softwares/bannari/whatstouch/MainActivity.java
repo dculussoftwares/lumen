@@ -306,9 +306,6 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         Log.i(TAG, "ACTIVITY RESULT_ACTIVITY");
 
         if (requestCode == REQ_CODE_VERSION_UPDATE) {
-            if (resultCode != RESULT_OK) {
-
-            }
         }
 
         if (requestCode == REQUEST_ACTION_OPEN_DOCUMENT_TREE) {

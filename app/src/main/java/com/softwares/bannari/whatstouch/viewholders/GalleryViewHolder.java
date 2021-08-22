@@ -11,8 +11,11 @@ import com.softwares.bannari.whatstouch.R;
 
 
 public class GalleryViewHolder extends RecyclerView.ViewHolder {
-    public ImageView imageView, imageViewPlay, selected_media, un_selected_media;
-    public CardView cardView;
+    public final ImageView imageView;
+    public final ImageView imageViewPlay;
+    public final ImageView selected_media;
+    public final ImageView un_selected_media;
+    public final CardView cardView;
 
     public GalleryViewHolder(@NonNull View itemView) {
         super(itemView);

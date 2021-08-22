@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.AppUtil;
+import com.softwares.bannari.whatstouch.utils.AppUtil;
 import com.softwares.bannari.whatstouch.models.AppItem;
 
 import java.text.SimpleDateFormat;
@@ -27,8 +27,8 @@ import bot.box.appusage.utils.UsageUtils;
 
 public class ApplicationUsageAdapter extends RecyclerView.Adapter<ApplicationUsageAdapter.ViewHolder> {
 
-    Context context;
-    ArrayList<AppItem> arrayList;
+    final Context context;
+    final ArrayList<AppItem> arrayList;
 
     public ApplicationUsageAdapter(Context context, ArrayList<AppItem> arrayList) {
         this.context = context;
@@ -74,9 +74,13 @@ public class ApplicationUsageAdapter extends RecyclerView.Adapter<ApplicationUsa
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        public ImageView appIconImageView;
-        public TextView appUsageAppName, appUsageLaunchTimes, appUsageLastLaunch, wifiDataUsage, mobileDataUsage;
-        public CircularProgressIndicator circularProgress;
+        public final ImageView appIconImageView;
+        public final TextView appUsageAppName;
+        public final TextView appUsageLaunchTimes;
+        public final TextView appUsageLastLaunch;
+        public final TextView wifiDataUsage;
+        public final TextView mobileDataUsage;
+        public final CircularProgressIndicator circularProgress;
 
         public ViewHolder(@NonNull View view) {
             super(view);

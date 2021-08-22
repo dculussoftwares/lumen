@@ -5,10 +5,10 @@ import org.jetbrains.annotations.NotNull;
 import java.io.Serializable;
 
 public class ViewPagerModel implements Serializable {
-    boolean profileBtn;
-    boolean repostBtn;
-    boolean downloadBtn;
-    boolean deleteBtn;
+    final boolean profileBtn;
+    final boolean repostBtn;
+    final boolean downloadBtn;
+    final boolean deleteBtn;
 
     public ViewPagerModel(boolean profileBtn, boolean repostBtn, boolean downloadBtn, boolean deleteBtn) {
         this.profileBtn = profileBtn;

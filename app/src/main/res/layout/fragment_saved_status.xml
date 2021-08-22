@@ -32,7 +32,7 @@
                     android:layout_height="100px"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="8dp"
-                    android:src="@drawable/nav_saved_it"></ImageView>
+                    android:src="@drawable/nav_saved_it" />
 
                 <TextView
                     android:layout_width="wrap_content"

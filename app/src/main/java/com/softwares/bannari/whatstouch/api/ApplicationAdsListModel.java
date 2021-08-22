@@ -1,4 +1,4 @@
-package com.softwares.bannari.whatstouch.Api;
+package com.softwares.bannari.whatstouch.api;
 
 import com.google.gson.annotations.SerializedName;
 
@@ -7,5 +7,5 @@ import java.util.List;
 
 public class ApplicationAdsListModel {
   @SerializedName("applicationList")
-  public List<ApplicationAdsModel> applicationList=new ArrayList<>();
+  public final List<ApplicationAdsModel> applicationList=new ArrayList<>();
 }

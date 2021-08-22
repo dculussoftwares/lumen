@@ -1,4 +1,4 @@
-package com.softwares.bannari.whatstouch.Onboarding;
+package com.softwares.bannari.whatstouch.onboarding;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -33,7 +33,7 @@ public class IntroActivity extends LocalizationActivity implements AdapterView.O
     Button btnNext, btnGetStarted;
     LinearLayout linearLayoutNext, linearLayoutGetStarted;
     Spinner languageSpinner;
-    HashMap<String, String> languageMaping = new HashMap<>();
+    final HashMap<String, String> languageMaping = new HashMap<>();
     private FirebaseAnalytics mFirebaseAnalytics;
 
     @Override

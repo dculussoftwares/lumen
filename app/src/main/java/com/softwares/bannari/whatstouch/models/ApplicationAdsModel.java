@@ -1,12 +1,12 @@
 package com.softwares.bannari.whatstouch.models;
 
 public class ApplicationAdsModel {
-    String applicationName;
-    String appId;
-    String applicationReview;
-    String applicationBkgImg;
-    String applicationIcon;
-    boolean isFullScreenAd;
+    final String applicationName;
+    final String appId;
+    final String applicationReview;
+    final String applicationBkgImg;
+    final String applicationIcon;
+    final boolean isFullScreenAd;
 
     public boolean isGradientEnabled() {
         return isGradientEnabled;
@@ -17,8 +17,8 @@ public class ApplicationAdsModel {
     }
 
     boolean isGradientEnabled;
-    String buttonName;
-    String appLink;
+    final String buttonName;
+    final String appLink;
 
     public ApplicationAdsModel(String applicationName, String applicationReview, String applicationBkgImg, String applicationIcon, boolean isFullScreenAd, String buttonName, String appLink, String appId,boolean isGradientEnabled) {
         this.applicationName = applicationName;

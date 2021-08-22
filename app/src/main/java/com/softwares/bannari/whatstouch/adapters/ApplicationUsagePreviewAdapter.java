@@ -16,8 +16,8 @@ import java.util.ArrayList;
 
 public class ApplicationUsagePreviewAdapter extends RecyclerView.Adapter<ApplicationUsagePreviewAdapter.ViewHolder> {
 
-    Context context;
-    ArrayList<String> arrayList;
+    final Context context;
+    final ArrayList<String> arrayList;
 
     public ApplicationUsagePreviewAdapter(Context context, ArrayList<String> arrayList) {
         this.context = context;
@@ -48,7 +48,7 @@ public class ApplicationUsagePreviewAdapter extends RecyclerView.Adapter<Applica
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        public ImageView appUsagePreviewImageView;
+        public final ImageView appUsagePreviewImageView;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);

@@ -15,25 +15,25 @@ public class Constants {
     public static final String WHATSUP_PACKAGE = "com.whatsapp";
     public static final String WHATSUP_BUSINESS_PACKAGE = "com.whatsapp.w4b";
     public static final String WHATSUP_GB_PACKAGE = "com.gbwhatsapp";
-    public static String ENVIRONMENT_PATH = Environment.getExternalStorageDirectory().getAbsolutePath();
-    public static String OLD_NORMAL_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp/Media/.Statuses/";
-    public static String OLD_BUSINESS_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp Business/Media/.Statuses/";
-    public static String OLD_GB_WHATSUP_PATH = ENVIRONMENT_PATH + "/GBWhatsApp/Media/.Statuses/";
-    public static String NEW_NORMAL_WHATSUP_PATH = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
-    public static String NEW_BUSINESS_WHATSUP_PATH = "Android%2Fmedia%2Fcom.whatsapp.w4b%2FWhatsApp Business%2FMedia%2F.Statuses";
-    public static String NEW_GB_WHATSUP_PATH = "Android%2Fmedia%2Fcom.gbwhatsapp%2FGBWhatsApp%2FMedia%2F.Statuses";
-    public static String NEW_SAVED_STATUS_IMAGES_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_PICTURES + File.separator + APP_NAME + File.separator;
-    public static String NEW_SAVED_STATUS_VIDEO_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "VideoStatus/";
-    public static String OLD_STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
-    public static String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "SlicedVideos/";
-    public static String VIDEO_CUT_FOLDER_NAME = "Slice_";
-    public static String VIEW_PAGER_MODEL = "ViewPagerModel";
-    public static String API_URL = "https://raw.githubusercontent.com/bannari-softwares/whatstouch-api/master/v1/ApplicationAds/";
-    public static String VIEW_ALL_URL = "https://play.google.com/store/apps/developer?id=Natheeshkumar";
+    public static final String ENVIRONMENT_PATH = Environment.getExternalStorageDirectory().getAbsolutePath();
+    public static final String OLD_NORMAL_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp/Media/.Statuses/";
+    public static final String OLD_BUSINESS_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp Business/Media/.Statuses/";
+    public static final String OLD_GB_WHATSUP_PATH = ENVIRONMENT_PATH + "/GBWhatsApp/Media/.Statuses/";
+    public static final String NEW_NORMAL_WHATSUP_PATH = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
+    public static final String NEW_BUSINESS_WHATSUP_PATH = "Android%2Fmedia%2Fcom.whatsapp.w4b%2FWhatsApp Business%2FMedia%2F.Statuses";
+    public static final String NEW_GB_WHATSUP_PATH = "Android%2Fmedia%2Fcom.gbwhatsapp%2FGBWhatsApp%2FMedia%2F.Statuses";
+    public static final String NEW_SAVED_STATUS_IMAGES_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_PICTURES + File.separator + APP_NAME + File.separator;
+    public static final String NEW_SAVED_STATUS_VIDEO_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "VideoStatus/";
+    public static final String OLD_STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
+    public static final String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "SlicedVideos/";
+    public static final String VIDEO_CUT_FOLDER_NAME = "Slice_";
+    public static final String VIEW_PAGER_MODEL = "ViewPagerModel";
+    public static final String API_URL = "https://raw.githubusercontent.com/bannari-softwares/whatstouch-api/master/v1/ApplicationAds/";
+    public static final String VIEW_ALL_URL = "https://play.google.com/store/apps/developer?id=Natheeshkumar";
     private static Constants single_instance = null;
     private static PackageManager pm;
-    public static int DEFAULT_VIDEO_CUT_LENGTH = 29;
-    public static int ADS_BASE_CONSTANT = 8;
+    public static final int DEFAULT_VIDEO_CUT_LENGTH = 29;
+    public static final int ADS_BASE_CONSTANT = 8;
 
     public static final int REVIEW_MINIMUM_LAUNCH_TIMES = 5;
     public static final int REVIEW_MINIMUM_DAYS = 7;
@@ -71,9 +71,9 @@ public class Constants {
                 "Video Status ";
     }
 
-    public boolean isNormalWhatsupInstalled = isAppInstalled(WHATSUP_PACKAGE);
-    public boolean isWhatsupBusinessInstalled = isAppInstalled(WHATSUP_BUSINESS_PACKAGE);
-    public boolean isGBWhatsupInstalled = isAppInstalled(WHATSUP_GB_PACKAGE);
+    public final boolean isNormalWhatsupInstalled = isAppInstalled(WHATSUP_PACKAGE);
+    public final boolean isWhatsupBusinessInstalled = isAppInstalled(WHATSUP_BUSINESS_PACKAGE);
+    public final boolean isGBWhatsupInstalled = isAppInstalled(WHATSUP_GB_PACKAGE);
 
     public static Constants getConstants(Context context) {
         pm = context.getPackageManager();

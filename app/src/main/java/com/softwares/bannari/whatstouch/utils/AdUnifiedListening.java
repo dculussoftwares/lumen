@@ -1,4 +1,4 @@
-package com.softwares.bannari.whatstouch.Utils;
+package com.softwares.bannari.whatstouch.utils;
 
 import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.AdLoader;

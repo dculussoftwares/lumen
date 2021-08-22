@@ -1,4 +1,4 @@
-package com.softwares.bannari.whatstouch.Activity;
+package com.softwares.bannari.whatstouch.activity;
 
 import android.content.Intent;
 import android.graphics.Color;

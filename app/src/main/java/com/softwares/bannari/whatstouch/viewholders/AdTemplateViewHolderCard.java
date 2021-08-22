@@ -14,7 +14,7 @@ import com.softwares.bannari.whatstouch.R;
 
 public class AdTemplateViewHolderCard extends RecyclerView.ViewHolder
 {
-    TemplateView templateView;
+    final TemplateView templateView;
     public AdTemplateViewHolderCard(@NonNull View itemView)
     {
         super(itemView);

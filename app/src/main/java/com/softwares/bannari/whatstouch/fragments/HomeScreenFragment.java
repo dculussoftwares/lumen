@@ -1,7 +1,7 @@
 package com.softwares.bannari.whatstouch.fragments;
 
 import static android.content.Context.MODE_PRIVATE;
-import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
+import static com.softwares.bannari.whatstouch.utils.Util.openBrowser;
 import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
 import android.Manifest;
@@ -40,16 +40,16 @@ import com.github.ybq.android.spinkit.style.Wave;
 import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.rm.rmswitch.RMSwitch;
-import com.softwares.bannari.whatstouch.Activity.ViewPagerActivity;
-import com.softwares.bannari.whatstouch.Api.APIClient;
-import com.softwares.bannari.whatstouch.Api.APIInterface;
-import com.softwares.bannari.whatstouch.Api.ApplicationAdsListModel;
-import com.softwares.bannari.whatstouch.Interface.OnClick;
+import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
+import com.softwares.bannari.whatstouch.api.APIClient;
+import com.softwares.bannari.whatstouch.api.APIInterface;
+import com.softwares.bannari.whatstouch.api.ApplicationAdsListModel;
+import com.softwares.bannari.whatstouch.onclick.OnClick;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.AppUtil;
-import com.softwares.bannari.whatstouch.Utils.CustomLinearLayoutManager;
-import com.softwares.bannari.whatstouch.Utils.GalleryManager;
-import com.softwares.bannari.whatstouch.Utils.Util;
+import com.softwares.bannari.whatstouch.utils.AppUtil;
+import com.softwares.bannari.whatstouch.utils.CustomLinearLayoutManager;
+import com.softwares.bannari.whatstouch.utils.GalleryManager;
+import com.softwares.bannari.whatstouch.utils.Util;
 import com.softwares.bannari.whatstouch.adapters.ApplicationAdsAdapter;
 import com.softwares.bannari.whatstouch.adapters.ApplicationUsageAdapter;
 import com.softwares.bannari.whatstouch.adapters.ApplicationUsagePreviewAdapter;
@@ -447,8 +447,8 @@ public class HomeScreenFragment extends Fragment {
     }
 
     public class LoadAdsFromWebTask extends AsyncTask<Void, Void, String> {
-        List<ApplicationAdsModel> applictionAdsLists;
-        ApplicationAdsAdapter applicationAdsAdapter;
+        final List<ApplicationAdsModel> applictionAdsLists;
+        final ApplicationAdsAdapter applicationAdsAdapter;
 
         public LoadAdsFromWebTask(List<ApplicationAdsModel> applictionAdsLists, ApplicationAdsAdapter applicationAdsAdapter) {
             this.applictionAdsLists = applictionAdsLists;
@@ -472,7 +472,7 @@ public class HomeScreenFragment extends Fragment {
                 public void onResponse(@NotNull Call<ApplicationAdsListModel> call, retrofit2.@NotNull Response<ApplicationAdsListModel> response) {
                     ApplicationAdsListModel resource = response.body();
                     assert resource != null;
-                    for (com.softwares.bannari.whatstouch.Api.ApplicationAdsModel applicationAdsModel : resource.applicationList) {
+                    for (com.softwares.bannari.whatstouch.api.ApplicationAdsModel applicationAdsModel : resource.applicationList) {
                         applictionAdsLists.add(0, new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(), applicationAdsModel.getAppId(), applicationAdsModel.isGradientEnabled()));
                         if (applicationAdsAdapter != null)
                             applicationAdsAdapter.notifyDataSetChanged();
@@ -501,11 +501,11 @@ public class HomeScreenFragment extends Fragment {
 
     @SuppressLint("StaticFieldLeak")
     public class LatestUpdatesTask extends AsyncTask<Void, Void, String> {
-        Context context;
-        RecyclerView lastUpdatesRecyclerView;
+        final Context context;
+        final RecyclerView lastUpdatesRecyclerView;
         GalleryCardAdapter galleryCardAdapter;
-        ScrollingPagerIndicator lastUpdatesIndicator;
-        ProgressBar latestUpdatesProgressBar;
+        final ScrollingPagerIndicator lastUpdatesIndicator;
+        final ProgressBar latestUpdatesProgressBar;
         boolean isWhatsappUriEnabled;
 
         public LatestUpdatesTask(Context context, RecyclerView lastUpdatesRecyclerView, ScrollingPagerIndicator lastUpdatesIndicator, ProgressBar latestUpdatesProgressBar) {

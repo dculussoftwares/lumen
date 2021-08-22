@@ -898,8 +898,8 @@ public class TouchImageView extends ImageView {
     @TargetApi(VERSION_CODES.GINGERBREAD)
     private static class CompatScroller {
         Scroller scroller;
-        OverScroller overScroller;
-        boolean isPreGingerbread;
+        final OverScroller overScroller;
+        final boolean isPreGingerbread;
 
         public CompatScroller(Context context) {
             isPreGingerbread = false;
@@ -963,10 +963,10 @@ public class TouchImageView extends ImageView {
     }
 
     private static class ZoomVariables {
-        public float scale;
-        public float focusX;
-        public float focusY;
-        public ScaleType scaleType;
+        public final float scale;
+        public final float focusX;
+        public final float focusY;
+        public final ScaleType scaleType;
 
         public ZoomVariables(float scale, float focusX, float focusY, ScaleType scaleType) {
             this.scale = scale;

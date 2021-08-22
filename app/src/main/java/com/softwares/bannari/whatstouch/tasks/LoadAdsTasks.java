@@ -12,15 +12,17 @@ import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.android.gms.ads.formats.UnifiedNativeAd;
 import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.AdUnifiedListening;
-import com.softwares.bannari.whatstouch.Utils.AdsManager;
+import com.softwares.bannari.whatstouch.utils.AdUnifiedListening;
+import com.softwares.bannari.whatstouch.utils.AdsManager;
+
+import java.util.Objects;
 
 public class LoadAdsTasks extends AsyncTask<Void, Void, Void> {
 
-    Context context;
-    Activity activity;
+    final Context context;
+    final Activity activity;
     AdsManager adsManager;
-    TemplateView templateView;
+    final TemplateView templateView;
     UnifiedNativeAd unifiedNativeAd;
 
     public LoadAdsTasks(TemplateView templateView, Context context, Activity activity) {
@@ -49,7 +51,7 @@ public class LoadAdsTasks extends AsyncTask<Void, Void, Void> {
                     unifiedNativeAd.destroy();
                     return;
                 }
-                activity.runOnUiThread(() -> {
+                Objects.requireNonNull(activity).runOnUiThread(() -> {
 
 
                     NativeTemplateStyle styles = new NativeTemplateStyle.Builder()

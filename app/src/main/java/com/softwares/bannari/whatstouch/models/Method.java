@@ -11,7 +11,7 @@ import android.os.Build;
 import android.view.View;
 
 import androidx.core.content.FileProvider;
-import com.softwares.bannari.whatstouch.Interface.OnClick;
+import com.softwares.bannari.whatstouch.onclick.OnClick;
 import com.softwares.bannari.whatstouch.R;
 
 import java.util.ArrayList;
@@ -19,8 +19,8 @@ import java.util.ArrayList;
 public class Method extends FileProvider {
 
     private final String myPreference = "link";
-    public Activity activity;
-    public SharedPreferences.Editor editor;
+    public final Activity activity;
+    public final SharedPreferences.Editor editor;
     ArrayList<MediaModel> arrayList;
     private OnClick onClick;
     private final SharedPreferences pref;

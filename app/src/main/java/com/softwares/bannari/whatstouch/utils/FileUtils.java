@@ -1,15 +1,12 @@
-package com.softwares.bannari.whatstouch.Utils;
+package com.softwares.bannari.whatstouch.utils;
 
-import static com.softwares.bannari.whatstouch.Utils.Util.getImageExtension;
-import static com.softwares.bannari.whatstouch.Utils.Util.getImageFormat;
-import static com.softwares.bannari.whatstouch.models.Constants.NEW_SAVED_STATUS_IMAGES_PATH;
+import static com.softwares.bannari.whatstouch.utils.Util.getImageExtension;
+import static com.softwares.bannari.whatstouch.utils.Util.getImageFormat;
 
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
-import android.database.Cursor;
 import android.graphics.Bitmap;
-import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -17,12 +14,9 @@ import android.os.ParcelFileDescriptor;
 import android.provider.MediaStore;
 import android.util.Log;
 
-import androidx.annotation.RequiresApi;
 import androidx.documentfile.provider.DocumentFile;
 
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.models.MediaModel;
-import com.softwares.bannari.whatstouch.models.MediaType;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -30,7 +24,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
-import java.util.HashMap;
 
 public class FileUtils {
     private static final String TAG = "FileUtils";
@@ -50,7 +43,7 @@ public class FileUtils {
     public static void addVideoToGallery(Uri uri, Context context) {
         File videoFile = new File(uri.getPath());
         Uri uriSavedVideo;
-        File createdvideo = null;
+        File createdvideo;
         ContentResolver resolver = context.getContentResolver();
         String path = videoFile.getAbsolutePath();
         String videoFileName = path.substring(path.lastIndexOf("/") + 1);
@@ -154,6 +147,7 @@ public class FileUtils {
         Log.i(TAG, "sivaUriPath *" + uriPath);
         if (uriPath.startsWith("content")) {
             DocumentFile srcDoc = DocumentFile.fromSingleUri(context, Uri.parse(uriPath));
+            assert srcDoc != null;
             srcDoc.delete();
         } else if (uriPath.startsWith("file")) {
             final String absolutePath = new File(Uri.parse(uriPath).getPath()).getAbsolutePath();
@@ -163,7 +157,7 @@ public class FileUtils {
     }
 
 
-    public static boolean deleteFileFromMediaStore(
+    public static void deleteFileFromMediaStore(
             Context context, String fileFullPath) {
         File file = new File(fileFullPath);
 
@@ -185,7 +179,7 @@ public class FileUtils {
         if (canonicalPath != null && !canonicalPath.equalsIgnoreCase(absolutePath))
             paths.add(canonicalPath);
 
-        if (paths.size() == 0) return false;
+        if (paths.size() == 0) return;
 
         ContentResolver resolver = context.getContentResolver();
         Uri uri = MediaStore.Files.getContentUri("external");
@@ -200,7 +194,6 @@ public class FileUtils {
             if (result != 0) deleted = true;
         }
 
-        return deleted;
     }
 
 }

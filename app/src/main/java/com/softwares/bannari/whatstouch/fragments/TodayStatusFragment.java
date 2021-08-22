@@ -1,7 +1,7 @@
 package com.softwares.bannari.whatstouch.fragments;
 
 import static android.content.Context.MODE_PRIVATE;
-import static com.softwares.bannari.whatstouch.Utils.Util.openBrowser;
+import static com.softwares.bannari.whatstouch.utils.Util.openBrowser;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_ACTION_STATUS;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_ACTION;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_COUNT;
@@ -48,11 +48,11 @@ import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.softwares.bannari.whatstouch.Activity.ViewPagerActivity;
-import com.softwares.bannari.whatstouch.Interface.OnClick;
+import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
+import com.softwares.bannari.whatstouch.onclick.OnClick;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.GalleryManager;
-import com.softwares.bannari.whatstouch.Utils.Util;
+import com.softwares.bannari.whatstouch.utils.GalleryManager;
+import com.softwares.bannari.whatstouch.utils.Util;
 import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
 import com.softwares.bannari.whatstouch.helpers.ActionDialog;
 import com.softwares.bannari.whatstouch.helpers.DeleteActionDialog;
@@ -89,7 +89,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
     TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
     CardView removeAllSection, deleteAllSelection, downloadAllSection, shareAllSelection;
-    public ArrayList<String> selectedMediaPath = new ArrayList<>();
+    public final ArrayList<String> selectedMediaPath = new ArrayList<>();
 
     View selectionActionBar;
     MultiSelectionListners multiSelectionListners;
@@ -432,16 +432,16 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
 
     @SuppressLint("StaticFieldLeak")
     public class LoadGalleryTask extends AsyncTask<Void, Void, Void> {
-        ChipGroup mediaTypeChipGroup;
-        ChipGroup whatsUpTypeChipGroup;
-        RecyclerView galleryRecyclerView;
-        ProgressBar galleryLoadingProgressBar;
-        TextView shotsCount;
+        final ChipGroup mediaTypeChipGroup;
+        final ChipGroup whatsUpTypeChipGroup;
+        final RecyclerView galleryRecyclerView;
+        final ProgressBar galleryLoadingProgressBar;
+        final TextView shotsCount;
         ArrayList galleryList = new ArrayList<>();
-        View todayStatusEmpty;
-        View selectionAction;
+        final View todayStatusEmpty;
+        final View selectionAction;
         private final WhatsappType whatsappType;
-        OnClick onClick = (OnClick) position -> {
+        final OnClick onClick = (OnClick) position -> {
 
             Bundle bundle = new Bundle();
             bundle.putSerializable("galleryList", galleryList);
@@ -451,7 +451,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
             intent.putExtra(Constants.VIEW_PAGER_MODEL, new ViewPagerModel(true, true, true, true));
             startActivity(intent);
         };
-        Method method = new Method(((requireActivity())), onClick);
+        final Method method = new Method(((requireActivity())), onClick);
 
 
         public LoadGalleryTask(ChipGroup mediaTypeChipGroup, ChipGroup whatsUpTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty, View selectionAction, WhatsappType whatsappType) {

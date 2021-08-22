@@ -1,4 +1,4 @@
-package com.softwares.bannari.whatstouch.Utils;
+package com.softwares.bannari.whatstouch.utils;
 
 
 import static android.content.Context.MODE_PRIVATE;
@@ -20,6 +20,7 @@ import com.softwares.bannari.whatstouch.models.WhatsappType;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class GalleryManager {
     public static ArrayList<MediaModel> getStatus(WhatsappType whatsupType, Context context) {
@@ -31,7 +32,6 @@ public class GalleryManager {
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         try {
             int index = 0;
-            galleryArrayList.clear();
             if (new File(whatsupType.getOldStatusUriPath()).exists()) {
                 final File[] files = new File(whatsupType.getOldStatusUriPath()).listFiles();
                 if (files != null) {
@@ -62,28 +62,26 @@ public class GalleryManager {
             if (uriString != null) {
                 Uri uri = Uri.parse(uriString);
                 DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
-                if (docFile.exists()) {
+                assert docFile != null;
+                if (Objects.requireNonNull(docFile).exists()) {
                     final DocumentFile[] documentFiles = docFile.listFiles();
-                    if (documentFiles != null) {
-                        DocumentFile[] listFiles = documentFiles;
 
-                        if (listFiles.length > 0) {
-                            for (DocumentFile file : listFiles) {
-                                if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                                    MediaModel model = new MediaModel(file.getUri().getPath());
-                                    model.mediaType = MediaType.PHOTO;
-                                    model.setUriPath(file.getUri().toString());
-                                    model.index = index++;
-                                    galleryArrayList.add(model);
+                    if (documentFiles.length > 0) {
+                        for (DocumentFile file : documentFiles) {
+                            if (Objects.requireNonNull(file.getName()).endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                                MediaModel model = new MediaModel(file.getUri().getPath());
+                                model.mediaType = MediaType.PHOTO;
+                                model.setUriPath(file.getUri().toString());
+                                model.index = index++;
+                                galleryArrayList.add(model);
 
-                                }
-                                if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                                    MediaModel model = new MediaModel(file.getUri().getPath());
-                                    model.mediaType = MediaType.VIDEO;
-                                    model.setUriPath(file.getUri().toString());
-                                    model.index = index++;
-                                    galleryArrayList.add(model);
-                                }
+                            }
+                            if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
+                                MediaModel model = new MediaModel(file.getUri().getPath());
+                                model.mediaType = MediaType.VIDEO;
+                                model.setUriPath(file.getUri().toString());
+                                model.index = index++;
+                                galleryArrayList.add(model);
                             }
                         }
                     }
@@ -105,7 +103,6 @@ public class GalleryManager {
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         try {
             int index = 0;
-            galleryArrayList.clear();
 
             if (new File(whatsupType.getOldStatusUriPath()).exists()) {
                 final File[] files = new File(whatsupType.getOldStatusUriPath()).listFiles();
@@ -129,13 +126,13 @@ public class GalleryManager {
             if (uriString != null) {
                 Uri uri = Uri.parse(uriString);
                 DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
-                if (docFile.exists()) {
+                if (Objects.requireNonNull(docFile).exists()) {
                     DocumentFile[] listFiles = docFile.listFiles();
 
-                    if (listFiles != null && listFiles.length > 0) {
+                    if (listFiles.length > 0) {
                         for (DocumentFile file : listFiles) {
 
-                            if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
+                            if (Objects.requireNonNull(file.getName()).endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
                                 MediaModel model = new MediaModel(file.getUri().getPath());
                                 model.mediaType = MediaType.PHOTO;
                                 model.setUriPath(file.getUri().toString());
@@ -163,7 +160,6 @@ public class GalleryManager {
         ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
         try {
             int index = 0;
-            galleryArrayList.clear();
             if (new File(whatsupType.getOldStatusUriPath()).exists()) {
                 final File[] files = new File(whatsupType.getOldStatusUriPath()).listFiles();
                 if (files != null) {
@@ -186,12 +182,12 @@ public class GalleryManager {
             if (uriString != null) {
                 Uri uri = Uri.parse(uriString);
                 DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
-                if (docFile.exists()) {
+                if (Objects.requireNonNull(docFile).exists()) {
                     DocumentFile[] listFiles = docFile.listFiles();
 
-                    if (listFiles != null && listFiles.length > 0) {
+                    if (listFiles.length > 0) {
                         for (DocumentFile file : listFiles) {
-                            if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
+                            if (Objects.requireNonNull(file.getName()).endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
                                 MediaModel model = new MediaModel(file.getUri().getPath());
                                 model.mediaType = MediaType.VIDEO;
                                 model.setUriPath(file.getUri().toString());

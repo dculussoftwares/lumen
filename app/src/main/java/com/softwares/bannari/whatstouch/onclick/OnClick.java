@@ -1,4 +1,4 @@
-package com.softwares.bannari.whatstouch.Interface;
+package com.softwares.bannari.whatstouch.onclick;
 
 import java.io.Serializable;
 

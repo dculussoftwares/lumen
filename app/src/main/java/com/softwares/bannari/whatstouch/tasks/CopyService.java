@@ -30,6 +30,7 @@ public class CopyService extends IntentService {
     @Override
     protected void onHandleIntent(@Nullable Intent intent) {
 
+        assert intent != null;
         arrayList = (ArrayList<String>) intent.getSerializableExtra("paths");
         for (int i = arrayList.size() - 1; i >= 0; i--) {
 

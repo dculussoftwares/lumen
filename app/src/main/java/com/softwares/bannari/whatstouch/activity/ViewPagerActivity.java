@@ -1,4 +1,4 @@
-package com.softwares.bannari.whatstouch.Activity;
+package com.softwares.bannari.whatstouch.activity;
 
 import android.content.Context;
 import android.content.Intent;
@@ -31,7 +31,7 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.ZoomOutTransformation;
+import com.softwares.bannari.whatstouch.utils.ZoomOutTransformation;
 import com.softwares.bannari.whatstouch.adapters.ViewPagerAdapter;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.MediaModel;

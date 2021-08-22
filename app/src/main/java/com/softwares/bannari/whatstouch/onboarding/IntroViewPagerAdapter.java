@@ -1,4 +1,4 @@
-package com.softwares.bannari.whatstouch.Onboarding;
+package com.softwares.bannari.whatstouch.onboarding;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -16,8 +16,8 @@ import com.softwares.bannari.whatstouch.R;
 import java.util.List;
 
 public class IntroViewPagerAdapter extends PagerAdapter {
-    Context mContext;
-    List<ScreenItem> mListScreen;
+    final Context mContext;
+    final List<ScreenItem> mListScreen;
 
     public IntroViewPagerAdapter(Context mContext, List<ScreenItem> mListScreen){
         this.mContext = mContext;

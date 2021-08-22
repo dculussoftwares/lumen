@@ -17,9 +17,9 @@ import com.bumptech.glide.request.RequestOptions;
 import com.google.android.gms.ads.formats.UnifiedNativeAd;
 import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.AdUnifiedListening;
-import com.softwares.bannari.whatstouch.Utils.AdsManager;
-import com.softwares.bannari.whatstouch.Utils.Util;
+import com.softwares.bannari.whatstouch.utils.AdUnifiedListening;
+import com.softwares.bannari.whatstouch.utils.AdsManager;
+import com.softwares.bannari.whatstouch.utils.Util;
 import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.Method;
@@ -34,7 +34,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     private static final int TYPE_AD = 0;
     private static final int TYPE_NORMAL = 1;
     private final Method method;
-    Context context;
+    final Context context;
 
     List<MediaModel> mediaModelList;
     private final ArrayList<Object> totalDataList = new ArrayList<>();

@@ -19,7 +19,7 @@ import com.google.android.gms.ads.FullScreenContentCallback;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.appopen.AppOpenAd;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.AppUtil;
+import com.softwares.bannari.whatstouch.utils.AppUtil;
 
 import java.util.Date;
 

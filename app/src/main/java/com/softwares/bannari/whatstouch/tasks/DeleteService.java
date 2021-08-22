@@ -12,8 +12,8 @@ import java.util.ArrayList;
 
 public class DeleteService {
 
-    ArrayList<String> paths;
-    Context context;
+    final ArrayList<String> paths;
+    final Context context;
 
     public DeleteService(ArrayList<String> paths, Context context) {
         this.paths = paths;

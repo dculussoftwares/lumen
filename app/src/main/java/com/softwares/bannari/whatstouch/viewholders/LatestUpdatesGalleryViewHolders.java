@@ -10,7 +10,10 @@ import com.softwares.bannari.whatstouch.R;
 
 
 public class LatestUpdatesGalleryViewHolders extends RecyclerView.ViewHolder{
-    public ImageView olderCutsThumbnail, shareBtn, galleryViewPlayBtn,galleryViewDeleteBtn;
+    public final ImageView olderCutsThumbnail;
+    public final ImageView shareBtn;
+    public final ImageView galleryViewPlayBtn;
+    public final ImageView galleryViewDeleteBtn;
     public LatestUpdatesGalleryViewHolders(@NonNull View itemView) {
         super(itemView);
         this.olderCutsThumbnail = itemView.findViewById(R.id.gallery_image);

@@ -1,8 +1,9 @@
-package com.softwares.bannari.whatstouch.Onboarding;
+package com.softwares.bannari.whatstouch.onboarding;
 
 public class ScreenItem {
-    String Title, Description;
-    int ScreenImg;
+    String Title;
+    final String Description;
+    final int ScreenImg;
 
     public ScreenItem(String title, String description, int screenImg) {
         Title = title;

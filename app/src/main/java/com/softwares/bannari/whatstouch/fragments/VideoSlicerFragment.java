@@ -30,15 +30,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.github.ybq.android.spinkit.style.Wave;
 import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.softwares.bannari.whatstouch.Activity.ViewPagerActivity;
-import com.softwares.bannari.whatstouch.Interface.OnClick;
+import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
+import com.softwares.bannari.whatstouch.onclick.OnClick;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.AdsManager;
-import com.softwares.bannari.whatstouch.Utils.DataStorage;
-import com.softwares.bannari.whatstouch.Utils.PermissionUtil;
-import com.softwares.bannari.whatstouch.Utils.Splitter;
-import com.softwares.bannari.whatstouch.Utils.SplitterDelegate;
-import com.softwares.bannari.whatstouch.Utils.Util;
+import com.softwares.bannari.whatstouch.utils.AdsManager;
+import com.softwares.bannari.whatstouch.utils.DataStorage;
+import com.softwares.bannari.whatstouch.utils.PermissionUtil;
+import com.softwares.bannari.whatstouch.utils.Splitter;
+import com.softwares.bannari.whatstouch.utils.SplitterDelegate;
+import com.softwares.bannari.whatstouch.utils.Util;
 import com.softwares.bannari.whatstouch.adapters.GalleryCardAdapter;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.MediaModel;
@@ -60,7 +60,7 @@ import antonkozyriatskyi.circularprogressindicator.CircularProgressIndicator;
 import ru.tinkoff.scrollingpagerindicator.ScrollingPagerIndicator;
 
 import static android.app.Activity.RESULT_OK;
-import static com.softwares.bannari.whatstouch.Utils.Util.shareMultipleFiles;
+import static com.softwares.bannari.whatstouch.utils.Util.shareMultipleFiles;
 
 public class VideoSlicerFragment extends Fragment {
     private static final int REQUEST_FOR_VIDEO_FILE = 1000;
@@ -71,7 +71,7 @@ public class VideoSlicerFragment extends Fragment {
     OlderCutsTask olderCutsTask;
     LoadAdsTasks loadAdsTask;
     TemplateView templateAdsView;
-    Handler graphicsHandler = new Handler(Looper.getMainLooper());
+    final Handler graphicsHandler = new Handler(Looper.getMainLooper());
     Runnable initialGraphicsRunnable1, initialGraphicsRunnable2;
     long times, remaining;
     Button selectVedio, cancelTirmingBtn, shareNowBtn;
@@ -91,7 +91,7 @@ public class VideoSlicerFragment extends Fragment {
     AdsManager adsManager;
     private FirebaseAnalytics mFirebaseAnalytics;
 
-    Runnable runnable = () -> {
+    final Runnable runnable = () -> {
         try {
 
            requireActivity().runOnUiThread(() -> {
@@ -306,17 +306,17 @@ public class VideoSlicerFragment extends Fragment {
     @SuppressLint("StaticFieldLeak")
     public class OlderCutsTask extends AsyncTask<Void, Void, String> {
 
-        Context context;
-        String baseCutVideoSavingPath;
-        RecyclerView olderCutsRecyclerView;
+        final Context context;
+        final String baseCutVideoSavingPath;
+        final RecyclerView olderCutsRecyclerView;
         File[] cutVideoFolderList;
         File[] cutVideoList = null;
-        ProgressBar olderCutsProgressBar;
+        final ProgressBar olderCutsProgressBar;
 
         GalleryCardAdapter galleryCardAdapter;
-        ArrayList<MediaModel> olderCutsArrayList = new ArrayList<>();
-        ArrayList<MediaModel> cuttedVideoArrayList = new ArrayList<>();
-        ScrollingPagerIndicator olderCutsIndicator;
+        final ArrayList<MediaModel> olderCutsArrayList = new ArrayList<>();
+        final ArrayList<MediaModel> cuttedVideoArrayList = new ArrayList<>();
+        final ScrollingPagerIndicator olderCutsIndicator;
 
         public OlderCutsTask(Context context, String baseCutVideoSavingPath, RecyclerView olderCutsRecyclerView, ScrollingPagerIndicator olderCutsIndicator, ProgressBar olderCutsProgressBar) {
             this.context = context;

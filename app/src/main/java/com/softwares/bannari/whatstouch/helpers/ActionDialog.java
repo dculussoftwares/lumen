@@ -22,7 +22,7 @@ public class ActionDialog {
     private final String negativeButtonMessage;
     private final boolean doNotAskAgainVisibility;
     Button yesButton, noButton;
-    DialogClickListener dialogClickListener;
+    final DialogClickListener dialogClickListener;
 
     private final Activity activity;
     private Dialog dialog;

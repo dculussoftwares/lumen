@@ -19,8 +19,8 @@ import com.bumptech.glide.request.RequestOptions;
 import com.google.android.gms.ads.formats.UnifiedNativeAd;
 import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.AdUnifiedListening;
-import com.softwares.bannari.whatstouch.Utils.AdsManager;
+import com.softwares.bannari.whatstouch.utils.AdUnifiedListening;
+import com.softwares.bannari.whatstouch.utils.AdsManager;
 import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
@@ -37,10 +37,10 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     private static final int TYPE_NORMAL = 1;
     private final Method method;
     private boolean isLongSelected = false;
-    Context context;
-    ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
+    final Context context;
+    final ArrayList<Integer> randomNumberArrayList = new ArrayList<>();
     private final ArrayList<Object> totalDataList = new ArrayList<>();
-    MultiSelectionListners multiSelectionListners;
+    final MultiSelectionListners multiSelectionListners;
     ArrayList<MediaModel> mediaModelList;
 
     public GalleryAdapter(Method method, Context context, MultiSelectionListners multiSelectionListners) {

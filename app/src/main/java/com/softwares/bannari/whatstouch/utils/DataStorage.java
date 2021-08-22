@@ -1,4 +1,4 @@
-package com.softwares.bannari.whatstouch.Utils;
+package com.softwares.bannari.whatstouch.utils;
 
 public class DataStorage {
     private static final DataStorage ourInstance = new DataStorage();

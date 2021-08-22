@@ -13,7 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.viewpager.widget.PagerAdapter;
 
 import com.bumptech.glide.Glide;
-import com.softwares.bannari.whatstouch.Activity.VideoPlayer;
+import com.softwares.bannari.whatstouch.activity.VideoPlayer;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
@@ -24,7 +24,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 
 public class ViewPagerAdapter extends PagerAdapter {
-    ArrayList<MediaModel> arrayList;
+    final ArrayList<MediaModel> arrayList;
     private final Activity activity;
 
     public ViewPagerAdapter(Activity activity, ArrayList<MediaModel> arrayList) {

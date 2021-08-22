@@ -1,13 +1,13 @@
 package com.softwares.bannari.whatstouch.models;
 
 public class AppUsageModel {
-    public String mName;
-    public String mEventTime;
-    public String mUsageTime;
-    public int mCount;
-    public long mMobile;
-    public long mWifi;
-    public long mUsageTimeLong;
+    public final String mName;
+    public final String mEventTime;
+    public final String mUsageTime;
+    public final int mCount;
+    public final long mMobile;
+    public final long mWifi;
+    public final long mUsageTimeLong;
 
     public AppUsageModel(String mName, String mEventTime, String mUsageTime, int mCount, long mMobile, long mWifi, long mUsageTimeLong) {
         this.mName = mName;

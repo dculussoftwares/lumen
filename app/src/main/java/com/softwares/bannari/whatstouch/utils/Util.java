@@ -1,9 +1,8 @@
-package com.softwares.bannari.whatstouch.Utils;
+package com.softwares.bannari.whatstouch.utils;
 
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.StrictMode;
@@ -16,6 +15,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 public class Util {
     static final String IMAGE_EXTENSION_JPG = "jpg";
@@ -25,10 +25,9 @@ public class Util {
 
         File folder = new File(path);
         final File[] sortedByDate = folder.listFiles();
-        if (sortedByDate.length == 0) {
+        if (Objects.requireNonNull(sortedByDate).length == 0) {
             return;
         }
-        assert sortedByDate != null;
 
         Arrays.sort(sortedByDate, LastModifiedFileComparator.LASTMODIFIED_COMPARATOR);
         shareMultiple(Arrays.asList(sortedByDate), activity);
@@ -118,7 +117,7 @@ public class Util {
 
     public static void deleteRecursive(File fileOrDirectory) {
         if (fileOrDirectory.isDirectory())
-            for (File child : fileOrDirectory.listFiles())
+            for (File child : Objects.requireNonNull(fileOrDirectory.listFiles()))
                 deleteRecursive(child);
 
         fileOrDirectory.delete();

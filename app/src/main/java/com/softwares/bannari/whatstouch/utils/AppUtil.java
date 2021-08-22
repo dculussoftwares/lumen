@@ -1,4 +1,4 @@
-package com.softwares.bannari.whatstouch.Utils;
+package com.softwares.bannari.whatstouch.utils;
 
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;

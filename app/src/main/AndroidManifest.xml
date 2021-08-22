@@ -50,7 +50,7 @@
 
         <activity android:name=".MainActivity" />
         <activity
-            android:name=".Onboarding.IntroActivity"
+            android:name=".onboarding.IntroActivity"
             android:theme="@style/SplashTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -58,8 +58,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".Activity.ViewPagerActivity" />
-        <activity android:name=".Activity.VideoPlayer" />
+        <activity android:name=".activity.ViewPagerActivity" />
+        <activity android:name=".activity.VideoPlayer" />
 
         <meta-data
             android:name="preloaded_fonts"
@@ -73,7 +73,7 @@
             android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast"></action>
+                <action android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast" />
             </intent-filter>
         </receiver>
 

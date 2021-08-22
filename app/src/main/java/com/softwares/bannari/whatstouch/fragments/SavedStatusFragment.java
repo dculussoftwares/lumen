@@ -35,11 +35,11 @@ import com.github.ybq.android.spinkit.style.Wave;
 import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.android.material.chip.ChipGroup;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.softwares.bannari.whatstouch.Activity.ViewPagerActivity;
-import com.softwares.bannari.whatstouch.Interface.OnClick;
+import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
+import com.softwares.bannari.whatstouch.onclick.OnClick;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.Utils.GalleryManager;
-import com.softwares.bannari.whatstouch.Utils.Util;
+import com.softwares.bannari.whatstouch.utils.GalleryManager;
+import com.softwares.bannari.whatstouch.utils.Util;
 import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
 import com.softwares.bannari.whatstouch.helpers.DeleteActionDialog;
 import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
@@ -68,7 +68,7 @@ public class SavedStatusFragment extends Fragment {
     private FirebaseAnalytics mFirebaseAnalytics;
     CardView removeAllSection, deleteAllSelection, downloadAllSection, shareAllSelection;
     MultiSelectionListners multiSelectionListners;
-    public ArrayList<String> selectedMediaPath = new ArrayList<>();
+    public final ArrayList<String> selectedMediaPath = new ArrayList<>();
     View selectionActionBar;
 
     public SavedStatusFragment() {
@@ -238,13 +238,14 @@ public class SavedStatusFragment extends Fragment {
 
     @SuppressLint("StaticFieldLeak")
     public class LoadGalleryTask extends AsyncTask<Void, Void, Void> {
-        ChipGroup mediaTypeChipGroup;
-        RecyclerView galleryRecyclerView;
-        ProgressBar galleryLoadingProgressBar;
-        TextView shotsCount;
+        final ChipGroup mediaTypeChipGroup;
+        final RecyclerView galleryRecyclerView;
+        final ProgressBar galleryLoadingProgressBar;
+        final TextView shotsCount;
         ArrayList galleryList = new ArrayList<>();
-        View todayStatusEmpty, selectionAction;
-        OnClick onClick = (OnClick) position -> {
+        final View todayStatusEmpty;
+        final View selectionAction;
+        final OnClick onClick = (OnClick) position -> {
 
             Bundle bundle = new Bundle();
             bundle.putSerializable("galleryList", galleryList);
@@ -254,7 +255,7 @@ public class SavedStatusFragment extends Fragment {
             intent.putExtra(Constants.VIEW_PAGER_MODEL, new ViewPagerModel(true, true, false, true));
             startActivity(intent);
         };
-        Method method = new Method(((requireActivity())), onClick);
+        final Method method = new Method(((requireActivity())), onClick);
 
 
         public LoadGalleryTask(ChipGroup mediaTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty, View selectionAction) {
