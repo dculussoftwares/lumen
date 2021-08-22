@@ -1,7 +1,6 @@
 package com.softwares.bannari.whatstouch.tasks;
 
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_ACTION;
-import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_ACTION_END;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_ACTION_STATUS;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_ACTION;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_COUNT;

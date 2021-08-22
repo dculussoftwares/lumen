@@ -2,11 +2,9 @@ package com.softwares.bannari.whatstouch.tasks;
 
 import static com.softwares.bannari.whatstouch.models.Constants.DOWNLOAD_JOB_ACTION;
 
-
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
-import android.util.Log;
 import android.widget.Toast;
 
 import com.softwares.bannari.whatstouch.R;

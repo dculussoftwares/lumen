@@ -25,7 +25,6 @@ public class ThemeHelper {
 
     public static final String LIGHT_MODE = "light";
     public static final String DARK_MODE = "dark";
-    public static final String DEFAULT_MODE = "default";
 
     public static void applyTheme(@NonNull String themePref) {
         switch (themePref) {

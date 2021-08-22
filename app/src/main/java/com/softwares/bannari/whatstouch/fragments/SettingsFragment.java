@@ -16,6 +16,8 @@ import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.helpers.ThemeHelper;
 
+import java.util.Objects;
+
 public class SettingsFragment extends PreferenceFragmentCompat {
     FirebaseAnalytics mFirebaseAnalytics;
 
@@ -36,6 +38,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
 
         View view = super.onCreateView(inflater, container, savedInstanceState);
+        assert view != null;
         view.setBackgroundColor(getResources().getColor(R.color.layout_background_start));
         return view;
     }
@@ -57,17 +60,12 @@ public class SettingsFragment extends PreferenceFragmentCompat {
                     });
         }
 
-        Preference var10000 = this.findPreference((CharSequence) "language");
-        if (var10000 != null) {
-            var10000.setOnPreferenceChangeListener((Preference.OnPreferenceChangeListener) ($noName_0, newValue) -> {
+        Preference languagePreference = this.findPreference((CharSequence) "language");
+        if (languagePreference != null) {
+            languagePreference.setOnPreferenceChangeListener((Preference.OnPreferenceChangeListener) ($noName_0, newValue) -> {
                 String language = newValue.toString();
-                if (var10000 == null) {
-                    return false;
-                } else {
-
-                    ((MainActivity) getActivity()).changeLang(language);
-                    return true;
-                }
+                ((MainActivity) requireActivity()).changeLang(language);
+                return true;
             });
         }
 

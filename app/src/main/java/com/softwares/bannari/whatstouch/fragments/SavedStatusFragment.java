@@ -44,7 +44,6 @@ import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
 import com.softwares.bannari.whatstouch.helpers.DeleteActionDialog;
 import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
-import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
 import com.softwares.bannari.whatstouch.tasks.DeleteService;
@@ -78,11 +77,11 @@ public class SavedStatusFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(requireContext());
         Bundle bundle = new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "SavedScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
-        getActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
+        requireActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
     }
 
     @Nullable
@@ -123,7 +122,7 @@ public class SavedStatusFragment extends Fragment {
         savedStatusEmpty.setVisibility(View.GONE);
         emptyMsgForSavedStatus.setText(R.string.saved_empty_msg);
         shareBtn.setOnClickListener(v -> {
-            Util.shareText(getActivity(), getActivity().getResources().getString(R.string.sharing_msg));
+            Util.shareText(requireActivity(), requireActivity().getResources().getString(R.string.sharing_msg));
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_application_link_share", buttonBundles);
@@ -218,7 +217,7 @@ public class SavedStatusFragment extends Fragment {
         loadGalleryTask.execute();
         loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
         loadAdsTask.execute();
-        getActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
+        requireActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
     }
 
     @Override
@@ -231,7 +230,7 @@ public class SavedStatusFragment extends Fragment {
             loadAdsTask.cancel(true);
         }
         try {
-            getActivity().unregisterReceiver(deleteBroadcastReciver);
+            requireActivity().unregisterReceiver(deleteBroadcastReciver);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -255,7 +254,7 @@ public class SavedStatusFragment extends Fragment {
             intent.putExtra(Constants.VIEW_PAGER_MODEL, new ViewPagerModel(true, true, false, true));
             startActivity(intent);
         };
-        Method method = new Method(((getActivity())), onClick);
+        Method method = new Method(((requireActivity())), onClick);
 
 
         public LoadGalleryTask(ChipGroup mediaTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty, View selectionAction) {
@@ -279,7 +278,7 @@ public class SavedStatusFragment extends Fragment {
         protected Void doInBackground(Void... voids) {
             String STATUS_PATH = Constants.OLD_STATUS_SAVING_PATH;
 
-            galleryList = mediaTypeChipGroupCheckedAction(mediaTypeChipGroup.getCheckedChipId(), STATUS_PATH);
+            galleryList = mediaTypeChipGroupCheckedAction(mediaTypeChipGroup.getCheckedChipId());
 
             return null;
         }
@@ -310,8 +309,8 @@ public class SavedStatusFragment extends Fragment {
     }
 
 
-    private ArrayList mediaTypeChipGroupCheckedAction(int id, String STATUS_PATH) {
-        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
+    private ArrayList mediaTypeChipGroupCheckedAction(int id) {
+        ArrayList galleryArrayList = new ArrayList<>();
         if (R.id.all_media_type == id) {
             Log.i("omm", "**");
             galleryArrayList = GalleryManager.getSavedAllStatus();
@@ -334,7 +333,7 @@ public class SavedStatusFragment extends Fragment {
         return galleryArrayList;
     }
 
-    private BroadcastReceiver deleteBroadcastReciver = new BroadcastReceiver() {
+    private final BroadcastReceiver deleteBroadcastReciver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             if (intent.getExtras() != null) {
@@ -342,7 +341,7 @@ public class SavedStatusFragment extends Fragment {
                 boolean deleteState = intent.getBooleanExtra(DELETE_JOB_ACTION_STATUS, false);
                 if (deleteActionDialog != null) {
                     deleteActionDialog.setProgressValue(deletedItemCount);
-                    if (deleteState == false) {
+                    if (!deleteState) {
                         deleteActionDialog.dismiss();
                         loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
                         loadGalleryTask.execute();
@@ -357,7 +356,7 @@ public class SavedStatusFragment extends Fragment {
     public void onPause() {
         super.onPause();
         try {
-            getActivity().unregisterReceiver(deleteBroadcastReciver);
+            requireActivity().unregisterReceiver(deleteBroadcastReciver);
         } catch (Exception e) {
             e.printStackTrace();
         }

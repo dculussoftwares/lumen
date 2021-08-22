@@ -1,11 +1,8 @@
 package com.softwares.bannari.whatstouch.Activity;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
-import android.media.MediaScannerConnection;
 import android.net.Uri;
-import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -38,21 +35,14 @@ import com.softwares.bannari.whatstouch.Utils.ZoomOutTransformation;
 import com.softwares.bannari.whatstouch.adapters.ViewPagerAdapter;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.MediaModel;
-import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
 import com.softwares.bannari.whatstouch.tasks.DeleteService;
 import com.softwares.bannari.whatstouch.tasks.DownloadService;
 
-import org.apache.commons.io.FileUtils;
-
 import java.io.File;
-import java.io.IOException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.Objects;
-import java.util.Random;
 
 public class ViewPagerActivity extends LocalizationActivity {
     LinearLayout downloadLayout, profileLayout, repostLayout, deleteLayout;
@@ -62,7 +52,6 @@ public class ViewPagerActivity extends LocalizationActivity {
     private ArrayList<MediaModel> showArray = new ArrayList<>();
     private Method method;
     private Animation myAnim;
-    private ProgressBar progressBar;
     private FirebaseAnalytics mFirebaseAnalytics;
     Bundle buttonBundles;
     private AdManagerInterstitialAd mAdManagerInterstitialAd;
@@ -102,7 +91,7 @@ public class ViewPagerActivity extends LocalizationActivity {
 
         Sprite doubleBounce = new Wave();
         doubleBounce.setColor(R.color.chip_active);
-        progressBar = findViewById(R.id.viewpager_spinkit);
+        ProgressBar progressBar = findViewById(R.id.viewpager_spinkit);
         progressBar.setIndeterminateDrawable(doubleBounce);
         progressBar.setVisibility(View.GONE);
 
@@ -142,7 +131,7 @@ public class ViewPagerActivity extends LocalizationActivity {
 
         downloadLayout.setOnClickListener(view -> {
             download.startAnimation(myAnim);
-            ArrayList<String> selectedMedia = new ArrayList();
+            ArrayList<String> selectedMedia = new ArrayList<>();
             if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
                 selectedMedia.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
             } else {

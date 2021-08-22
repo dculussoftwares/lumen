@@ -94,7 +94,7 @@ public class VideoSlicerFragment extends Fragment {
     Runnable runnable = () -> {
         try {
 
-            (getActivity()).runOnUiThread(() -> {
+           requireActivity().runOnUiThread(() -> {
                 perVideoProgress.setCurrentProgress(0);
                 totalVideoProgress.setCurrentProgress(0);
                 activeProgressTheme();
@@ -112,7 +112,7 @@ public class VideoSlicerFragment extends Fragment {
         adsManager = new AdsManager(getContext());
         List<String> permissionReqlist = new ArrayList<>();
 
-        if (!PermissionUtil.isGranted((getContext()), Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+        if (!PermissionUtil.isGranted((requireContext()), Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
             permissionReqlist.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
 
         }
@@ -124,9 +124,9 @@ public class VideoSlicerFragment extends Fragment {
         }
 
         if (reqarray.length > 0)
-            ActivityCompat.requestPermissions((getActivity()), reqarray, 100);
+            ActivityCompat.requestPermissions((requireActivity()), reqarray, 100);
 
-        mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(requireContext());
         Bundle bundle = new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "SlicerScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
@@ -232,7 +232,7 @@ public class VideoSlicerFragment extends Fragment {
         });
         emptyMsgForLatestUpdates.setText(R.string.older_cuts_empty_msg);
         shareBtn.setOnClickListener(v -> {
-            Util.shareText(getActivity(), getActivity().getResources().getString(R.string.sharing_msg));
+            Util.shareText(requireActivity(), requireActivity().getResources().getString(R.string.sharing_msg));
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_application_link_share", buttonBundles);
@@ -343,9 +343,7 @@ public class VideoSlicerFragment extends Fragment {
         @Override
         protected String doInBackground(Void... voids) {
             if (cutVideoFolderList != null && cutVideoFolderList.length > 0) {
-                getActivity().runOnUiThread(() -> {
-                            olderCutsEmpty.setVisibility(View.GONE);
-                        }
+                requireActivity().runOnUiThread(() -> olderCutsEmpty.setVisibility(View.GONE)
                 );
 
                 Arrays.sort(cutVideoFolderList, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
@@ -403,14 +401,12 @@ public class VideoSlicerFragment extends Fragment {
                     intent.putExtra(Constants.VIEW_PAGER_MODEL, new ViewPagerModel(true, true, false, true));
                     startActivity(intent);
                 };
-                Method method = new Method((getActivity()), onClick);
+                Method method = new Method((requireActivity()), onClick);
                 galleryCardAdapter = new GalleryCardAdapter(method, getContext());
                 galleryCardAdapter.setGallery(olderCutsArrayList);
 
             } else {
-                getActivity().runOnUiThread(() -> {
-                            olderCutsEmpty.setVisibility(View.VISIBLE);
-                        }
+                requireActivity().runOnUiThread(() -> olderCutsEmpty.setVisibility(View.VISIBLE)
                 );
             }
             return null;
@@ -449,7 +445,7 @@ public class VideoSlicerFragment extends Fragment {
                     String duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
                     DataStorage.getInstance().setSplitDuration(Constants.DEFAULT_VIDEO_CUT_LENGTH);
                     @SuppressLint("SimpleDateFormat") final String outputPath = Constants.CUT_VIDEO_SAVING_PATH + File.separator + Constants.VIDEO_CUT_FOLDER_NAME + new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
-                    times = Integer.parseInt(duration) / (Constants.DEFAULT_VIDEO_CUT_LENGTH * 1000);
+                    times = Integer.parseInt(duration) / (Constants.DEFAULT_VIDEO_CUT_LENGTH * 1000L);
                     if (remaining != 0) {
                         times += 1;
                     }
@@ -474,7 +470,7 @@ public class VideoSlicerFragment extends Fragment {
 
                                         @Override
                                         public void progress(double progress) {
-                                            (getActivity()).runOnUiThread(() -> {
+                                            requireActivity().runOnUiThread(() -> {
                                                 perVideoProgress.setCurrentProgress((int) (progress));
                                                 perVideoProgress.setProgressTextAdapter(PERCENTAGE_TEXT_ADAPTER);
 
@@ -483,7 +479,7 @@ public class VideoSlicerFragment extends Fragment {
 
                                         @Override
                                         public void parts(long parts) {
-                                            (getActivity()).runOnUiThread(() -> {
+                                           requireActivity().runOnUiThread(() -> {
 
                                                 if (!(parts < totalParts))
                                                     totalParts = parts;
@@ -497,7 +493,7 @@ public class VideoSlicerFragment extends Fragment {
                                         @Override
                                         public void completed() {
 
-                                            (getActivity()).runOnUiThread(() -> {
+                                           requireActivity().runOnUiThread(() -> {
                                                 totalParts = 0;
                                                 perVideoProgress.setCurrentProgress(100);
                                                 perVideoProgress.setProgressTextAdapter(PERCENTAGE_TEXT_ADAPTER);
@@ -537,9 +533,7 @@ public class VideoSlicerFragment extends Fragment {
             }
         } else {
             cancelTirmingBtn.setVisibility(View.GONE);
-            getActivity().runOnUiThread(() -> {
-                cancelProgressTheme();
-            });
+            requireActivity().runOnUiThread(this::cancelProgressTheme);
             graphicsHandler.postDelayed(runnable, 2000);
 
         }

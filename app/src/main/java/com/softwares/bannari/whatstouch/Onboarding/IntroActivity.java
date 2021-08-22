@@ -59,7 +59,7 @@ public class IntroActivity extends LocalizationActivity implements AdapterView.O
         tabIndicator = findViewById(R.id.tab_indicator);
         languageSpinner = findViewById(R.id.choose_lang_spinner);
 
-        List<String> categories = new ArrayList<String>();
+        List<String> categories = new ArrayList<>();
         categories.add(getResources().getString(R.string.english));
         categories.add(getResources().getString(R.string.tamil));
 
@@ -67,7 +67,7 @@ public class IntroActivity extends LocalizationActivity implements AdapterView.O
         languageMaping.put(getResources().getString(R.string.tamil), "ta");
 
 
-        ArrayAdapter<String> dataAdapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, categories);
+        ArrayAdapter<String> dataAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, categories);
         dataAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 
         // attaching data adapter to spinner
@@ -90,12 +90,7 @@ public class IntroActivity extends LocalizationActivity implements AdapterView.O
         tabIndicator.setupWithViewPager(screenPager);
 
         //Button Next
-        btnNext.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                screenPager.setCurrentItem(screenPager.getCurrentItem() + 1, true);
-            }
-        });
+        btnNext.setOnClickListener(view -> screenPager.setCurrentItem(screenPager.getCurrentItem() + 1, true));
 
         tabIndicator.addOnTabSelectedListener(new TabLayout.BaseOnTabSelectedListener() {
             @Override
@@ -117,23 +112,19 @@ public class IntroActivity extends LocalizationActivity implements AdapterView.O
         });
 
         //Button Get Started
-        btnGetStarted.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Log.i("ommm", "Omm clicked");
-                Intent mainActivity = new Intent(getApplicationContext(), MainActivity.class);
-                startActivity(mainActivity);
-                savePrefsData();
-                finish();
-            }
+        btnGetStarted.setOnClickListener(view -> {
+            Log.i("ommm", "Omm clicked");
+            Intent mainActivity = new Intent(getApplicationContext(), MainActivity.class);
+            startActivity(mainActivity);
+            savePrefsData();
+            finish();
         });
 
     }
 
     private boolean restorePreData() {
         SharedPreferences preferences = getApplicationContext().getSharedPreferences("myPrefs", MODE_PRIVATE);
-        Boolean isIntroActivityOpenedBefore = preferences.getBoolean("isIntroOpened", false);
-        return isIntroActivityOpenedBefore;
+        return preferences.getBoolean("isIntroOpened", false);
     }
 
     private void savePrefsData() {
@@ -152,6 +143,7 @@ public class IntroActivity extends LocalizationActivity implements AdapterView.O
     public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
         String item = parent.getItemAtPosition(position).toString();
         String lang = languageMaping.get(item);
+        assert lang != null;
         setLanguage(lang);
         Bundle langBundles = new Bundle();
         langBundles.putString("value", lang);

@@ -98,17 +98,10 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getLegacyPath() != null ? mediaModel.getLegacyPath() : Uri.parse(mediaModel.getUriPath())).transition(BitmapTransitionOptions.withCrossFade()).into(latestUpdatesGalleryViewHolders.olderCutsThumbnail);
 
 
-        latestUpdatesGalleryViewHolders.olderCutsThumbnail.setOnClickListener(view -> {
-            method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList);
-        });
+        latestUpdatesGalleryViewHolders.olderCutsThumbnail.setOnClickListener(view -> method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList));
 
         latestUpdatesGalleryViewHolders.galleryViewDeleteBtn.setOnClickListener(v -> {
-//            if (mediaModel.setLegacyFolderPath != null) {
-//                Util.deleteFiles(new File(mediaModel.setLegacyFolderPath));
-//            } else if (mediaModel.path != null) {
-//                Util.deleteFiles(new File(mediaModel.path));
-//
-//            }
+
             ArrayList<String> selectedMedia = new ArrayList<>();
 
             if (mediaModel.setLegacyFolderPath != null) {
@@ -129,9 +122,6 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
             }
 
-//            final DocumentFile documentFile = DocumentFile.fromSingleUri(context, Uri.parse(mediaModel.getFolderUriPath()));
-//            DocumentFileUtils.deleteRecursively(documentFile,context);
-
             new DeleteService(selectedMedia, context).delete();
 
             totalDataList.remove(position);
@@ -140,8 +130,6 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
         if (mediaModel.setLegacyFolderPath == null || mediaModel.setLegacyFolderPath.length() == 0) {
             latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> {
-//                method.share(mediaModel.getUriPath(), mediaModel.mediaType);
-
 
                 final ArrayList<String> selectedPaths = new ArrayList<>();
 

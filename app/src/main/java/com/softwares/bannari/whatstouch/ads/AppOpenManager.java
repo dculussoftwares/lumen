@@ -26,11 +26,9 @@ import java.util.Date;
 public class AppOpenManager implements LifecycleObserver, Application.ActivityLifecycleCallbacks {
     private static final String LOG_TAG = "AppOpenManager";
 
-    boolean x = AppUtil.isDebug();
     private static String AD_UNIT_ID;
     private AppOpenAd appOpenAd = null;
     private long loadTime = 0;
-    private AppOpenAd.AppOpenAdLoadCallback loadCallback;
     private Activity currentActivity;
 
     private final MyApplication myApplication;
@@ -99,23 +97,23 @@ public class AppOpenManager implements LifecycleObserver, Application.ActivityLi
             return;
         }
 
-        loadCallback =
-                new AppOpenAd.AppOpenAdLoadCallback() {
+        // Handle the error.
+        AppOpenAd.AppOpenAdLoadCallback loadCallback = new AppOpenAd.AppOpenAdLoadCallback() {
 
 
-                    @Override
-                    public void onAdLoaded(AppOpenAd ad) {
-                        AppOpenManager.this.appOpenAd = ad;
-                        AppOpenManager.this.loadTime = (new Date()).getTime();
-                    }
+            @Override
+            public void onAdLoaded(@NonNull AppOpenAd ad) {
+                AppOpenManager.this.appOpenAd = ad;
+                AppOpenManager.this.loadTime = (new Date()).getTime();
+            }
 
 
-                    @Override
-                    public void onAdFailedToLoad(LoadAdError loadAdError) {
-                        // Handle the error.
-                    }
+            @Override
+            public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
+                // Handle the error.
+            }
 
-                };
+        };
         AdRequest request = getAdRequest();
         AppOpenAd.load(
                 myApplication, AD_UNIT_ID, request,

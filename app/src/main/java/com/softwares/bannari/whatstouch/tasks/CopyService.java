@@ -29,6 +29,7 @@ public class CopyService extends IntentService {
 
     @Override
     protected void onHandleIntent(@Nullable Intent intent) {
+
         arrayList = (ArrayList<String>) intent.getSerializableExtra("paths");
         for (int i = arrayList.size() - 1; i >= 0; i--) {
 
@@ -77,7 +78,7 @@ public class CopyService extends IntentService {
         }
     }
 
-    private static boolean writeStream(InputStream inputStream, OutputStream outputStream) throws IOException {
+    private static void writeStream(InputStream inputStream, OutputStream outputStream) throws IOException {
         byte[] buffer = new byte[1024];
         int bytesRead;
         //copy the file content in bytes
@@ -90,7 +91,6 @@ public class CopyService extends IntentService {
 
         inputStream.close();
 
-        return true;
     }
 
 }

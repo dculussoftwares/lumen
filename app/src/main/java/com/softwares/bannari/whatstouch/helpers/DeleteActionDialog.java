@@ -3,7 +3,6 @@ package com.softwares.bannari.whatstouch.helpers;
 import android.app.Activity;
 import android.app.Dialog;
 import android.view.Window;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.softwares.bannari.whatstouch.R;
@@ -13,19 +12,13 @@ import antonkozyriatskyi.circularprogressindicator.CircularProgressIndicator;
 public class DeleteActionDialog {
     private TextView alertTitle;
     private TextView alertSubtitle;
-    private ImageView helperImage;
-    private int maxCount;
-
-
     private final Activity activity;
     private Dialog dialog;
     CircularProgressIndicator deleteProgressBar;
 
 
     public DeleteActionDialog(String alertTitle, String alertSubject, int maxCount, Activity activity) {
-        this.maxCount = maxCount;
         this.activity = activity;
-
         setDialog();
         findViews();
         setData(alertTitle, alertSubject, maxCount);
@@ -41,7 +34,7 @@ public class DeleteActionDialog {
     }
 
     public void setProgressValue(int count) {
-        deleteProgressBar.setCurrentProgress(Double.valueOf(count));
+        deleteProgressBar.setCurrentProgress((double) count);
     }
 
 
@@ -61,7 +54,7 @@ public class DeleteActionDialog {
     private void setData(String title, String subtitle, int maxCount) {
         alertTitle.setText(title);
         alertSubtitle.setText(subtitle);
-        deleteProgressBar.setMaxProgress(Double.valueOf(maxCount));
+        deleteProgressBar.setMaxProgress((double) maxCount);
 
     }
 }

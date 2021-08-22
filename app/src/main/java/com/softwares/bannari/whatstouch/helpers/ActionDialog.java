@@ -20,7 +20,7 @@ public class ActionDialog {
     CheckBox doNotAskAgainCB;
     private final String positiveButtonMessage;
     private final String negativeButtonMessage;
-    private boolean doNotAskAgainVisibility;
+    private final boolean doNotAskAgainVisibility;
     Button yesButton, noButton;
     DialogClickListener dialogClickListener;
 

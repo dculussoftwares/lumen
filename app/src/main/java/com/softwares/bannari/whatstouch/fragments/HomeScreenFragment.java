@@ -66,9 +66,9 @@ import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import bot.box.appusage.contract.PackageContracts;
 import bot.box.appusage.handler.Monitor;
@@ -109,7 +109,7 @@ public class HomeScreenFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(requireContext());
         Bundle bundle = new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "HomeScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
@@ -182,7 +182,7 @@ public class HomeScreenFragment extends Fragment {
             mFirebaseAnalytics.logEvent("usage_permission", bundle);
         });
         shareBtn.setOnClickListener((v) -> {
-            Util.shareText(getActivity(), getActivity().getResources().getString(R.string.sharing_msg));
+            Util.shareText(requireActivity(), requireActivity().getResources().getString(R.string.sharing_msg));
             Bundle bundle = new Bundle();
             bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_application_link_share", bundle);
@@ -434,7 +434,7 @@ public class HomeScreenFragment extends Fragment {
     }
 
     public String getURLForResource(int resourceId) {
-        return Uri.parse("android.resource://" + R.class.getPackage().getName() + "/" + resourceId).toString();
+        return Uri.parse("android.resource://" + Objects.requireNonNull(R.class.getPackage()).getName() + "/" + resourceId).toString();
     }
 
     public List<ApplicationAdsModel> loadApplicationAdsListFromWebAndLocal() {
@@ -471,6 +471,7 @@ public class HomeScreenFragment extends Fragment {
                 @Override
                 public void onResponse(@NotNull Call<ApplicationAdsListModel> call, retrofit2.@NotNull Response<ApplicationAdsListModel> response) {
                     ApplicationAdsListModel resource = response.body();
+                    assert resource != null;
                     for (com.softwares.bannari.whatstouch.Api.ApplicationAdsModel applicationAdsModel : resource.applicationList) {
                         applictionAdsLists.add(0, new ApplicationAdsModel(applicationAdsModel.getAppName(), applicationAdsModel.getAppReview(), applicationAdsModel.getAdBackground(), applicationAdsModel.getAppIcon(), applicationAdsModel.isFullScreenAd(), applicationAdsModel.getButtonName(), applicationAdsModel.getAppLink(), applicationAdsModel.getAppId(), applicationAdsModel.isGradientEnabled()));
                         if (applicationAdsAdapter != null)
@@ -502,7 +503,6 @@ public class HomeScreenFragment extends Fragment {
     public class LatestUpdatesTask extends AsyncTask<Void, Void, String> {
         Context context;
         RecyclerView lastUpdatesRecyclerView;
-        ArrayList<File> lastUpdatesArrayList = new ArrayList();
         GalleryCardAdapter galleryCardAdapter;
         ScrollingPagerIndicator lastUpdatesIndicator;
         ProgressBar latestUpdatesProgressBar;
@@ -534,9 +534,9 @@ public class HomeScreenFragment extends Fragment {
         @Override
         protected String doInBackground(Void... voids) {
             if (isWhatsappUriEnabled) {
-                lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.NormalWhatsapp, getContext()));
-                lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.BusinessWhatsapp, getContext()));
-                lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.GBWhatsapp, getContext()));
+                lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.NormalWhatsapp, requireContext()));
+                lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.BusinessWhatsapp, requireContext()));
+                lastUpdatesGalleryArraylist.addAll(GalleryManager.getStatus(WhatsappType.GBWhatsapp, requireContext()));
 
 
                 OnClick onClick = (OnClick) position -> {
@@ -547,7 +547,7 @@ public class HomeScreenFragment extends Fragment {
                     intent.putExtra(Constants.VIEW_PAGER_MODEL, new ViewPagerModel(true, true, true, true));
                     startActivity(intent);
                 };
-                Method method = new Method((getActivity()), onClick);
+                Method method = new Method((requireActivity()), onClick);
                 galleryCardAdapter = new GalleryCardAdapter(method, getContext());
                 galleryCardAdapter.setGallery(lastUpdatesGalleryArraylist);
             }
@@ -590,11 +590,10 @@ public class HomeScreenFragment extends Fragment {
 
     private boolean checkWhatsappUriEnabled() {
         if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-            SharedPreferences preferences = getContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
-            boolean uriStatus = (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty()) ||
+            SharedPreferences preferences = requireContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+            return (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty()) ||
                     (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty()) ||
                     (!preferences.getString(WhatsappType.NormalWhatsapp.toString(), "").isEmpty());
-            return uriStatus;
         }
         return true;
     }

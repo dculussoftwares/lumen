@@ -94,18 +94,18 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
     View selectionActionBar;
     MultiSelectionListners multiSelectionListners;
     ActionDialog actionDialog;
-    private int requestCodeForNormalWhatsapp = 1400;
-    private int requestCodeForBusinessWhatsapp = 1401;
-    private int requestCodeForGBWhatsapp = 1402;
+    private final int requestCodeForNormalWhatsapp = 1400;
+    private final int requestCodeForBusinessWhatsapp = 1401;
+    private final int requestCodeForGBWhatsapp = 1402;
     private int requestCodeForPermission = 0;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        getActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
+        requireActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
 
-        mFirebaseAnalytics = FirebaseAnalytics.getInstance(getContext());
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(requireContext());
         Bundle bundle = new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "TodayStatusScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
@@ -159,13 +159,14 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         todayStatusEmpty.setVisibility(View.GONE);
         emptyMsgForTodayUpdates.setText(R.string.today_empty_msg);
         shareBtn.setOnClickListener(v -> {
-            Util.shareText(getActivity(), getActivity().getResources().getString(R.string.sharing_msg));
+            Util.shareText(requireActivity(),
+                    requireActivity().getResources().getString(R.string.sharing_msg));
             Bundle bundle = new Bundle();
             bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_application_link_share", bundle);
         });
 
-        if (!Constants.getConstants((getContext())).isNormalWhatsupInstalled) {
+        if (!Constants.getConstants((requireContext())).isNormalWhatsupInstalled) {
             normalWhatsupChip.setActivated(false);
             normalWhatsupChip.setOnClickListener(v -> CookieBar.build(getActivity())
                     .setTitle(R.string.toast_n_wh_tittle)
@@ -183,7 +184,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
             normalWhatsupChip.setChipBackgroundColor(ColorStateList.valueOf(Color.GRAY));
             normalWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
         }
-        if (!Constants.getConstants(getContext()).isWhatsupBusinessInstalled) {
+        if (!Constants.getConstants(requireContext()).isWhatsupBusinessInstalled) {
             businessWhatsupChip.setActivated(false);
             businessWhatsupChip.setOnClickListener(v -> CookieBar.build(getActivity())
                     .setTitle(R.string.toast_b_wh_tittle)
@@ -201,7 +202,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
             businessWhatsupChip.setChipBackgroundColor(ColorStateList.valueOf(Color.GRAY));
             businessWhatsupChip.setTextColor(ColorStateList.valueOf(Color.WHITE));
         }
-        if (!Constants.getConstants(getContext()).isGBWhatsupInstalled) {
+        if (!Constants.getConstants(requireContext()).isGBWhatsupInstalled) {
             gbWhatsupChip.setActivated(false);
             gbWhatsupChip.setOnClickListener(v -> CookieBar.build(getActivity())
                     .setTitle(R.string.toast_gb_wh_tittle)
@@ -327,7 +328,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
         loadAdsTask.execute();
 
-        getActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
+        requireActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
     }
 
     @Override
@@ -340,7 +341,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
             loadAdsTask.cancel(true);
         }
         try {
-            getActivity().unregisterReceiver(deleteBroadcastReciver);
+            requireActivity().unregisterReceiver(deleteBroadcastReciver);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -351,9 +352,9 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
 
-            SharedPreferences preferences = getContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+            SharedPreferences preferences = requireContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
             String uriString = preferences.getString(whatsappType.toString(), null);
-            StorageManager sm = (StorageManager) getContext().getSystemService(Context.STORAGE_SERVICE);
+            StorageManager sm = (StorageManager) requireContext().getSystemService(Context.STORAGE_SERVICE);
 
             if (uriString == null) {
                 actionDialog = new ActionDialog(getResources().getString(R.string.external_file_access_title), getResources().getString(R.string.external_file_access_subject)
@@ -404,7 +405,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         WhatsappType whatsappType = null;
         if (R.id.normal_whatsup_type == id) {
             whatsappType = NormalWhatsapp;
-            if (Constants.getConstants(getContext()).isNormalWhatsupInstalled)
+            if (Constants.getConstants(requireContext()).isNormalWhatsupInstalled)
                 checkPermissionExists(whatsappType);
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
@@ -412,7 +413,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         }
         if (R.id.business_whatsup_type == id) {
             whatsappType = BusinessWhatsapp;
-            if (Constants.getConstants(getContext()).isWhatsupBusinessInstalled)
+            if (Constants.getConstants(requireContext()).isWhatsupBusinessInstalled)
                 checkPermissionExists(whatsappType);
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
@@ -420,7 +421,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         }
         if (R.id.gb_whatsup_type == id) {
             whatsappType = GBWhatsapp;
-            if (Constants.getConstants(getContext()).isGBWhatsupInstalled)
+            if (Constants.getConstants(requireContext()).isGBWhatsupInstalled)
                 checkPermissionExists(whatsappType);
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
@@ -439,7 +440,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         ArrayList galleryList = new ArrayList<>();
         View todayStatusEmpty;
         View selectionAction;
-        private WhatsappType whatsappType;
+        private final WhatsappType whatsappType;
         OnClick onClick = (OnClick) position -> {
 
             Bundle bundle = new Bundle();
@@ -450,7 +451,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
             intent.putExtra(Constants.VIEW_PAGER_MODEL, new ViewPagerModel(true, true, true, true));
             startActivity(intent);
         };
-        Method method = new Method(((getActivity())), onClick);
+        Method method = new Method(((requireActivity())), onClick);
 
 
         public LoadGalleryTask(ChipGroup mediaTypeChipGroup, ChipGroup whatsUpTypeChipGroup, RecyclerView galleryRecyclerView, ProgressBar galleryLoadingProgressBar, TextView shotsCount, View todayStatusEmpty, View selectionAction, WhatsappType whatsappType) {
@@ -509,21 +510,21 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
             ArrayList galleryArrayList = new ArrayList<>();
             if (R.id.all_media_type == id) {
                 Log.i("omm", "***All" + whatsappType.toString());
-                galleryArrayList = GalleryManager.getStatus(whatsappType, getContext());
+                galleryArrayList = GalleryManager.getStatus(whatsappType, requireContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_all_media", buttonBundles);
             }
             if (R.id.photos_media_type == id) {
                 Log.i("omm", "***Photo" + whatsappType.toString());
-                galleryArrayList = GalleryManager.getPhotoStatus(whatsappType, getContext());
+                galleryArrayList = GalleryManager.getPhotoStatus(whatsappType, requireContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_photos_media", buttonBundles);
             }
             if (R.id.vedio_media_type == id) {
                 Log.i("omm", "***Video" + whatsappType.toString());
-                galleryArrayList = GalleryManager.getVedioStatus(whatsappType, getContext());
+                galleryArrayList = GalleryManager.getVedioStatus(whatsappType, requireContext());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(id));
                 mFirebaseAnalytics.logEvent("btn_in_today_status_video_media", buttonBundles);
@@ -537,30 +538,31 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
     public void onActivityResult(int requestCode, int resultCode, @Nullable @org.jetbrains.annotations.Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
+        assert data != null;
         Uri uri = data.getData();
-        getActivity().getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        requireActivity().getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
 
         if (requestCode == requestCodeForNormalWhatsapp) {
-            SharedPreferences preferences = getActivity().getApplicationContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+            SharedPreferences preferences = requireActivity().getApplicationContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
             SharedPreferences.Editor editor = preferences.edit();
             editor.putString(NormalWhatsapp.toString(), uri.toString());
             editor.apply();
         }
         if (requestCode == requestCodeForBusinessWhatsapp) {
-            SharedPreferences preferences = getActivity().getApplicationContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+            SharedPreferences preferences = requireActivity().getApplicationContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
             SharedPreferences.Editor editor = preferences.edit();
             editor.putString(BusinessWhatsapp.toString(), uri.toString());
             editor.apply();
         }
         if (requestCode == requestCodeForGBWhatsapp) {
-            SharedPreferences preferences = getActivity().getApplicationContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+            SharedPreferences preferences =  requireActivity().getApplicationContext().getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
             SharedPreferences.Editor editor = preferences.edit();
             editor.putString(GBWhatsapp.toString(), uri.toString());
             editor.apply();
         }
     }
 
-    private BroadcastReceiver deleteBroadcastReciver = new BroadcastReceiver() {
+    private final BroadcastReceiver deleteBroadcastReciver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             if (intent.getExtras() != null) {
@@ -568,7 +570,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
                 boolean deleteState = intent.getBooleanExtra(DELETE_JOB_ACTION_STATUS, false);
                 if (deleteActionDialog != null) {
                     deleteActionDialog.setProgressValue(deletedItemCount);
-                    if (deleteState == false) {
+                    if (!deleteState) {
                         deleteActionDialog.dismiss();
                         WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
                         loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
@@ -584,7 +586,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
     public void onPause() {
         super.onPause();
         try {
-            getActivity().unregisterReceiver(deleteBroadcastReciver);
+            requireActivity().unregisterReceiver(deleteBroadcastReciver);
         } catch (Exception e) {
             e.printStackTrace();
         }
