@@ -52,7 +52,6 @@ public class Constants {
     public static final String DOWNLOAD_JOB_ACTION = "DOWNLOAD_JOB";
     public static final String DELETE_JOB_ACTION = "DELETE_JOB_ACTION";
     public static final String DELETE_JOB_ACTION_STATUS = "DELETE_JOB_ACTION_STATUS";
-    public static final String DELETE_JOB_ACTION_END = "DELETE_JOB_ACTION_END";
     public static final String DELETE_JOB_PROGRESS_ACTION = "DELETE_JOB_PROGRESS_ACTION";
     public static final String DELETE_JOB_PROGRESS_COUNT = "DELETE_JOB_PROGRESS_COUNT";
     public static final String DELETE_JOB_PROGRESS_TOTAL_COUNT = "DELETE_JOB_PROGRESS_TOTAL_COUNT";

@@ -196,9 +196,24 @@ public class HomeScreenFragment extends Fragment {
 
         latestUpdatesProgressBar.setIndeterminateDrawable(new Wave());
 
-        todayStatusFeatureList.setOnClickListener(v -> loadFragment(new TodayStatusFragment()));
-        savedStatusFeatureList.setOnClickListener(v -> loadFragment(new SavedStatusFragment()));
-        videoSlicerFeatureList.setOnClickListener(v -> loadFragment(new VideoSlicerFragment()));
+        todayStatusFeatureList.setOnClickListener(v -> {
+            loadFragment(new TodayStatusFragment());
+            Bundle bundle = new Bundle();
+            bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_feature_list_today_status", bundle);
+        });
+        savedStatusFeatureList.setOnClickListener(v -> {
+            loadFragment(new SavedStatusFragment());
+            Bundle bundle = new Bundle();
+            bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_feature_list_saved_status", bundle);
+        });
+        videoSlicerFeatureList.setOnClickListener(v -> {
+            loadFragment(new VideoSlicerFragment());
+            Bundle bundle = new Bundle();
+            bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_feature_list_video_status", bundle);
+        });
     }
 
     @Override
