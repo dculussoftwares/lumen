@@ -30,7 +30,7 @@ public class DeleteService {
 
 
         FileJobIntentService.enqueueWork(context, i);
-        Toast.makeText(context, context.getResources().getString(R.string.download_msg), Toast.LENGTH_SHORT).show();
+        Toast.makeText(context, context.getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
 
 
     }

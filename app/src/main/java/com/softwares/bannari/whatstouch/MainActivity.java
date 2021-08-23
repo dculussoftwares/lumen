@@ -146,7 +146,6 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
                 PreferenceManager.getDefaultSharedPreferences(this);
         boolean hideNavigationMenu = sharedPref.getBoolean
                 (getResources().getString(R.string.hide_navigation_menu_key), false);
-//        Toast.makeText(this, switchPref.toString(), Toast.LENGTH_SHORT).show();
         if (hideNavigationMenu) {
             CoordinatorLayout.LayoutParams layoutParams = (CoordinatorLayout.LayoutParams) navigation.getLayoutParams();
             layoutParams.setBehavior(new BottomNavigationBehavior());
