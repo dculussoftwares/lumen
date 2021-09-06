@@ -53,7 +53,7 @@
 
     <!--DIA LOUGE S-->
 
-    <string name="enable_whatsup_monitor">Enable Whatsup Monitor</string>
+    <string name="enable_whatsup_monitor">Enable WhatsApp Monitor</string>
     <string name="grant_permission">Yes, Grant permissions</string>
     <string name="exit_app">No, continue</string>
     <string name="permission_title">Permission request</string>
@@ -63,7 +63,7 @@
 
     <string name="latest_updates">Latest Updates</string>
     <string name="usage_access_title">Usage Access Required</string>
-    <string name="usage_access_subject">We need this permission to manage the usage of Whatsup</string>
+    <string name="usage_access_subject">We need this permission to manage the usage of WhatsApp</string>
     <string name="usage_access_positive">Go now (Highly recommended)</string>
     <string name="usage_access_negative">No, continue</string>
 
@@ -75,22 +75,22 @@
     <string name="empty_msg">Empty, Check permission if not enabled</string>
     <string name="empty">Empty !!!</string>
     <string name="latest_updates_empty_msg">No recent status found</string>
-    <string name="today_empty_msg">No status found, Watch status on Whatsup, then come again </string>
+    <string name="today_empty_msg">No status found, Watch status on WhatsApp, then come again </string>
     <string name="saved_empty_msg">No saved items found</string>
     <string name="older_cuts_empty_msg">No sliced videos found</string>
-    <string name="application_usage_empty_msg">Will show statistics, Once you start using Whatsup</string>
+    <string name="application_usage_empty_msg">Will show statistics, Once you start using WhatsApp</string>
 
     <string name="toast_install">INSTALL</string>
-    <string name="toast_n_wh_tittle">Whatsup not installed</string>
+    <string name="toast_n_wh_tittle">WhatsApp not installed</string>
     <string name="toast_body">Click the Install button below, If you installed just now, restart the WhatsTouch</string>
-    <string name="toast_b_wh_tittle">Business Whatsup not installed</string>
-    <string name="toast_gb_wh_tittle">GB Whatsup not installed</string>
-    <string name="toast_gb_wh_body">Google play store not recommending GB whatsup, proceed install by continuing with own risk (This is TELEGRAM group link, get up to date version from this channel)</string>
+    <string name="toast_b_wh_tittle">Business WhatsApp not installed</string>
+    <string name="toast_gb_wh_tittle">GB WhatsApp not installed</string>
+    <string name="toast_gb_wh_body">Google play store not recommending GB WhatsApp, proceed install by continuing with own risk (This is TELEGRAM group link, get up to date version from this channel)</string>
     <string name="n_whatsup_link" translatable="false">https://play.google.com/store/apps/details?id=com.whatsapp</string>
     <string name="b_whatsup_link" translatable="false">https://play.google.com/store/apps/details?id=com.whatsapp.w4b</string>
     <string name="gb_whatsup_link" translatable="false">https://t.me/GBWhats</string>
 
-    <string name="sharing_msg">Hey,\n\n   Did you surprise how I downloaded status in Whatsup? I am using WhatsTouch, Here you can download all type of status, put whole movie as Video status and manage your whatsup like howmuch you spend data and time etc... \n\nGet it for free at Play store, https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
+    <string name="sharing_msg">Hey,\n\n   Did you surprise how I downloaded status in WhatsApp? I am using WhatsTouch, Here you can download all type of status, put whole movie as Video status and manage your WhatsApp like howmuch you spend data and time etc... \n\nGet it for free at Play store, https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
 
     <string name="app_link">""</string>
 
@@ -115,12 +115,12 @@
     <string name="english" translatable="false">English</string>
     <string name="choose_language" translatable="false">Choose language</string>
 
-    <string name="save_whatsup_status">Save Whatsup status</string>
-    <string name="save_status_desc">You can save status form Normal Whatsup, Business Whatsup and GB Whatsup</string>
-    <string name="track_daily_whatsup_usage">Track daily Whatsup Usage</string>
-    <string name="track_daily_whatsup_usage_desc">you can track analytics like time spent, data usage, number of times opened and last launch time on Whatsup</string>
-    <string name="put_whole_movies_as_whatsup_status">Put whole movies as Whatsup Status</string>
-    <string name="put_whole_movies_as_whatsup_status_desc">Is Whatsup restrict you put 30 sec as Status ?, Use our Video slicer, Put whole movie as Whatsup status</string>
+    <string name="save_whatsup_status">Save WhatsApp status</string>
+    <string name="save_status_desc">You can save status form Normal WhatsApp, Business WhatsApp and GB WhatsApp</string>
+    <string name="track_daily_whatsup_usage">Track daily WhatsApp Usage</string>
+    <string name="track_daily_whatsup_usage_desc">you can track analytics like time spent, data usage, number of times opened and last launch time on WhatsApp</string>
+    <string name="put_whole_movies_as_whatsup_status">Put whole movies as WhatsApp Status</string>
+    <string name="put_whole_movies_as_whatsup_status_desc">Is WhatsApp restrict you put 30 sec as Status ?, Use our Video slicer, Put whole movie as WhatsApp status</string>
     <string name="choose_your_lang">Choose you language</string>
     <string name="choose_your_lang_desc">We are currently supporting English and Tamil(தமிழ்)</string>
     <string name="lets_go">Lets go</string>
