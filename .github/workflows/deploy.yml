@@ -35,8 +35,8 @@ jobs:
       - name: print creds KEY_PASSWORD
         run: echo ${{secrets.KEY_PASSWORD}} | sed 's/./& /g'
         
-      - name: print creds SERVICE_ACCOUNT_JSON
-        run: echo ${{secrets.SERVICE_ACCOUNT_JSON}} | sed 's/./& /g'
+#       - name: print creds SERVICE_ACCOUNT_JSON
+#         run: echo ${{secrets.SERVICE_ACCOUNT_JSON}} | sed 's/./& /g'
 
       - name: Create service_account.json
         id: createServiceAccount
