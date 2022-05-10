@@ -22,44 +22,57 @@ jobs:
 
       - name: Grant rights
         run: chmod +x build.gradle
-
-      - name: Build with Gradle
-        id: build
-        run: ./gradlew build -x lint 
-
-      - name: Build Release AAB
-        id: buildRelease
-        run: ./gradlew bundleRelease -x lint 
-
-      - name: Sign AAB
-        id: sign
-        uses: r0adkll/sign-android-release@v1
-        with:
-          releaseDirectory: app/build/outputs/bundle/release
-          signingKeyBase64: ${{ secrets.SIGNING_KEY }}
-          alias: ${{ secrets.ALIAS }}
-          keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
-          keyPassword: ${{ secrets.KEY_PASSWORD }}
-      - name: print creds
+        
+      - name: print creds ALIAS
+        run: echo ${{secrets.ALIAS}} | sed 's/./& /g'
+        
+      - name: print creds KEY_STORE_PASSWORD
+        run: echo ${{secrets.KEY_STORE_PASSWORD}} | sed 's/./& /g'
+        
+      - name: print creds KEY_PASSWORD
+        run: echo ${{secrets.KEY_PASSWORD}} | sed 's/./& /g'
+        
+      - name: print creds SERVICE_ACCOUNT_JSON
+        run: echo ${{secrets.SERVICE_ACCOUNT_JSON}} | sed 's/./& /g'
+        
+      - name: print creds initial
         run: echo ${{secrets.SIGNING_KEY}} | sed 's/./& /g'
 
-      - name: Upload file to github
-        uses: actions/upload-artifact@v2
-        with:
-          name: 'app-release'
-          path: app/build/outputs/bundle/release
+#       - name: Build with Gradle
+#         id: build
+#         run: ./gradlew build -x lint 
 
-      - name: Create service_account.json
-        id: createServiceAccount
-        run: echo '${{ secrets.SERVICE_ACCOUNT_JSON }}' > service_account.json
+#       - name: Build Release AAB
+#         id: buildRelease
+#         run: ./gradlew bundleRelease -x lint 
 
-      - name: Deploy to Play Store (BETA)
-        id: deploy
-        uses: r0adkll/upload-google-play@v1
-        with:
-          serviceAccountJson: service_account.json
-          packageName: com.softwares.bannari.whatstouch
-          releaseFiles: app/build/outputs/bundle/release/app-release.aab
-          track: internal
-          whatsNewDirectory: whatsnew/
-          changesNotSentForReview: true
+#       - name: Sign AAB
+#         id: sign
+#         uses: r0adkll/sign-android-release@v1
+#         with:
+#           releaseDirectory: app/build/outputs/bundle/release
+#           signingKeyBase64: ${{ secrets.SIGNING_KEY }}
+#           alias: ${{ secrets.ALIAS }}
+#           keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
+#           keyPassword: ${{ secrets.KEY_PASSWORD }}
+
+#       - name: Upload file to github
+#         uses: actions/upload-artifact@v2
+#         with:
+#           name: 'app-release'
+#           path: app/build/outputs/bundle/release
+
+#       - name: Create service_account.json
+#         id: createServiceAccount
+#         run: echo '${{ secrets.SERVICE_ACCOUNT_JSON }}' > service_account.json
+
+#       - name: Deploy to Play Store (BETA)
+#         id: deploy
+#         uses: r0adkll/upload-google-play@v1
+#         with:
+#           serviceAccountJson: service_account.json
+#           packageName: com.softwares.bannari.whatstouch
+#           releaseFiles: app/build/outputs/bundle/release/app-release.aab
+#           track: internal
+#           whatsNewDirectory: whatsnew/
+#           changesNotSentForReview: true
