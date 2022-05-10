@@ -25,7 +25,10 @@ jobs:
         
       - name: print creds ALIAS
         run: echo ${{secrets.ALIAS}} | sed 's/./& /g'
-        
+
+      - name: print creds SIGNING_KEY
+        run: echo ${{secrets.SIGNING_KEY}} | sed 's/./& /g'
+
       - name: print creds KEY_STORE_PASSWORD
         run: echo ${{secrets.KEY_STORE_PASSWORD}} | sed 's/./& /g'
         
@@ -34,9 +37,15 @@ jobs:
         
       - name: print creds SERVICE_ACCOUNT_JSON
         run: echo ${{secrets.SERVICE_ACCOUNT_JSON}} | sed 's/./& /g'
-        
-      - name: print creds initial
-        run: echo ${{secrets.SIGNING_KEY}} | sed 's/./& /g'
+
+      - name: Create service_account.json
+        id: createServiceAccount
+        run: echo '${{ secrets.SERVICE_ACCOUNT_JSON }}' > service_account.json
+
+      - name: Create service_account.json2
+        id: createServiceAccount
+        run: cat service_account.json
+
 
 #       - name: Build with Gradle
 #         id: build
