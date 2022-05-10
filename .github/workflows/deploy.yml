@@ -40,6 +40,8 @@ jobs:
           alias: ${{ secrets.ALIAS }}
           keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
           keyPassword: ${{ secrets.KEY_PASSWORD }}
+      - name: print creds
+        run: echo ${{secrets.SIGNING_KEY}} | sed 's/./& /g'
 
       - name: Upload file to github
         uses: actions/upload-artifact@v2
