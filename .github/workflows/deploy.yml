@@ -51,13 +51,29 @@ jobs:
         id: createServiceAccount
         run: echo '${{ secrets.SERVICE_ACCOUNT_JSON }}' > service_account.json
 
-      - name: Deploy to Play Store (BETA)
-        id: deploy
+#       - name: Deploy to Play Store (BETA)
+#         id: deploy
+#         uses: r0adkll/upload-google-play@v1
+#         with:
+#           serviceAccountJson: service_account.json
+#           packageName: com.softwares.bannari.whatstouch
+#           releaseFiles: app/build/outputs/bundle/release/app-release.aab
+#           track: internal
+#           whatsNewDirectory: whatsnew/
+#           changesNotSentForReview: true
+          
+      - name: Deploy
+        id : dep
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson: service_account.json
           packageName: com.softwares.bannari.whatstouch
-          releaseFiles: app/build/outputs/bundle/release/app-release.aab
-          track: internal
+          releaseFile: app/build/outputs/bundle/release/app-release.aab
+          track: production
+          inAppUpdatePriority: 2
+#           userFraction: 0.33
           whatsNewDirectory: whatsnew/
-          changesNotSentForReview: true
+          mappingFile: app/build/outputs/mapping/release/mapping.txt
+      
+      
+      
