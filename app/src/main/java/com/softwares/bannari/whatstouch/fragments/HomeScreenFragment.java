@@ -86,7 +86,7 @@ public class HomeScreenFragment extends Fragment {
     ApplicationUsageAdapter applicationUsageAdapter;
     List<ApplicationAdsModel> applicationAdsModelList;
     ArrayList<AppUsageModel> appUsageArrayList;
-    LinearLayout todayStatusFeatureList, savedStatusFeatureList, videoSlicerFeatureList;
+    LinearLayout todayStatusFeatureList, savedStatusFeatureList, videoSlicerFeatureList, groupStatusFeatureList;
     ArrayList<MediaModel> lastUpdatesGalleryArraylist;
     ApplicationUsagePreviewAdapter applicationUsagePreviewAdapter;
     ProgressBar latestUpdatesProgressBar;
@@ -146,6 +146,7 @@ public class HomeScreenFragment extends Fragment {
 //        templateAdsView = view.findViewById(R.id.my_template);
         todayStatusFeatureList = view.findViewById(R.id.today_status_from_feature_list);
         savedStatusFeatureList = view.findViewById(R.id.saved_status_from_feature_list);
+        groupStatusFeatureList = view.findViewById(R.id.group_from_feature_list);
         videoSlicerFeatureList = view.findViewById(R.id.video_slicer_from_feature_list);
         latestUpdatesTextView = view.findViewById(R.id.latestUpdatesTextView);
 
@@ -213,6 +214,13 @@ public class HomeScreenFragment extends Fragment {
             Bundle bundle = new Bundle();
             bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_feature_list_video_status", bundle);
+        });
+
+        groupStatusFeatureList.setOnClickListener(v -> {
+            loadFragment(new SavedStatusFragment());
+            Bundle bundle = new Bundle();
+            bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
+            mFirebaseAnalytics.logEvent("btn_feature_list_saved_status", bundle);
         });
     }
 

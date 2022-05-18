@@ -4,6 +4,7 @@
     package="com.softwares.bannari.whatstouch">
 
     <queries>
+
         <!-- Explicit apps you know in advance about: -->
         <package android:name="com.whatsapp" />
         <package android:name="com.whatsapp.w4b" />
@@ -23,7 +24,7 @@
         tools:ignore="ProtectedPermissions" />
 
     <application
-        android:name="com.softwares.bannari.whatstouch.ads.MyApplication"
+        android:name=".ads.MyApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -33,6 +34,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.WhatsTouch">
+        <activity
+            android:name=".activity.GroupsActvity"
+            android:exported="false" />
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
@@ -73,7 +77,7 @@
             tools:ignore="InnerclassSeparator" />
 
         <receiver
-            android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast"
+            android:name=".tasks.DailyNotifiedBroadcast"
             android:exported="true">
             <intent-filter>
                 <action android:name="com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast" />
@@ -87,8 +91,3 @@
     </application>
 
 </manifest>
-
-    <!--    android:name="com.google.android.gms.ads.APPLICATION_ID"-->
-    <!--    android:value="ca-app-pub-1763933782558190~7077476252"-->
-    <!--    android:name="com.google.android.gms.ads.AD_MANAGER_APP"-->
-    <!--    android:value="true"-->

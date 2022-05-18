@@ -40,6 +40,9 @@
     <string name="older_cuts">Older cuts</string>
     <string name="file_selection_error_msg">Sorry :( Not able to handle this File with the hardware with our Algorithm</string>
 
+    <string name="groups">Groups</string>
+    <string name="groups_subject">Join the groups around the world</string>
+
 
     <string name="today_only">*Today Stats</string>
     <string name="times">times</string>
@@ -127,7 +130,7 @@
     <string name="you_choosen_this_language">You had chosen English</string>
     <string name="choose_theme">Choose theme</string>
 
-<!--AD UNINITS-->
+    <!--AD UNINITS-->
     <string name="ads_native_uid_demo" translatable="false">ca-app-pub-3940256099942544/1044960115</string>
     <string name="ads_native_uid_gallery" translatable="false">ca-app-pub-1763933782558190/8046299762</string>
     <string name="ads_native_latest_oldercuts" translatable="false">ca-app-pub-1763933782558190/5420136421</string>
