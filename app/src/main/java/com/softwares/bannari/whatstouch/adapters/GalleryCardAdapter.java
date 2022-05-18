@@ -15,16 +15,15 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.gms.ads.formats.UnifiedNativeAd;
-import com.softwares.bannari.whatstouch.BuildConfig;
+//import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.utils.AdUnifiedListening;
-import com.softwares.bannari.whatstouch.utils.AdsManager;
-import com.softwares.bannari.whatstouch.utils.Util;
 import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.tasks.DeleteService;
-import com.softwares.bannari.whatstouch.viewholders.AdTemplateViewHolderCard;
+import com.softwares.bannari.whatstouch.utils.AdUnifiedListening;
+import com.softwares.bannari.whatstouch.utils.AdsManager;
+import com.softwares.bannari.whatstouch.utils.Util;
 import com.softwares.bannari.whatstouch.viewholders.LatestUpdatesGalleryViewHolders;
 
 import java.util.ArrayList;
@@ -52,7 +51,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
         AdsManager adsManager = new AdsManager(context);
         final List<UnifiedNativeAd> ads = new ArrayList<>();
-        adsManager.createUnifiedAds(2, BuildConfig.DEBUG ? R.string.ads_native_uid_demo : R.string.ads_native_latest_oldercuts, new AdUnifiedListening() {
+        adsManager.createUnifiedAds(2, false ? R.string.ads_native_uid_demo : R.string.ads_native_latest_oldercuts, new AdUnifiedListening() {
             @Override
             public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
                 ads.add(unifiedNativeAd);
@@ -73,10 +72,10 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     @NonNull
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        if (viewType == TYPE_AD) {
-            View view = LayoutInflater.from(this.context).inflate(R.layout.ad_template_small_card, parent, false);
-            return new AdTemplateViewHolderCard(view);
-        }
+//        if (viewType == TYPE_AD) {
+//            View view = LayoutInflater.from(this.context).inflate(R.layout.ad_template_small_card, parent, false);
+//            return new AdTemplateViewHolderCard(view);
+//        }
         View view = LayoutInflater.from(this.context).inflate(R.layout.older_cuts_image_layout, parent, false);
         return new LatestUpdatesGalleryViewHolders(view);
     }
@@ -84,11 +83,11 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         int viewType = getItemViewType(position);
-        if (viewType == TYPE_AD) {
-            AdTemplateViewHolderCard vh = (AdTemplateViewHolderCard) holder;
-            vh.setUnifiedNativeAd((UnifiedNativeAd) totalDataList.get(position));
-            return;
-        }
+//        if (viewType == TYPE_AD) {
+//            AdTemplateViewHolderCard vh = (AdTemplateViewHolderCard) holder;
+//            vh.setUnifiedNativeAd((UnifiedNativeAd) totalDataList.get(position));
+//            return;
+//        }
 
         LatestUpdatesGalleryViewHolders latestUpdatesGalleryViewHolders = (LatestUpdatesGalleryViewHolders) holder;
         MediaModel mediaModel = (MediaModel) totalDataList.get(position);

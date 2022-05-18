@@ -37,7 +37,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.github.ybq.android.spinkit.style.Wave;
-import com.google.android.ads.nativetemplates.TemplateView;
+//import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.rm.rmswitch.RMSwitch;
 import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
@@ -98,7 +98,7 @@ public class HomeScreenFragment extends Fragment {
     ImageButton shareBtn;
     ScrollingPagerIndicator applicationAdsIndicator, appUsagePreviewIndicator;
     ArrayList<String> appUsagePreviewArrayList;
-    TemplateView templateAdsView;
+    //    TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
     LoadAdsFromWebTask loadAdsFromWebTask;
 
@@ -143,7 +143,7 @@ public class HomeScreenFragment extends Fragment {
         latestUpdatesProgressBar = view.findViewById(R.id.galleryViewProgress);
         lastUpdatesRecyclerView = view.findViewById(R.id.galleryViewRecyclerView);
         lastUpdatesIndicator = view.findViewById(R.id.galler_view_indicator);
-        templateAdsView = view.findViewById(R.id.my_template);
+//        templateAdsView = view.findViewById(R.id.my_template);
         todayStatusFeatureList = view.findViewById(R.id.today_status_from_feature_list);
         savedStatusFeatureList = view.findViewById(R.id.saved_status_from_feature_list);
         videoSlicerFeatureList = view.findViewById(R.id.video_slicer_from_feature_list);
@@ -311,7 +311,7 @@ public class HomeScreenFragment extends Fragment {
         latestUpdatesTask = new LatestUpdatesTask(getContext(), lastUpdatesRecyclerView, lastUpdatesIndicator, latestUpdatesProgressBar);
         latestUpdatesTask.execute();
 
-        loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
+        loadAdsTask = new LoadAdsTasks(getContext(), getActivity());
         loadAdsTask.execute();
     }
 

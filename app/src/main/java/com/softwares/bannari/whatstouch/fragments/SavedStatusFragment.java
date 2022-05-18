@@ -32,22 +32,21 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.github.ybq.android.spinkit.style.Wave;
-import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.android.material.chip.ChipGroup;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
-import com.softwares.bannari.whatstouch.onclick.OnClick;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.utils.GalleryManager;
-import com.softwares.bannari.whatstouch.utils.Util;
+import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
 import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
 import com.softwares.bannari.whatstouch.helpers.DeleteActionDialog;
 import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
+import com.softwares.bannari.whatstouch.onclick.OnClick;
 import com.softwares.bannari.whatstouch.tasks.DeleteService;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
+import com.softwares.bannari.whatstouch.utils.GalleryManager;
+import com.softwares.bannari.whatstouch.utils.Util;
 
 import java.util.ArrayList;
 
@@ -64,7 +63,7 @@ public class SavedStatusFragment extends Fragment {
     ImageButton shareBtn;
     LoadAdsTasks loadAdsTask;
     LoadGalleryTask loadGalleryTask;
-    TemplateView templateAdsView;
+//    TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
     CardView removeAllSection, deleteAllSelection, downloadAllSection, shareAllSelection;
     MultiSelectionListners multiSelectionListners;
@@ -102,8 +101,8 @@ public class SavedStatusFragment extends Fragment {
         savedStatusEmpty = view.findViewById(R.id.application_saved_status_list_empty);
         emptyMsgForSavedStatus = view.findViewById(R.id.empty_message);
         shareBtn = view.findViewById(R.id.share_button);
-        templateAdsView = view.findViewById(R.id.my_template);
-        templateAdsView.setVisibility(View.GONE);
+//        templateAdsView = view.findViewById(R.id.my_template);
+//        templateAdsView.setVisibility(View.GONE);
         removeAllSection = view.findViewById(R.id.remove_all_selected);
         deleteAllSelection = view.findViewById(R.id.delete_all_selected);
         shareAllSelection = view.findViewById(R.id.share_all_selected);
@@ -215,7 +214,7 @@ public class SavedStatusFragment extends Fragment {
         selectionActionBar.setVisibility(View.GONE);
         loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
         loadGalleryTask.execute();
-        loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
+        loadAdsTask = new LoadAdsTasks(getContext(), getActivity());
         loadAdsTask.execute();
         requireActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
     }

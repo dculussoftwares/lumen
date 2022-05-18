@@ -127,15 +127,15 @@
             android:layout_marginTop="8dp"
             app:layout_constraintTop_toBottomOf="@+id/latestUpdates" />
 
-        <com.google.android.ads.nativetemplates.TemplateView
-            android:id="@+id/my_template"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            app:gnt_template_type="@layout/gnt_medium_template_view"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/empty_msg_view" />
+<!--        <com.google.android.ads.nativetemplates.TemplateView-->
+<!--            android:id="@+id/my_template"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginTop="10dp"-->
+<!--            app:gnt_template_type="@layout/gnt_medium_template_view"-->
+<!--            app:layout_constraintEnd_toEndOf="parent"-->
+<!--            app:layout_constraintStart_toStartOf="parent"-->
+<!--            app:layout_constraintTop_toBottomOf="@+id/empty_msg_view" />-->
 
         <include
             android:id="@+id/features"
@@ -146,7 +146,7 @@
             android:layout_marginTop="8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/my_template" />
+            app:layout_constraintTop_toBottomOf="@+id/empty_msg_view" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

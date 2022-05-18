@@ -1,5 +1,8 @@
 package com.softwares.bannari.whatstouch.fragments;
 
+import static android.app.Activity.RESULT_OK;
+import static com.softwares.bannari.whatstouch.utils.Util.shareMultipleFiles;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -28,24 +31,23 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.github.ybq.android.spinkit.style.Wave;
-import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
-import com.softwares.bannari.whatstouch.onclick.OnClick;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.utils.AdsManager;
-import com.softwares.bannari.whatstouch.utils.DataStorage;
-import com.softwares.bannari.whatstouch.utils.PermissionUtil;
-import com.softwares.bannari.whatstouch.utils.Splitter;
-import com.softwares.bannari.whatstouch.utils.SplitterDelegate;
-import com.softwares.bannari.whatstouch.utils.Util;
+import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
 import com.softwares.bannari.whatstouch.adapters.GalleryCardAdapter;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
+import com.softwares.bannari.whatstouch.onclick.OnClick;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
+import com.softwares.bannari.whatstouch.utils.AdsManager;
+import com.softwares.bannari.whatstouch.utils.DataStorage;
+import com.softwares.bannari.whatstouch.utils.PermissionUtil;
+import com.softwares.bannari.whatstouch.utils.Splitter;
+import com.softwares.bannari.whatstouch.utils.SplitterDelegate;
+import com.softwares.bannari.whatstouch.utils.Util;
 
 import org.apache.commons.io.comparator.LastModifiedFileComparator;
 
@@ -59,9 +61,6 @@ import java.util.List;
 import antonkozyriatskyi.circularprogressindicator.CircularProgressIndicator;
 import ru.tinkoff.scrollingpagerindicator.ScrollingPagerIndicator;
 
-import static android.app.Activity.RESULT_OK;
-import static com.softwares.bannari.whatstouch.utils.Util.shareMultipleFiles;
-
 public class VideoSlicerFragment extends Fragment {
     private static final int REQUEST_FOR_VIDEO_FILE = 1000;
     long instances = 1;
@@ -70,7 +69,7 @@ public class VideoSlicerFragment extends Fragment {
     Boolean cancelFlag = false;
     OlderCutsTask olderCutsTask;
     LoadAdsTasks loadAdsTask;
-    TemplateView templateAdsView;
+//    TemplateView templateAdsView;
     final Handler graphicsHandler = new Handler(Looper.getMainLooper());
     Runnable initialGraphicsRunnable1, initialGraphicsRunnable2;
     long times, remaining;
@@ -155,7 +154,7 @@ public class VideoSlicerFragment extends Fragment {
         olderCutsIndicator = view.findViewById(R.id.galler_view_indicator);
         emptyMsgForLatestUpdates = view.findViewById(R.id.empty_message);
         shareBtn = view.findViewById(R.id.share_button);
-        templateAdsView = view.findViewById(R.id.my_template);
+//        templateAdsView = view.findViewById(R.id.my_template);
 
     }
 
@@ -253,7 +252,7 @@ public class VideoSlicerFragment extends Fragment {
 
         olderCutsTask = new OlderCutsTask(getContext(), Constants.CUT_VIDEO_SAVING_PATH, olderCutsRecyclerView, olderCutsIndicator, olderCutsProgressBar);
         olderCutsTask.execute();
-        loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
+        loadAdsTask = new LoadAdsTasks( getContext(), getActivity());
         loadAdsTask.execute();
     }
 

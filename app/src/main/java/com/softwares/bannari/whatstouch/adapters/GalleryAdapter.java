@@ -1,7 +1,5 @@
 package com.softwares.bannari.whatstouch.adapters;
 
-import static com.softwares.bannari.whatstouch.models.Constants.ADS_BASE_CONSTANT;
-
 import android.content.Context;
 import android.graphics.Color;
 import android.net.Uri;
@@ -17,20 +15,14 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.gms.ads.formats.UnifiedNativeAd;
-import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.utils.AdUnifiedListening;
-import com.softwares.bannari.whatstouch.utils.AdsManager;
 import com.softwares.bannari.whatstouch.helpers.MultiSelectionListners;
 import com.softwares.bannari.whatstouch.models.MediaModel;
 import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.Method;
-import com.softwares.bannari.whatstouch.viewholders.AdTemplateViewHolder;
 import com.softwares.bannari.whatstouch.viewholders.GalleryViewHolder;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
 
 public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private static final int TYPE_AD = 0;
@@ -95,10 +87,10 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     @NonNull
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        if (viewType == TYPE_AD) {
-            View view = LayoutInflater.from(this.context).inflate(R.layout.ad_template_small, parent, false);
-            return new AdTemplateViewHolder(view);
-        }
+//        if (viewType == TYPE_AD) {
+//            View view = LayoutInflater.from(this.context).inflate(R.layout.ad_template_small, parent, false);
+//            return new AdTemplateViewHolder(view);
+//        }
         View view = LayoutInflater.from(this.context).inflate(R.layout.gallery_image_layout, parent, false);
         return new GalleryViewHolder(view);
     }
@@ -106,11 +98,11 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         int itemViewType = getItemViewType(position);
-        if (itemViewType == TYPE_AD) {
-            AdTemplateViewHolder vh = (AdTemplateViewHolder) holder;
-            vh.setUnifiedNativeAd((UnifiedNativeAd) totalDataList.get(position));
-            return;
-        }
+//        if (itemViewType == TYPE_AD) {
+//            AdTemplateViewHolder vh = (AdTemplateViewHolder) holder;
+//            vh.setUnifiedNativeAd((UnifiedNativeAd) totalDataList.get(position));
+//            return;
+//        }
         GalleryViewHolder galleryViewHolder = (GalleryViewHolder) holder;
         MediaModel mediaModel = (MediaModel) totalDataList.get(position);
         RequestOptions centerCrop = new RequestOptions().override(galleryViewHolder.imageView.getWidth(), galleryViewHolder.imageView.getHeight()).centerCrop();

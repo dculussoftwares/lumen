@@ -6,9 +6,9 @@
     android:layout_margin="5dp"
     app:cardCornerRadius="12dp">
 
-    <com.google.android.ads.nativetemplates.TemplateView
-        android:id="@+id/ad_template_sm_card"
-        android:layout_width="150dp"
-        android:layout_height="200dp"
-        app:gnt_template_type="@layout/gnt_small_template_view" />
+<!--    <com.google.android.ads.nativetemplates.TemplateView-->
+<!--        android:id="@+id/ad_template_sm_card"-->
+<!--        android:layout_width="150dp"-->
+<!--        android:layout_height="200dp"-->
+<!--        app:gnt_template_type="@layout/gnt_small_template_view" />-->
 </androidx.cardview.widget.CardView>

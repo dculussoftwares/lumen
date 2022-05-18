@@ -1,7 +1,6 @@
 package com.softwares.bannari.whatstouch.fragments;
 
 import static android.content.Context.MODE_PRIVATE;
-import static com.softwares.bannari.whatstouch.utils.Util.openBrowser;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_ACTION_STATUS;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_ACTION;
 import static com.softwares.bannari.whatstouch.models.Constants.DELETE_JOB_PROGRESS_COUNT;
@@ -9,6 +8,7 @@ import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 import static com.softwares.bannari.whatstouch.models.WhatsappType.BusinessWhatsapp;
 import static com.softwares.bannari.whatstouch.models.WhatsappType.GBWhatsapp;
 import static com.softwares.bannari.whatstouch.models.WhatsappType.NormalWhatsapp;
+import static com.softwares.bannari.whatstouch.utils.Util.openBrowser;
 
 import android.annotation.SuppressLint;
 import android.content.BroadcastReceiver;
@@ -44,15 +44,11 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.github.ybq.android.spinkit.style.Wave;
-import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.firebase.analytics.FirebaseAnalytics;
-import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
-import com.softwares.bannari.whatstouch.onclick.OnClick;
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.utils.GalleryManager;
-import com.softwares.bannari.whatstouch.utils.Util;
+import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
 import com.softwares.bannari.whatstouch.adapters.GalleryAdapter;
 import com.softwares.bannari.whatstouch.helpers.ActionDialog;
 import com.softwares.bannari.whatstouch.helpers.DeleteActionDialog;
@@ -62,9 +58,12 @@ import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
 import com.softwares.bannari.whatstouch.models.WhatsappType;
+import com.softwares.bannari.whatstouch.onclick.OnClick;
 import com.softwares.bannari.whatstouch.tasks.DeleteService;
 import com.softwares.bannari.whatstouch.tasks.DownloadService;
 import com.softwares.bannari.whatstouch.tasks.LoadAdsTasks;
+import com.softwares.bannari.whatstouch.utils.GalleryManager;
+import com.softwares.bannari.whatstouch.utils.Util;
 
 import org.aviran.cookiebar2.CookieBar;
 
@@ -86,7 +85,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
     LoadGalleryTask loadGalleryTask;
     ImageButton shareBtn;
     Chip businessWhatsupChip, normalWhatsupChip, gbWhatsupChip;
-    TemplateView templateAdsView;
+//    TemplateView templateAdsView;
     private FirebaseAnalytics mFirebaseAnalytics;
     CardView removeAllSection, deleteAllSelection, downloadAllSection, shareAllSelection;
     public final ArrayList<String> selectedMediaPath = new ArrayList<>();
@@ -135,7 +134,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         businessWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.business_whatsup_type);
         normalWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.normal_whatsup_type);
         gbWhatsupChip = whatsUpTypeChipGroup.findViewById(R.id.gb_whatsup_type);
-        templateAdsView = view.findViewById(R.id.my_template);
+//        templateAdsView = view.findViewById(R.id.my_template);
         removeAllSection = view.findViewById(R.id.remove_all_selected);
         deleteAllSelection = view.findViewById(R.id.delete_all_selected);
         shareAllSelection = view.findViewById(R.id.share_all_selected);
@@ -326,7 +325,7 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
         WhatsappType whatsappType = whatsUpTypeChipGroupCheckedAction(whatsUpTypeChipGroup.getCheckedChipId());
         loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, whatsUpTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, todayStatusEmpty, selectionActionBar, whatsappType);
         loadGalleryTask.execute();
-        loadAdsTask = new LoadAdsTasks(templateAdsView, getContext(), getActivity());
+        loadAdsTask = new LoadAdsTasks( getContext(), getActivity());
         loadAdsTask.execute();
 
         requireActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
