@@ -21,6 +21,18 @@ public class Util {
     static final String IMAGE_EXTENSION_JPG = "jpg";
     static final String IMAGE_EXTENSION_PNG = "png";
 
+    public String StringJoin(List<String> stringList, String delimeter) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < stringList.size(); i++) {
+            sb.append(stringList.get(i));
+            if (i != stringList.size() - 1) {
+                sb.append(delimeter);
+            }
+        }
+
+        return sb.toString();
+    }
+
     public static void shareMultipleFiles(String path, Activity activity) {
 
         File folder = new File(path);
