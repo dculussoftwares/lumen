@@ -40,6 +40,7 @@ import com.github.ybq.android.spinkit.style.Wave;
 //import com.google.android.ads.nativetemplates.TemplateView;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.rm.rmswitch.RMSwitch;
+import com.softwares.bannari.whatstouch.activity.GroupsActvity;
 import com.softwares.bannari.whatstouch.activity.ViewPagerActivity;
 import com.softwares.bannari.whatstouch.api.APIClient;
 import com.softwares.bannari.whatstouch.api.APIInterface;
@@ -217,7 +218,12 @@ public class HomeScreenFragment extends Fragment {
         });
 
         groupStatusFeatureList.setOnClickListener(v -> {
-            loadFragment(new SavedStatusFragment());
+            Intent intent = new Intent(getActivity(), GroupsActvity.class);
+//            EditText editText = (EditText) findViewById(R.id.editTextTextPersonName);
+//            String message = editText.getText().toString();
+//            intent.putExtra(EXTRA_MESSAGE, message);
+            startActivity(intent);
+//            loadFragment(new SavedStatusFragment());
             Bundle bundle = new Bundle();
             bundle.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_feature_list_saved_status", bundle);
