@@ -14,18 +14,15 @@ import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.util.Log;
-import android.view.MenuItem;
 import android.view.Window;
 import android.view.WindowManager;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.fragment.app.Fragment;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.android.material.navigation.NavigationBarView;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nabinbhandari.android.permissions.PermissionHandler;
 import com.nabinbhandari.android.permissions.Permissions;
@@ -54,7 +51,7 @@ import eu.dkaratzas.android.inapp.update.InAppUpdateStatus;
 /*OMM NAMA SHIVAYA,PARAVATHY,BANNARI AMMAN,AMMAN,OMM MURUGA,VINAYAGA,BHARAMA,VISHNU,KRISHANA,DURGAI,MUTHU MUNIYAPA,ANANAITHU KADAVULGALUM THUNAI*/
 
 public class MainActivity extends LocalizationActivity implements InAppUpdateManager.InAppUpdateHandler {
-    BottomNavigationView navigation;
+    BottomNavigationView homeBottomNavigationView;
     private static final int REQ_CODE_VERSION_UPDATE = 530;
     private static final int REQUEST_ACTION_OPEN_DOCUMENT_TREE = 534;
     private FirebaseAnalytics mFirebaseAnalytics;
@@ -93,64 +90,56 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
 
         loadFragment(new HomeScreenFragment());
 
-        navigation = findViewById(R.id.navigation);
-        navigation.setItemIconTintList(null);
-//        navigation.setOnItemSelectedListener(
-//                item -> {
-//
-//                }
-//        );
-        navigation.setOnItemSelectedListener(new NavigationBarView.OnItemSelectedListener() {
-            @Override
-            public boolean onNavigationItemSelected(@NonNull MenuItem item) {
-                Fragment fragment;
-                String buttonName;
-                switch (item.getItemId()) {
-                    case R.id.home:
-                        fragment = new HomeScreenFragment();
-                        loadFragment(fragment);
-                        buttonName = "Home_Fragment_Button";
-                        buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
-                        break;
+        homeBottomNavigationView = findViewById(R.id.home_navigation);
+        homeBottomNavigationView.setItemIconTintList(null);
+        homeBottomNavigationView.setOnItemSelectedListener(item -> {
+            Fragment fragment;
+            String buttonName;
+            switch (item.getItemId()) {
+                case R.id.home:
+                    fragment = new HomeScreenFragment();
+                    loadFragment(fragment);
+                    buttonName = "Home_Fragment_Button";
+                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
+                    break;
 
-                    case R.id.status:
+                case R.id.status:
 
-                        fragment = new TodayStatusFragment();
-                        loadFragment(fragment);
-                        buttonName = "Status_Fragment_Button";
-                        buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
-                        break;
+                    fragment = new TodayStatusFragment();
+                    loadFragment(fragment);
+                    buttonName = "Status_Fragment_Button";
+                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
+                    break;
 
-                    case R.id.saved:
+                case R.id.saved:
 
-                        fragment = new SavedStatusFragment();
-                        loadFragment(fragment);
-                        buttonName = "Saved_Fragment_Button";
-                        buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
-                        break;
+                    fragment = new SavedStatusFragment();
+                    loadFragment(fragment);
+                    buttonName = "Saved_Fragment_Button";
+                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
+                    break;
 
-                    case R.id.vedio:
+                case R.id.vedio:
 
-                        fragment = new VideoSlicerFragment();
-                        loadFragment(fragment);
-                        buttonName = "Video_Fragment_Button";
-                        buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
-                        break;
+                    fragment = new VideoSlicerFragment();
+                    loadFragment(fragment);
+                    buttonName = "Video_Fragment_Button";
+                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
+                    break;
 
 
-                    case R.id.settings:
-                        fragment = new SettingsFragment();
-                        loadFragment(fragment);
-                        buttonName = "Settings_Fragment_Button";
-                        buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
-                        break;
+                case R.id.settings:
+                    fragment = new SettingsFragment();
+                    loadFragment(fragment);
+                    buttonName = "Settings_Fragment_Button";
+                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
+                    break;
 
-                    default:
-                        return false;
-                }
-                mFirebaseAnalytics.logEvent(buttonName, buttonBundles);
-                return true;
+                default:
+                    return false;
             }
+            mFirebaseAnalytics.logEvent(buttonName, buttonBundles);
+            return true;
         });
 
 
@@ -159,7 +148,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         boolean hideNavigationMenu = sharedPref.getBoolean
                 (getResources().getString(R.string.hide_navigation_menu_key), false);
         if (hideNavigationMenu) {
-            CoordinatorLayout.LayoutParams layoutParams = (CoordinatorLayout.LayoutParams) navigation.getLayoutParams();
+            CoordinatorLayout.LayoutParams layoutParams = (CoordinatorLayout.LayoutParams) homeBottomNavigationView.getLayoutParams();
             layoutParams.setBehavior(new BottomNavigationBehavior());
         }
 
