@@ -38,6 +38,7 @@
         <entry key="app/src/main/res/layout/delete_dialog_box.xml" value="0.2296875" />
         <entry key="app/src/main/res/layout/features_list.xml" value="0.375" />
         <entry key="app/src/main/res/layout/fragment_dashboard.xml" value="0.2125" />
+        <entry key="app/src/main/res/layout/fragment_groups.xml" value="0.3104166666666667" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.2580893682588598" />
         <entry key="app/src/main/res/layout/fragment_notifications.xml" value="0.2125" />
         <entry key="app/src/main/res/layout/fragment_saved_status.xml" value="0.19895833333333332" />
