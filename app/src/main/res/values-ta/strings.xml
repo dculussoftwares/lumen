@@ -129,6 +129,9 @@
     <string name="items_selected">\"தேர்ந்தெடுக்கப்பட்டது\"</string>
 
     <string name="groups">Groups</string>
+    <string name="groups_bn">Groups</string>
     <string name="groups_subject">Join the groups around the world</string>
+    <string name="categories">Categories</string>
+    <string name="account">Account</string>
 
 </resources>

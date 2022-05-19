@@ -149,4 +149,8 @@
     <string name="deleting">Deleting</string>
     <string name="items_selected">\"item(s) selected\"</string>
 
+    <string name="groups_bn">Groups</string>
+    <string name="categories">Categories</string>
+    <string name="account">Account</string>
+
 </resources>
