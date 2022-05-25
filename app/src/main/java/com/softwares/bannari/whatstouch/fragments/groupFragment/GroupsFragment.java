@@ -38,7 +38,7 @@ public class GroupsFragment extends Fragment {
         super.onCreate(savedInstanceState);
 
 //        adapter = new BookSearchResultsAdapter();
-        groupSearchResultsAdapter = new GroupSearchResultsAdapter();
+        groupSearchResultsAdapter = new GroupSearchResultsAdapter(getContext());
 
         viewModel = ViewModelProviders.of(this).get(GroupSearchViewModel.class);
         viewModel.init();

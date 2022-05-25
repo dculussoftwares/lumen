@@ -1,5 +1,6 @@
 package com.softwares.bannari.whatstouch.adapters;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -18,6 +19,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchResultsAdapter.GroupSearchResultsHolder> {
+    private Context context;
+
+    public GroupSearchResultsAdapter(Context context) {
+        this.context = context;
+    }
 
     private List<GroupResponse> groupResponses = new ArrayList<>();
 
@@ -38,6 +44,8 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
                 .load(groupResponse.imageKey)
                 .into(holder.thumbnailImageView);
         holder.categoryChip.setText(groupResponse.categoryName);
+        String totalConnections = groupResponse.totalNumberOfJoins + " " + context.getString(R.string.joins);
+        holder.totalNumberOfJoinsTextView.setText(totalConnections);
     }
 
     @Override
@@ -52,6 +60,7 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
 
     class GroupSearchResultsHolder extends RecyclerView.ViewHolder {
         private TextView groupNameTextView;
+        private TextView totalNumberOfJoinsTextView;
         private ImageView thumbnailImageView;
         private Chip categoryChip;
 
@@ -61,6 +70,7 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
             groupNameTextView = itemView.findViewById(R.id.group_item_title);
             thumbnailImageView = itemView.findViewById(R.id.group_item_smallThumbnail);
             categoryChip = itemView.findViewById(R.id.group_item_category_chip);
+            totalNumberOfJoinsTextView = itemView.findViewById(R.id.group_total_number_of_joins);
         }
     }
 }

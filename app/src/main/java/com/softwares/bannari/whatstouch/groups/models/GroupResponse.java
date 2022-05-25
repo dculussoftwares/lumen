@@ -20,4 +20,8 @@ public class GroupResponse {
     @Expose
     public String categoryId;
 
+    @SerializedName("totalNumberOfJoins")
+    @Expose
+    public String totalNumberOfJoins;
+
 }
