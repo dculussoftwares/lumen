@@ -27,7 +27,7 @@ public class GroupsFragment extends Fragment {
     //    private BookSearchResultsAdapter adapter;
     private GroupSearchResultsAdapter groupSearchResultsAdapter;
 
-    private TextInputEditText keywordEditText, authorEditText;
+    private TextInputEditText keywordEditText;
     private Button searchButton;
 
     public GroupsFragment() {
@@ -71,7 +71,7 @@ public class GroupsFragment extends Fragment {
         recyclerView.setAdapter(groupSearchResultsAdapter);
 
         keywordEditText = view.findViewById(R.id.fragment_booksearch_keyword);
-        authorEditText = view.findViewById(R.id.fragment_booksearch_author);
+//        authorEditText = view.findViewById(R.id.fragment_booksearch_author);
         searchButton = view.findViewById(R.id.fragment_booksearch_search);
 
         searchButton.setOnClickListener(new View.OnClickListener() {
@@ -85,7 +85,7 @@ public class GroupsFragment extends Fragment {
 
     public void performSearch() {
         String groups = keywordEditText.getEditableText().toString();
-        String author = authorEditText.getEditableText().toString();
+//        String author = authorEditText.getEditableText().toString();
 
         Log.i("Sivam", groups);
 

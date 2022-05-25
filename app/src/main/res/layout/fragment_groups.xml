@@ -54,42 +54,52 @@
 
         </RelativeLayout>
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/fragment_booksearch_keyword"
+        <com.google.android.material.textfield.TextInputLayout
+
+            android:id="@+id/search_keyword"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:hint="@string/group_name"
+            app:endIconMode="clear_text"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/groupHeaderRelativeLayout">
 
-        </com.google.android.material.textfield.TextInputEditText>
+            <com.google.android.material.textfield.TextInputEditText
 
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/fragment_booksearch_author"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+                android:id="@+id/fragment_booksearch_keyword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
 
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/fragment_booksearch_keyword"
-
-            >
-
-        </com.google.android.material.textfield.TextInputEditText>
+        </com.google.android.material.textfield.TextInputLayout>
 
         <Button
-
             android:id="@+id/fragment_booksearch_search"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Search"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/default_button_2"
+            android:backgroundTint="@color/sky_blue"
+            android:fontFamily="@font/open_sans"
+            android:text="@string/search"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            app:backgroundTint="@color/sky_blue"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/fragment_booksearch_author">
+            app:layout_constraintTop_toBottomOf="@+id/search_keyword"
+
+            >
 
         </Button>
 
         <include
+
             android:id="@+id/saved_status_gallery"
             layout="@layout/group_result_view"
             android:layout_width="fill_parent"
@@ -103,17 +113,6 @@
 
             />
 
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:layout_width="fill_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/fragment_booksearch_searchResultsRecyclerView"
-
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/fragment_booksearch_search">
-
-        </androidx.recyclerview.widget.RecyclerView>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
