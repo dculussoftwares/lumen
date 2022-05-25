@@ -27,7 +27,7 @@
 
             <LinearLayout
 
-
+                android:id="@+id/group_image_linear_layout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content">
 
@@ -42,7 +42,7 @@
             </LinearLayout>
 
             <LinearLayout
-
+                android:id="@+id/group_description_linear_layout"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="50dp"
