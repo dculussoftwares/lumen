@@ -1,0 +1,36 @@
+package com.softwares.bannari.whatstouch.viewmodels;
+
+import android.app.Application;
+import android.util.Log;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
+
+import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
+import com.softwares.bannari.whatstouch.repositories.GroupRepository;
+
+public class GroupSearchViewModel extends AndroidViewModel {
+
+    public GroupSearchViewModel(@NonNull Application application) {
+        super(application);
+    }
+
+    private GroupRepository groupRepository;
+    private LiveData<GetAllGroupsResponse> getAllGroupsResponseLiveData;
+
+    public void init() {
+        groupRepository = new GroupRepository();
+        getAllGroupsResponseLiveData = groupRepository.getAllGroupsResponseLiveData();
+
+    }
+
+    public void searchGroup(String groupName) {
+        Log.i("Sivam","serach view model");
+        groupRepository.searchGroups(groupName);
+    }
+
+    public LiveData<GetAllGroupsResponse> getAllGroupsResponseLiveData() {
+        return getAllGroupsResponseLiveData;
+    }
+}
