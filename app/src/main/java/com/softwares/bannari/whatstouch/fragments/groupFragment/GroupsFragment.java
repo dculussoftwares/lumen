@@ -72,7 +72,7 @@ public class GroupsFragment extends Fragment {
 
         keywordEditText = view.findViewById(R.id.fragment_booksearch_keyword);
 //        authorEditText = view.findViewById(R.id.fragment_booksearch_author);
-        searchButton = view.findViewById(R.id.fragment_booksearch_search);
+        searchButton = view.findViewById(R.id.fragment_group_search);
 
         searchButton.setOnClickListener(new View.OnClickListener() {
             @Override
