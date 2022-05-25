@@ -40,7 +40,9 @@
     <color name="textColor2">#454F63</color>
     <color name="headLine_text_color_1">#454F63</color>
     <color name="layout_background_start">#FFFFFF</color>
+    <color name="layout_background_start_2">#E2FFFFFF</color>
     <color name="layout_background_end">#F7F7FA</color>
+    <color name="layout_background_end_2">#DAF7F7FA</color>
 
     <color name="app_usage_ui">@color/white</color>
     <color name="color_text_1">@color/voilet</color>

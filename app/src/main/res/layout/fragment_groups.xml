@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/layout_background"
+    android:background="@drawable/layout_background_2"
     tools:context="com.softwares.bannari.whatstouch.fragments.HomeScreenFragment">
 
     <!-- TODO: Update blank fragment cardview_application_adss -->
