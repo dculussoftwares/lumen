@@ -51,8 +51,9 @@
         <entry key="app/src/main/res/layout/fragment_saved_status.xml" value="0.19895833333333332" />
         <entry key="app/src/main/res/layout/fragment_today_status.xml" value="0.2708333333333333" />
         <entry key="app/src/main/res/layout/fragment_vedio.xml" value="0.2296875" />
+        <entry key="app/src/main/res/layout/gallery_image_layout.xml" value="0.382051282051282" />
         <entry key="app/src/main/res/layout/gallery_view.xml" value="0.2749094202898551" />
-        <entry key="app/src/main/res/layout/group_item.xml" value="0.29074074074074074" />
+        <entry key="app/src/main/res/layout/group_item.xml" value="0.2869791666666667" />
         <entry key="app/src/main/res/layout/group_result_view.xml" value="0.23541666666666666" />
         <entry key="app/src/main/res/layout/layout_screen.xml" value="0.23541666666666666" />
         <entry key="app/src/main/res/layout/media_type_chip_group.xml" value="0.23541666666666666" />

@@ -66,11 +66,11 @@ public class GroupsFragment extends Fragment {
         Log.i("Sivam", "Started");
         super.onCreateView(inflater, container, savedInstanceState);
         View view = inflater.inflate(R.layout.fragment_groups, container, false);
-        RecyclerView recyclerView = view.findViewById(R.id.fragment_booksearch_searchResultsRecyclerView);
+        RecyclerView recyclerView = view.findViewById(R.id.fragment_group_search_recycler_view);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.setAdapter(groupSearchResultsAdapter);
 
-        keywordEditText = view.findViewById(R.id.fragment_booksearch_keyword);
+        keywordEditText = view.findViewById(R.id.fragment_group_search_keyword);
 //        authorEditText = view.findViewById(R.id.fragment_booksearch_author);
         searchButton = view.findViewById(R.id.fragment_group_search);
 

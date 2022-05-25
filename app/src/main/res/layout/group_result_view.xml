@@ -10,7 +10,7 @@
         android:layout_height="wrap_content">
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/fragment_booksearch_searchResultsRecyclerView"
+            android:id="@+id/fragment_group_search_recycler_view"
 
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />

@@ -70,7 +70,7 @@
 
             <com.google.android.material.textfield.TextInputEditText
 
-                android:id="@+id/fragment_booksearch_keyword"
+                android:id="@+id/fragment_group_search_keyword"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
