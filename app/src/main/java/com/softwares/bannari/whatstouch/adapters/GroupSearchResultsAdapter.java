@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.google.android.material.chip.Chip;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.groups.models.GroupResponse;
 
@@ -31,11 +32,12 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
     @Override
     public void onBindViewHolder(@NonNull GroupSearchResultsHolder holder, int position) {
         GroupResponse groupResponse = groupResponses.get(position);
-        holder.categoryTextView.setText(groupResponse.categoryName);
+
         holder.groupNameTextView.setText(groupResponse.name);
         Glide.with(holder.itemView)
                 .load(groupResponse.imageKey)
                 .into(holder.thumbnailImageView);
+        holder.categoryChip.setText(groupResponse.categoryName);
     }
 
     @Override
@@ -50,17 +52,15 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
 
     class GroupSearchResultsHolder extends RecyclerView.ViewHolder {
         private TextView groupNameTextView;
-        private TextView categoryTextView;
-        //        private TextView publishedDateTextView;
         private ImageView thumbnailImageView;
+        private Chip categoryChip;
 
         public GroupSearchResultsHolder(@NonNull View itemView) {
             super(itemView);
 
             groupNameTextView = itemView.findViewById(R.id.group_item_title);
-            categoryTextView = itemView.findViewById(R.id.group_item_category);
-//            publishedDateTextView = itemView.findViewById(R.id.book_item_publishedDate);
             thumbnailImageView = itemView.findViewById(R.id.group_item_smallThumbnail);
+            categoryChip = itemView.findViewById(R.id.group_item_category_chip);
         }
     }
 }
