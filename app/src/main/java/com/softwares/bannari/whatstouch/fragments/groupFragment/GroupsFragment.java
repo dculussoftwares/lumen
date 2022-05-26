@@ -22,11 +22,9 @@ import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
 import com.softwares.bannari.whatstouch.viewmodels.GroupSearchViewModel;
 
 public class GroupsFragment extends Fragment {
-    //    private BookSearchViewModel viewModel;
-    private GroupSearchViewModel viewModel;
-    //    private BookSearchResultsAdapter adapter;
-    private GroupSearchResultsAdapter groupSearchResultsAdapter;
 
+    private GroupSearchViewModel viewModel;
+    private GroupSearchResultsAdapter groupSearchResultsAdapter;
     private TextInputEditText keywordEditText;
     private Button searchButton;
 
@@ -36,8 +34,6 @@ public class GroupsFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-//        adapter = new BookSearchResultsAdapter();
         groupSearchResultsAdapter = new GroupSearchResultsAdapter(getContext());
 
         viewModel = ViewModelProviders.of(this).get(GroupSearchViewModel.class);
@@ -50,14 +46,6 @@ public class GroupsFragment extends Fragment {
                 }
             }
         });
-//        viewModel.getVolumesResponseLiveData().observe(this, new Observer<VolumesResponse>() {
-//            @Override
-//            public void onChanged(VolumesResponse volumesResponse) {
-//                if (volumesResponse != null) {
-//                    adapter.setResults(volumesResponse.getItems());
-//                }
-//            }
-//        });
     }
 
     @Nullable
@@ -71,7 +59,6 @@ public class GroupsFragment extends Fragment {
         recyclerView.setAdapter(groupSearchResultsAdapter);
 
         keywordEditText = view.findViewById(R.id.fragment_group_search_keyword);
-//        authorEditText = view.findViewById(R.id.fragment_booksearch_author);
         searchButton = view.findViewById(R.id.fragment_group_search);
 
         searchButton.setOnClickListener(new View.OnClickListener() {
@@ -85,7 +72,6 @@ public class GroupsFragment extends Fragment {
 
     public void performSearch() {
         String groups = keywordEditText.getEditableText().toString();
-//        String author = authorEditText.getEditableText().toString();
 
         Log.i("Sivam", groups);
 
