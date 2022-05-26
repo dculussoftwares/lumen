@@ -138,6 +138,5 @@
     <string name="search">Search</string>
     <string name="joins">joins</string>
     <string name="my_account">My Account</string>
-
-
+    <string name="sign_with_google_message">Sign with Google to add the Groups</string>
 </resources>

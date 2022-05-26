@@ -76,42 +76,43 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <Button
-            android:id="@+id/fragment_group_search"
-            android:layout_width="match_parent"
+
+        <ImageView
+            android:id="@+id/google_sign_icon"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="8dp"
-            android:background="@drawable/default_button_2"
-            android:backgroundTint="@color/sky_blue"
-            android:fontFamily="@font/open_sans"
-            android:text="@string/search"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            app:backgroundTint="@color/sky_blue"
+            android:src="@drawable/google_icon"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/search_keyword"
+            app:layout_constraintTop_toBottomOf="@+id/search_keyword" />
 
-            >
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="20dp"
+            android:text="@string/sign_with_google_message"
+            android:textSize="20sp"
+            android:textColor="@color/headLine_text_color_1"
+            app:layout_constraintTop_toBottomOf="@+id/google_sign_icon">
 
-        </Button>
+        </TextView>
 
-<!--        <include-->
+        <!--        <include-->
 
-<!--            android:id="@+id/saved_status_gallery"-->
-<!--            layout="@layout/group_result_view"-->
-<!--            android:layout_width="fill_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginStart="4dp"-->
-<!--            android:layout_marginTop="16dp"-->
-<!--            android:layout_marginEnd="4dp"-->
-<!--            app:layout_constraintEnd_toEndOf="parent"-->
-<!--            app:layout_constraintStart_toStartOf="parent"-->
-<!--            app:layout_constraintTop_toBottomOf="@+id/fragment_group_search"-->
+        <!--            android:id="@+id/saved_status_gallery"-->
+        <!--            layout="@layout/group_result_view"-->
+        <!--            android:layout_width="fill_parent"-->
+        <!--            android:layout_height="wrap_content"-->
+        <!--            android:layout_marginStart="4dp"-->
+        <!--            android:layout_marginTop="16dp"-->
+        <!--            android:layout_marginEnd="4dp"-->
+        <!--            app:layout_constraintEnd_toEndOf="parent"-->
+        <!--            app:layout_constraintStart_toStartOf="parent"-->
+        <!--            app:layout_constraintTop_toBottomOf="@+id/fragment_group_search"-->
 
-<!--            />-->
+        <!--            />-->
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>
