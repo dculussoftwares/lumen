@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -18,6 +19,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.softwares.bannari.whatstouch.R;
 
@@ -26,6 +28,8 @@ public class AccountFragment extends Fragment {
     GoogleSignInOptions googleSignInOptions;
     GoogleSignInClient googleSignInClient;
     ImageView googleSignInImage;
+    LinearLayout signInLinearLayout;
+    LinearLayout afterSignInLinearLayout, userLoggerOutLinearLayout;
 
 
     @Nullable
@@ -33,27 +37,46 @@ public class AccountFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         super.onCreateView(inflater, container, savedInstanceState);
         View view = inflater.inflate(R.layout.fragment_accounts, container, false);
-
-
         return view;
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        googleSignInImage = getActivity().findViewById(R.id.google_sign_icon);
+        googleSignInImage = requireActivity().findViewById(R.id.google_sign_icon);
+        signInLinearLayout = requireActivity().findViewById(R.id.sign_in_linear_layout);
+        afterSignInLinearLayout = requireActivity().findViewById(R.id.after_sign_in_linear_layout);
+        userLoggerOutLinearLayout = requireActivity().findViewById(R.id.user_logger_out_linear_layout);
         googleSignInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).requestEmail().requestProfile().build();
-        googleSignInClient = GoogleSignIn.getClient(getContext(), googleSignInOptions);
+        googleSignInClient = GoogleSignIn.getClient(requireContext(), googleSignInOptions);
 
     }
 
     @Override
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
-        googleSignInImage.setOnClickListener(new View.OnClickListener() {
+        GoogleSignInAccount googleSignInAccount = GoogleSignIn.getLastSignedInAccount(requireContext());
+        if (googleSignInAccount != null) {
+            showMyAccountUI();
+        } else {
+            showSignUI();
+        }
+
+
+        googleSignInImage.setOnClickListener(v -> processSignIn());
+        userLoggerOutLinearLayout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                processSignIn();
+                googleSignInAccount.getAccount();
+                googleSignInClient.signOut().addOnCompleteListener(new OnCompleteListener<Void>() {
+                    @Override
+                    public void onComplete(@NonNull Task<Void> task) {
+
+                        Log.i("Mur", "Signed out...");
+                        Toast.makeText(getContext(), "Signed out successfully", Toast.LENGTH_LONG).show();
+                        showSignUI();
+                    }
+                });
             }
         });
     }
@@ -76,9 +99,20 @@ public class AccountFragment extends Fragment {
                 Toast.makeText(getContext(), "Error while signin", Toast.LENGTH_LONG).show();
             }
 
-            GoogleSignInAccount googleSignInAccount=GoogleSignIn.getLastSignedInAccount(getContext());
-            Log.i("Mur",googleSignInAccount.getEmail());
-            Log.i("Mur",googleSignInAccount.getIdToken());
+            GoogleSignInAccount googleSignInAccount = GoogleSignIn.getLastSignedInAccount(getContext());
+            Log.i("Mur", googleSignInAccount.getEmail());
+            Log.i("Mur", googleSignInAccount.getIdToken());
         }
+    }
+
+    private void showSignUI() {
+        signInLinearLayout.setVisibility(View.VISIBLE);
+        afterSignInLinearLayout.setVisibility(View.GONE);
+
+    }
+
+    private void showMyAccountUI() {
+        signInLinearLayout.setVisibility(View.GONE);
+        afterSignInLinearLayout.setVisibility(View.VISIBLE);
     }
 }

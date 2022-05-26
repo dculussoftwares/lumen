@@ -7,7 +7,6 @@
     android:background="@drawable/layout_background_2"
     tools:context="com.softwares.bannari.whatstouch.fragments.groupFragment.AccountFragment">
 
-    <!-- TODO: Update blank fragment cardview_application_adss -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
