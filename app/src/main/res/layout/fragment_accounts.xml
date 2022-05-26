@@ -37,7 +37,7 @@
                 android:layout_centerVertical="true"
                 android:layout_marginStart="10dp"
                 android:layout_toEndOf="@id/page_icon"
-                android:text="@string/account"
+                android:text="@string/my_account"
                 android:textColor="@color/headLine_text_color_1"
                 android:textSize="@dimen/title_text_size" />
 
