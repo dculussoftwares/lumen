@@ -82,7 +82,7 @@
                             android:layout_width="26dp"
                             android:layout_height="26dp"
                             android:padding="1dp"
-                            android:src="@drawable/whatsapp_normal"></ImageView>
+                            android:src="@drawable/whatsapp_normal" />
 
                         <ImageView
                             android:id="@+id/group_telegram_icon"
