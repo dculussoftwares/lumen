@@ -19,6 +19,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Welcome User"
+                android:maxLength="24"
                 android:textColor="@color/headLine_text_color_1"
                 android:textSize="20sp" />
 
@@ -50,13 +51,13 @@
 
         <ImageView
             android:id="@+id/user_image"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
             android:layout_marginEnd="15dp"
-            android:src="@drawable/telegram">
+            android:src="@drawable/face">
 
         </ImageView>
 
