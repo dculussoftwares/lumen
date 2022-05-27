@@ -153,8 +153,10 @@
     <string name="telegram_group_name">Telegram Group Name</string>
     <string name="telegram_group_link">Telegram Group Link</string>
     <string name="group_details">Group details</string>
+    <string name="save">Save</string>
 
     <string name="telegram">Telegram</string>
     <string name="whatsapp">Whatsapp</string>
     <string name="group_link">Group Link</string>
+    <string name="cancel">Cancel</string>
 </resources>

@@ -175,5 +175,43 @@
         </com.google.android.material.textfield.TextInputLayout>
 
 
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <Button
+                android:id="@+id/cancel_group_creation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="8dp"
+                android:layout_toLeftOf="@+id/save_group"
+                android:background="@drawable/default_button_2"
+                android:backgroundTint="@color/sky_blue"
+                android:fontFamily="@font/open_sans"
+                android:text="@string/cancel"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/save_group"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/default_button_2"
+                android:backgroundTint="@color/sky_blue"
+                android:fontFamily="@font/open_sans"
+                android:text="@string/save"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                app:backgroundTint="@color/sky_blue" />
+
+
+        </RelativeLayout>
+
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
