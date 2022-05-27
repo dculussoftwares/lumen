@@ -22,8 +22,17 @@ import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.GithubAuthProvider;
 import com.softwares.bannari.whatstouch.R;
+
+import java.util.Objects;
 
 public class AccountFragment extends Fragment {
 
@@ -33,6 +42,7 @@ public class AccountFragment extends Fragment {
     LinearLayout signInLinearLayout;
     LinearLayout afterSignInLinearLayout, userLoggerOutLinearLayout;
     TextView userNameWithWelcomeMessage;
+    private FirebaseAuth firebaseAuth;
 
 
     @Nullable
@@ -52,8 +62,14 @@ public class AccountFragment extends Fragment {
         userLoggerOutLinearLayout = requireActivity().findViewById(R.id.user_logger_out_linear_layout);
         userNameWithWelcomeMessage = requireActivity().findViewById(R.id.user_name_with_welcome_message);
         userProfileImage = requireActivity().findViewById(R.id.user_image);
-        googleSignInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).requestEmail().requestProfile().build();
+
+        googleSignInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken("1026930797786-ufv9510dres5mlinnvmhd3bfu804rtci.apps.googleusercontent.com")
+                .requestEmail()
+                .build();
+
         googleSignInClient = GoogleSignIn.getClient(requireContext(), googleSignInOptions);
+        firebaseAuth = FirebaseAuth.getInstance();
 
     }
 
@@ -71,22 +87,17 @@ public class AccountFragment extends Fragment {
 
 
         googleSignInImage.setOnClickListener(v -> processSignIn());
-        userLoggerOutLinearLayout.setOnClickListener(new View.OnClickListener() {
+        userLoggerOutLinearLayout.setOnClickListener(v -> googleSignInClient.signOut().addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
-            public void onClick(View v) {
-                googleSignInAccount.getAccount();
-                googleSignInClient.signOut().addOnCompleteListener(new OnCompleteListener<Void>() {
-                    @Override
-                    public void onComplete(@NonNull Task<Void> task) {
+            public void onComplete(@NonNull Task<Void> task) {
+                FirebaseAuth.getInstance().signOut();
 
-                        Log.i("Mur", "Signed out...");
-                        Toast.makeText(getContext(), "Signed out successfully", Toast.LENGTH_LONG).show();
-                        showSignUI();
+                Log.i("Mur", "Signed out...");
+                Toast.makeText(getContext(), "Signed out successfully", Toast.LENGTH_LONG).show();
+                showSignUI();
 
-                    }
-                });
             }
-        });
+        }));
     }
 
     private void processSignIn() {
@@ -112,6 +123,30 @@ public class AccountFragment extends Fragment {
                         .into(userProfileImage);
             }
 
+            if (googleSignInAccount.getIdToken() != null) {
+                Log.i("Mur", googleSignInAccount.getIdToken());
+            } else {
+                Log.i("Mur", "it is null");
+            }
+
+//            AuthCredential firebaseCredential = GoogleAuthProvider.getCredential(idToken, null);
+//            mAuth.signInWithCredential(firebaseCredential)
+//                    .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
+//                        @Override
+//                        public void onComplete(@NonNull Task<AuthResult> task) {
+//                            if (task.isSuccessful()) {
+//                                // Sign in success, update UI with the signed-in user's information
+//                                Log.d(TAG, "signInWithCredential:success");
+//                                FirebaseUser user = mAuth.getCurrentUser();
+//                                updateUI(user);
+//                            } else {
+//                                // If sign in fails, display a message to the user.
+//                                Log.w(TAG, "signInWithCredential:failure", task.getException());
+//                                updateUI(null);
+//                            }
+//                        }
+//                    });
+
         }
     }
 
@@ -119,26 +154,52 @@ public class AccountFragment extends Fragment {
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == 100) {
-            Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
+            Task<GoogleSignInAccount> accountTask = GoogleSignIn.getSignedInAccountFromIntent(data);
             try {
-                task.getResult(ApiException.class);
+                GoogleSignInAccount account = accountTask.getResult(ApiException.class);
+                firebaseAuthWithGoogleAccount(account);
+
                 showMyAccountUI();
 
             } catch (ApiException exception) {
-                Toast.makeText(getContext(), "Error while signing", Toast.LENGTH_LONG).show();
+                Toast.makeText(getContext(), "Error while signing on Activity result", Toast.LENGTH_LONG).show();
             }
 
-            GoogleSignInAccount googleSignInAccount = GoogleSignIn.getLastSignedInAccount(requireContext());
-
-            if (googleSignInAccount != null) {
-                Log.i("Mur", googleSignInAccount.getEmail());
-                Log.i("Mur", googleSignInAccount.getDisplayName());
-//                Log.i("Mur", googleSignInAccount.getPhotoUrl());
-//                String welcomeWithUserName = requireActivity().getString(R.string.welcome) + " " + googleSignInAccount.getDisplayName();
-//                userNameWithWelcomeMessage.setText(welcomeWithUserName);
-            }
 
         }
+    }
+
+    private void firebaseAuthWithGoogleAccount(GoogleSignInAccount account) {
+        AuthCredential credential = GithubAuthProvider.getCredential(Objects.requireNonNull(account.getIdToken()));
+        firebaseAuth.signInWithCredential(credential)
+                .addOnSuccessListener(new OnSuccessListener<AuthResult>() {
+                    @Override
+                    public void onSuccess(AuthResult authResult) {
+                        Toast.makeText(getContext(), "Sucessfully signed in", Toast.LENGTH_LONG).show();
+                        Log.i("SivZ", "on Sucess");
+                        FirebaseUser firebaseUser = firebaseAuth.getCurrentUser();
+//               GetTokenResult gt= firebaseUser.getIdToken(false);
+                        Log.i("SivZ", firebaseUser.getUid());
+                        Log.i("SivZ", firebaseUser.getEmail());
+
+                        if (authResult.getAdditionalUserInfo().isNewUser()) {
+                            Log.i("SivZ", "Account created");
+                        } else {
+                            Log.i("SivZ", "No Account created");
+                        }
+                    }
+
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(@NonNull Exception e) {
+                        Toast.makeText(getContext(), "Login failure", Toast.LENGTH_LONG).show();
+                        Log.i("SivZ", "Login failure");
+//                        Log.i("SivZ", e.printStackTrace());
+                    }
+                });
+
+
     }
 
     private void showSignUI() {
