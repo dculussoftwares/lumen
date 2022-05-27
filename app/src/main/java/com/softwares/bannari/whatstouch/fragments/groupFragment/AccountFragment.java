@@ -64,7 +64,7 @@ public class AccountFragment extends Fragment {
         userProfileImage = requireActivity().findViewById(R.id.user_image);
 
         googleSignInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestIdToken("1026930797786-ufv9510dres5mlinnvmhd3bfu804rtci.apps.googleusercontent.com")
+                .requestIdToken("201657331591-pga8alf7kt3vfh16frq682jeodpoiep4.apps.googleusercontent.com")
                 .requestEmail()
                 .build();
 
