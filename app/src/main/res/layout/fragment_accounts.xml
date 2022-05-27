@@ -96,8 +96,7 @@
                     android:id="@+id/signed_my_account_view_container"
                     layout="@layout/signed_my_account_view"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp" />
+                    android:layout_height="wrap_content" />
 
 
             </LinearLayout>
