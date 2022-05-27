@@ -151,6 +151,7 @@
 
     <string name="groups_bn">Groups</string>
     <string name="categories">Categories</string>
+    <string name="choose_categories">Choose categories</string>
     <string name="account">Account</string>
     <string name="my_account">My Account</string>
     <string name="search_groups">Search Groups</string>
@@ -158,8 +159,23 @@
     <string name="search">Search</string>
     <string name="create_new_group">Create New Group</string>
     <string name="my_groups">My Groups</string>
+    <string name="add_group">Add Group</string>
     <string name="joins">joins</string>
     <string name="sign_with_google_message">Sign with Google to add the Groups</string>
     <string name="user_logout">Logout</string>
     <string name="welcome">Welcome</string>
+    <string name="tags">Tags</string>
+    <string name="group_details">Group details</string>
+    <string name="choose_tags">Choose Tags</string>
+    <string name="connections">Connections</string>
+    <string name="whatsapp_group_name">Whatsapp Group Name</string>
+    <string name="whatsapp_group_link">Whatsapp Group Link</string>
+    <string name="telegram_group_name">Telegram Group Name</string>
+    <string name="telegram_group_link">Telegram Group Link</string>
+
+    <string name="telegram">Telegram</string>
+    <string name="whatsapp">Whatsapp</string>
+    <string name="group_link">Group Link</string>
+
+
 </resources>

@@ -65,7 +65,7 @@
 
     <include
         android:id="@+id/my_groups_view_container"
-        layout="@layout/my_groups_view"
+        layout="@layout/my_groups_view_bridge"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
