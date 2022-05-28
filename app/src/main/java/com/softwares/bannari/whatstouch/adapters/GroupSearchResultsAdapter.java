@@ -58,11 +58,11 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
         notifyDataSetChanged();
     }
 
-    class GroupSearchResultsHolder extends RecyclerView.ViewHolder {
-        private TextView groupNameTextView;
-        private TextView totalNumberOfJoinsTextView;
-        private ImageView thumbnailImageView;
-        private Chip categoryChip;
+    static class GroupSearchResultsHolder extends RecyclerView.ViewHolder {
+        private final TextView groupNameTextView;
+        private final TextView totalNumberOfJoinsTextView;
+        private final ImageView thumbnailImageView;
+        private final Chip categoryChip;
 
         public GroupSearchResultsHolder(@NonNull View itemView) {
             super(itemView);

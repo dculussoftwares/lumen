@@ -2,6 +2,7 @@ package com.softwares.bannari.whatstouch.repositories;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -18,11 +19,13 @@ public class GroupRepository {
 
     private static final String BOOK_SEARCH_SERVICE_BASE_URL = "http://172.105.55.122:30003/api/v1/";
 
-    private GroupService groupService;
-    private MutableLiveData<GetAllGroupsResponse> getAllGroupsResponseMutableLiveData;
+    private final GroupService groupService;
+    private final MutableLiveData<GetAllGroupsResponse> getAllGroupsResponseMutableLiveData;
+    private final MutableLiveData<GetAllGroupsResponse> myGroupsResponseMutableLiveData;
 
     public GroupRepository() {
         getAllGroupsResponseMutableLiveData = new MutableLiveData<>();
+        myGroupsResponseMutableLiveData = new MutableLiveData<>();
         OkHttpClient client = new OkHttpClient.Builder().build();
         this.groupService = new retrofit2.Retrofit.Builder()
                 .baseUrl(BOOK_SEARCH_SERVICE_BASE_URL)
@@ -35,7 +38,7 @@ public class GroupRepository {
     public void searchGroups(String groupName) {
         groupService.searchGroups(groupName).enqueue(new Callback<GetAllGroupsResponse>() {
             @Override
-            public void onResponse(Call<GetAllGroupsResponse> call, Response<GetAllGroupsResponse> response) {
+            public void onResponse(@NonNull Call<GetAllGroupsResponse> call, @NonNull Response<GetAllGroupsResponse> response) {
                 if (response.body() != null) {
                     Log.i("Sivam", "recived body");
                     getAllGroupsResponseMutableLiveData.postValue(response.body());
@@ -43,16 +46,42 @@ public class GroupRepository {
             }
 
             @Override
-            public void onFailure(Call<GetAllGroupsResponse> call, Throwable t) {
+            public void onFailure(@NonNull Call<GetAllGroupsResponse> call, Throwable t) {
 
-                Log.i("Sivam",t.toString());
+                Log.i("Sivam", t.toString());
                 getAllGroupsResponseMutableLiveData.postValue(null);
 
             }
         });
     }
 
+    public void myGroups() {
+
+        groupService.myGroups().enqueue(new Callback<GetAllGroupsResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<GetAllGroupsResponse> call, @NonNull Response<GetAllGroupsResponse> response) {
+                if (response.body() != null) {
+                    Log.i("Sivam", "myGroupsResponseMutableLiveData");
+                    myGroupsResponseMutableLiveData.postValue(response.body());
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<GetAllGroupsResponse> call, Throwable t) {
+
+                Log.i("Sivam", t.toString());
+                myGroupsResponseMutableLiveData.postValue(null);
+
+            }
+        });
+
+    }
+
     public LiveData<GetAllGroupsResponse> getAllGroupsResponseLiveData() {
         return getAllGroupsResponseMutableLiveData;
+    }
+
+    public LiveData<GetAllGroupsResponse> getMyGroupsResponseLiveData() {
+        return myGroupsResponseMutableLiveData;
     }
 }

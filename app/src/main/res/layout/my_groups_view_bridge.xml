@@ -34,14 +34,17 @@
         android:background="@android:color/darker_gray" />
 
 
-
     <include
-        android:id="@+id/my_groups_view_container"
+        android:id="@+id/add_groups_view_container"
         layout="@layout/add_new_group_form"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content" />
 
-
+    <include
+        android:id="@+id/my_groups_view_containers"
+        layout="@layout/my_group_views"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
 
 
 </LinearLayout>

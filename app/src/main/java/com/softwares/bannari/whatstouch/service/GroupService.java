@@ -12,4 +12,8 @@ public interface GroupService {
     Call<GetAllGroupsResponse> searchGroups(
             @Query("groupName") String groupName
     );
+
+    @GET("group/myGroups")
+    Call<GetAllGroupsResponse> myGroups(
+    );
 }

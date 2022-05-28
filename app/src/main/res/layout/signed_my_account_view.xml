@@ -65,7 +65,7 @@
     </RelativeLayout>
 
     <include
-        android:id="@+id/my_groups_view_container"
+        android:id="@+id/add_groups_view_container"
         layout="@layout/my_groups_view_bridge"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
