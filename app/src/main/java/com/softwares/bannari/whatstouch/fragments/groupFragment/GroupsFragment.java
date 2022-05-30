@@ -6,6 +6,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -22,12 +24,16 @@ import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.viewmodels.GroupSearchViewModel;
 
+import java.util.Locale;
+
 public class GroupsFragment extends Fragment {
 
     private GroupSearchViewModel groupSearchViewModel;
     private GroupSearchResultsAdapter groupSearchResultsAdapter;
     private TextInputEditText keywordEditText;
     private Button searchButton;
+    private LinearLayout categoryCardLayout;
+    private TextView groupCountInCategoryTextView, categoryNameTextView;
 
 
     public GroupsFragment() {
@@ -63,6 +69,10 @@ public class GroupsFragment extends Fragment {
         keywordEditText = view.findViewById(R.id.fragment_group_search_keyword);
         keywordEditText.setHint(getString(R.string.group_name));
         searchButton = view.findViewById(R.id.create_new_group_btn);
+        categoryCardLayout = view.findViewById(R.id.category_card_layout);
+        categoryCardLayout.setVisibility(View.GONE);
+        groupCountInCategoryTextView = view.findViewById(R.id.category_group_count_2);
+        categoryNameTextView = view.findViewById(R.id.category_name_2);
 
         searchButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -83,8 +93,14 @@ public class GroupsFragment extends Fragment {
             categoryImageKey = bundle.getString(Constants.CATEGORY_IMAGE_KEY, null);
 
             if (categoryId != null) {
+                categoryCardLayout.setVisibility(View.VISIBLE);
                 performSearchWithCategoryId(null, categoryId);
                 keywordEditText.setHint(getString(R.string.group_name_in) + " " + categoryName);
+                categoryNameTextView.setText(categoryName);
+                String groupCountText = categoryGroupCount + " " + (getString(R.string.groups)).toLowerCase(Locale.ROOT);
+                groupCountInCategoryTextView.setText(groupCountText);
+
+
             }
         }
 
