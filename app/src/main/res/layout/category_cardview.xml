@@ -33,6 +33,7 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginBottom="6dp"
                 android:background="@drawable/bg_rounded_rect_2"
+                android:gravity="center"
                 android:orientation="vertical">
 
                 <TextView
@@ -49,42 +50,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="400 groups"
+                    android:textAlignment="center"
                     android:textColor="@color/white"
                     android:textSize="12sp"
                     android:textStyle="italic" />
 
             </LinearLayout>
-
-            <!--            <TextView-->
-            <!--                android:id="@+id/application_ads_name"-->
-            <!--                android:layout_width="wrap_content"-->
-            <!--                android:layout_height="wrap_content"-->
-            <!--                android:layout_above="@+id/application_ads_review"-->
-            <!--                android:layout_centerVertical="true"-->
-            <!--                android:layout_marginStart="16dp"-->
-            <!--                android:layout_toEndOf="@+id/application_ads_icon"-->
-            <!--                android:background="@drawable/bg_rounded_rect"-->
-            <!--                android:padding="2dp"-->
-            <!--                android:text="Zira"-->
-            <!--                android:textColor="@color/white"-->
-            <!--                android:textSize="18sp"-->
-            <!--                android:textStyle="bold" />-->
-
-            <!--            <TextView-->
-            <!--                android:id="@+id/application_ads_review"-->
-            <!--                android:layout_width="wrap_content"-->
-            <!--                android:layout_height="wrap_content"-->
-            <!--                android:layout_alignParentBottom="true"-->
-            <!--                android:layout_centerVertical="true"-->
-            <!--                android:layout_marginStart="16dp"-->
-            <!--                android:layout_marginBottom="16dp"-->
-            <!--                android:layout_toEndOf="@+id/application_ads_icon"-->
-            <!--                android:background="@drawable/bg_rounded_rect"-->
-            <!--                android:padding="2dp"-->
-            <!--                android:text="@string/application_ads_review"-->
-            <!--                android:textColor="@color/white"-->
-            <!--                android:textSize="16sp" />-->
-
 
         </RelativeLayout>
 
