@@ -19,6 +19,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.adapters.GroupSearchResultsAdapter;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
+import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.viewmodels.GroupSearchViewModel;
 
 public class GroupsFragment extends Fragment {
@@ -68,14 +69,28 @@ public class GroupsFragment extends Fragment {
                 performSearch();
             }
         });
+
+        Bundle bundle = this.getArguments();
+        String categoryId = null;
+        if (bundle != null) {
+            categoryId = bundle.getString(Constants.CATEGORY_KEY, null);
+
+            if (categoryId != null) {
+                performSearchWithCategoryId(null, categoryId);
+            }
+        }
+
+
         return view;
     }
 
     public void performSearch() {
         String groups = keywordEditText.getEditableText().toString();
-
-        Log.i("Sivam", groups);
-
         groupSearchViewModel.searchGroup(groups);
+    }
+
+    public void performSearchWithCategoryId(String groupName, String categoryId) {
+
+        groupSearchViewModel.searchGroup(groupName, categoryId);
     }
 }

@@ -190,24 +190,6 @@ public class AccountFragment extends Fragment {
                 Log.i("Mur", "it is null");
             }
 
-//            AuthCredential firebaseCredential = GoogleAuthProvider.getCredential(idToken, null);
-//            mAuth.signInWithCredential(firebaseCredential)
-//                    .addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
-//                        @Override
-//                        public void onComplete(@NonNull Task<AuthResult> task) {
-//                            if (task.isSuccessful()) {
-//                                // Sign in success, update UI with the signed-in user's information
-//                                Log.d(TAG, "signInWithCredential:success");
-//                                FirebaseUser user = mAuth.getCurrentUser();
-//                                updateUI(user);
-//                            } else {
-//                                // If sign in fails, display a message to the user.
-//                                Log.w(TAG, "signInWithCredential:failure", task.getException());
-//                                updateUI(null);
-//                            }
-//                        }
-//                    });
-
             myGroupsViewModel.myGroups();
 
         }

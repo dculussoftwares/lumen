@@ -26,8 +26,13 @@ public class GroupSearchViewModel extends AndroidViewModel {
     }
 
     public void searchGroup(String groupName) {
-        Log.i("Sivam","serach view model");
+        Log.i("Sivam", "serach view model");
         groupRepository.searchGroups(groupName);
+    }
+
+    public void searchGroup(String groupName, String categoryId) {
+        Log.i("Sivam", "serach view model");
+        groupRepository.searchGroups(groupName, categoryId);
     }
 
     public LiveData<GetAllGroupsResponse> getAllGroupsResponseLiveData() {

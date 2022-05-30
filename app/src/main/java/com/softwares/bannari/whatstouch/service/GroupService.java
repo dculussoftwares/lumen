@@ -14,6 +14,11 @@ public interface GroupService {
             @Query("groupName") String groupName
     );
 
+    @GET("group/search")
+    Call<GetAllGroupsResponse> searchGroups(
+            @Query("groupName") String groupName, @Query("categoryId") String categoryId
+    );
+
     @GET("group/myGroups")
     Call<GetAllGroupsResponse> myGroups(
     );
