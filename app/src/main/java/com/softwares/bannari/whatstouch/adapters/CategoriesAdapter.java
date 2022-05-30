@@ -37,7 +37,7 @@ public class CategoriesAdapter extends RecyclerView.Adapter<CategoriesAdapter.Ca
     @NonNull
     @Override
     public CategoriesViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.category_cardview, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.category_card_view, parent, false);
 
         return new CategoriesViewHolder(view);
     }
