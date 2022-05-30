@@ -1,103 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/layout_background_2"
     tools:context="com.softwares.bannari.whatstouch.fragments.groupFragment.CategoriesFragment">
 
-    <!-- TODO: Update blank fragment cardview_application_adss -->
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginBottom="70dp">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-        <RelativeLayout
-            android:id="@+id/groupHeaderRelativeLayout"
-            android:layout_width="fill_parent"
-            android:layout_height="80dp"
-            android:orientation="horizontal"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <ImageView
-                android:id="@+id/page_icon"
-                android:layout_width="100px"
-                android:layout_height="100px"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="8dp"
-                android:src="@drawable/nav_house" />
-
-            <TextView
-                android:id="@+id/today_status_tittle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="10dp"
-                android:layout_toEndOf="@id/page_icon"
-                android:text="@string/categories"
-                android:textColor="@color/headLine_text_color_1"
-                android:textSize="@dimen/title_text_size" />
-
-            <ImageButton
-                android:id="@+id/share_button"
-                android:layout_width="100px"
-                android:layout_height="100px"
-                android:layout_alignParentRight="true"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="10dp"
-                android:background="@null"
-                android:src="@drawable/share"
-                android:tint="@color/headLine_text_color_1" />
-
-        </RelativeLayout>
-
-        <com.google.android.material.textfield.TextInputLayout
-
-            android:id="@+id/search_keyword"
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/categories_recycler_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:hint="@string/group_name"
-            app:endIconMode="clear_text"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/groupHeaderRelativeLayout">
-
-            <com.google.android.material.textfield.TextInputEditText
-
-                android:id="@+id/fragment_group_search_keyword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <Button
-            android:id="@+id/create_new_group_btn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="8dp"
-            android:background="@drawable/default_button_2"
-            android:backgroundTint="@color/sky_blue"
-            android:fontFamily="@font/open_sans"
-            android:text="@string/search"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            app:backgroundTint="@color/sky_blue"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/search_keyword"
-
-            >
-
-        </Button>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
+            android:layout_marginTop="10dp" />
+    </LinearLayout>
 </androidx.core.widget.NestedScrollView>
