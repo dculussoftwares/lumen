@@ -1,5 +1,6 @@
 package com.softwares.bannari.whatstouch.service;
 
+import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
 
 import retrofit2.Call;
@@ -15,5 +16,9 @@ public interface GroupService {
 
     @GET("group/myGroups")
     Call<GetAllGroupsResponse> myGroups(
+    );
+
+    @GET("Category")
+    Call<GetAllCategoriesResponse> getAllCategories(
     );
 }

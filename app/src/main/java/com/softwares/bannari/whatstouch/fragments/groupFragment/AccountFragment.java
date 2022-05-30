@@ -185,7 +185,7 @@ public class AccountFragment extends Fragment {
             }
 
             if (googleSignInAccount.getIdToken() != null) {
-                Log.i("Mur", googleSignInAccount.getIdToken());
+                Log.i("Token", googleSignInAccount.getIdToken());
             } else {
                 Log.i("Mur", "it is null");
             }

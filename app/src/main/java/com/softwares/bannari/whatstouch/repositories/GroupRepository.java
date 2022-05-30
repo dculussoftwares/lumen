@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
 import com.softwares.bannari.whatstouch.service.GroupService;
 
@@ -22,10 +23,12 @@ public class GroupRepository {
     private final GroupService groupService;
     private final MutableLiveData<GetAllGroupsResponse> getAllGroupsResponseMutableLiveData;
     private final MutableLiveData<GetAllGroupsResponse> myGroupsResponseMutableLiveData;
+    private final MutableLiveData<GetAllCategoriesResponse> allCategoriesResponseMutableLiveData;
 
     public GroupRepository() {
         getAllGroupsResponseMutableLiveData = new MutableLiveData<>();
         myGroupsResponseMutableLiveData = new MutableLiveData<>();
+        allCategoriesResponseMutableLiveData = new MutableLiveData<>();
         OkHttpClient client = new OkHttpClient.Builder().build();
         this.groupService = new retrofit2.Retrofit.Builder()
                 .baseUrl(BOOK_SEARCH_SERVICE_BASE_URL)
@@ -77,11 +80,37 @@ public class GroupRepository {
 
     }
 
+    public void getAllCategories() {
+
+        groupService.getAllCategories().enqueue(new Callback<GetAllCategoriesResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<GetAllCategoriesResponse> call, @NonNull Response<GetAllCategoriesResponse> response) {
+                if (response.body() != null) {
+                    Log.i("Sivam", "myGroupsResponseMutableLiveData");
+                    allCategoriesResponseMutableLiveData.postValue(response.body());
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<GetAllCategoriesResponse> call, Throwable t) {
+
+                Log.i("Sivam", t.toString());
+                allCategoriesResponseMutableLiveData.postValue(null);
+
+            }
+        });
+
+    }
+
     public LiveData<GetAllGroupsResponse> getAllGroupsResponseLiveData() {
         return getAllGroupsResponseMutableLiveData;
     }
 
     public LiveData<GetAllGroupsResponse> getMyGroupsResponseLiveData() {
         return myGroupsResponseMutableLiveData;
+    }
+
+    public LiveData<GetAllCategoriesResponse> getAllCategoriesResponseLiveData() {
+        return allCategoriesResponseMutableLiveData;
     }
 }
