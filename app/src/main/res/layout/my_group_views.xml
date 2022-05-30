@@ -4,13 +4,14 @@
     android:id="@+id/my_groups_view_containers"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_marginBottom="470dp"
     android:background="@drawable/layout_background"
     tools:context="com.softwares.bannari.whatstouch.fragments.VideoSlicerFragment">
 
+
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="370dp"
+        android:layout_height="match_parent"
         android:orientation="vertical">
 
         <TextView
