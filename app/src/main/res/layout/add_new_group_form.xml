@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/layout_background"
+    android:id="@+id/add_groups_view_container"
     tools:context="com.softwares.bannari.whatstouch.fragments.VideoSlicerFragment">
 
     <LinearLayout

@@ -52,7 +52,7 @@
         <entry key="app/src/main/res/layout/delete_dialog_box.xml" value="0.2296875" />
         <entry key="app/src/main/res/layout/dropdown.xml" value="0.22291666666666668" />
         <entry key="app/src/main/res/layout/features_list.xml" value="0.375" />
-        <entry key="app/src/main/res/layout/fragment_accounts.xml" value="0.1" />
+        <entry key="app/src/main/res/layout/fragment_accounts.xml" value="0.2534722222222222" />
         <entry key="app/src/main/res/layout/fragment_categories.xml" value="0.3794749403341289" />
         <entry key="app/src/main/res/layout/fragment_dashboard.xml" value="0.2125" />
         <entry key="app/src/main/res/layout/fragment_groups.xml" value="0.31296296296296294" />
@@ -69,7 +69,7 @@
         <entry key="app/src/main/res/layout/media_type_chip_group.xml" value="0.23541666666666666" />
         <entry key="app/src/main/res/layout/my_group_views.xml" value="0.31354166666666666" />
         <entry key="app/src/main/res/layout/my_groups_view.xml" value="0.48554913294797686" />
-        <entry key="app/src/main/res/layout/my_groups_view_bridge.xml" value="0.2296875" />
+        <entry key="app/src/main/res/layout/my_groups_view_bridge.xml" value="0.2056451612903226" />
         <entry key="app/src/main/res/layout/onboarding_1.xml" value="0.21510416666666668" />
         <entry key="app/src/main/res/layout/onboarding_2.xml" value="0.19270833333333334" />
         <entry key="app/src/main/res/layout/search_header_layout.xml" value="0.28802083333333334" />

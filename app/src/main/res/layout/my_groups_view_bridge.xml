@@ -10,7 +10,7 @@
 
 
     <Button
-        android:id="@+id/fragment_group_search"
+        android:id="@+id/create_new_group_btn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
@@ -35,13 +35,13 @@
 
 
     <include
-        android:id="@+id/add_groups_view_container"
+
         layout="@layout/add_new_group_form"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
     <include
-        android:id="@+id/my_groups_view_containers"
+
         layout="@layout/my_group_views"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />

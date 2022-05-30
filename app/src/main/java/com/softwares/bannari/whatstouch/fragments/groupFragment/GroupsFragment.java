@@ -59,7 +59,7 @@ public class GroupsFragment extends Fragment {
         recyclerView.setAdapter(groupSearchResultsAdapter);
 
         keywordEditText = view.findViewById(R.id.fragment_group_search_keyword);
-        searchButton = view.findViewById(R.id.fragment_group_search);
+        searchButton = view.findViewById(R.id.create_new_group_btn);
 
         searchButton.setOnClickListener(new View.OnClickListener() {
             @Override

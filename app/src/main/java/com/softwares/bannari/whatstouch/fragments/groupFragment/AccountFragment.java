@@ -6,6 +6,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -13,6 +14,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 
 import com.bumptech.glide.Glide;
@@ -43,6 +45,8 @@ public class AccountFragment extends Fragment {
     LinearLayout afterSignInLinearLayout, userLoggerOutLinearLayout;
     TextView userNameWithWelcomeMessage;
     private FirebaseAuth firebaseAuth;
+    private Button createNewGroupBtn, cancelGroupCreation;
+    private NestedScrollView addGroupViewContainer, myGroupViewContainer;
 
 
     @Nullable
@@ -62,6 +66,11 @@ public class AccountFragment extends Fragment {
         userLoggerOutLinearLayout = requireActivity().findViewById(R.id.user_logger_out_linear_layout);
         userNameWithWelcomeMessage = requireActivity().findViewById(R.id.user_name_with_welcome_message);
         userProfileImage = requireActivity().findViewById(R.id.user_image);
+        createNewGroupBtn = requireActivity().findViewById(R.id.create_new_group_btn);
+        addGroupViewContainer = requireActivity().findViewById(R.id.add_groups_view_container);
+        myGroupViewContainer = requireActivity().findViewById(R.id.my_groups_view_containers);
+        cancelGroupCreation = requireActivity().findViewById(R.id.cancel_group_creation);
+
 
         googleSignInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken("201657331591-pga8alf7kt3vfh16frq682jeodpoiep4.apps.googleusercontent.com")
@@ -71,6 +80,23 @@ public class AccountFragment extends Fragment {
         googleSignInClient = GoogleSignIn.getClient(requireContext(), googleSignInOptions);
         firebaseAuth = FirebaseAuth.getInstance();
 
+        showInitialViewUI();
+
+    }
+
+    private void showInitialViewUI() {
+        myGroupViewContainer.setVisibility(View.VISIBLE);
+        addGroupViewContainer.setVisibility(View.GONE);
+    }
+
+    private void showCreateGroupViewUI() {
+        myGroupViewContainer.setVisibility(View.GONE);
+        addGroupViewContainer.setVisibility(View.VISIBLE);
+    }
+
+    private void showMyGroupViewUI() {
+        myGroupViewContainer.setVisibility(View.VISIBLE);
+        addGroupViewContainer.setVisibility(View.GONE);
     }
 
 
@@ -98,6 +124,10 @@ public class AccountFragment extends Fragment {
 
             }
         }));
+
+        createNewGroupBtn.setOnClickListener(v -> showCreateGroupViewUI());
+
+        cancelGroupCreation.setOnClickListener(v -> showMyGroupViewUI());
     }
 
     private void processSignIn() {
