@@ -44,19 +44,21 @@ public class CategoriesAdapter extends RecyclerView.Adapter<CategoriesAdapter.Ca
 
     @Override
     public void onBindViewHolder(@NonNull CategoriesViewHolder holder, int position) {
-        CategoriesResponse groupResponse = categoriesResponses.get(position);
+        CategoriesResponse categoriesResponse = categoriesResponses.get(position);
 
-        holder.categoryName.setText(groupResponse.name);
+        holder.categoryName.setText(categoriesResponse.name);
         Glide.with(holder.itemView)
-                .load(groupResponse.imageId)
+                .load(categoriesResponse.imageId)
                 .into(holder.categoryImageView);
 
-        String totalConnections = groupResponse.groupsCount + " " + (context.getString(R.string.groups).toLowerCase(Locale.ROOT));
+        String totalConnections = categoriesResponse.groupsCount + " " + (context.getString(R.string.groups).toLowerCase(Locale.ROOT));
         holder.groupsCount.setText(totalConnections);
 
         holder.categoryCardView.setOnClickListener(v -> {
-            Log.i("CAT", groupResponse.id);
-            openGroupsByCategoryIdListener.openGroupsByCategoryId(groupResponse.id);
+            Log.i("CAT", categoriesResponse.id);
+            openGroupsByCategoryIdListener.openGroupsByCategoryId(
+                    categoriesResponse.id, categoriesResponse.name,
+                    categoriesResponse.groupsCount, categoriesResponse.imageId);
         });
     }
 

@@ -1,6 +1,9 @@
 package com.softwares.bannari.whatstouch.fragments.groupFragment;
 
+import static com.softwares.bannari.whatstouch.models.Constants.CATEGORY_GROUP_COUNT;
+import static com.softwares.bannari.whatstouch.models.Constants.CATEGORY_IMAGE_KEY;
 import static com.softwares.bannari.whatstouch.models.Constants.CATEGORY_KEY;
+import static com.softwares.bannari.whatstouch.models.Constants.CATEGORY_NAME;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -32,9 +35,13 @@ public class CategoriesFragment extends Fragment {
         super.onCreate(savedInstanceState);
         openGroupsByCategoryIdListener = new OpenGroupsByCategoryIdListener() {
             @Override
-            public void openGroupsByCategoryId(String categoryId) {
+            public void openGroupsByCategoryId(String categoryId, String categoryName, int groupCount, String imageKey) {
                 Bundle bundle = new Bundle();
                 bundle.putString(CATEGORY_KEY, categoryId);
+                bundle.putInt(CATEGORY_GROUP_COUNT, groupCount);
+                bundle.putString(CATEGORY_IMAGE_KEY, imageKey);
+                bundle.putString(CATEGORY_NAME, categoryName);
+
                 GroupsFragment groupsFragment = new GroupsFragment();
                 groupsFragment.setArguments(bundle);
                 requireActivity().getSupportFragmentManager().beginTransaction()

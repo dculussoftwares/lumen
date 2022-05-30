@@ -57,6 +57,9 @@ public class Constants {
     public static final String DELETE_JOB_PROGRESS_TOTAL_COUNT = "DELETE_JOB_PROGRESS_TOTAL_COUNT";
 
     public static final String CATEGORY_KEY = "CATEGORY_KEY";
+    public static final String CATEGORY_NAME= "CATEGORY_NAME";
+    public static final String CATEGORY_GROUP_COUNT = "CATEGORY_GROUP_COUNT";
+    public static final String CATEGORY_IMAGE_KEY = "CATEGORY_IMAGE_KEY";
 
 
     static {

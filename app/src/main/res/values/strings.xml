@@ -156,7 +156,8 @@
     <string name="account">Account</string>
     <string name="my_account">My Account</string>
     <string name="search_groups">Search Groups</string>
-    <string name="group_name">Group Name</string>
+    <string name="group_name">Search Groups</string>
+    <string name="group_name_in">Search Groups in </string>
     <string name="search">Search</string>
     <string name="create_new_group">Create New Group</string>
     <string name="my_groups">My Groups</string>

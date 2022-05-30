@@ -61,6 +61,7 @@ public class GroupsFragment extends Fragment {
         recyclerView.setAdapter(groupSearchResultsAdapter);
 
         keywordEditText = view.findViewById(R.id.fragment_group_search_keyword);
+        keywordEditText.setHint(getString(R.string.group_name));
         searchButton = view.findViewById(R.id.create_new_group_btn);
 
         searchButton.setOnClickListener(new View.OnClickListener() {
@@ -72,11 +73,18 @@ public class GroupsFragment extends Fragment {
 
         Bundle bundle = this.getArguments();
         String categoryId = null;
+        String categoryName = null;
+        int categoryGroupCount = 0;
+        String categoryImageKey = null;
         if (bundle != null) {
             categoryId = bundle.getString(Constants.CATEGORY_KEY, null);
+            categoryName = bundle.getString(Constants.CATEGORY_NAME, null);
+            categoryGroupCount = bundle.getInt(Constants.CATEGORY_GROUP_COUNT, 0);
+            categoryImageKey = bundle.getString(Constants.CATEGORY_IMAGE_KEY, null);
 
             if (categoryId != null) {
                 performSearchWithCategoryId(null, categoryId);
+                keywordEditText.setHint(getString(R.string.group_name_in) + " " + categoryName);
             }
         }
 
