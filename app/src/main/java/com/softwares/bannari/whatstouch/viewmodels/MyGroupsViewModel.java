@@ -27,7 +27,7 @@ public class MyGroupsViewModel extends AndroidViewModel {
         groupRepository.myGroups();
     }
 
-    public LiveData<GetAllGroupsResponse> getAllGroupsResponseLiveData() {
+    public LiveData<GetAllGroupsResponse> getMyGroupsResponseLiveData() {
         return myGroupsResponseLiveData;
     }
 }

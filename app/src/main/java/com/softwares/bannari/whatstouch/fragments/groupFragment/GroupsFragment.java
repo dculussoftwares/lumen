@@ -23,7 +23,7 @@ import com.softwares.bannari.whatstouch.viewmodels.GroupSearchViewModel;
 
 public class GroupsFragment extends Fragment {
 
-    private GroupSearchViewModel viewModel;
+    private GroupSearchViewModel groupSearchViewModel;
     private GroupSearchResultsAdapter groupSearchResultsAdapter;
     private TextInputEditText keywordEditText;
     private Button searchButton;
@@ -36,9 +36,9 @@ public class GroupsFragment extends Fragment {
         super.onCreate(savedInstanceState);
         groupSearchResultsAdapter = new GroupSearchResultsAdapter(getContext());
 
-        viewModel = ViewModelProviders.of(this).get(GroupSearchViewModel.class);
-        viewModel.init();
-        viewModel.getAllGroupsResponseLiveData().observe(this, new Observer<GetAllGroupsResponse>() {
+        groupSearchViewModel = ViewModelProviders.of(this).get(GroupSearchViewModel.class);
+        groupSearchViewModel.init();
+        groupSearchViewModel.getAllGroupsResponseLiveData().observe(this, new Observer<GetAllGroupsResponse>() {
             @Override
             public void onChanged(GetAllGroupsResponse getAllGroupsResponse) {
                 if (getAllGroupsResponse != null) {
@@ -75,6 +75,6 @@ public class GroupsFragment extends Fragment {
 
         Log.i("Sivam", groups);
 
-        viewModel.searchGroup(groups);
+        groupSearchViewModel.searchGroup(groups);
     }
 }
