@@ -1,6 +1,8 @@
 package com.softwares.bannari.whatstouch.adapters;
 
+import android.app.Activity;
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,11 +10,13 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.groups.models.CategoriesResponse;
+import com.softwares.bannari.whatstouch.helpers.OpenGroupsByCategoryIdListener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,10 +24,14 @@ import java.util.Locale;
 
 public class CategoriesAdapter extends RecyclerView.Adapter<CategoriesAdapter.CategoriesViewHolder> {
     private List<CategoriesResponse> categoriesResponses = new ArrayList<>();
+    private final Activity activity;
+    private OpenGroupsByCategoryIdListener openGroupsByCategoryIdListener;
     private Context context;
 
-    public CategoriesAdapter(Context context) {
+    public CategoriesAdapter(Context context, Activity activity, OpenGroupsByCategoryIdListener openGroupsByCategoryIdListener) {
         this.context = context;
+        this.activity = activity;
+        this.openGroupsByCategoryIdListener = openGroupsByCategoryIdListener;
     }
 
     @NonNull
@@ -45,7 +53,23 @@ public class CategoriesAdapter extends RecyclerView.Adapter<CategoriesAdapter.Ca
 
         String totalConnections = groupResponse.groupsCount + " " + (context.getString(R.string.groups).toLowerCase(Locale.ROOT));
         holder.groupsCount.setText(totalConnections);
+
+        holder.categoryCardView.setOnClickListener(v -> {
+            Log.i("CAT", groupResponse.id);
+            openGroupsByCategoryIdListener.openGroupsByCategoryId(groupResponse.id);
+        });
     }
+
+//    private void openGroups() {
+//
+//        GroupsFragment groupsFragment = new GroupsFragment();
+//
+//        final FragmentManager fragmentManager = activity.getFragmentManager();
+//        FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
+//        fragmentTransaction.replace(R.id.group_frame_container, groupsFragment)
+//                .commit();
+//
+//    }
 
     public void setResult(List<CategoriesResponse> categoriesResponses) {
         this.categoriesResponses = categoriesResponses;
@@ -61,12 +85,14 @@ public class CategoriesAdapter extends RecyclerView.Adapter<CategoriesAdapter.Ca
         private final TextView categoryName;
         private final TextView groupsCount;
         private final ImageView categoryImageView;
+        private final CardView categoryCardView;
 
         public CategoriesViewHolder(@NonNull View itemView) {
             super(itemView);
             categoryName = itemView.findViewById(R.id.category_name);
             categoryImageView = itemView.findViewById(R.id.category_image);
             groupsCount = itemView.findViewById(R.id.category_group_count);
+            categoryCardView = itemView.findViewById(R.id.category_card_view);
         }
     }
 }

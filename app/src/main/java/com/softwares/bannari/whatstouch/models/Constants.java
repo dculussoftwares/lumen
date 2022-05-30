@@ -56,6 +56,8 @@ public class Constants {
     public static final String DELETE_JOB_PROGRESS_COUNT = "DELETE_JOB_PROGRESS_COUNT";
     public static final String DELETE_JOB_PROGRESS_TOTAL_COUNT = "DELETE_JOB_PROGRESS_TOTAL_COUNT";
 
+    public static final String CATEGORY_KEY = "CATEGORY_KEY";
+
 
     static {
         String sb = Environment.getExternalStorageDirectory() +

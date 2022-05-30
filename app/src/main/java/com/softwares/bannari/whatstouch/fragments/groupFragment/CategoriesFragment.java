@@ -1,5 +1,7 @@
 package com.softwares.bannari.whatstouch.fragments.groupFragment;
 
+import static com.softwares.bannari.whatstouch.models.Constants.CATEGORY_KEY;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,17 +18,33 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.adapters.CategoriesAdapter;
 import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
+import com.softwares.bannari.whatstouch.helpers.OpenGroupsByCategoryIdListener;
 import com.softwares.bannari.whatstouch.viewmodels.CategoriesViewModel;
 
 public class CategoriesFragment extends Fragment {
 
     private CategoriesAdapter categoriesAdapter;
     private CategoriesViewModel categoriesViewModel;
+    private OpenGroupsByCategoryIdListener openGroupsByCategoryIdListener;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        categoriesAdapter = new CategoriesAdapter(getContext());
+        openGroupsByCategoryIdListener = new OpenGroupsByCategoryIdListener() {
+            @Override
+            public void openGroupsByCategoryId(String categoryId) {
+                Bundle bundle = new Bundle();
+                bundle.putString(CATEGORY_KEY, categoryId);
+                GroupsFragment groupsFragment = new GroupsFragment();
+                groupsFragment.setArguments(bundle);
+                requireActivity().getSupportFragmentManager().beginTransaction()
+                        .remove(CategoriesFragment.this)
+                        .replace(((ViewGroup) requireView().getParent()).getId(), groupsFragment)
+                        .addToBackStack(null)
+                        .commit();
+            }
+        };
+        categoriesAdapter = new CategoriesAdapter(getContext(), getActivity(), openGroupsByCategoryIdListener);
         categoriesViewModel = ViewModelProviders.of(this).get(CategoriesViewModel.class);
         categoriesViewModel.init();
         categoriesViewModel.getAllCategoriesResponseLiveData().observe(this, new Observer<GetAllCategoriesResponse>() {

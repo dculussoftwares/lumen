@@ -28,6 +28,7 @@ public class GroupsFragment extends Fragment {
     private TextInputEditText keywordEditText;
     private Button searchButton;
 
+
     public GroupsFragment() {
     }
 
