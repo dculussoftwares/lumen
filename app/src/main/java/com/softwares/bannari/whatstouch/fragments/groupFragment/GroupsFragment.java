@@ -109,8 +109,20 @@ public class GroupsFragment extends Fragment {
     }
 
     public void performSearch() {
-        String groups = keywordEditText.getEditableText().toString();
-        groupSearchViewModel.searchGroup(groups);
+        String groupSearchKeyWord = keywordEditText.getEditableText().toString();
+        Bundle bundle = this.getArguments();
+        String categoryId = null;
+        if (bundle != null) {
+            categoryId = bundle.getString(Constants.CATEGORY_KEY, null);
+
+            if (categoryId != null) {
+                groupSearchViewModel.searchGroup(groupSearchKeyWord, categoryId);
+            } else {
+                groupSearchViewModel.searchGroup(groupSearchKeyWord);
+            }
+        } else {
+            groupSearchViewModel.searchGroup(groupSearchKeyWord);
+        }
     }
 
     public void performSearchWithCategoryId(String groupName, String categoryId) {
