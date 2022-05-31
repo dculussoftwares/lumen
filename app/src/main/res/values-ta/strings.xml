@@ -159,5 +159,7 @@
     <string name="whatsapp">Whatsapp</string>
     <string name="group_link">Group Link</string>
     <string name="group_name_in">Search Groups in </string>
+    <string name="group_detail">Group detail</string>
+    <string name="join">Join</string>
 
 </resources>

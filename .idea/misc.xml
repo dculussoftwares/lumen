@@ -7,6 +7,11 @@
         <entry key="../../../../layout/custom_preview.xml" value="0.20208333333333334" />
         <entry key="app/src/main/res/drawable-ldpi/bg_rounded_rect.xml" value="0.2715" />
         <entry key="app/src/main/res/drawable-ldpi/bg_rounded_rect_2.xml" value="0.2715" />
+        <entry key="app/src/main/res/drawable-ldpi/indicator_default.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable-ldpi/indicator_selected.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable-ldpi/indicator_selector.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable-ldpi/rounded.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable-mdpi/background_color_chip_whatsup_type_state_list.xml" value="0.174" />
         <entry key="app/src/main/res/drawable-mdpi/card_background.xml" value="0.22" />
         <entry key="app/src/main/res/drawable-mdpi/default_chart.xml" value="0.30520833333333336" />
         <entry key="app/src/main/res/drawable-mdpi/group_item_card.xml" value="0.203" />
@@ -14,6 +19,8 @@
         <entry key="app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.16666666666666666" />
         <entry key="app/src/main/res/drawable-v24/ic_mic.xml" value="0.194" />
         <entry key="app/src/main/res/drawable-v24/ic_search.xml" value="0.194" />
+        <entry key="app/src/main/res/drawable-xhdpi/onboarding_activity_button_1.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable-xhdpi/onboarding_activity_button_2.xml" value="0.174" />
         <entry key="app/src/main/res/drawable-xhdpi/onboarding_activity_button_3.xml" value="0.1" />
         <entry key="app/src/main/res/drawable-xhdpi/onboarding_activity_button_4.xml" value="0.1" />
         <entry key="app/src/main/res/drawable-xhdpi/onboarding_activity_ic_image_1.xml" value="0.1" />
@@ -25,10 +32,23 @@
         <entry key="app/src/main/res/drawable-xhdpi/onboarding_activity_ic_waves_4.xml" value="0.1" />
         <entry key="app/src/main/res/drawable-xxhdpi/layout_background.xml" value="0.114" />
         <entry key="app/src/main/res/drawable-xxhdpi/layout_background_2.xml" value="0.1015" />
+        <entry key="app/src/main/res/drawable-xxhdpi/linear_layout_rounded_edges.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable/background_color_chip_state_list.xml" value="0.1095" />
         <entry key="app/src/main/res/drawable/button_rounded.xml" value="0.2890625" />
         <entry key="app/src/main/res/drawable/default_button.xml" value="0.1885" />
         <entry key="app/src/main/res/drawable/default_button_2.xml" value="0.1885" />
+        <entry key="app/src/main/res/drawable/dropdown_shape.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable/face.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable/gallery_imageview_gradient_background.xml" value="0.218" />
+        <entry key="app/src/main/res/drawable/google_icon.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable/group_detail_image_gradient.xml" value="0.218" />
+        <entry key="app/src/main/res/drawable/ic_checked.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable/ic_close.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable/older_cuts_gradient.xml" value="0.174" />
+        <entry key="app/src/main/res/drawable/radio_button_uncheck.xml" value="0.174" />
         <entry key="app/src/main/res/drawable/splash_screen.xml" value="0.18333333333333332" />
+        <entry key="app/src/main/res/drawable/text_color_chip_state_list.xml" value="0.174" />
+        <entry key="app/src/main/res/layout-v23/fragment_group_detail.xml" value="0.2630208333333333" />
         <entry key="app/src/main/res/layout/activity_groups.xml" value="0.17552083333333332" />
         <entry key="app/src/main/res/layout/activity_groups_activity.xml" value="0.17291666666666666" />
         <entry key="app/src/main/res/layout/activity_groups_actvity.xml" value="0.17291666666666666" />
@@ -51,11 +71,13 @@
         <entry key="app/src/main/res/layout/application_usage_preview_card.xml" value="0.2869791666666667" />
         <entry key="app/src/main/res/layout/application_usage_ui.xml" value="0.2708333333333333" />
         <entry key="app/src/main/res/layout/book_item.xml" value="0.23802083333333332" />
+        <entry key="app/src/main/res/layout/category_card_view.xml" value="0.2630208333333333" />
         <entry key="app/src/main/res/layout/category_card_view_2.xml" value="0.2630208333333333" />
         <entry key="app/src/main/res/layout/category_cardview.xml" value="0.3880208333333333" />
         <entry key="app/src/main/res/layout/custom_dialog_box.xml" value="0.3046875" />
         <entry key="app/src/main/res/layout/delete_dialog_box.xml" value="0.2296875" />
         <entry key="app/src/main/res/layout/dropdown.xml" value="0.22291666666666668" />
+        <entry key="app/src/main/res/layout/empty_msg.xml" value="0.2630208333333333" />
         <entry key="app/src/main/res/layout/features_list.xml" value="0.375" />
         <entry key="app/src/main/res/layout/fragment_accounts.xml" value="0.2534722222222222" />
         <entry key="app/src/main/res/layout/fragment_categories.xml" value="0.3794749403341289" />
@@ -76,6 +98,7 @@
         <entry key="app/src/main/res/layout/my_group_views.xml" value="0.31354166666666666" />
         <entry key="app/src/main/res/layout/my_groups_view.xml" value="0.48554913294797686" />
         <entry key="app/src/main/res/layout/my_groups_view_bridge.xml" value="0.2056451612903226" />
+        <entry key="app/src/main/res/layout/older_cuts_image_layout.xml" value="0.2630208333333333" />
         <entry key="app/src/main/res/layout/onboarding_1.xml" value="0.21510416666666668" />
         <entry key="app/src/main/res/layout/onboarding_2.xml" value="0.19270833333333334" />
         <entry key="app/src/main/res/layout/search_header_layout.xml" value="0.28802083333333334" />

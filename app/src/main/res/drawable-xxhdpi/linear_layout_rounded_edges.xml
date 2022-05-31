@@ -1,0 +1,9 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/selection_fancyBackground" />
+    <stroke
+        android:width="0dp"
+        android:color="@color/selection_fancyBackground" />
+    <corners
+        android:topLeftRadius="15dp"
+        android:topRightRadius="15dp" />
+</shape>

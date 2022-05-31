@@ -152,6 +152,7 @@
 
     <string name="groups_bn">Groups</string>
     <string name="categories">Categories</string>
+    <string name="group_detail">Group detail</string>
     <string name="choose_categories">Choose categories</string>
     <string name="account">Account</string>
     <string name="my_account">My Account</string>
@@ -163,6 +164,7 @@
     <string name="my_groups">My Groups</string>
     <string name="add_group">Add Group</string>
     <string name="joins">joins</string>
+    <string name="join">Join</string>
     <string name="sign_with_google_message">Sign with Google to add the Groups</string>
     <string name="user_logout">Logout</string>
     <string name="welcome">Welcome</string>
