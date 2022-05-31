@@ -33,7 +33,7 @@ public class APIClient {
 
 
         return new Retrofit.Builder()
-                .baseUrl(Constants.API_URL)
+                .baseUrl(Constants.BACKEND_API_URL)
                 .addConverterFactory(GsonConverterFactory.create())
                 .client(client)
                 .build();

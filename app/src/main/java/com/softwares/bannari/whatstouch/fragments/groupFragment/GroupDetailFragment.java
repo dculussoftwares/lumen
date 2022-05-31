@@ -29,6 +29,7 @@ public class GroupDetailFragment extends Fragment {
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
+    AsyncTask<Void, Void, String> loadGroupDetailTask;
 
     // TODO: Rename and change types of parameters
     private String mParam1;
@@ -70,6 +71,14 @@ public class GroupDetailFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_group_detail, container, false);
+
+        return view;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+
         Bundle bundle = this.getArguments();
         String groupId = null;
         String categoryName = null;
@@ -80,13 +89,27 @@ public class GroupDetailFragment extends Fragment {
 
             if (groupId != null) {
 
-
+                loadGroupDetailTask = new LoadGroupDetailWebTask(groupId).execute();
             }
         }
-        return view;
     }
 
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
 
+        if (loadGroupDetailTask != null) {
+            loadGroupDetailTask.cancel(true);
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if (loadGroupDetailTask != null) {
+            loadGroupDetailTask.cancel(true);
+        }
+    }
 
     public class LoadGroupDetailWebTask extends AsyncTask<Void, Void, String> {
 
@@ -100,11 +123,17 @@ public class GroupDetailFragment extends Fragment {
         protected String doInBackground(Void... voids) {
             APIInterface apiInterface;
             apiInterface = APIClient.getApiClient().create(APIInterface.class);
-            Call<GroupDetailResponseModel> call = apiInterface.getGroupDetail("");
+            Call<GroupDetailResponseModel> call = apiInterface.getGroupDetail("grp-f88cb7d4-ea30-4b0b-96d8-ea29a96ec0b8");
 
             call.enqueue(new Callback<GroupDetailResponseModel>() {
                 @Override
                 public void onResponse(Call<GroupDetailResponseModel> call, Response<GroupDetailResponseModel> response) {
+
+                    if (response.body() != null) {
+                        int x = 0;
+                    } else {
+                        int x = 0;
+                    }
 
                 }
 

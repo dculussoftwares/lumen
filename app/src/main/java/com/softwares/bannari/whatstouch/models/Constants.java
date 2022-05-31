@@ -29,6 +29,7 @@ public class Constants {
     public static final String VIDEO_CUT_FOLDER_NAME = "Slice_";
     public static final String VIEW_PAGER_MODEL = "ViewPagerModel";
     public static final String API_URL = "https://raw.githubusercontent.com/bannari-softwares/whatstouch-api/master/v1/ApplicationAds/";
+    public static final String BACKEND_API_URL =  "http://172.105.55.122:30003/api/v1/";
     public static final String VIEW_ALL_URL = "https://play.google.com/store/apps/developer?id=Natheeshkumar";
     private static Constants single_instance = null;
     private static PackageManager pm;
