@@ -487,7 +487,7 @@ public class HomeScreenFragment extends Fragment {
         @Override
         protected String doInBackground(Void... voids) {
             APIInterface apiInterface;
-            apiInterface = APIClient.getClient().create(APIInterface.class);
+            apiInterface = APIClient.getGitHubClient().create(APIInterface.class);
             Call<ApplicationAdsListModel> call = apiInterface.getApplicationAds();
             call.enqueue(new Callback<ApplicationAdsListModel>() {
                 @Override

@@ -1,5 +1,6 @@
 package com.softwares.bannari.whatstouch.fragments.groupFragment;
 
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,7 +9,14 @@ import android.view.ViewGroup;
 import androidx.fragment.app.Fragment;
 
 import com.softwares.bannari.whatstouch.R;
+import com.softwares.bannari.whatstouch.api.APIClient;
+import com.softwares.bannari.whatstouch.api.APIInterface;
+import com.softwares.bannari.whatstouch.api.GroupDetailResponseModel;
 import com.softwares.bannari.whatstouch.models.Constants;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -76,5 +84,36 @@ public class GroupDetailFragment extends Fragment {
             }
         }
         return view;
+    }
+
+
+
+    public class LoadGroupDetailWebTask extends AsyncTask<Void, Void, String> {
+
+        final String groupId;
+
+        public LoadGroupDetailWebTask(String groupId) {
+            this.groupId = groupId;
+        }
+
+        @Override
+        protected String doInBackground(Void... voids) {
+            APIInterface apiInterface;
+            apiInterface = APIClient.getApiClient().create(APIInterface.class);
+            Call<GroupDetailResponseModel> call = apiInterface.getGroupDetail("");
+
+            call.enqueue(new Callback<GroupDetailResponseModel>() {
+                @Override
+                public void onResponse(Call<GroupDetailResponseModel> call, Response<GroupDetailResponseModel> response) {
+
+                }
+
+                @Override
+                public void onFailure(Call<GroupDetailResponseModel> call, Throwable t) {
+
+                }
+            });
+            return null;
+        }
     }
 }
