@@ -60,6 +60,7 @@
         <entry key="app/src/main/res/layout/fragment_accounts.xml" value="0.2534722222222222" />
         <entry key="app/src/main/res/layout/fragment_categories.xml" value="0.3794749403341289" />
         <entry key="app/src/main/res/layout/fragment_dashboard.xml" value="0.2125" />
+        <entry key="app/src/main/res/layout/fragment_group_detail.xml" value="0.2630208333333333" />
         <entry key="app/src/main/res/layout/fragment_groups.xml" value="0.31296296296296294" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.2824074074074074" />
         <entry key="app/src/main/res/layout/fragment_notifications.xml" value="0.2125" />

@@ -1,5 +1,7 @@
 package com.softwares.bannari.whatstouch.fragments.groupFragment;
 
+import static com.softwares.bannari.whatstouch.models.Constants.GROUP_ID_KEY;
+
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -21,6 +23,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.adapters.GroupSearchResultsAdapter;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
+import com.softwares.bannari.whatstouch.helpers.OpenGroupDetailListener;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.viewmodels.GroupSearchViewModel;
 
@@ -34,6 +37,7 @@ public class GroupsFragment extends Fragment {
     private Button searchButton;
     private LinearLayout categoryCardLayout;
     private TextView groupCountInCategoryTextView, categoryNameTextView;
+    private OpenGroupDetailListener openGroupDetailListener;
 
 
     public GroupsFragment() {
@@ -42,7 +46,23 @@ public class GroupsFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        groupSearchResultsAdapter = new GroupSearchResultsAdapter(getContext());
+
+        openGroupDetailListener = new OpenGroupDetailListener() {
+            @Override
+            public void openGroupDetail(String groupId) {
+                Bundle bundle = new Bundle();
+                bundle.putString(GROUP_ID_KEY, groupId);
+                GroupsFragment groupsFragment = new GroupsFragment();
+                groupsFragment.setArguments(bundle);
+                requireActivity().getSupportFragmentManager().beginTransaction()
+                        .remove(GroupsFragment.this)
+                        .replace(((ViewGroup) requireView().getParent()).getId(), groupsFragment)
+                        .addToBackStack(null)
+                        .commit();
+            }
+        };
+        groupSearchResultsAdapter = new GroupSearchResultsAdapter(getContext(), openGroupDetailListener);
+
 
         groupSearchViewModel = ViewModelProviders.of(this).get(GroupSearchViewModel.class);
         groupSearchViewModel.init();
@@ -54,6 +74,8 @@ public class GroupsFragment extends Fragment {
                 }
             }
         });
+
+
     }
 
     @Nullable

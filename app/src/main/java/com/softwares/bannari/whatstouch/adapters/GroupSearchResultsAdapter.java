@@ -8,21 +8,25 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.chip.Chip;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.groups.models.GroupResponse;
+import com.softwares.bannari.whatstouch.helpers.OpenGroupDetailListener;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchResultsAdapter.GroupSearchResultsHolder> {
     private Context context;
+    private OpenGroupDetailListener openGroupDetailListener;
 
-    public GroupSearchResultsAdapter(Context context) {
+    public GroupSearchResultsAdapter(Context context, OpenGroupDetailListener openGroupDetailListener) {
         this.context = context;
+        this.openGroupDetailListener = openGroupDetailListener;
     }
 
     private List<GroupResponse> groupResponses = new ArrayList<>();
@@ -46,6 +50,12 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
         holder.categoryChip.setText(groupResponse.categoryName);
         String totalConnections = groupResponse.totalNumberOfJoins + " " + context.getString(R.string.joins);
         holder.totalNumberOfJoinsTextView.setText(totalConnections);
+        holder.groupItemConstraintLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                openGroupDetailListener.openGroupDetail(groupResponse.id);
+            }
+        });
     }
 
     @Override
@@ -63,6 +73,7 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
         private final TextView totalNumberOfJoinsTextView;
         private final ImageView thumbnailImageView;
         private final Chip categoryChip;
+        private final ConstraintLayout groupItemConstraintLayout;
 
         public GroupSearchResultsHolder(@NonNull View itemView) {
             super(itemView);
@@ -71,6 +82,7 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
             thumbnailImageView = itemView.findViewById(R.id.group_item_smallThumbnail);
             categoryChip = itemView.findViewById(R.id.group_item_category_chip);
             totalNumberOfJoinsTextView = itemView.findViewById(R.id.group_total_number_of_joins);
+            groupItemConstraintLayout = itemView.findViewById(R.id.group_item_constraint_layout);
         }
     }
 }
