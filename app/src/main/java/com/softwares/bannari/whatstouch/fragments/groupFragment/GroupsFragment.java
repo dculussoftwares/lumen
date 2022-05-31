@@ -47,19 +47,16 @@ public class GroupsFragment extends Fragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        openGroupDetailListener = new OpenGroupDetailListener() {
-            @Override
-            public void openGroupDetail(String groupId) {
-                Bundle bundle = new Bundle();
-                bundle.putString(GROUP_ID_KEY, groupId);
-                GroupsFragment groupsFragment = new GroupsFragment();
-                groupsFragment.setArguments(bundle);
-                requireActivity().getSupportFragmentManager().beginTransaction()
-                        .remove(GroupsFragment.this)
-                        .replace(((ViewGroup) requireView().getParent()).getId(), groupsFragment)
-                        .addToBackStack(null)
-                        .commit();
-            }
+        openGroupDetailListener = groupId -> {
+            Bundle bundle = new Bundle();
+            bundle.putString(GROUP_ID_KEY, groupId);
+            GroupDetailFragment groupDetailFragment = new GroupDetailFragment();
+            groupDetailFragment.setArguments(bundle);
+            requireActivity().getSupportFragmentManager().beginTransaction()
+                    .remove(GroupsFragment.this)
+                    .replace(((ViewGroup) requireView().getParent()).getId(), groupDetailFragment)
+                    .addToBackStack(null)
+                    .commit();
         };
         groupSearchResultsAdapter = new GroupSearchResultsAdapter(getContext(), openGroupDetailListener);
 
