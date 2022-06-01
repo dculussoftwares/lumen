@@ -1,6 +1,8 @@
 package com.softwares.bannari.whatstouch.fragments.groupFragment;
 
+import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -22,6 +24,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.github.dhaval2404.imagepicker.ImagePicker;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
@@ -47,12 +50,12 @@ public class AccountFragment extends Fragment {
 
     GoogleSignInOptions googleSignInOptions;
     GoogleSignInClient googleSignInClient;
-    ImageView googleSignInImage, userProfileImage;
+    ImageView googleSignInImage, userProfileImage, chooseGroupImageView;
     LinearLayout signInLinearLayout;
     LinearLayout afterSignInLinearLayout, userLoggerOutLinearLayout;
     TextView userNameWithWelcomeMessage;
     private FirebaseAuth firebaseAuth;
-    private Button createNewGroupBtn, cancelGroupCreation;
+    private Button createNewGroupBtn, cancelGroupCreation, chooseGroupImageBtn;
     private NestedScrollView addGroupViewContainer, myGroupViewContainer;
     private MyGroupsAdapter myGroupsAdapter;
     private MyGroupsViewModel myGroupsViewModel;
@@ -101,6 +104,8 @@ public class AccountFragment extends Fragment {
         addGroupViewContainer = requireActivity().findViewById(R.id.add_groups_view_container);
         myGroupViewContainer = requireActivity().findViewById(R.id.my_groups_view_containers);
         cancelGroupCreation = requireActivity().findViewById(R.id.cancel_group_creation);
+        chooseGroupImageBtn = requireActivity().findViewById(R.id.choose_group_image);
+        chooseGroupImageView = requireActivity().findViewById(R.id.group_detail_group_image_create);
 
 
         googleSignInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
@@ -113,7 +118,20 @@ public class AccountFragment extends Fragment {
 
         showInitialViewUI();
 
+        chooseGroupImageBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                ImagePicker.with(AccountFragment.this)
+
+                        .crop(3f, 2f)
+                        .compress(1024)            //Final image size will be less than 1 MB(Optional)
+                        .maxResultSize(1080, 1080)    //Final image resolution will be less than 1080 x 1080(Optional)
+                        .start();
+            }
+        });
+
     }
+
 
     private void showInitialViewUI() {
         myGroupViewContainer.setVisibility(View.VISIBLE);
@@ -212,7 +230,19 @@ public class AccountFragment extends Fragment {
 
 
         }
+        Log.i("Sivams", String.valueOf(resultCode));
+        if (resultCode == Activity.RESULT_OK) {
+            Log.i("Sivams", "yyyy");
+            Uri uri = Objects.requireNonNull(data).getData();
+            chooseGroupImageView.setImageURI(uri);
+            Log.i("Sivams", uri.toString());
+        } else if (resultCode == ImagePicker.RESULT_ERROR) {
+            Toast.makeText(requireContext(), ImagePicker.getError(data), Toast.LENGTH_SHORT).show();
+        } else {
+            Toast.makeText(requireContext(), "Task Cancelled", Toast.LENGTH_SHORT).show();
+        }
     }
+
 
     private void firebaseAuthWithGoogleAccount(GoogleSignInAccount account) {
         AuthCredential credential = GithubAuthProvider.getCredential(Objects.requireNonNull(account.getIdToken()));

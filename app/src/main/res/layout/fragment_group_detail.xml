@@ -18,14 +18,25 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <ImageView
-                android:id="@+id/group_detail_group_image"
+
+            <androidx.constraintlayout.widget.ConstraintLayout xmlns:app="http://schemas.android.com/apk/res-auto"
                 android:layout_width="match_parent"
-                android:layout_height="350dp"
-                android:contentDescription="@string/app_name"
-                android:foreground="@drawable/group_detail_image_gradient"
-                android:scaleType="centerCrop"
-                android:src="@drawable/in_ads_today" />
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/group_detail_group_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="350dp"
+                    android:contentDescription="@string/app_name"
+                    android:foreground="@drawable/group_detail_image_gradient"
+
+                    android:src="@drawable/in_ads_today"
+                    app:layout_constraintDimensionRatio="3:2"
+                    card_view:layout_constraintEnd_toEndOf="parent"
+                    card_view:layout_constraintStart_toStartOf="parent"
+                    card_view:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"

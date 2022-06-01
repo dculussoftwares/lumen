@@ -22,10 +22,8 @@
         android:text="@string/create_new_group"
         android:textColor="@color/white"
         android:textStyle="bold"
-        app:backgroundTint="@color/sky_blue"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/search_keyword" />
+        app:backgroundTint="@color/sky_blue" />
+
 
     <View
         android:layout_width="match_parent"
