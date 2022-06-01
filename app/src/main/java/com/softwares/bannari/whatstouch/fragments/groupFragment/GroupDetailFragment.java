@@ -1,13 +1,20 @@
 package com.softwares.bannari.whatstouch.fragments.groupFragment;
 
+import android.content.Intent;
+import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
 
+import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.api.APIClient;
 import com.softwares.bannari.whatstouch.api.APIInterface;
@@ -24,30 +31,21 @@ import retrofit2.Response;
  * create an instance of this fragment.
  */
 public class GroupDetailFragment extends Fragment {
-
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
     AsyncTask<Void, Void, String> loadGroupDetailTask;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private ImageView groupImageView;
+    private TextView groupNameTextView, noOfJoinsTextView;
+    private Chip categoryChip;
+    private ChipGroup tagsChipGroup;
+    private CardView whatsAppCardView, telegramCardView;
+
 
     public GroupDetailFragment() {
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment GroupDetailFragment.
-     */
-    // TODO: Rename and change types and number of parameters
     public static GroupDetailFragment newInstance(String param1, String param2) {
         GroupDetailFragment fragment = new GroupDetailFragment();
         Bundle args = new Bundle();
@@ -61,8 +59,7 @@ public class GroupDetailFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+
         }
     }
 
@@ -71,6 +68,15 @@ public class GroupDetailFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_group_detail, container, false);
+
+        groupImageView = view.findViewById(R.id.group_detail_group_image);
+        groupNameTextView = view.findViewById(R.id.group_detail_grp_name);
+        noOfJoinsTextView = view.findViewById(R.id.group_detail_grp_joins);
+        categoryChip = view.findViewById(R.id.group_detail_category_chip);
+        tagsChipGroup = view.findViewById(R.id.group_detail_tags_chip_group);
+        whatsAppCardView = view.findViewById(R.id.group_detail_whatsapp);
+        telegramCardView = view.findViewById(R.id.group_detail_telegram);
+
 
         return view;
     }
@@ -123,13 +129,36 @@ public class GroupDetailFragment extends Fragment {
         protected String doInBackground(Void... voids) {
             APIInterface apiInterface;
             apiInterface = APIClient.getApiClient().create(APIInterface.class);
-            Call<GroupDetailResponseModel> call = apiInterface.getGroupDetail("grp-f88cb7d4-ea30-4b0b-96d8-ea29a96ec0b8");
+            Call<GroupDetailResponseModel> call = apiInterface.getGroupDetail(groupId);
 
             call.enqueue(new Callback<GroupDetailResponseModel>() {
                 @Override
                 public void onResponse(Call<GroupDetailResponseModel> call, Response<GroupDetailResponseModel> response) {
 
                     if (response.body() != null) {
+                        GroupDetailResponseModel groupDetailResponseModel = response.body();
+                        requireActivity().runOnUiThread(() -> {
+                            groupNameTextView.setText(groupDetailResponseModel.groupName);
+                            String noOfJoins = groupDetailResponseModel.totalNumberOfJoins + " " + getString(R.string.joins);
+                            noOfJoinsTextView.setText(noOfJoins);
+                            categoryChip.setText(groupDetailResponseModel.category);
+                            for (String tag : groupDetailResponseModel.tags) {
+                                Chip c = new Chip(requireContext());
+                                c.setText(tag);
+                                tagsChipGroup.addView(c);
+                            }
+                            whatsAppCardView.setOnClickListener(new View.OnClickListener() {
+                                @Override
+                                public void onClick(View v) {
+                                    Intent intentWhatsapp = new Intent(Intent.ACTION_VIEW);
+                                    String url = "https://chat.whatsapp.com/DRP2u5UY6BbFZTtI26v7z6";
+                                    intentWhatsapp.setData(Uri.parse(url));
+                                    intentWhatsapp.setPackage("com.whatsapp");
+                                    startActivity(intentWhatsapp);
+                                }
+                            });
+                        });
+
                         int x = 0;
                     } else {
                         int x = 0;
