@@ -147,15 +147,20 @@ public class GroupDetailFragment extends Fragment {
                                 c.setText(tag);
                                 tagsChipGroup.addView(c);
                             }
-                            whatsAppCardView.setOnClickListener(new View.OnClickListener() {
-                                @Override
-                                public void onClick(View v) {
-                                    Intent intentWhatsapp = new Intent(Intent.ACTION_VIEW);
-                                    String url = "https://chat.whatsapp.com/DRP2u5UY6BbFZTtI26v7z6";
-                                    intentWhatsapp.setData(Uri.parse(url));
-                                    intentWhatsapp.setPackage("com.whatsapp");
-                                    startActivity(intentWhatsapp);
-                                }
+                            whatsAppCardView.setOnClickListener(v -> {
+                                Intent intentWhatsapp = new Intent(Intent.ACTION_VIEW);
+                                String url = "https://chat.whatsapp.com/DRP2u5UY6BbFZTtI26v7z6";
+                                intentWhatsapp.setData(Uri.parse(url));
+                                intentWhatsapp.setPackage("com.whatsapp");
+                                startActivity(intentWhatsapp);
+                            });
+
+                            telegramCardView.setOnClickListener(v -> {
+                                Intent intentWhatsapp = new Intent(Intent.ACTION_VIEW);
+                                String url = "https://t.me/t4t_tamil";
+                                intentWhatsapp.setData(Uri.parse(url));
+                                intentWhatsapp.setPackage("org.telegram.messenger");
+                                startActivity(intentWhatsapp);
                             });
                         });
 
