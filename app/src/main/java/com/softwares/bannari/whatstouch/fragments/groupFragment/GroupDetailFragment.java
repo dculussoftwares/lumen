@@ -13,6 +13,7 @@ import android.widget.TextView;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
 
+import com.bumptech.glide.Glide;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.softwares.bannari.whatstouch.R;
@@ -182,6 +183,17 @@ public class GroupDetailFragment extends Fragment {
                                 whatsAppCardView.setVisibility(View.GONE);
                             }
 
+                            Glide.with(requireContext())
+                                    .load(groupDetailResponseModel.imageKey)
+                                    .into(groupImageView);
+
+//                            Glide.with(holder.itemView)
+//                                    .load(groupResponse.imageKey)
+//                                    .into(holder.thumbnailImageView);
+//                            Glide.with(context)
+//                                    .load(application_ads.getApplicationIcon())
+//                                    .override(holder.applicationIcon.getWidth(), holder.applicationIcon.getHeight())
+//                                    .into(holder.applicationIcon);
 
                         });
 
