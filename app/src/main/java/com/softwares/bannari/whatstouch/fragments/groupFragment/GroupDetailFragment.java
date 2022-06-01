@@ -18,6 +18,7 @@ import com.google.android.material.chip.ChipGroup;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.api.APIClient;
 import com.softwares.bannari.whatstouch.api.APIInterface;
+import com.softwares.bannari.whatstouch.api.ConnectionsResponseModel;
 import com.softwares.bannari.whatstouch.api.GroupDetailResponseModel;
 import com.softwares.bannari.whatstouch.models.Constants;
 
@@ -147,21 +148,41 @@ public class GroupDetailFragment extends Fragment {
                                 c.setText(tag);
                                 tagsChipGroup.addView(c);
                             }
-                            whatsAppCardView.setOnClickListener(v -> {
-                                Intent intentWhatsapp = new Intent(Intent.ACTION_VIEW);
-                                String url = "https://chat.whatsapp.com/DRP2u5UY6BbFZTtI26v7z6";
-                                intentWhatsapp.setData(Uri.parse(url));
-                                intentWhatsapp.setPackage("com.whatsapp");
-                                startActivity(intentWhatsapp);
-                            });
+                            boolean isWhatsAppLinkFound = false, isTelegramLinkFound = false;
 
-                            telegramCardView.setOnClickListener(v -> {
-                                Intent intentWhatsapp = new Intent(Intent.ACTION_VIEW);
-                                String url = "https://t.me/t4t_tamil";
-                                intentWhatsapp.setData(Uri.parse(url));
-                                intentWhatsapp.setPackage("org.telegram.messenger");
-                                startActivity(intentWhatsapp);
-                            });
+                            for (ConnectionsResponseModel connectionsResponseModel : groupDetailResponseModel.connections) {
+                                if (connectionsResponseModel.connectionType.equals("WHATSAPP")) {
+                                    isWhatsAppLinkFound = true;
+                                    whatsAppCardView.setOnClickListener(v -> {
+                                        Intent intentWhatsapp = new Intent(Intent.ACTION_VIEW);
+                                        String url = connectionsResponseModel.link;
+                                        intentWhatsapp.setData(Uri.parse(url));
+                                        intentWhatsapp.setPackage("com.whatsapp");
+                                        startActivity(intentWhatsapp);
+                                    });
+                                }
+
+                                if (connectionsResponseModel.connectionType.equals("TELEGRAM")) {
+                                    isTelegramLinkFound = true;
+                                    telegramCardView.setOnClickListener(v -> {
+                                        Intent telegramIntent = new Intent(Intent.ACTION_VIEW);
+                                        String url = connectionsResponseModel.link;
+                                        telegramIntent.setData(Uri.parse(url));
+                                        telegramIntent.setPackage("org.telegram.messenger");
+                                        startActivity(telegramIntent);
+                                    });
+                                }
+
+                            }
+
+                            if (!isTelegramLinkFound) {
+                                telegramCardView.setVisibility(View.GONE);
+                            }
+                            if (!isWhatsAppLinkFound) {
+                                whatsAppCardView.setVisibility(View.GONE);
+                            }
+
+
                         });
 
                         int x = 0;

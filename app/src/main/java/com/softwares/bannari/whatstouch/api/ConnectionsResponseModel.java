@@ -13,4 +13,6 @@ public class ConnectionsResponseModel {
     public final int order = 0;
     @SerializedName("numberOfJoins")
     public final int numberOfJoins = 0;
+    @SerializedName("connectionType")
+    public final String connectionType = null;
 }
