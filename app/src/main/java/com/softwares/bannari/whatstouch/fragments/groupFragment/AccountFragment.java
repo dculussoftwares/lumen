@@ -8,6 +8,8 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -34,6 +36,7 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
+import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
@@ -59,6 +62,8 @@ public class AccountFragment extends Fragment {
     private NestedScrollView addGroupViewContainer, myGroupViewContainer;
     private MyGroupsAdapter myGroupsAdapter;
     private MyGroupsViewModel myGroupsViewModel;
+    private TextInputEditText groupNameTextInputEditText, addGroupWhatsappLinkNameTextInputEditText, addGroupTelegramLinkNameTextInputEditText;
+    private AutoCompleteTextView categoryAutoCompleteTextView, addGroupChooseTagsAutoComplete;
 
 
     @Override
@@ -106,6 +111,18 @@ public class AccountFragment extends Fragment {
         cancelGroupCreation = requireActivity().findViewById(R.id.cancel_group_creation);
         chooseGroupImageBtn = requireActivity().findViewById(R.id.choose_group_image);
         chooseGroupImageView = requireActivity().findViewById(R.id.group_detail_group_image_create);
+        groupNameTextInputEditText = view.findViewById(R.id.add_group_grp_name);
+        categoryAutoCompleteTextView = view.findViewById(R.id.add_group_grp_categories_auto_complete);
+        addGroupWhatsappLinkNameTextInputEditText = view.findViewById(R.id.add_group_whatsapp_link_name);
+        addGroupTelegramLinkNameTextInputEditText = view.findViewById(R.id.add_group_telegram_link_name);
+        addGroupChooseTagsAutoComplete = view.findViewById(R.id.add_group_choose_tags_auto_complete);
+
+        String[] arr = {"Paries,France", "PA,United States", "Parana,Brazil",
+                "Padua,Italy", "Pasadena,CA,United States"};
+
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>
+                (requireContext(), android.R.layout.select_dialog_item, arr);
+        categoryAutoCompleteTextView.setAdapter(adapter);
 
 
         googleSignInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)

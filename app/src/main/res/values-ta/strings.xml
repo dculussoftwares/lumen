@@ -161,5 +161,6 @@
     <string name="group_name_in">Search Groups in </string>
     <string name="group_detail">Group detail</string>
     <string name="join">Join</string>
+    <string name="group_name_1">Group name</string>
 
 </resources>

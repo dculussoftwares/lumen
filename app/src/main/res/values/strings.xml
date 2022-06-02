@@ -153,6 +153,7 @@
     <string name="groups_bn">Groups</string>
     <string name="categories">Categories</string>
     <string name="group_detail">Group detail</string>
+    <string name="group_name_1">Group name</string>
     <string name="choose_categories">Choose categories</string>
     <string name="account">Account</string>
     <string name="my_account">My Account</string>
@@ -180,8 +181,6 @@
     <string name="telegram">Telegram</string>
     <string name="whatsapp">Whatsapp</string>
     <string name="group_link">Group Link</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 
 </resources>
