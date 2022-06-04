@@ -44,9 +44,11 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GithubAuthProvider;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.adapters.MyGroupsAdapter;
+import com.softwares.bannari.whatstouch.adapters.TagsAutoCompleteAdapter;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
 import com.softwares.bannari.whatstouch.viewmodels.MyGroupsViewModel;
 
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class AccountFragment extends Fragment {
@@ -146,6 +148,10 @@ public class AccountFragment extends Fragment {
                         .start();
             }
         });
+        ArrayList tagsList = new ArrayList();
+        TagsAutoCompleteAdapter tagsAutoCompleteAdapter = new TagsAutoCompleteAdapter(requireContext(),tagsList);
+        addGroupChooseTagsAutoComplete.setThreshold(1);
+        addGroupChooseTagsAutoComplete.setAdapter(tagsAutoCompleteAdapter);
 
     }
 

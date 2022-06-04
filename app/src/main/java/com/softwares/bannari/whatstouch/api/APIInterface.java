@@ -1,9 +1,12 @@
 package com.softwares.bannari.whatstouch.api;
 
 
+import com.softwares.bannari.whatstouch.groups.models.TagSearchResponse;
+
 import retrofit2.Call;
 import retrofit2.http.GET;
 import retrofit2.http.Path;
+import retrofit2.http.Query;
 
 public interface APIInterface {
 
@@ -14,6 +17,11 @@ public interface APIInterface {
     @GET("group/{groupId}")
     Call<GroupDetailResponseModel> getGroupDetail(
             @Path("groupId") String groupId
+    );
+
+    @GET("tags/search")
+    Call<TagSearchResponse> getTagsBySearch(
+            @Query("tagName") String tagName
     );
 
 }
