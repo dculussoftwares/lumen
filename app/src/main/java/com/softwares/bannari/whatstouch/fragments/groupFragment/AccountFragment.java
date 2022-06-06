@@ -38,6 +38,8 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.AuthResult;
@@ -63,12 +65,13 @@ public class AccountFragment extends Fragment {
     LinearLayout afterSignInLinearLayout, userLoggerOutLinearLayout;
     TextView userNameWithWelcomeMessage;
     private FirebaseAuth firebaseAuth;
-    private Button createNewGroupBtn, cancelGroupCreation, chooseGroupImageBtn;
+    private Button createNewGroupBtn, cancelGroupCreation, chooseGroupImageBtn, addTagsFromAutoCompleteBtn;
     private NestedScrollView addGroupViewContainer, myGroupViewContainer;
     private MyGroupsAdapter myGroupsAdapter;
     private MyGroupsViewModel myGroupsViewModel;
     private TextInputEditText groupNameTextInputEditText, addGroupWhatsappLinkNameTextInputEditText, addGroupTelegramLinkNameTextInputEditText;
     private AutoCompleteTextView categoryAutoCompleteTextView, addGroupChooseTagsAutoComplete;
+    private ChipGroup choosedTagsChipGroup;
 
 
     @Override
@@ -123,6 +126,8 @@ public class AccountFragment extends Fragment {
         addGroupWhatsappLinkNameTextInputEditText = view.findViewById(R.id.add_group_whatsapp_link_name);
         addGroupTelegramLinkNameTextInputEditText = view.findViewById(R.id.add_group_telegram_link_name);
         addGroupChooseTagsAutoComplete = view.findViewById(R.id.add_group_choose_tags_auto_complete);
+        choosedTagsChipGroup = view.findViewById(R.id.choosed_group_tags_by_auto_complete);
+        addTagsFromAutoCompleteBtn = view.findViewById(R.id.add_tags_from_auto_complete_btn);
 
         String[] arr = {"Paries,France", "PA,United States", "Parana,Brazil",
                 "Padua,Italy", "Pasadena,CA,United States"};
@@ -177,6 +182,25 @@ public class AccountFragment extends Fragment {
             public void afterTextChanged(Editable s) {
                 if (s.length() >= addGroupChooseTagsAutoComplete.getThreshold()) {
                     tagsSearchViewModel.searchTags(s.toString());
+                }
+            }
+        });
+        ArrayList<String> choosedTagsArrayList = new ArrayList<>();
+        for (String tag : choosedTagsArrayList) {
+            Chip c = new Chip(requireContext());
+            c.setText(tag);
+            choosedTagsChipGroup.addView(c);
+        }
+
+        addTagsFromAutoCompleteBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String selectedTags = addGroupChooseTagsAutoComplete.getText().toString();
+                if (!choosedTagsArrayList.contains(selectedTags)) {
+                    choosedTagsArrayList.add(selectedTags);
+                    Chip c = new Chip(requireContext());
+                    c.setText(selectedTags);
+                    choosedTagsChipGroup.addView(c);
                 }
             }
         });
