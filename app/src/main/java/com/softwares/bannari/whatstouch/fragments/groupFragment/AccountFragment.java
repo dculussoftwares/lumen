@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -44,9 +46,11 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GithubAuthProvider;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.adapters.MyGroupsAdapter;
-import com.softwares.bannari.whatstouch.adapters.TagsAutoCompleteAdapter;
+import com.softwares.bannari.whatstouch.adapters.TagsAutoCompleteAdapter2;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
+import com.softwares.bannari.whatstouch.groups.models.TagSearchResponse;
 import com.softwares.bannari.whatstouch.viewmodels.MyGroupsViewModel;
+import com.softwares.bannari.whatstouch.viewmodels.TagsSearchViewModel;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -82,6 +86,8 @@ public class AccountFragment extends Fragment {
                 }
             }
         });
+
+//        setupAutoCompleteTextViewFromWebService();
     }
 
     @Nullable
@@ -149,9 +155,43 @@ public class AccountFragment extends Fragment {
             }
         });
         ArrayList tagsList = new ArrayList();
-        TagsAutoCompleteAdapter tagsAutoCompleteAdapter = new TagsAutoCompleteAdapter(requireContext(),tagsList);
-        addGroupChooseTagsAutoComplete.setThreshold(1);
-        addGroupChooseTagsAutoComplete.setAdapter(tagsAutoCompleteAdapter);
+//        TagsAutoCompleteAdapter tagsAutoCompleteAdapter = new TagsAutoCompleteAdapter(requireContext(), tagsList);
+
+//        addGroupChooseTagsAutoComplete.setThreshold(1);
+//        addGroupChooseTagsAutoComplete.setAdapter(tagsAutoCompleteAdapter);
+
+
+        TagsSearchViewModel tagsSearchViewModel = ViewModelProviders.of(this).get(TagsSearchViewModel.class);
+
+        addGroupChooseTagsAutoComplete.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (s.length() >= addGroupChooseTagsAutoComplete.getThreshold()) {
+                    tagsSearchViewModel.searchTags(s.toString());
+                }
+            }
+        });
+
+
+        tagsSearchViewModel.getTagSearchLiveData().observe(requireActivity(), new Observer<TagSearchResponse>() {
+            @Override
+            public void onChanged(TagSearchResponse tagSearchResponse) {
+                TagsAutoCompleteAdapter2 tagsAutoCompleteAdapter2 = new TagsAutoCompleteAdapter2(requireContext(), tagSearchResponse.tags);
+                addGroupChooseTagsAutoComplete.setAdapter(tagsAutoCompleteAdapter2);
+                addGroupChooseTagsAutoComplete.showDropDown();
+            }
+        });
+
 
     }
 

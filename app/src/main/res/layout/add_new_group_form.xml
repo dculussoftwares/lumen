@@ -204,9 +204,21 @@
             <AutoCompleteTextView
                 android:id="@+id/add_group_choose_tags_auto_complete"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="80dp"
+
+
                 android:text="@string/choose_tags" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <AutoCompleteTextView
+            android:text="@string/choose_tags"
+
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+
+
+            android:layout_weight="0.9"
+            android:id="@+id/add_group_choose_tags_auto_completex" />
 
 
         <RelativeLayout

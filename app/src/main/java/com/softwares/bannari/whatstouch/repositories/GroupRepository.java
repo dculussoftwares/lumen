@@ -8,7 +8,12 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
+import com.softwares.bannari.whatstouch.groups.models.TagSearchResponse;
 import com.softwares.bannari.whatstouch.service.GroupService;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executors;
 
 import okhttp3.OkHttpClient;
 import retrofit2.Call;
@@ -25,10 +30,13 @@ public class GroupRepository {
     private final MutableLiveData<GetAllGroupsResponse> myGroupsResponseMutableLiveData;
     private final MutableLiveData<GetAllCategoriesResponse> allCategoriesResponseMutableLiveData;
 
+    private MutableLiveData<TagSearchResponse> tagsSearchResponseMutableLiveData;
+
     public GroupRepository() {
         getAllGroupsResponseMutableLiveData = new MutableLiveData<>();
         myGroupsResponseMutableLiveData = new MutableLiveData<>();
         allCategoriesResponseMutableLiveData = new MutableLiveData<>();
+        tagsSearchResponseMutableLiveData = new MutableLiveData<>();
         OkHttpClient client = new OkHttpClient.Builder().build();
         this.groupService = new retrofit2.Retrofit.Builder()
                 .baseUrl(BOOK_SEARCH_SERVICE_BASE_URL)
@@ -132,5 +140,30 @@ public class GroupRepository {
 
     public LiveData<GetAllCategoriesResponse> getAllCategoriesResponseLiveData() {
         return allCategoriesResponseMutableLiveData;
+    }
+
+    public void searchTags(final String tagSearchKeyword) {
+        List<String> tagSearchResponses = new ArrayList<>();
+        groupService.getTagsBySearch(tagSearchKeyword).enqueue(new Callback<TagSearchResponse>() {
+            @Override
+            public void onResponse(Call<TagSearchResponse> call, Response<TagSearchResponse> response) {
+
+                Executors.newSingleThreadScheduledExecutor().execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        tagsSearchResponseMutableLiveData.postValue(response.body());
+                    }
+                });
+            }
+
+            @Override
+            public void onFailure(Call<TagSearchResponse> call, Throwable t) {
+
+            }
+        });
+    }
+
+    public LiveData<TagSearchResponse> getSearchTagsLiveData() {
+        return tagsSearchResponseMutableLiveData;
     }
 }
