@@ -95,10 +95,10 @@
             android:hint="@string/categories">
 
             <AutoCompleteTextView
-                android:inputType="none"
                 android:id="@+id/add_group_grp_categories_auto_complete"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:inputType="none"
                 android:text="@string/choose_categories" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -192,33 +192,55 @@
             android:textSize="15sp"
             android:textStyle="italic" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/choosed_group_tags_by_auto_complete"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+        </com.google.android.material.chip.ChipGroup>
+
+        <LinearLayout
             android:layout_width="match_parent"
+
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="8dp"
-            android:hint="@string/tags">
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:weightSum="100">
 
-            <AutoCompleteTextView
-                android:id="@+id/add_group_choose_tags_auto_complete"
-                android:layout_width="match_parent"
-                android:layout_height="80dp"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="75"
+                android:hint="@string/choose_tags"
+                android:paddingBottom="10dp">
 
+                <AutoCompleteTextView
+                    android:id="@+id/add_group_choose_tags_auto_complete"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                     />
+            </com.google.android.material.textfield.TextInputLayout>
 
-                android:text="@string/choose_tags" />
-        </com.google.android.material.textfield.TextInputLayout>
+            <Button
+                android:id="@+id/add_tags_from_auto_complete_btn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="25"
+                android:background="@drawable/default_button_2"
+                android:backgroundTint="@color/sky_blue"
+                android:fontFamily="@font/open_sans"
+                android:text="@string/add_tags"
+                android:textColor="@color/white"
+                android:textStyle="bold" />
 
-        <AutoCompleteTextView
-            android:text="@string/choose_tags"
-
-            android:layout_width="match_parent"
-            android:layout_height="80dp"
-
-
-            android:layout_weight="0.9"
-            android:id="@+id/add_group_choose_tags_auto_completex" />
+        </LinearLayout>
 
 
         <RelativeLayout

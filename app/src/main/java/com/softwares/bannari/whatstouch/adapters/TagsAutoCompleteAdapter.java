@@ -12,25 +12,18 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.api.APIClient;
-import com.softwares.bannari.whatstouch.api.APIInterface;
-import com.softwares.bannari.whatstouch.groups.models.TagSearchResponse;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-
 public class TagsAutoCompleteAdapter extends ArrayAdapter<String> {
     private Context context;
-    private List<String> predictions;
+    private List<String> tagsList;
 
     public TagsAutoCompleteAdapter(@NonNull Context context, List<String> tagsList) {
         super(context, R.layout.place_row_layout, tagsList);
         this.context = context;
-        this.predictions = tagsList;
+        this.tagsList = tagsList;
     }
 
     @NonNull
@@ -38,8 +31,8 @@ public class TagsAutoCompleteAdapter extends ArrayAdapter<String> {
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
 //        return super.getView(position, convertView, parent);
         View view = LayoutInflater.from(context).inflate(R.layout.place_row_layout, null);
-        if (predictions != null && predictions.size() > 0) {
-            String prediction = predictions.get(position);
+        if (tagsList != null && tagsList.size() > 0) {
+            String prediction = tagsList.get(position);
             TextView textViewName = view.findViewById(R.id.textViewName);
             textViewName.setText(prediction);
         }
@@ -65,7 +58,6 @@ public class TagsAutoCompleteAdapter extends ArrayAdapter<String> {
         @Override
         protected FilterResults performFiltering(CharSequence charSequence) {
             try {
-                tagsAutoCompleteAdapter.predictions.clear();
                 FilterResults filterResults = new FilterResults();
 
                 if (charSequence == null || charSequence.length() == 0) {
@@ -73,24 +65,8 @@ public class TagsAutoCompleteAdapter extends ArrayAdapter<String> {
                     filterResults.count = 0;
                 } else {
 
-                    List<String> tagNames = new ArrayList<>();
-                    APIInterface apiInterface;
-                    apiInterface = APIClient.getApiClient().create(APIInterface.class);
-                    Call<TagSearchResponse> call = apiInterface.getTagsBySearch(charSequence.toString());
-                    call.enqueue(new Callback<TagSearchResponse>() {
-                        @Override
-                        public void onResponse(Call<TagSearchResponse> call, Response<TagSearchResponse> response) {
-                            ArrayList<String> tags = response.body().tags;
-                            tagNames.addAll(tags);
-                            filterResults.values = tagNames;
-                            filterResults.count = response.body().total;
-                        }
-
-                        @Override
-                        public void onFailure(Call<TagSearchResponse> call, Throwable t) {
-
-                        }
-                    });
+                    filterResults.values = tagsList;
+                    filterResults.count = tagsList.size();
 
 
                 }
@@ -102,11 +78,11 @@ public class TagsAutoCompleteAdapter extends ArrayAdapter<String> {
 
         @Override
         protected void publishResults(CharSequence constraint, FilterResults results) {
-            tagsAutoCompleteAdapter.predictions.clear();
-            if( results.values!=null) {
-                tagsAutoCompleteAdapter.predictions.addAll((List<String>) results.values);
+            clear();
+            if (results.values != null) {
+                addAll((List<String>) results.values);
             }
-            tagsAutoCompleteAdapter.notifyDataSetChanged();
+            notifyDataSetChanged();
         }
 
         @Override

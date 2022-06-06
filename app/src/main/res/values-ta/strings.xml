@@ -162,5 +162,6 @@
     <string name="group_detail">Group detail</string>
     <string name="join">Join</string>
     <string name="group_name_1">Group name</string>
+    <string name="add_tags">Add</string>
 
 </resources>

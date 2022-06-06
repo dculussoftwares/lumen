@@ -46,9 +46,8 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GithubAuthProvider;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.adapters.MyGroupsAdapter;
-import com.softwares.bannari.whatstouch.adapters.TagsAutoCompleteAdapter2;
+import com.softwares.bannari.whatstouch.adapters.TagsAutoCompleteAdapter;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
-import com.softwares.bannari.whatstouch.groups.models.TagSearchResponse;
 import com.softwares.bannari.whatstouch.viewmodels.MyGroupsViewModel;
 import com.softwares.bannari.whatstouch.viewmodels.TagsSearchViewModel;
 
@@ -183,13 +182,10 @@ public class AccountFragment extends Fragment {
         });
 
 
-        tagsSearchViewModel.getTagSearchLiveData().observe(requireActivity(), new Observer<TagSearchResponse>() {
-            @Override
-            public void onChanged(TagSearchResponse tagSearchResponse) {
-                TagsAutoCompleteAdapter2 tagsAutoCompleteAdapter2 = new TagsAutoCompleteAdapter2(requireContext(), tagSearchResponse.tags);
-                addGroupChooseTagsAutoComplete.setAdapter(tagsAutoCompleteAdapter2);
-                addGroupChooseTagsAutoComplete.showDropDown();
-            }
+        tagsSearchViewModel.getTagSearchLiveData().observe(requireActivity(), tagSearchResponse -> {
+            TagsAutoCompleteAdapter tagsAutoCompleteAdapter = new TagsAutoCompleteAdapter(requireContext(), tagSearchResponse.tags);
+            addGroupChooseTagsAutoComplete.setAdapter(tagsAutoCompleteAdapter);
+            addGroupChooseTagsAutoComplete.showDropDown();
         });
 
 

@@ -37,6 +37,7 @@
     <string name="video_spitter">Video Slicer</string>
     <string name="video_spitter_subject">Put whole movie as status</string>
     <string name="cancel">Cancel</string>
+    <string name="add_tags">Add</string>
     <string name="share_now">Share Now</string>
     <string name="older_cuts">Older cuts</string>
     <string name="file_selection_error_msg">Sorry :( Not able to handle this File with the hardware with our Algorithm</string>
