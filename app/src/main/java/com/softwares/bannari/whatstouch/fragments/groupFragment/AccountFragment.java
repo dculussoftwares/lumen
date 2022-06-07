@@ -237,15 +237,22 @@ public class AccountFragment extends Fragment {
     private void validateNewGroupCreation() {
         if (groupNameTextInputEditText.length() == 0) {
             groupNameTextInputEditText.setError(requireActivity().getString(R.string.required_field));
+        } else {
+            groupNameTextInputEditText.setError(null);
         }
-        int x = categoryAutoCompleteTextView.length();
+
         if (categoryAutoCompleteTextView.length() == 0) {
             categoryAutoCompleteTextView.setError(requireActivity().getString(R.string.required_field));
+        } else {
+            categoryAutoCompleteTextView.setError(null);
         }
 
         if (addGroupTelegramLinkNameTextInputEditText.length() == 0 && addGroupWhatsappLinkNameTextInputEditText.length() == 0) {
             addGroupTelegramLinkNameTextInputEditText.setError(requireActivity().getString(R.string.required_field_social));
             addGroupWhatsappLinkNameTextInputEditText.setError(requireActivity().getString(R.string.required_field_social));
+        } else {
+            addGroupTelegramLinkNameTextInputEditText.setError(null);
+            addGroupWhatsappLinkNameTextInputEditText.setError(null);
         }
         ArrayList<String> choosedTags = new ArrayList<>();
         for (int i = 0; i < choosedTagsChipGroup.getChildCount(); i++) {
@@ -255,6 +262,8 @@ public class AccountFragment extends Fragment {
 
         if (choosedTags.size() <= 1) {
             addGroupChooseTagsAutoComplete.setError(requireActivity().getString(R.string.required_field_choosed_tags));
+        } else {
+            addGroupChooseTagsAutoComplete.setError(null);
         }
     }
 

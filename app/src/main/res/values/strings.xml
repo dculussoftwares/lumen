@@ -152,7 +152,7 @@
     <string name="items_selected">\"item(s) selected\"</string>
 
     <string name="groups_bn">Groups</string>
-    <string name="categories">Categories</string>
+    <string name="categories">Category</string>
     <string name="group_detail">Group detail</string>
     <string name="group_name_1">Group name</string>
     <string name="choose_categories">Choose categories</string>
