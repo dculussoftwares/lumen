@@ -25,7 +25,7 @@ public interface APIInterface {
             @Query("tagName") String tagName
     );
 
-    @GET("categories")
+    @GET("Category")
     Call<GetAllCategoriesResponse> getCategories();
 
 }

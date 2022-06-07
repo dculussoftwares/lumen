@@ -16,6 +16,7 @@ import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -30,6 +31,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.github.dhaval2404.imagepicker.ImagePicker;
+import com.github.ybq.android.spinkit.style.Wave;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
@@ -52,12 +54,14 @@ import com.softwares.bannari.whatstouch.adapters.MyGroupsAdapter;
 import com.softwares.bannari.whatstouch.adapters.TagsAutoCompleteAdapter;
 import com.softwares.bannari.whatstouch.api.APIClient;
 import com.softwares.bannari.whatstouch.api.APIInterface;
+import com.softwares.bannari.whatstouch.groups.models.CategoriesResponse;
 import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
 import com.softwares.bannari.whatstouch.viewmodels.MyGroupsViewModel;
 import com.softwares.bannari.whatstouch.viewmodels.TagsSearchViewModel;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import retrofit2.Call;
@@ -80,6 +84,7 @@ public class AccountFragment extends Fragment {
     private TextInputEditText groupNameTextInputEditText, addGroupWhatsappLinkNameTextInputEditText, addGroupTelegramLinkNameTextInputEditText;
     private AutoCompleteTextView categoryAutoCompleteTextView, addGroupChooseTagsAutoComplete;
     private ChipGroup choosedTagsChipGroup;
+    private ProgressBar accountLoadingView;
 
 
     @Override
@@ -138,12 +143,9 @@ public class AccountFragment extends Fragment {
         addTagsFromAutoCompleteBtn = view.findViewById(R.id.add_tags_from_auto_complete_btn);
         saveNewGroupBtn = view.findViewById(R.id.save_new_group);
 
-        String[] arr = {"Paries,France", "PA,United States", "Parana,Brazil",
-                "Padua,Italy", "Pasadena,CA,United States"};
-
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>
-                (requireContext(), android.R.layout.select_dialog_item, arr);
-        categoryAutoCompleteTextView.setAdapter(adapter);
+        accountLoadingView = view.findViewById(R.id.account_loading_spin_view_kit);
+        accountLoadingView.setIndeterminateDrawable(new Wave());
+        accountLoadingView.setVisibility(View.GONE);
 
 
         googleSignInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
@@ -235,6 +237,10 @@ public class AccountFragment extends Fragment {
     private void validateNewGroupCreation() {
         if (groupNameTextInputEditText.length() == 0) {
             groupNameTextInputEditText.setError(requireActivity().getString(R.string.required_field));
+        }
+        int x = categoryAutoCompleteTextView.length();
+        if (categoryAutoCompleteTextView.length() == 0) {
+            categoryAutoCompleteTextView.setError(requireActivity().getString(R.string.required_field));
         }
 
         if (addGroupTelegramLinkNameTextInputEditText.length() == 0 && addGroupWhatsappLinkNameTextInputEditText.length() == 0) {
@@ -331,6 +337,14 @@ public class AccountFragment extends Fragment {
             myGroupsViewModel.myGroups();
 
         }
+
+
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        new LoadCategoryWebTask().execute();
     }
 
     @Override
@@ -408,35 +422,6 @@ public class AccountFragment extends Fragment {
         afterSignInLinearLayout.setVisibility(View.VISIBLE);
     }
 
-//
-//    public class LoadCategoryWebTask extends AsyncTask<Void, Void, String> {
-//
-//        final String groupId;
-//
-//        public LoadCategoryWebTask(String groupId) {
-//            this.groupId = groupId;
-//        }
-//
-//        @Override
-//        protected String doInBackground(Void... voids) {
-//            APIInterface apiInterface;
-//            apiInterface = APIClient.getApiClient().create(APIInterface.class);
-//            Call<GetAllCategoriesResponse> call = apiInterface.getCategories();
-//
-//            call.enqueue(new Callback<GetAllCategoriesResponse>() {
-//
-//                @Override
-//                public void onResponse(Call<GetAllCategoriesResponse> call, Response<GetAllCategoriesResponse> response) {
-//
-//                }
-//
-//                @Override
-//                public void onFailure(Call<GetAllCategoriesResponse> call, Throwable t) {
-//
-//                }
-//            }
-//        }
-//    }
 
     public class LoadCategoryWebTask extends AsyncTask<Void, Void, String> {
         @Override
@@ -446,17 +431,43 @@ public class AccountFragment extends Fragment {
             APIInterface apiInterface;
             apiInterface = APIClient.getApiClient().create(APIInterface.class);
             Call<GetAllCategoriesResponse> call = apiInterface.getCategories();
+            requireActivity().runOnUiThread(() -> {
+                accountLoadingView.setVisibility(View.VISIBLE);
+            });
 
             call.enqueue(new Callback<GetAllCategoriesResponse>() {
 
                 @Override
                 public void onResponse(Call<GetAllCategoriesResponse> call, Response<GetAllCategoriesResponse> response) {
 
+                    if (response.body() != null) {
+
+
+                        requireActivity().runOnUiThread(() -> {
+                            List<CategoriesResponse> categoriesResponseList = response.body().categories;
+                            ArrayList<String> categoriesArrayList = new ArrayList<>();
+                            for (CategoriesResponse categoriesResponse :
+                                    categoriesResponseList) {
+
+                                categoriesArrayList.add(categoriesResponse.name);
+                            }
+
+                            ArrayAdapter<String> adapter = new ArrayAdapter<String>
+                                    (requireContext(), android.R.layout.select_dialog_item, categoriesArrayList);
+                            categoryAutoCompleteTextView.setAdapter(adapter);
+
+
+                            accountLoadingView.setVisibility(View.GONE);
+                        });
+                    }
+
                 }
 
                 @Override
                 public void onFailure(Call<GetAllCategoriesResponse> call, Throwable t) {
-
+                    requireActivity().runOnUiThread(() -> {
+                        accountLoadingView.setVisibility(View.GONE);
+                    });
                 }
             });
 
