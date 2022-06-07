@@ -143,7 +143,10 @@
     <string name="user_logout">Logout</string>
     <string name="welcome">Welcome</string>
     <string name="add_group">Add Group</string>
+    <string name="created_new_group_succesfully">Created new Group successfully</string>
     <string name="create_new_group">Create New Group</string>
+    <string name="create_new_group_failed_message">Failed to create Group, Try again</string>
+    <string name="create_new_group_success_message">GroupCreated successfully</string>
     <string name="my_groups">My Groups</string>
     <string name="tags">Tags</string>
     <string name="choose_tags">Choose Tags</string>

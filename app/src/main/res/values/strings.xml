@@ -163,8 +163,11 @@
     <string name="group_name_in">Search Groups in </string>
     <string name="search">Search</string>
     <string name="create_new_group">Create New Group</string>
+    <string name="create_new_group_failed_message">Failed to create Group, Try again</string>
+    <string name="create_new_group_success_message">GroupCreated successfully</string>
     <string name="my_groups">My Groups</string>
     <string name="add_group">Add Group</string>
+    <string name="created_new_group_succesfully">Created new Group successfully</string>
     <string name="joins">joins</string>
     <string name="join">Join</string>
     <string name="sign_with_google_message">Sign with Google to add the Groups</string>

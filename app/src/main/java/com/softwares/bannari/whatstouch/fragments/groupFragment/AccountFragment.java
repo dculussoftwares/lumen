@@ -54,7 +54,10 @@ import com.softwares.bannari.whatstouch.adapters.MyGroupsAdapter;
 import com.softwares.bannari.whatstouch.adapters.TagsAutoCompleteAdapter;
 import com.softwares.bannari.whatstouch.api.APIClient;
 import com.softwares.bannari.whatstouch.api.APIInterface;
+import com.softwares.bannari.whatstouch.api.ConnectionsResponseModel;
 import com.softwares.bannari.whatstouch.groups.models.CategoriesResponse;
+import com.softwares.bannari.whatstouch.groups.models.CreateGroupRequestBody;
+import com.softwares.bannari.whatstouch.groups.models.CreateGroupResponseModel;
 import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
 import com.softwares.bannari.whatstouch.viewmodels.MyGroupsViewModel;
@@ -75,7 +78,7 @@ public class AccountFragment extends Fragment {
     ImageView googleSignInImage, userProfileImage, chooseGroupImageView;
     LinearLayout signInLinearLayout;
     LinearLayout afterSignInLinearLayout, userLoggerOutLinearLayout;
-    TextView userNameWithWelcomeMessage;
+    TextView userNameWithWelcomeMessage, postGroupCreateMessageTextView;
     private FirebaseAuth firebaseAuth;
     private Button createNewGroupBtn, cancelGroupCreation, chooseGroupImageBtn, addTagsFromAutoCompleteBtn, saveNewGroupBtn;
     private NestedScrollView addGroupViewContainer, myGroupViewContainer;
@@ -84,7 +87,7 @@ public class AccountFragment extends Fragment {
     private TextInputEditText groupNameTextInputEditText, addGroupWhatsappLinkNameTextInputEditText, addGroupTelegramLinkNameTextInputEditText;
     private AutoCompleteTextView categoryAutoCompleteTextView, addGroupChooseTagsAutoComplete;
     private ChipGroup choosedTagsChipGroup;
-    private ProgressBar accountLoadingView;
+    private ProgressBar accountLoadingView, addNewAccountLoadingSpinViewKit;
 
 
     @Override
@@ -142,16 +145,23 @@ public class AccountFragment extends Fragment {
         choosedTagsChipGroup = view.findViewById(R.id.choosed_group_tags_by_auto_complete);
         addTagsFromAutoCompleteBtn = view.findViewById(R.id.add_tags_from_auto_complete_btn);
         saveNewGroupBtn = view.findViewById(R.id.save_new_group);
+        postGroupCreateMessageTextView = view.findViewById(R.id.post_group_create_message);
 
         accountLoadingView = view.findViewById(R.id.account_loading_spin_view_kit);
+        addNewAccountLoadingSpinViewKit = view.findViewById(R.id.add_new_account_loading_spin_view_kit);
         accountLoadingView.setIndeterminateDrawable(new Wave());
+        addNewAccountLoadingSpinViewKit.setIndeterminateDrawable(new Wave());
         accountLoadingView.setVisibility(View.GONE);
+        addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
 
 
         googleSignInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken("201657331591-pga8alf7kt3vfh16frq682jeodpoiep4.apps.googleusercontent.com")
                 .requestEmail()
+//                .requestServerAuthCode("201657331591-pga8alf7kt3vfh16frq682jeodpoiep4.apps.googleusercontent.com", true)
                 .build();
+
+//        GoogleSignInAccount _currentUser;
 
         googleSignInClient = GoogleSignIn.getClient(requireContext(), googleSignInOptions);
         firebaseAuth = FirebaseAuth.getInstance();
@@ -235,26 +245,42 @@ public class AccountFragment extends Fragment {
     }
 
     private void validateNewGroupCreation() {
+        boolean isValidForm = false;
+
+        String groupName = "", categoryId, whatsAppGroupLink = "", telegramGroupLink = "";
+        ArrayList<String> choosedTags = new ArrayList<>();
+
         if (groupNameTextInputEditText.length() == 0) {
             groupNameTextInputEditText.setError(requireActivity().getString(R.string.required_field));
+            isValidForm = false;
+
         } else {
             groupNameTextInputEditText.setError(null);
+            isValidForm = true;
+            groupName = groupNameTextInputEditText.getText().toString();
         }
 
         if (categoryAutoCompleteTextView.length() == 0) {
             categoryAutoCompleteTextView.setError(requireActivity().getString(R.string.required_field));
+            isValidForm = false;
         } else {
             categoryAutoCompleteTextView.setError(null);
+            isValidForm = true;
         }
 
         if (addGroupTelegramLinkNameTextInputEditText.length() == 0 && addGroupWhatsappLinkNameTextInputEditText.length() == 0) {
             addGroupTelegramLinkNameTextInputEditText.setError(requireActivity().getString(R.string.required_field_social));
             addGroupWhatsappLinkNameTextInputEditText.setError(requireActivity().getString(R.string.required_field_social));
+            isValidForm = false;
         } else {
             addGroupTelegramLinkNameTextInputEditText.setError(null);
             addGroupWhatsappLinkNameTextInputEditText.setError(null);
+            isValidForm = true;
+            whatsAppGroupLink = addGroupWhatsappLinkNameTextInputEditText.getText().toString();
+            telegramGroupLink = addGroupTelegramLinkNameTextInputEditText.getText().toString();
         }
-        ArrayList<String> choosedTags = new ArrayList<>();
+
+
         for (int i = 0; i < choosedTagsChipGroup.getChildCount(); i++) {
             Chip chip = (Chip) choosedTagsChipGroup.getChildAt(i);
             choosedTags.add(chip.getText().toString());
@@ -262,8 +288,50 @@ public class AccountFragment extends Fragment {
 
         if (choosedTags.size() <= 1) {
             addGroupChooseTagsAutoComplete.setError(requireActivity().getString(R.string.required_field_choosed_tags));
+            isValidForm = false;
         } else {
             addGroupChooseTagsAutoComplete.setError(null);
+            isValidForm = true;
+        }
+
+        APIInterface apiInterface = APIClient.getApiClientWithCredential(requireContext()).create(APIInterface.class);
+        ArrayList<String> tagsList = new ArrayList<>();
+
+
+        List<ConnectionsResponseModel> connnectionList = new ArrayList<>();
+        connnectionList.add(new ConnectionsResponseModel(whatsAppGroupLink, whatsAppGroupLink, 0, "WHATSAPP"));
+        connnectionList.add(new ConnectionsResponseModel(telegramGroupLink, telegramGroupLink, 1, "TELEGRAM"));
+        tagsList.add("string");
+
+        addNewAccountLoadingSpinViewKit.setVisibility(View.VISIBLE);
+
+        if (isValidForm) {
+            Call<CreateGroupResponseModel> call = apiInterface.addGroup(new CreateGroupRequestBody(
+                    groupName,
+                    "cat-0ecb31a2-592a-4f5b-a4f4-989cf04568ea",
+
+                    "",
+                    "string",
+                    choosedTags,
+                    connnectionList
+            ));
+            call.enqueue(new Callback<CreateGroupResponseModel>() {
+                @Override
+                public void onResponse(Call<CreateGroupResponseModel> call, Response<CreateGroupResponseModel> response) {
+                    addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
+                    postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_success_message));
+                }
+
+                @Override
+                public void onFailure(Call<CreateGroupResponseModel> call, Throwable t) {
+                    addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
+                    postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
+                /*
+                *  <string name="create_new_group_failed_message">Failed to create Group, Try again</string>
+    <string name="create_new_group_success_message">GroupCreated successfully</string>
+                * */
+                }
+            });
         }
     }
 
@@ -324,6 +392,11 @@ public class AccountFragment extends Fragment {
     public void onResume() {
         super.onResume();
         GoogleSignInAccount googleSignInAccount = GoogleSignIn.getLastSignedInAccount(requireContext());
+//        googleSignInAccount.getServerAuthCode();
+
+//        googleSignInAccount.getIdToken().
+//        GoogleAuthUtil.getToken()
+
 
         if (googleSignInAccount != null) {
             String welcomeWithUserName = requireActivity().getString(R.string.welcome) + " " + googleSignInAccount.getDisplayName();
@@ -338,7 +411,15 @@ public class AccountFragment extends Fragment {
             }
 
             if (googleSignInAccount.getIdToken() != null) {
-                Log.i("Token", googleSignInAccount.getIdToken());
+                Log.i("Token**", googleSignInAccount.getIdToken());
+
+            } else {
+                Log.i("Mur", "it is null");
+            }
+
+            if (googleSignInAccount.getServerAuthCode() != null) {
+                Log.i("Token*-", googleSignInAccount.getIdToken());
+
             } else {
                 Log.i("Mur", "it is null");
             }
@@ -437,8 +518,7 @@ public class AccountFragment extends Fragment {
         protected String doInBackground(Void... voids) {
 
 
-            APIInterface apiInterface;
-            apiInterface = APIClient.getApiClient().create(APIInterface.class);
+            APIInterface apiInterface = APIClient.getApiClient().create(APIInterface.class);
             Call<GetAllCategoriesResponse> call = apiInterface.getCategories();
             requireActivity().runOnUiThread(() -> {
                 accountLoadingView.setVisibility(View.VISIBLE);

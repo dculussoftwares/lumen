@@ -9,6 +9,7 @@
     tools:context="com.softwares.bannari.whatstouch.fragments.VideoSlicerFragment">
 
     <LinearLayout
+        android:gravity="center"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginBottom="370dp"
@@ -98,8 +99,7 @@
                 android:id="@+id/add_group_grp_categories_auto_complete"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="none"
-                />
+                android:inputType="none" />
         </com.google.android.material.textfield.TextInputLayout>
 
 
@@ -221,8 +221,7 @@
                 <AutoCompleteTextView
                     android:id="@+id/add_group_choose_tags_auto_complete"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                     />
+                    android:layout_height="wrap_content" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <Button
@@ -281,5 +280,22 @@
 
         </RelativeLayout>
 
+        <com.github.ybq.android.spinkit.SpinKitView
+            android:id="@+id/add_new_account_loading_spin_view_kit"
+            style="@style/SpinKitView.Large.Circle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            app:SpinKit_Color="@color/loading_wave" />
+
+        <TextView
+            android:id="@+id/post_group_create_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/created_new_group_succesfully"
+            android:textColor="@color/headLine_text_color_1"
+            android:textSize="20sp" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>
