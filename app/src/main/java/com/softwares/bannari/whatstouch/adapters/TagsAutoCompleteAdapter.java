@@ -21,7 +21,7 @@ public class TagsAutoCompleteAdapter extends ArrayAdapter<String> {
     private List<String> tagsList;
 
     public TagsAutoCompleteAdapter(@NonNull Context context, List<String> tagsList) {
-        super(context, R.layout.place_row_layout, tagsList);
+        super(context, R.layout.tags_autocomplete_popup_layout, tagsList);
         this.context = context;
         this.tagsList = tagsList;
     }
@@ -30,7 +30,7 @@ public class TagsAutoCompleteAdapter extends ArrayAdapter<String> {
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
 //        return super.getView(position, convertView, parent);
-        View view = LayoutInflater.from(context).inflate(R.layout.place_row_layout, null);
+        View view = LayoutInflater.from(context).inflate(R.layout.tags_autocomplete_popup_layout, null);
         if (tagsList != null && tagsList.size() > 0) {
             String prediction = tagsList.get(position);
             TextView textViewName = view.findViewById(R.id.textViewName);
