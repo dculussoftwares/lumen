@@ -148,6 +148,7 @@ public class AccountFragment extends Fragment {
         addTagsFromAutoCompleteBtn = view.findViewById(R.id.add_tags_from_auto_complete_btn);
         saveNewGroupBtn = view.findViewById(R.id.save_new_group);
         postGroupCreateMessageTextView = view.findViewById(R.id.post_group_create_message);
+        postGroupCreateMessageTextView.setVisibility(View.GONE);
 
         accountLoadingView = view.findViewById(R.id.account_loading_spin_view_kit);
         addNewAccountLoadingSpinViewKit = view.findViewById(R.id.add_new_account_loading_spin_view_kit);
@@ -323,23 +324,29 @@ public class AccountFragment extends Fragment {
                 @RequiresApi(api = Build.VERSION_CODES.M)
                 @Override
                 public void onResponse(Call<CreateGroupResponseModel> call, Response<CreateGroupResponseModel> response) {
-                    addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
-                    postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_success_message));
+//                    addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
+//                    postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_success_message));
+                    Toast.makeText(requireContext(), R.string.create_new_group_success_message, Toast.LENGTH_LONG).show();
                     if (!response.isSuccessful()) {
                         postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
-
+                        postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
                     }
+
+                    showMyGroupViewUI();
                 }
 
                 @Override
                 public void onFailure(Call<CreateGroupResponseModel> call, Throwable t) {
                     addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
+                    postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
+                    postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
 
 
                 }
             });
         } else {
             postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_validation_failed_message));
+            postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
 
         }
     }
