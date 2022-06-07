@@ -28,4 +28,7 @@ public interface APIInterface {
     @GET("Category")
     Call<GetAllCategoriesResponse> getCategories();
 
+    @GET("Category")
+    Call<GetAllCategoriesResponse> addGroup();
+
 }
