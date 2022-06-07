@@ -1,6 +1,7 @@
 package com.softwares.bannari.whatstouch.api;
 
 
+import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
 import com.softwares.bannari.whatstouch.groups.models.TagSearchResponse;
 
 import retrofit2.Call;
@@ -23,5 +24,8 @@ public interface APIInterface {
     Call<TagSearchResponse> getTagsBySearch(
             @Query("tagName") String tagName
     );
+
+    @GET("categories")
+    Call<GetAllCategoriesResponse> getCategories();
 
 }

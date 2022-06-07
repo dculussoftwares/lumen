@@ -3,6 +3,7 @@ package com.softwares.bannari.whatstouch.fragments.groupFragment;
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -49,12 +50,19 @@ import com.google.firebase.auth.GithubAuthProvider;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.adapters.MyGroupsAdapter;
 import com.softwares.bannari.whatstouch.adapters.TagsAutoCompleteAdapter;
+import com.softwares.bannari.whatstouch.api.APIClient;
+import com.softwares.bannari.whatstouch.api.APIInterface;
+import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
 import com.softwares.bannari.whatstouch.viewmodels.MyGroupsViewModel;
 import com.softwares.bannari.whatstouch.viewmodels.TagsSearchViewModel;
 
 import java.util.ArrayList;
 import java.util.Objects;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class AccountFragment extends Fragment {
 
@@ -399,4 +407,62 @@ public class AccountFragment extends Fragment {
         signInLinearLayout.setVisibility(View.GONE);
         afterSignInLinearLayout.setVisibility(View.VISIBLE);
     }
+
+//
+//    public class LoadCategoryWebTask extends AsyncTask<Void, Void, String> {
+//
+//        final String groupId;
+//
+//        public LoadCategoryWebTask(String groupId) {
+//            this.groupId = groupId;
+//        }
+//
+//        @Override
+//        protected String doInBackground(Void... voids) {
+//            APIInterface apiInterface;
+//            apiInterface = APIClient.getApiClient().create(APIInterface.class);
+//            Call<GetAllCategoriesResponse> call = apiInterface.getCategories();
+//
+//            call.enqueue(new Callback<GetAllCategoriesResponse>() {
+//
+//                @Override
+//                public void onResponse(Call<GetAllCategoriesResponse> call, Response<GetAllCategoriesResponse> response) {
+//
+//                }
+//
+//                @Override
+//                public void onFailure(Call<GetAllCategoriesResponse> call, Throwable t) {
+//
+//                }
+//            }
+//        }
+//    }
+
+    public class LoadCategoryWebTask extends AsyncTask<Void, Void, String> {
+        @Override
+        protected String doInBackground(Void... voids) {
+
+
+            APIInterface apiInterface;
+            apiInterface = APIClient.getApiClient().create(APIInterface.class);
+            Call<GetAllCategoriesResponse> call = apiInterface.getCategories();
+
+            call.enqueue(new Callback<GetAllCategoriesResponse>() {
+
+                @Override
+                public void onResponse(Call<GetAllCategoriesResponse> call, Response<GetAllCategoriesResponse> response) {
+
+                }
+
+                @Override
+                public void onFailure(Call<GetAllCategoriesResponse> call, Throwable t) {
+
+                }
+            });
+
+
+            return null;
+        }
+    }
+
 }
