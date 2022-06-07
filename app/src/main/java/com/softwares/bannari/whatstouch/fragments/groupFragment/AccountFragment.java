@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -22,6 +23,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
@@ -235,6 +237,7 @@ public class AccountFragment extends Fragment {
 
 
         saveNewGroupBtn.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.M)
             @Override
             public void onClick(View v) {
                 validateNewGroupCreation();
@@ -244,6 +247,7 @@ public class AccountFragment extends Fragment {
 
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.M)
     private void validateNewGroupCreation() {
         boolean isValidForm = false;
 
@@ -303,35 +307,40 @@ public class AccountFragment extends Fragment {
         connnectionList.add(new ConnectionsResponseModel(telegramGroupLink, telegramGroupLink, 1, "TELEGRAM"));
         tagsList.add("string");
 
-        addNewAccountLoadingSpinViewKit.setVisibility(View.VISIBLE);
 
         if (isValidForm) {
+            addNewAccountLoadingSpinViewKit.setVisibility(View.VISIBLE);
             Call<CreateGroupResponseModel> call = apiInterface.addGroup(new CreateGroupRequestBody(
                     groupName,
                     "cat-0ecb31a2-592a-4f5b-a4f4-989cf04568ea",
 
-                    "",
+                    "No announcements",
                     "string",
                     choosedTags,
                     connnectionList
             ));
             call.enqueue(new Callback<CreateGroupResponseModel>() {
+                @RequiresApi(api = Build.VERSION_CODES.M)
                 @Override
                 public void onResponse(Call<CreateGroupResponseModel> call, Response<CreateGroupResponseModel> response) {
                     addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
                     postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_success_message));
+                    if (!response.isSuccessful()) {
+                        postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
+
+                    }
                 }
 
                 @Override
                 public void onFailure(Call<CreateGroupResponseModel> call, Throwable t) {
                     addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
-                    postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
-                /*
-                *  <string name="create_new_group_failed_message">Failed to create Group, Try again</string>
-    <string name="create_new_group_success_message">GroupCreated successfully</string>
-                * */
+
+
                 }
             });
+        } else {
+            postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_validation_failed_message));
+
         }
     }
 
