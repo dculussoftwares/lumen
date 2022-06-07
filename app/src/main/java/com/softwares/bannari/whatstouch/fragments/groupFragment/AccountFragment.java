@@ -12,6 +12,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
@@ -227,6 +228,17 @@ public class AccountFragment extends Fragment {
                     choosedTagsChipGroup.addView(c);
                 }
                 addGroupChooseTagsAutoComplete.setText("");
+            }
+        });
+
+        addGroupChooseTagsAutoComplete.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                String selectedTag = (String) addGroupChooseTagsAutoComplete.getAdapter().getItem(position);
+                choosedTagsArrayList.add(selectedTag);
+                Chip c = new Chip(requireContext());
+                c.setText(selectedTag);
+                choosedTagsChipGroup.addView(c);
             }
         });
 
