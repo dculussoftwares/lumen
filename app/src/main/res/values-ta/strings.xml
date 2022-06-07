@@ -163,5 +163,8 @@
     <string name="join">Join</string>
     <string name="group_name_1">Group name</string>
     <string name="add_tags">Add</string>
+    <string name="required_field">This field is required</string>
+    <string name="required_field_social">Atleast one social media group link is required</string>
+    <string name="required_field_choosed_tags">Atleast one 2 tags are required</string>
 
 </resources>

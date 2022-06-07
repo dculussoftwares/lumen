@@ -65,7 +65,7 @@ public class AccountFragment extends Fragment {
     LinearLayout afterSignInLinearLayout, userLoggerOutLinearLayout;
     TextView userNameWithWelcomeMessage;
     private FirebaseAuth firebaseAuth;
-    private Button createNewGroupBtn, cancelGroupCreation, chooseGroupImageBtn, addTagsFromAutoCompleteBtn;
+    private Button createNewGroupBtn, cancelGroupCreation, chooseGroupImageBtn, addTagsFromAutoCompleteBtn, saveNewGroupBtn;
     private NestedScrollView addGroupViewContainer, myGroupViewContainer;
     private MyGroupsAdapter myGroupsAdapter;
     private MyGroupsViewModel myGroupsViewModel;
@@ -128,6 +128,7 @@ public class AccountFragment extends Fragment {
         addGroupChooseTagsAutoComplete = view.findViewById(R.id.add_group_choose_tags_auto_complete);
         choosedTagsChipGroup = view.findViewById(R.id.choosed_group_tags_by_auto_complete);
         addTagsFromAutoCompleteBtn = view.findViewById(R.id.add_tags_from_auto_complete_btn);
+        saveNewGroupBtn = view.findViewById(R.id.save_new_group);
 
         String[] arr = {"Paries,France", "PA,United States", "Parana,Brazil",
                 "Padua,Italy", "Pasadena,CA,United States"};
@@ -213,6 +214,34 @@ public class AccountFragment extends Fragment {
         });
 
 
+        saveNewGroupBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                validateNewGroupCreation();
+            }
+        });
+
+
+    }
+
+    private void validateNewGroupCreation() {
+        if (groupNameTextInputEditText.length() == 0) {
+            groupNameTextInputEditText.setError(requireActivity().getString(R.string.required_field));
+        }
+
+        if (addGroupTelegramLinkNameTextInputEditText.length() == 0 && addGroupWhatsappLinkNameTextInputEditText.length() == 0) {
+            addGroupTelegramLinkNameTextInputEditText.setError(requireActivity().getString(R.string.required_field_social));
+            addGroupWhatsappLinkNameTextInputEditText.setError(requireActivity().getString(R.string.required_field_social));
+        }
+        ArrayList<String> choosedTags = new ArrayList<>();
+        for (int i = 0; i < choosedTagsChipGroup.getChildCount(); i++) {
+            Chip chip = (Chip) choosedTagsChipGroup.getChildAt(i);
+            choosedTags.add(chip.getText().toString());
+        }
+
+        if (choosedTags.size() <= 1) {
+            addGroupChooseTagsAutoComplete.setError(requireActivity().getString(R.string.required_field_choosed_tags));
+        }
     }
 
 

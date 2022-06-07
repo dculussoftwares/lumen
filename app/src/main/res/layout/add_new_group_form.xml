@@ -254,7 +254,7 @@
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="8dp"
-                android:layout_toLeftOf="@+id/save_group"
+                android:layout_toLeftOf="@+id/save_new_group"
                 android:background="@drawable/default_button_2"
                 android:backgroundTint="@color/sky_blue"
                 android:fontFamily="@font/open_sans"
@@ -263,7 +263,7 @@
                 android:textStyle="bold" />
 
             <Button
-                android:id="@+id/save_group"
+                android:id="@+id/save_new_group"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"

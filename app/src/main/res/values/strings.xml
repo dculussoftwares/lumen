@@ -182,6 +182,9 @@
     <string name="telegram">Telegram</string>
     <string name="whatsapp">Whatsapp</string>
     <string name="group_link">Group Link</string>
+    <string name="required_field">This field is required</string>
+    <string name="required_field_social">Atleast one social media group link is required</string>
+    <string name="required_field_choosed_tags">Atleast one 2 tags are required</string>
 
 
 </resources>
