@@ -220,12 +220,13 @@ public class AccountFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 String selectedTags = addGroupChooseTagsAutoComplete.getText().toString();
-                if (!choosedTagsArrayList.contains(selectedTags)) {
+                if (!choosedTagsArrayList.contains(selectedTags) && !selectedTags.equals("")) {
                     choosedTagsArrayList.add(selectedTags);
                     Chip c = new Chip(requireContext());
                     c.setText(selectedTags);
                     choosedTagsChipGroup.addView(c);
                 }
+                addGroupChooseTagsAutoComplete.setText("");
             }
         });
 
