@@ -263,7 +263,7 @@ public class AccountFragment extends Fragment {
 
     @RequiresApi(api = Build.VERSION_CODES.M)
     private void validateNewGroupCreation() {
-        boolean isValidForm = false;
+        boolean isValidForm = true;
 
         String groupName = "", categoryId, whatsAppGroupLink = "", telegramGroupLink = "";
         ArrayList<String> choosedTags = new ArrayList<>();
@@ -274,7 +274,7 @@ public class AccountFragment extends Fragment {
 
         } else {
             groupNameTextInputEditText.setError(null);
-            isValidForm = true;
+
             groupName = groupNameTextInputEditText.getText().toString();
         }
 
@@ -283,7 +283,7 @@ public class AccountFragment extends Fragment {
             isValidForm = false;
         } else {
             categoryAutoCompleteTextView.setError(null);
-            isValidForm = true;
+
         }
 
         if (addGroupTelegramLinkNameTextInputEditText.length() == 0 && addGroupWhatsappLinkNameTextInputEditText.length() == 0) {
@@ -293,7 +293,7 @@ public class AccountFragment extends Fragment {
         } else {
             addGroupTelegramLinkNameTextInputEditText.setError(null);
             addGroupWhatsappLinkNameTextInputEditText.setError(null);
-            isValidForm = true;
+
             whatsAppGroupLink = addGroupWhatsappLinkNameTextInputEditText.getText().toString();
             telegramGroupLink = addGroupTelegramLinkNameTextInputEditText.getText().toString();
         }
@@ -309,7 +309,7 @@ public class AccountFragment extends Fragment {
             isValidForm = false;
         } else {
             addGroupChooseTagsAutoComplete.setError(null);
-            isValidForm = true;
+
         }
 
         APIInterface apiInterface = APIClient.getApiClientWithCredential(requireContext()).create(APIInterface.class);
@@ -337,8 +337,6 @@ public class AccountFragment extends Fragment {
                 @RequiresApi(api = Build.VERSION_CODES.M)
                 @Override
                 public void onResponse(Call<CreateGroupResponseModel> call, Response<CreateGroupResponseModel> response) {
-//                    addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
-//                    postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_success_message));
                     Toast.makeText(requireContext(), R.string.create_new_group_success_message, Toast.LENGTH_LONG).show();
                     if (!response.isSuccessful()) {
                         postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
