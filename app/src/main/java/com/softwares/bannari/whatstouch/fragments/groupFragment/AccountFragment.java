@@ -91,6 +91,7 @@ public class AccountFragment extends Fragment {
     private AutoCompleteTextView categoryAutoCompleteTextView, addGroupChooseTagsAutoComplete;
     private ChipGroup choosedTagsChipGroup;
     private ProgressBar accountLoadingView, addNewAccountLoadingSpinViewKit;
+    ArrayList<String> choosedTags = new ArrayList<>();
 
 
     @Override
@@ -261,12 +262,25 @@ public class AccountFragment extends Fragment {
 
     }
 
+
+    public void resetCreateNewForm() {
+        groupNameTextInputEditText.setText("");
+        categoryAutoCompleteTextView.setText("");
+        addGroupTelegramLinkNameTextInputEditText.setText("");
+        addGroupWhatsappLinkNameTextInputEditText.setText("");
+        addGroupChooseTagsAutoComplete.setText("");
+        choosedTags = new ArrayList<>();
+        choosedTagsChipGroup.removeAllViews();
+
+
+    }
+
     @RequiresApi(api = Build.VERSION_CODES.M)
     private void validateNewGroupCreation() {
         boolean isValidForm = true;
 
         String groupName = "", categoryId, whatsAppGroupLink = "", telegramGroupLink = "";
-        ArrayList<String> choosedTags = new ArrayList<>();
+
 
         if (groupNameTextInputEditText.length() == 0) {
             groupNameTextInputEditText.setError(requireActivity().getString(R.string.required_field));
@@ -313,13 +327,11 @@ public class AccountFragment extends Fragment {
         }
 
         APIInterface apiInterface = APIClient.getApiClientWithCredential(requireContext()).create(APIInterface.class);
-        ArrayList<String> tagsList = new ArrayList<>();
 
 
         List<ConnectionsResponseModel> connnectionList = new ArrayList<>();
         connnectionList.add(new ConnectionsResponseModel(whatsAppGroupLink, whatsAppGroupLink, 0, "WHATSAPP"));
         connnectionList.add(new ConnectionsResponseModel(telegramGroupLink, telegramGroupLink, 1, "TELEGRAM"));
-        tagsList.add("string");
 
 
         if (isValidForm) {
@@ -337,13 +349,20 @@ public class AccountFragment extends Fragment {
                 @RequiresApi(api = Build.VERSION_CODES.M)
                 @Override
                 public void onResponse(Call<CreateGroupResponseModel> call, Response<CreateGroupResponseModel> response) {
-                    Toast.makeText(requireContext(), R.string.create_new_group_success_message, Toast.LENGTH_LONG).show();
-                    if (!response.isSuccessful()) {
+
+                    CreateGroupResponseModel body = response.body();
+                    if ((!response.isSuccessful()) && response.body() != null && response.body().groupId != null) {
+                        Toast.makeText(requireContext(), R.string.create_new_group_success_message, Toast.LENGTH_LONG).show();
+                        postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
+                        postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
+                        showMyGroupViewUI();
+                    } else {
+                        addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
                         postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
                         postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
                     }
 
-                    showMyGroupViewUI();
+
                 }
 
                 @Override
@@ -351,8 +370,6 @@ public class AccountFragment extends Fragment {
                     addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
                     postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
                     postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
-
-
                 }
             });
         } else {
@@ -374,6 +391,7 @@ public class AccountFragment extends Fragment {
     }
 
     private void showMyGroupViewUI() {
+        resetCreateNewForm();
         myGroupViewContainer.setVisibility(View.VISIBLE);
         addGroupViewContainer.setVisibility(View.GONE);
     }
