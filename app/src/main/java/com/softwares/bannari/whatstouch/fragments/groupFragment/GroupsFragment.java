@@ -4,7 +4,6 @@ import static com.softwares.bannari.whatstouch.models.Constants.GROUP_ID_KEY;
 
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -24,10 +23,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.adapters.GroupSearchResultsAdapter;
+import com.softwares.bannari.whatstouch.groups.models.GroupResponse;
 import com.softwares.bannari.whatstouch.helpers.OpenGroupDetailListener;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.viewmodels.GroupSearchViewModel;
 
+import java.util.List;
 import java.util.Locale;
 
 public class GroupsFragment extends Fragment {
@@ -45,6 +46,7 @@ public class GroupsFragment extends Fragment {
     private int TOTAL_PAGES = 5;
     private int currentPage = PAGE_START;
     private NestedScrollView nestedScrollViewForSearchGroup;
+//    private ProgressBar accountLoadingView;
 
 
     public GroupsFragment() {
@@ -72,7 +74,9 @@ public class GroupsFragment extends Fragment {
         groupSearchViewModel.init();
         groupSearchViewModel.getAllGroupsResponseLiveData().observe(this, getAllGroupsResponse -> {
             if (getAllGroupsResponse != null) {
-                groupSearchResultsAdapter.updateResult(getAllGroupsResponse.groups);
+                List<GroupResponse> groups = getAllGroupsResponse.groups;
+                groups.add(null);
+                groupSearchResultsAdapter.updateResult(groups);
             }
         });
 
@@ -90,6 +94,25 @@ public class GroupsFragment extends Fragment {
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getContext());
         groupsRecyclerView.setLayoutManager(linearLayoutManager);
         groupsRecyclerView.setAdapter(groupSearchResultsAdapter);
+        groupsRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+            }
+
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+
+                if (!isLoading) {
+                    if (linearLayoutManager != null && linearLayoutManager.findLastCompletelyVisibleItemPosition() == groupSearchResultsAdapter.getItemCount() - 1) {
+                        //bottom of list!
+//                        loadMore();
+                        isLoading = true;
+                    }
+                }
+            }
+        });
 
 
         keywordEditText = view.findViewById(R.id.fragment_group_search_keyword);
@@ -99,27 +122,32 @@ public class GroupsFragment extends Fragment {
         categoryCardLayout.setVisibility(View.GONE);
         groupCountInCategoryTextView = view.findViewById(R.id.category_group_count_2);
         categoryNameTextView = view.findViewById(R.id.category_name_2);
-        nestedScrollViewForSearchGroup = view.findViewById(R.id.fragment_group_search_recycler_view_nested_scroll_view);
+//        nestedScrollViewForSearchGroup = view.findViewById(R.id.fragment_group_search_recycler_view_nested_scroll_view);
 
+//        accountLoadingView = view.findViewById(R.id.search_group_progress);
+//        addNewAccountLoadingSpinViewKit = view.findViewById(R.id.add_new_account_loading_spin_view_kit);
+//        accountLoadingView.setIndeterminateDrawable(new Wave());
+//        addNewAccountLoadingSpinViewKit.setIndeterminateDrawable(new Wave());
+//        accountLoadingView.setVisibility(View.GONE);
 
-        nestedScrollViewForSearchGroup.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
-            if (scrollY == v.getChildAt(0).getMeasuredHeight() - v.getMeasuredHeight()) {
-                int c = 0;
-                String groupSearchKeyWord = keywordEditText.getEditableText().toString();
-                currentPage += 1;
-                Log.i("DDD", String.valueOf(currentPage));
-//                Bundle bundle = this.getArguments();
-//
-//                if (bundle != null) {
-//                    String categoryId = bundle.getString(Constants.CATEGORY_KEY, null);
-//                    if (categoryId != null) {
-//
-//                    }
-//                }
-//                groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
-                performSearch();
-            }
-        });
+//        nestedScrollViewForSearchGroup.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+//            if (scrollY == v.getChildAt(0).getMeasuredHeight() - v.getMeasuredHeight()) {
+//                int c = 0;
+//                String groupSearchKeyWord = keywordEditText.getEditableText().toString();
+//                currentPage += 1;
+//                Log.i("DDD", String.valueOf(currentPage));
+////                Bundle bundle = this.getArguments();
+////
+////                if (bundle != null) {
+////                    String categoryId = bundle.getString(Constants.CATEGORY_KEY, null);
+////                    if (categoryId != null) {
+////
+////                    }
+////                }
+////                groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
+//                performSearch();
+//            }
+//        });
 
 
         searchButton.setOnClickListener(new View.OnClickListener() {
@@ -175,6 +203,7 @@ public class GroupsFragment extends Fragment {
     }
 
     private void performSearch() {
+//        accountLoadingView.setVisibility(View.VISIBLE);
         String groupSearchKeyWord = keywordEditText.getEditableText().toString();
         Bundle bundle = this.getArguments();
         String categoryId = null;
@@ -190,6 +219,7 @@ public class GroupsFragment extends Fragment {
         } else {
             groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
         }
+//        accountLoadingView.setVisibility(View.GONE);
     }
 
     private void resetPaginationAndAdapterData() {

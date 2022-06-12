@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -20,9 +21,12 @@ import com.softwares.bannari.whatstouch.helpers.OpenGroupDetailListener;
 import java.util.ArrayList;
 import java.util.List;
 
-public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchResultsAdapter.GroupSearchResultsHolder> {
+public class GroupSearchResultsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private Context context;
     private OpenGroupDetailListener openGroupDetailListener;
+    private final int VIEW_TYPE_ITEM = 0;
+    private final int VIEW_TYPE_LOADING = 1;
+
 
     public GroupSearchResultsAdapter(Context context, OpenGroupDetailListener openGroupDetailListener) {
         this.context = context;
@@ -31,42 +35,90 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
 
     private List<GroupResponse> groupResponses = new ArrayList<>();
 
+//    @NonNull
+//    @Override
+//    public GroupSearchResultsHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+//
+//    }
+
+//    @Override
+//    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
+//        if (viewType == VIEW_TYPE_ITEM) {}
+//        else {}
+//    }
+
     @NonNull
     @Override
-    public GroupSearchResultsHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.group_item, parent, false);
+    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        if (viewType == VIEW_TYPE_ITEM) {
+            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.group_item, parent, false);
 
-        return new GroupSearchResultsHolder(view);
+            return new GroupSearchResultsHolder(view);
+        } else {
+            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_loading, parent, false);
+            return new LoadingViewHolder(view);
+        }
     }
 
     @Override
-    public void onBindViewHolder(@NonNull GroupSearchResultsHolder holder, int position) {
-        GroupResponse groupResponse = groupResponses.get(position);
+    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holders, int position) {
 
-        holder.groupNameTextView.setText(groupResponse.name);
-        Glide.with(holder.itemView)
-                .load(groupResponse.imageKey)
-                .into(holder.thumbnailImageView);
-        holder.categoryChip.setText(groupResponse.categoryName);
-        String totalConnections = groupResponse.totalNumberOfJoins + " " + context.getString(R.string.joins);
-        holder.totalNumberOfJoinsTextView.setText(totalConnections);
-        holder.groupItemConstraintLayout.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                openGroupDetailListener.openGroupDetail(groupResponse.id);
-            }
-        });
+        if (holders instanceof GroupSearchResultsHolder) {
+            GroupSearchResultsHolder holder = (GroupSearchResultsHolder) holders;
+            GroupResponse groupResponse = groupResponses.get(position);
+
+            holder.groupNameTextView.setText(groupResponse.name);
+            Glide.with(holder.itemView)
+                    .load(groupResponse.imageKey)
+                    .into(holder.thumbnailImageView);
+            holder.categoryChip.setText(groupResponse.categoryName);
+            String totalConnections = groupResponse.totalNumberOfJoins + " " + context.getString(R.string.joins);
+            holder.totalNumberOfJoinsTextView.setText(totalConnections);
+            holder.groupItemConstraintLayout.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    openGroupDetailListener.openGroupDetail(groupResponse.id);
+                }
+            });
+        } else if (holders instanceof LoadingViewHolder) {
+            int cc = 0;
+        }
+
     }
+
+    @Override
+    public int getItemViewType(int position) {
+        return groupResponses.get(position) == null ? VIEW_TYPE_LOADING : VIEW_TYPE_ITEM;
+    }
+    //    @Override
+//    public void onBindViewHolder(@NonNull GroupSearchResultsHolder holder, int position) {
+//        GroupResponse groupResponse = groupResponses.get(position);
+//
+//        holder.groupNameTextView.setText(groupResponse.name);
+//        Glide.with(holder.itemView)
+//                .load(groupResponse.imageKey)
+//                .into(holder.thumbnailImageView);
+//        holder.categoryChip.setText(groupResponse.categoryName);
+//        String totalConnections = groupResponse.totalNumberOfJoins + " " + context.getString(R.string.joins);
+//        holder.totalNumberOfJoinsTextView.setText(totalConnections);
+//        holder.groupItemConstraintLayout.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                openGroupDetailListener.openGroupDetail(groupResponse.id);
+//            }
+//        });
+//    }
 
     @Override
     public int getItemCount() {
-        return groupResponses.size();
+        return groupResponses == null ? 0 : groupResponses.size();
     }
 
     public void setResult(List<GroupResponse> groupResponses) {
         this.groupResponses = groupResponses;
         notifyDataSetChanged();
     }
+
     public void updateResult(List<GroupResponse> groupResponses) {
         this.groupResponses.addAll(groupResponses);
         notifyDataSetChanged();
@@ -76,6 +128,15 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
         this.groupResponses.clear();
         notifyDataSetChanged();
     }
+//    private class LoadingViewHolder extends RecyclerView.ViewHolder {
+//
+//        ProgressBar progressBar;
+//
+//        public LoadingViewHolder(@NonNull View itemView) {
+//            super(itemView);
+//            progressBar = itemView.findViewById(R.id.progressBar);
+//        }
+//    }
 
     static class GroupSearchResultsHolder extends RecyclerView.ViewHolder {
         private final TextView groupNameTextView;
@@ -92,6 +153,16 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
             categoryChip = itemView.findViewById(R.id.group_item_category_chip);
             totalNumberOfJoinsTextView = itemView.findViewById(R.id.group_total_number_of_joins);
             groupItemConstraintLayout = itemView.findViewById(R.id.group_item_constraint_layout);
+        }
+    }
+
+    private class LoadingViewHolder extends RecyclerView.ViewHolder {
+
+        ProgressBar progressBar;
+
+        public LoadingViewHolder(@NonNull View itemView) {
+            super(itemView);
+            progressBar = itemView.findViewById(R.id.progressBar);
         }
     }
 }
