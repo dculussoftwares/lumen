@@ -72,6 +72,11 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
         notifyDataSetChanged();
     }
 
+    public void clearResult() {
+        this.groupResponses.clear();
+        notifyDataSetChanged();
+    }
+
     static class GroupSearchResultsHolder extends RecyclerView.ViewHolder {
         private final TextView groupNameTextView;
         private final TextView totalNumberOfJoinsTextView;

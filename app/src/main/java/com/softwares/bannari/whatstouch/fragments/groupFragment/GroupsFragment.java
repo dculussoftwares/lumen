@@ -17,7 +17,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProviders;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -25,7 +24,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.adapters.GroupSearchResultsAdapter;
-import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
 import com.softwares.bannari.whatstouch.helpers.OpenGroupDetailListener;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.viewmodels.GroupSearchViewModel;
@@ -47,7 +45,6 @@ public class GroupsFragment extends Fragment {
     private int TOTAL_PAGES = 5;
     private int currentPage = PAGE_START;
     private NestedScrollView nestedScrollViewForSearchGroup;
-    private NestedScrollView nestedScrollViewForSearchGroup2;
 
 
     public GroupsFragment() {
@@ -73,12 +70,9 @@ public class GroupsFragment extends Fragment {
 
         groupSearchViewModel = ViewModelProviders.of(this).get(GroupSearchViewModel.class);
         groupSearchViewModel.init();
-        groupSearchViewModel.getAllGroupsResponseLiveData().observe(this, new Observer<GetAllGroupsResponse>() {
-            @Override
-            public void onChanged(GetAllGroupsResponse getAllGroupsResponse) {
-                if (getAllGroupsResponse != null) {
-                    groupSearchResultsAdapter.updateResult(getAllGroupsResponse.groups);
-                }
+        groupSearchViewModel.getAllGroupsResponseLiveData().observe(this, getAllGroupsResponse -> {
+            if (getAllGroupsResponse != null) {
+                groupSearchResultsAdapter.updateResult(getAllGroupsResponse.groups);
             }
         });
 
@@ -89,33 +83,13 @@ public class GroupsFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        Log.i("Sivam", "Started");
+
         super.onCreateView(inflater, container, savedInstanceState);
         View view = inflater.inflate(R.layout.fragment_groups, container, false);
         RecyclerView groupsRecyclerView = view.findViewById(R.id.fragment_group_search_recycler_view);
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getContext());
         groupsRecyclerView.setLayoutManager(linearLayoutManager);
         groupsRecyclerView.setAdapter(groupSearchResultsAdapter);
-
-//        groupsRecyclerView.addOnScrollListener(new PaginationScrollListener(linearLayoutManager) {
-//            @Override
-//            protected void loadMoreItems() {
-//                isLoading = true;
-//                loadNextPage();
-//                currentPage += 1;
-//
-//            }
-//
-//            @Override
-//            public boolean isLastPage() {
-//                return isLastPage;
-//            }
-//
-//            @Override
-//            public boolean isLoading() {
-//                return isLoading;
-//            }
-//        });
 
 
         keywordEditText = view.findViewById(R.id.fragment_group_search_keyword);
@@ -126,7 +100,6 @@ public class GroupsFragment extends Fragment {
         groupCountInCategoryTextView = view.findViewById(R.id.category_group_count_2);
         categoryNameTextView = view.findViewById(R.id.category_name_2);
         nestedScrollViewForSearchGroup = view.findViewById(R.id.fragment_group_search_recycler_view_nested_scroll_view);
-//        nestedScrollViewForSearchGroup2 = view.findViewById(R.id.fragment_group_search_recycler_view_nested_scroll_view2);
 
 
         nestedScrollViewForSearchGroup.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
@@ -135,7 +108,16 @@ public class GroupsFragment extends Fragment {
                 String groupSearchKeyWord = keywordEditText.getEditableText().toString();
                 currentPage += 1;
                 Log.i("DDD", String.valueOf(currentPage));
-                groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
+//                Bundle bundle = this.getArguments();
+//
+//                if (bundle != null) {
+//                    String categoryId = bundle.getString(Constants.CATEGORY_KEY, null);
+//                    if (categoryId != null) {
+//
+//                    }
+//                }
+//                groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
+                performSearch();
             }
         });
 
@@ -143,7 +125,7 @@ public class GroupsFragment extends Fragment {
         searchButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                performSearch();
+                initialSearch();
             }
         });
 
@@ -159,9 +141,16 @@ public class GroupsFragment extends Fragment {
             categoryImageKey = bundle.getString(Constants.CATEGORY_IMAGE_KEY, null);
 
             if (categoryId != null) {
+                resetPaginationAndAdapterData();
                 categoryCardLayout.setVisibility(View.VISIBLE);
-//                performSearchWithCategoryId(null, categoryId);
-                groupSearchViewModel.searchGroupsAndCategoryWithPagination(null, categoryId, currentPage, 6);
+
+//                String groupSearchKeyWord = keywordEditText.getEditableText().toString();
+//                Log.i("PPM", categoryId);
+//
+//                groupSearchViewModel.searchGroupsAndCategoryWithPagination(groupSearchKeyWord, categoryId, currentPage, 6);
+                performSearch();
+
+
                 keywordEditText.setHint(getString(R.string.group_name_in) + " " + categoryName);
                 categoryNameTextView.setText(categoryName);
                 String groupCountText = categoryGroupCount + " " + (getString(R.string.groups)).toLowerCase(Locale.ROOT);
@@ -175,13 +164,17 @@ public class GroupsFragment extends Fragment {
         return view;
     }
 
-    private void loadNextPage() {
-        String groupSearchKeyWord = keywordEditText.getEditableText().toString();
-        groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
-        isLastPage = false;
+
+    public void initialSearch() {
+
+        //RESET
+        resetPaginationAndAdapterData();
+
+
+        performSearch();
     }
 
-    public void performSearch() {
+    private void performSearch() {
         String groupSearchKeyWord = keywordEditText.getEditableText().toString();
         Bundle bundle = this.getArguments();
         String categoryId = null;
@@ -189,18 +182,30 @@ public class GroupsFragment extends Fragment {
             categoryId = bundle.getString(Constants.CATEGORY_KEY, null);
 
             if (categoryId != null) {
-//                groupSearchViewModel.searchGroup(groupSearchKeyWord, categoryId);
                 groupSearchViewModel.searchGroupsAndCategoryWithPagination(groupSearchKeyWord, categoryId, currentPage, 6);
-
-            } else {
-//                groupSearchViewModel.searchGroup(groupSearchKeyWord);
+            }
+            else {
                 groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
             }
         } else {
-//            groupSearchViewModel.searchGroup(groupSearchKeyWord);
             groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
         }
     }
 
+    private void resetPaginationAndAdapterData() {
+        currentPage = PAGE_START;
+        groupSearchResultsAdapter.clearResult();
+    }
 
+    @Override
+    public void onStart() {
+        super.onStart();
+        currentPage = PAGE_START;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        currentPage = PAGE_START;
+    }
 }
