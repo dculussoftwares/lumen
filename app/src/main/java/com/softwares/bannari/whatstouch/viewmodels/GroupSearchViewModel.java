@@ -1,7 +1,6 @@
 package com.softwares.bannari.whatstouch.viewmodels;
 
 import android.app.Application;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
@@ -25,19 +24,22 @@ public class GroupSearchViewModel extends AndroidViewModel {
 
     }
 
-    public void searchGroup(String groupName) {
-        Log.i("Sivam", "serach view model");
-        groupRepository.searchGroups(groupName);
-    }
-
-    public void searchGroup(String groupName, String categoryId) {
-        Log.i("Sivam", "serach view model");
-        groupRepository.searchGroups(groupName, categoryId);
-    }
+//    public void searchGroup(String groupName) {
+//        Log.i("Sivam", "serach view model");
+//        groupRepository.searchGroups(groupName);
+//    }
+//
+//    public void searchGroup(String groupName, String categoryId) {
+//        Log.i("Sivam", "serach view model");
+//        groupRepository.searchGroups(groupName, categoryId);
+//    }
 
     public void searchGroupWithPagination(String groupName, int pageNo, int pageSize) {
-        Log.i("Sivam", "serach view model");
         groupRepository.searchGroupsWithPagination(groupName, pageNo, pageSize);
+    }
+
+    public void searchGroupsAndCategoryWithPagination(String groupName, String categoryId, int pageNo, int pageSize) {
+        groupRepository.searchGroupsAndCategoryWithPagination(groupName, categoryId, pageNo, pageSize);
     }
 
     public LiveData<GetAllGroupsResponse> getAllGroupsResponseLiveData() {

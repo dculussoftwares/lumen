@@ -27,6 +27,14 @@ public interface GroupService {
             @Query("pageSize") int pageSize
     );
 
+    @GET("group/search")
+    Call<GetAllGroupsResponse> searchGroupsAndCategoryWithPagination(
+            @Query("groupName") String groupName,
+            @Query("categoryId") String categoryId,
+            @Query("pageNo") int pageNo,
+            @Query("pageSize") int pageSize
+    );
+
     @GET("tags/search")
     Call<TagSearchResponse> getTagsBySearch(
             @Query("tagName") String tagName

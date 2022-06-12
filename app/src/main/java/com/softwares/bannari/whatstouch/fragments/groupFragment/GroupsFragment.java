@@ -160,7 +160,8 @@ public class GroupsFragment extends Fragment {
 
             if (categoryId != null) {
                 categoryCardLayout.setVisibility(View.VISIBLE);
-                performSearchWithCategoryId(null, categoryId);
+//                performSearchWithCategoryId(null, categoryId);
+                groupSearchViewModel.searchGroupsAndCategoryWithPagination(null, categoryId, currentPage, 6);
                 keywordEditText.setHint(getString(R.string.group_name_in) + " " + categoryName);
                 categoryNameTextView.setText(categoryName);
                 String groupCountText = categoryGroupCount + " " + (getString(R.string.groups)).toLowerCase(Locale.ROOT);
@@ -188,7 +189,9 @@ public class GroupsFragment extends Fragment {
             categoryId = bundle.getString(Constants.CATEGORY_KEY, null);
 
             if (categoryId != null) {
-                groupSearchViewModel.searchGroup(groupSearchKeyWord, categoryId);
+//                groupSearchViewModel.searchGroup(groupSearchKeyWord, categoryId);
+                groupSearchViewModel.searchGroupsAndCategoryWithPagination(groupSearchKeyWord, categoryId, currentPage, 6);
+
             } else {
 //                groupSearchViewModel.searchGroup(groupSearchKeyWord);
                 groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
@@ -199,8 +202,5 @@ public class GroupsFragment extends Fragment {
         }
     }
 
-    public void performSearchWithCategoryId(String groupName, String categoryId) {
 
-        groupSearchViewModel.searchGroup(groupName, categoryId);
-    }
 }

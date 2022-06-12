@@ -71,18 +71,29 @@ public class GroupRepository {
             @Override
             public void onResponse(@NonNull Call<GetAllGroupsResponse> call, @NonNull Response<GetAllGroupsResponse> response) {
                 if (response.body() != null) {
-                    Log.i("Sivam", "recived body");
-                    Log.i("Sivam", String.valueOf(response.body().total));
                     getAllGroupsResponseMutableLiveData.postValue(response.body());
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<GetAllGroupsResponse> call, Throwable t) {
-
-                Log.i("Sivam", t.toString());
                 getAllGroupsResponseMutableLiveData.postValue(null);
+            }
+        });
+    }
 
+    public void searchGroupsAndCategoryWithPagination(String groupName, String categoryId, int pageNo, int pageSize) {
+        groupService.searchGroupsAndCategoryWithPagination(groupName, categoryId, pageNo, pageSize).enqueue(new Callback<GetAllGroupsResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<GetAllGroupsResponse> call, @NonNull Response<GetAllGroupsResponse> response) {
+                if (response.body() != null) {
+                    getAllGroupsResponseMutableLiveData.postValue(response.body());
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<GetAllGroupsResponse> call, Throwable t) {
+                getAllGroupsResponseMutableLiveData.postValue(null);
             }
         });
     }
