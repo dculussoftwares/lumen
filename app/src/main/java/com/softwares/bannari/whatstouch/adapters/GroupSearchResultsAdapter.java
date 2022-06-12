@@ -67,6 +67,10 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<GroupSearchR
         this.groupResponses = groupResponses;
         notifyDataSetChanged();
     }
+    public void updateResult(List<GroupResponse> groupResponses) {
+        this.groupResponses.addAll(groupResponses);
+        notifyDataSetChanged();
+    }
 
     static class GroupSearchResultsHolder extends RecyclerView.ViewHolder {
         private final TextView groupNameTextView;

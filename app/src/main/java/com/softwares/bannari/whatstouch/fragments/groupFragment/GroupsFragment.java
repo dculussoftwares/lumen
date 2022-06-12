@@ -77,7 +77,7 @@ public class GroupsFragment extends Fragment {
             @Override
             public void onChanged(GetAllGroupsResponse getAllGroupsResponse) {
                 if (getAllGroupsResponse != null) {
-                    groupSearchResultsAdapter.setResult(getAllGroupsResponse.groups);
+                    groupSearchResultsAdapter.updateResult(getAllGroupsResponse.groups);
                 }
             }
         });
@@ -126,26 +126,17 @@ public class GroupsFragment extends Fragment {
         groupCountInCategoryTextView = view.findViewById(R.id.category_group_count_2);
         categoryNameTextView = view.findViewById(R.id.category_name_2);
         nestedScrollViewForSearchGroup = view.findViewById(R.id.fragment_group_search_recycler_view_nested_scroll_view);
-        nestedScrollViewForSearchGroup2 = view.findViewById(R.id.fragment_group_search_recycler_view_nested_scroll_view2);
+//        nestedScrollViewForSearchGroup2 = view.findViewById(R.id.fragment_group_search_recycler_view_nested_scroll_view2);
 
 
         nestedScrollViewForSearchGroup.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
             if (scrollY == v.getChildAt(0).getMeasuredHeight() - v.getMeasuredHeight()) {
                 int c = 0;
-//                groupSearchViewModel.searchGroupWithPagination(null, 2, 6);
+                String groupSearchKeyWord = keywordEditText.getEditableText().toString();
+                currentPage += 1;
+                Log.i("DDD", String.valueOf(currentPage));
+                groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
             }
-
-            Log.i("scrollY", String.valueOf(scrollY));
-            Log.i("getChildAt", String.valueOf(v.getChildAt(0).getMeasuredHeight() - v.getMeasuredHeight()));
-        });
-        nestedScrollViewForSearchGroup2.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
-            if (scrollY == v.getChildAt(0).getMeasuredHeight() - v.getMeasuredHeight()) {
-                int c = 0;
-//                groupSearchViewModel.searchGroupWithPagination(null, 2, 6);
-
-            }
-            Log.i("scrollY2", String.valueOf(scrollY));
-            Log.i("getChildAt2", String.valueOf(v.getChildAt(0).getMeasuredHeight() - v.getMeasuredHeight()));
         });
 
 

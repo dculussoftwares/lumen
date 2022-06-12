@@ -72,6 +72,7 @@ public class GroupRepository {
             public void onResponse(@NonNull Call<GetAllGroupsResponse> call, @NonNull Response<GetAllGroupsResponse> response) {
                 if (response.body() != null) {
                     Log.i("Sivam", "recived body");
+                    Log.i("Sivam", String.valueOf(response.body().total));
                     getAllGroupsResponseMutableLiveData.postValue(response.body());
                 }
             }
