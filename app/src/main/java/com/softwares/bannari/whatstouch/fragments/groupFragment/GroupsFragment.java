@@ -2,6 +2,7 @@ package com.softwares.bannari.whatstouch.fragments.groupFragment;
 
 import static com.softwares.bannari.whatstouch.models.Constants.GROUP_ID_KEY;
 
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -13,6 +14,8 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProviders;
@@ -38,6 +41,13 @@ public class GroupsFragment extends Fragment {
     private LinearLayout categoryCardLayout;
     private TextView groupCountInCategoryTextView, categoryNameTextView;
     private OpenGroupDetailListener openGroupDetailListener;
+    private static final int PAGE_START = 1;
+    private boolean isLoading = false;
+    private boolean isLastPage = false;
+    private int TOTAL_PAGES = 5;
+    private int currentPage = PAGE_START;
+    private NestedScrollView nestedScrollViewForSearchGroup;
+    private NestedScrollView nestedScrollViewForSearchGroup2;
 
 
     public GroupsFragment() {
@@ -75,15 +85,38 @@ public class GroupsFragment extends Fragment {
 
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.M)
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         Log.i("Sivam", "Started");
         super.onCreateView(inflater, container, savedInstanceState);
         View view = inflater.inflate(R.layout.fragment_groups, container, false);
-        RecyclerView recyclerView = view.findViewById(R.id.fragment_group_search_recycler_view);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-        recyclerView.setAdapter(groupSearchResultsAdapter);
+        RecyclerView groupsRecyclerView = view.findViewById(R.id.fragment_group_search_recycler_view);
+        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getContext());
+        groupsRecyclerView.setLayoutManager(linearLayoutManager);
+        groupsRecyclerView.setAdapter(groupSearchResultsAdapter);
+
+//        groupsRecyclerView.addOnScrollListener(new PaginationScrollListener(linearLayoutManager) {
+//            @Override
+//            protected void loadMoreItems() {
+//                isLoading = true;
+//                loadNextPage();
+//                currentPage += 1;
+//
+//            }
+//
+//            @Override
+//            public boolean isLastPage() {
+//                return isLastPage;
+//            }
+//
+//            @Override
+//            public boolean isLoading() {
+//                return isLoading;
+//            }
+//        });
+
 
         keywordEditText = view.findViewById(R.id.fragment_group_search_keyword);
         keywordEditText.setHint(getString(R.string.group_name));
@@ -92,6 +125,29 @@ public class GroupsFragment extends Fragment {
         categoryCardLayout.setVisibility(View.GONE);
         groupCountInCategoryTextView = view.findViewById(R.id.category_group_count_2);
         categoryNameTextView = view.findViewById(R.id.category_name_2);
+        nestedScrollViewForSearchGroup = view.findViewById(R.id.fragment_group_search_recycler_view_nested_scroll_view);
+        nestedScrollViewForSearchGroup2 = view.findViewById(R.id.fragment_group_search_recycler_view_nested_scroll_view2);
+
+
+        nestedScrollViewForSearchGroup.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+            if (scrollY == v.getChildAt(0).getMeasuredHeight() - v.getMeasuredHeight()) {
+                int c = 0;
+//                groupSearchViewModel.searchGroupWithPagination(null, 2, 6);
+            }
+
+            Log.i("scrollY", String.valueOf(scrollY));
+            Log.i("getChildAt", String.valueOf(v.getChildAt(0).getMeasuredHeight() - v.getMeasuredHeight()));
+        });
+        nestedScrollViewForSearchGroup2.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+            if (scrollY == v.getChildAt(0).getMeasuredHeight() - v.getMeasuredHeight()) {
+                int c = 0;
+//                groupSearchViewModel.searchGroupWithPagination(null, 2, 6);
+
+            }
+            Log.i("scrollY2", String.valueOf(scrollY));
+            Log.i("getChildAt2", String.valueOf(v.getChildAt(0).getMeasuredHeight() - v.getMeasuredHeight()));
+        });
+
 
         searchButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -127,6 +183,12 @@ public class GroupsFragment extends Fragment {
         return view;
     }
 
+    private void loadNextPage() {
+        String groupSearchKeyWord = keywordEditText.getEditableText().toString();
+        groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
+        isLastPage = false;
+    }
+
     public void performSearch() {
         String groupSearchKeyWord = keywordEditText.getEditableText().toString();
         Bundle bundle = this.getArguments();
@@ -137,10 +199,12 @@ public class GroupsFragment extends Fragment {
             if (categoryId != null) {
                 groupSearchViewModel.searchGroup(groupSearchKeyWord, categoryId);
             } else {
-                groupSearchViewModel.searchGroup(groupSearchKeyWord);
+//                groupSearchViewModel.searchGroup(groupSearchKeyWord);
+                groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
             }
         } else {
-            groupSearchViewModel.searchGroup(groupSearchKeyWord);
+//            groupSearchViewModel.searchGroup(groupSearchKeyWord);
+            groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
         }
     }
 

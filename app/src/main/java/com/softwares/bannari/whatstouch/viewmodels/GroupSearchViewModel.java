@@ -35,6 +35,11 @@ public class GroupSearchViewModel extends AndroidViewModel {
         groupRepository.searchGroups(groupName, categoryId);
     }
 
+    public void searchGroupWithPagination(String groupName, int pageNo, int pageSize) {
+        Log.i("Sivam", "serach view model");
+        groupRepository.searchGroupsWithPagination(groupName, pageNo, pageSize);
+    }
+
     public LiveData<GetAllGroupsResponse> getAllGroupsResponseLiveData() {
         return getAllGroupsResponseLiveData;
     }
