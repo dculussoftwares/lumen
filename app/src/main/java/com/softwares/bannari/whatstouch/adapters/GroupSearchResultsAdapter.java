@@ -124,6 +124,21 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<RecyclerView
         notifyDataSetChanged();
     }
 
+    public void setLoadingResult() {
+        this.groupResponses.add(null);
+        notifyDataSetChanged();
+    }
+
+    public void clearLoadingResult() {
+        this.groupResponses.remove(this.groupResponses.size() - 1);
+        int scrollPosition = this.groupResponses.size();
+        notifyItemRemoved(scrollPosition);
+//        if (this.groupResponses.size() > 0 && this.groupResponses.remove(this.groupResponses.size() - 1) == null) {
+//            this.groupResponses.remove(this.groupResponses.size() - 1);
+//        }
+
+    }
+
     public void clearResult() {
         this.groupResponses.clear();
         notifyDataSetChanged();

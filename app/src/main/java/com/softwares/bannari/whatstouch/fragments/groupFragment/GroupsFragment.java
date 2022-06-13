@@ -72,10 +72,11 @@ public class GroupsFragment extends Fragment {
 
         groupSearchViewModel = ViewModelProviders.of(this).get(GroupSearchViewModel.class);
         groupSearchViewModel.init();
+
         groupSearchViewModel.getAllGroupsResponseLiveData().observe(this, getAllGroupsResponse -> {
             if (getAllGroupsResponse != null) {
                 List<GroupResponse> groups = getAllGroupsResponse.groups;
-                groups.add(null);
+//                groups.add(null);
                 groupSearchResultsAdapter.updateResult(groups);
             }
         });
@@ -108,7 +109,12 @@ public class GroupsFragment extends Fragment {
                     if (linearLayoutManager != null && linearLayoutManager.findLastCompletelyVisibleItemPosition() == groupSearchResultsAdapter.getItemCount() - 1) {
                         //bottom of list!
 //                        loadMore();
+                        currentPage += 1;
                         isLoading = true;
+                        groupSearchResultsAdapter.setLoadingResult();
+                        performSearch();
+                        groupSearchResultsAdapter.clearLoadingResult();
+                        isLoading = false;
                     }
                 }
             }
@@ -212,8 +218,7 @@ public class GroupsFragment extends Fragment {
 
             if (categoryId != null) {
                 groupSearchViewModel.searchGroupsAndCategoryWithPagination(groupSearchKeyWord, categoryId, currentPage, 6);
-            }
-            else {
+            } else {
                 groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
             }
         } else {
