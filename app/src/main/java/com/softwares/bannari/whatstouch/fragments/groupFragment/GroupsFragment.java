@@ -116,18 +116,18 @@ public class GroupsFragment extends Fragment {
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 super.onScrolled(recyclerView, dx, dy);
 
-                if (!isLoading) {
-                    if (linearLayoutManager != null && linearLayoutManager.findLastCompletelyVisibleItemPosition() == groupSearchResultsAdapter.getItemCount() - 1) {
-                        //bottom of list!
+//                if (!isLoading) {
+                if (linearLayoutManager != null && linearLayoutManager.findLastCompletelyVisibleItemPosition() == groupSearchResultsAdapter.getItemCount() - 1) {
+                    //bottom of list!
 //                        loadMore();
-                        currentPage += 1;
-                        isLoading = true;
+                    currentPage += 1;
+                    isLoading = true;
 //                        groupSearchResultsAdapter.setLoadingResult();
-                        performSearch();
+                    performSearch();
 //                        groupSearchResultsAdapter.clearLoadingResult();
-                        isLoading = false;
-                    }
+                    isLoading = false;
                 }
+//                }
             }
         });
 
