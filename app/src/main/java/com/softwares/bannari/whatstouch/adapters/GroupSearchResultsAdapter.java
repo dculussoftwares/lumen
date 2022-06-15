@@ -26,6 +26,7 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<RecyclerView
     private OpenGroupDetailListener openGroupDetailListener;
     private final int VIEW_TYPE_ITEM = 0;
     private final int VIEW_TYPE_LOADING = 1;
+    private final ArrayList<Integer> loadingArray = new ArrayList<>();
 
 
     public GroupSearchResultsAdapter(Context context, OpenGroupDetailListener openGroupDetailListener) {
@@ -125,14 +126,33 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<RecyclerView
     }
 
     public void setLoadingResult() {
+
         this.groupResponses.add(null);
+        int loc = this.groupResponses.size() - 1;
+        loadingArray.add(loc);
         notifyDataSetChanged();
     }
 
     public void clearLoadingResult() {
-        this.groupResponses.remove(this.groupResponses.size() - 1);
-        int scrollPosition = this.groupResponses.size();
-        notifyItemRemoved(scrollPosition);
+//        for (int index : loadingArray) {
+//            this.groupResponses.remove(index);
+////            int scrollPosition = this.groupResponses.size();
+//            notifyItemRemoved(index);
+//        }
+
+        for (int i = 0; i < this.groupResponses.size(); i++) {
+            if (this.groupResponses.get(i) == null) {
+                this.groupResponses.remove(i);
+                notifyItemRemoved(i);
+            }
+        }
+
+//        for (GroupResponse gr : this.groupResponses) {
+//            if (gr == null) {
+//
+//            }
+//        }
+
 //        if (this.groupResponses.size() > 0 && this.groupResponses.remove(this.groupResponses.size() - 1) == null) {
 //            this.groupResponses.remove(this.groupResponses.size() - 1);
 //        }

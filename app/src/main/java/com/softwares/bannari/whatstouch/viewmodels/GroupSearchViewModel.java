@@ -17,10 +17,12 @@ public class GroupSearchViewModel extends AndroidViewModel {
 
     private GroupRepository groupRepository;
     private LiveData<GetAllGroupsResponse> getAllGroupsResponseLiveData;
+    private LiveData<Boolean> getAllGroupsResponseLiveStatusData;
 
     public void init() {
         groupRepository = new GroupRepository();
         getAllGroupsResponseLiveData = groupRepository.getAllGroupsResponseLiveData();
+        getAllGroupsResponseLiveStatusData = groupRepository.getAllGroupsResponseStatusLiveData();
 
     }
 
@@ -44,5 +46,9 @@ public class GroupSearchViewModel extends AndroidViewModel {
 
     public LiveData<GetAllGroupsResponse> getAllGroupsResponseLiveData() {
         return getAllGroupsResponseLiveData;
+    }
+
+    public LiveData<Boolean> getAllGroupsResponseStatusLiveData() {
+        return getAllGroupsResponseLiveStatusData;
     }
 }

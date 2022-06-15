@@ -4,6 +4,7 @@ import static com.softwares.bannari.whatstouch.models.Constants.GROUP_ID_KEY;
 
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -81,6 +82,16 @@ public class GroupsFragment extends Fragment {
             }
         });
 
+        groupSearchViewModel.getAllGroupsResponseStatusLiveData().observe(this, getAllGroupsResponseStatus -> {
+            if (getAllGroupsResponseStatus) {
+                groupSearchResultsAdapter.setLoadingResult();
+                Log.i("LODAING", "+");
+            } else {
+                groupSearchResultsAdapter.clearLoadingResult();
+                Log.i("LODAING", "-");
+            }
+        });
+
 
     }
 
@@ -111,9 +122,9 @@ public class GroupsFragment extends Fragment {
 //                        loadMore();
                         currentPage += 1;
                         isLoading = true;
-                        groupSearchResultsAdapter.setLoadingResult();
+//                        groupSearchResultsAdapter.setLoadingResult();
                         performSearch();
-                        groupSearchResultsAdapter.clearLoadingResult();
+//                        groupSearchResultsAdapter.clearLoadingResult();
                         isLoading = false;
                     }
                 }

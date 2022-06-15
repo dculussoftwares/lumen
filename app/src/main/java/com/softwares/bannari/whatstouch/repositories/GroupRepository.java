@@ -27,6 +27,7 @@ public class GroupRepository {
 
     private final GroupService groupService;
     private final MutableLiveData<GetAllGroupsResponse> getAllGroupsResponseMutableLiveData;
+    private final MutableLiveData<Boolean> getAllGroupsResponseMutableStatusLiveData;
     private final MutableLiveData<GetAllGroupsResponse> myGroupsResponseMutableLiveData;
     private final MutableLiveData<GetAllCategoriesResponse> allCategoriesResponseMutableLiveData;
 
@@ -34,6 +35,7 @@ public class GroupRepository {
 
     public GroupRepository() {
         getAllGroupsResponseMutableLiveData = new MutableLiveData<>();
+        getAllGroupsResponseMutableStatusLiveData = new MutableLiveData<>();
         myGroupsResponseMutableLiveData = new MutableLiveData<>();
         allCategoriesResponseMutableLiveData = new MutableLiveData<>();
         tagsSearchResponseMutableLiveData = new MutableLiveData<>();
@@ -67,35 +69,45 @@ public class GroupRepository {
     }
 
     public void searchGroupsWithPagination(String groupName, int pageNo, int pageSize) {
+//        getAllGroupsResponseMutableLiveData.postValue(null);
+        getAllGroupsResponseMutableStatusLiveData.postValue(true);
         groupService.searchGroupsWithPagination(groupName, pageNo, pageSize).enqueue(new Callback<GetAllGroupsResponse>() {
+
             @Override
             public void onResponse(@NonNull Call<GetAllGroupsResponse> call, @NonNull Response<GetAllGroupsResponse> response) {
                 if (response.body() != null) {
                     getAllGroupsResponseMutableLiveData.postValue(response.body());
+                    getAllGroupsResponseMutableStatusLiveData.postValue(false);
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<GetAllGroupsResponse> call, Throwable t) {
                 getAllGroupsResponseMutableLiveData.postValue(null);
+                getAllGroupsResponseMutableStatusLiveData.postValue(false);
             }
         });
+
     }
 
     public void searchGroupsAndCategoryWithPagination(String groupName, String categoryId, int pageNo, int pageSize) {
+        getAllGroupsResponseMutableStatusLiveData.postValue(true);
         groupService.searchGroupsAndCategoryWithPagination(groupName, categoryId, pageNo, pageSize).enqueue(new Callback<GetAllGroupsResponse>() {
             @Override
             public void onResponse(@NonNull Call<GetAllGroupsResponse> call, @NonNull Response<GetAllGroupsResponse> response) {
                 if (response.body() != null) {
                     getAllGroupsResponseMutableLiveData.postValue(response.body());
+                    getAllGroupsResponseMutableStatusLiveData.postValue(false);
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<GetAllGroupsResponse> call, Throwable t) {
                 getAllGroupsResponseMutableLiveData.postValue(null);
+                getAllGroupsResponseMutableStatusLiveData.postValue(false);
             }
         });
+
     }
 
     public void searchGroups(String groupName) {
@@ -164,6 +176,10 @@ public class GroupRepository {
 
     public LiveData<GetAllGroupsResponse> getAllGroupsResponseLiveData() {
         return getAllGroupsResponseMutableLiveData;
+    }
+
+    public LiveData<Boolean> getAllGroupsResponseStatusLiveData() {
+        return getAllGroupsResponseMutableStatusLiveData;
     }
 
     public LiveData<GetAllGroupsResponse> getMyGroupsResponseLiveData() {
