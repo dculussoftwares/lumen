@@ -179,8 +179,8 @@ public class AccountFragment extends Fragment {
                 ImagePicker.with(AccountFragment.this)
 
                         .crop(3f, 2f)
-                        .compress(1024)            //Final image size will be less than 1 MB(Optional)
-                        .maxResultSize(1080, 1080)    //Final image resolution will be less than 1080 x 1080(Optional)
+                        .compress(1024)
+                        .maxResultSize(1080, 1080)
                         .start();
             }
         });
@@ -501,7 +501,7 @@ public class AccountFragment extends Fragment {
             Log.i("Sivams", "yyyy");
             Uri uri = Objects.requireNonNull(data).getData();
             chooseGroupImageView.setImageURI(uri);
-            Log.i("Sivams", uri.toString());
+
         } else if (resultCode == ImagePicker.RESULT_ERROR) {
             Toast.makeText(requireContext(), ImagePicker.getError(data), Toast.LENGTH_SHORT).show();
         } else {
