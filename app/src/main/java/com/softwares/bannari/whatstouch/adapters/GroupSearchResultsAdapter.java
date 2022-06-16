@@ -28,6 +28,10 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<RecyclerView
     private final int VIEW_TYPE_LOADING = 1;
     private final ArrayList<Integer> loadingArray = new ArrayList<>();
 
+    private static final int LOADING = 0;
+    private static final int ITEM = 1;
+    private boolean isLoadingAdded = false;
+
 
     public GroupSearchResultsAdapter(Context context, OpenGroupDetailListener openGroupDetailListener) {
         this.context = context;
@@ -51,45 +55,68 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<RecyclerView
     @NonNull
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        if (viewType == VIEW_TYPE_ITEM) {
-            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.group_item, parent, false);
+//        if (viewType == VIEW_TYPE_ITEM) {
+//            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.group_item, parent, false);
+//
+//            return new GroupSearchResultsHolder(view);
+//        } else {
+//            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_loading, parent, false);
+//            return new LoadingViewHolder(view);
+//        }
 
-            return new GroupSearchResultsHolder(view);
-        } else {
-            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_loading, parent, false);
-            return new LoadingViewHolder(view);
+        RecyclerView.ViewHolder viewHolder = null;
+        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
+
+        switch (viewType) {
+            case ITEM:
+                View viewItem = inflater.inflate(R.layout.group_item, parent, false);
+                viewHolder = new GroupSearchResultsHolder(viewItem);
+                break;
+            case LOADING:
+                View viewLoading = inflater.inflate(R.layout.item_loading, parent, false);
+                viewHolder = new LoadingViewHolder(viewLoading);
+                break;
         }
+        return viewHolder;
     }
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holders, int position) {
 
-        if (holders instanceof GroupSearchResultsHolder) {
-            GroupSearchResultsHolder holder = (GroupSearchResultsHolder) holders;
-            GroupResponse groupResponse = groupResponses.get(position);
+        GroupResponse groupResponse = groupResponses.get(position);
+        switch (getItemViewType(position)) {
+            case ITEM:
+                GroupSearchResultsHolder holder = (GroupSearchResultsHolder) holders;
 
-            holder.groupNameTextView.setText(groupResponse.name);
-            Glide.with(holder.itemView)
-                    .load(groupResponse.imageKey)
-                    .into(holder.thumbnailImageView);
-            holder.categoryChip.setText(groupResponse.categoryName);
-            String totalConnections = groupResponse.totalNumberOfJoins + " " + context.getString(R.string.joins);
-            holder.totalNumberOfJoinsTextView.setText(totalConnections);
-            holder.groupItemConstraintLayout.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    openGroupDetailListener.openGroupDetail(groupResponse.id);
-                }
-            });
-        } else if (holders instanceof LoadingViewHolder) {
-            int cc = 0;
+
+                holder.groupNameTextView.setText(groupResponse.name);
+                Glide.with(holder.itemView)
+                        .load(groupResponse.imageKey)
+                        .into(holder.thumbnailImageView);
+                holder.categoryChip.setText(groupResponse.categoryName);
+                String totalConnections = groupResponse.totalNumberOfJoins + " " + context.getString(R.string.joins);
+                holder.totalNumberOfJoinsTextView.setText(totalConnections);
+                holder.groupItemConstraintLayout.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        openGroupDetailListener.openGroupDetail(groupResponse.id);
+                    }
+                });
+                break;
+
+            case LOADING:
+                LoadingViewHolder loadingViewHolder = (LoadingViewHolder) holders;
+                loadingViewHolder.progressBar.setVisibility(View.VISIBLE);
+                break;
         }
+
 
     }
 
     @Override
     public int getItemViewType(int position) {
-        return groupResponses.get(position) == null ? VIEW_TYPE_LOADING : VIEW_TYPE_ITEM;
+//        return groupResponses.get(position) == null ? VIEW_TYPE_LOADING : VIEW_TYPE_ITEM;
+        return (position == groupResponses.size() - 1 && isLoadingAdded) ? LOADING : ITEM;
     }
     //    @Override
 //    public void onBindViewHolder(@NonNull GroupSearchResultsHolder holder, int position) {
@@ -113,6 +140,38 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<RecyclerView
     @Override
     public int getItemCount() {
         return groupResponses == null ? 0 : groupResponses.size();
+//        return movieList == null ? 0 : movieList.size();
+    }
+
+    public void addLoadingFooter() {
+        isLoadingAdded = true;
+        add(new GroupResponse());
+    }
+
+    public void removeLoadingFooter() {
+        isLoadingAdded = false;
+
+        int position = groupResponses.size() - 1;
+        GroupResponse result = getItem(position);
+
+        if (result != null) {
+            groupResponses.remove(position);
+            notifyItemRemoved(position);
+        }
+    }
+
+    public void addAll(List<GroupResponse> moveResults) {
+        for (GroupResponse result : moveResults) {
+            add(result);
+        }
+    }
+    public GroupResponse getItem(int position) {
+        return groupResponses.get(position);
+    }
+
+    public void add(GroupResponse group) {
+        groupResponses.add(group);
+        notifyItemInserted(groupResponses.size() - 1);
     }
 
     public void setResult(List<GroupResponse> groupResponses) {

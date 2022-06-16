@@ -24,13 +24,21 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.adapters.GroupSearchResultsAdapter;
+import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
 import com.softwares.bannari.whatstouch.groups.models.GroupResponse;
 import com.softwares.bannari.whatstouch.helpers.OpenGroupDetailListener;
 import com.softwares.bannari.whatstouch.models.Constants;
+import com.softwares.bannari.whatstouch.service.GroupService;
 import com.softwares.bannari.whatstouch.viewmodels.GroupSearchViewModel;
 
 import java.util.List;
 import java.util.Locale;
+
+import okhttp3.OkHttpClient;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+import retrofit2.converter.gson.GsonConverterFactory;
 
 public class GroupsFragment extends Fragment {
 
@@ -47,6 +55,9 @@ public class GroupsFragment extends Fragment {
     private int TOTAL_PAGES = 5;
     private int currentPage = PAGE_START;
     private NestedScrollView nestedScrollViewForSearchGroup;
+    private GroupService groupService;
+    private static final String BOOK_SEARCH_SERVICE_BASE_URL = "http://172.105.55.122:30003/api/v1/";
+
 //    private ProgressBar accountLoadingView;
 
 
@@ -56,6 +67,13 @@ public class GroupsFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        OkHttpClient client = new OkHttpClient.Builder().build();
+        this.groupService = new retrofit2.Retrofit.Builder()
+                .baseUrl(BOOK_SEARCH_SERVICE_BASE_URL)
+                .client(client)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build()
+                .create(GroupService.class);
 
         openGroupDetailListener = groupId -> {
             Bundle bundle = new Bundle();
@@ -106,30 +124,51 @@ public class GroupsFragment extends Fragment {
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getContext());
         groupsRecyclerView.setLayoutManager(linearLayoutManager);
         groupsRecyclerView.setAdapter(groupSearchResultsAdapter);
-        groupsRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+
+        groupsRecyclerView.addOnScrollListener(new PaginationScrollListener(linearLayoutManager) {
             @Override
-            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
-                super.onScrollStateChanged(recyclerView, newState);
+            protected void loadMoreItems() {
+                isLoading = true;
+                currentPage += 1;
+                loadNextPage();
             }
 
             @Override
-            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                super.onScrolled(recyclerView, dx, dy);
+            public boolean isLastPage() {
+                return isLastPage;
+            }
 
-//                if (!isLoading) {
-                if (linearLayoutManager != null && linearLayoutManager.findLastCompletelyVisibleItemPosition() == groupSearchResultsAdapter.getItemCount() - 1) {
-                    //bottom of list!
-//                        loadMore();
-                    currentPage += 1;
-                    isLoading = true;
-//                        groupSearchResultsAdapter.setLoadingResult();
-                    performSearch();
-//                        groupSearchResultsAdapter.clearLoadingResult();
-                    isLoading = false;
-                }
-//                }
+            @Override
+            public boolean isLoading() {
+                return isLoading;
             }
         });
+
+        loadFirstPage();
+//        groupsRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+//            @Override
+//            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+//                super.onScrollStateChanged(recyclerView, newState);
+//            }
+//
+//            @Override
+//            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+//                super.onScrolled(recyclerView, dx, dy);
+//
+////                if (!isLoading) {
+//                if (linearLayoutManager != null && linearLayoutManager.findLastCompletelyVisibleItemPosition() == groupSearchResultsAdapter.getItemCount() - 1) {
+//                    //bottom of list!
+////                        loadMore();
+//                    currentPage += 1;
+//                    isLoading = true;
+////                        groupSearchResultsAdapter.setLoadingResult();
+//                    performSearch();
+////                        groupSearchResultsAdapter.clearLoadingResult();
+//                    isLoading = false;
+//                }
+////                }
+//            }
+//        });
 
 
         keywordEditText = view.findViewById(R.id.fragment_group_search_keyword);
@@ -209,6 +248,59 @@ public class GroupsFragment extends Fragment {
         return view;
     }
 
+
+    private void loadNextPage() {
+
+        String groupSearchKeyWord = keywordEditText.getEditableText().toString();
+
+        groupService.searchGroupsWithPagination(groupSearchKeyWord, currentPage, 6).enqueue(new Callback<GetAllGroupsResponse>() {
+            @Override
+            public void onResponse(Call<GetAllGroupsResponse> call, Response<GetAllGroupsResponse> response) {
+                groupSearchResultsAdapter.removeLoadingFooter();
+                isLoading = false;
+
+                List<GroupResponse> results = response.body().groups;
+                TOTAL_PAGES = response.body().total;
+
+                groupSearchResultsAdapter.addAll(results);
+                if (currentPage != TOTAL_PAGES)
+                    groupSearchResultsAdapter.addLoadingFooter();
+                else isLastPage = true;
+
+            }
+
+            @Override
+            public void onFailure(Call<GetAllGroupsResponse> call, Throwable t) {
+                t.printStackTrace();
+            }
+        });
+    }
+
+
+    private void loadFirstPage() {
+        String groupSearchKeyWord = keywordEditText.getEditableText().toString();
+        groupService.searchGroupsWithPagination(groupSearchKeyWord, currentPage, 6).enqueue(new Callback<GetAllGroupsResponse>() {
+            @Override
+            public void onResponse(Call<GetAllGroupsResponse> call, Response<GetAllGroupsResponse> response) {
+
+                List<GroupResponse> results = response.body().groups;
+                TOTAL_PAGES = response.body().total;
+
+//                progressBar.setVisibility(View.GONE);
+
+                groupSearchResultsAdapter.addAll(results);
+
+                if (currentPage <= TOTAL_PAGES) groupSearchResultsAdapter.addLoadingFooter();
+                else isLastPage = true;
+
+            }
+
+            @Override
+            public void onFailure(Call<GetAllGroupsResponse> call, Throwable t) {
+                t.printStackTrace();
+            }
+        });
+    }
 
     public void initialSearch() {
 
