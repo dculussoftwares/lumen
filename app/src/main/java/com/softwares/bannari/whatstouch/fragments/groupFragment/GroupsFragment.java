@@ -141,33 +141,6 @@ public class GroupsFragment extends Fragment {
             }
         });
 
-
-//        groupsRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-//            @Override
-//            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
-//                super.onScrollStateChanged(recyclerView, newState);
-//            }
-//
-//            @Override
-//            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-//                super.onScrolled(recyclerView, dx, dy);
-//
-////                if (!isLoading) {
-//                if (linearLayoutManager != null && linearLayoutManager.findLastCompletelyVisibleItemPosition() == groupSearchResultsAdapter.getItemCount() - 1) {
-//                    //bottom of list!
-////                        loadMore();
-//                    currentPage += 1;
-//                    isLoading = true;
-////                        groupSearchResultsAdapter.setLoadingResult();
-//                    performSearch();
-////                        groupSearchResultsAdapter.clearLoadingResult();
-//                    isLoading = false;
-//                }
-////                }
-//            }
-//        });
-
-
         keywordEditText = view.findViewById(R.id.fragment_group_search_keyword);
         keywordEditText.setHint(getString(R.string.group_name));
         searchButton = view.findViewById(R.id.create_new_group_btn);
@@ -175,42 +148,12 @@ public class GroupsFragment extends Fragment {
         categoryCardLayout.setVisibility(View.GONE);
         groupCountInCategoryTextView = view.findViewById(R.id.category_group_count_2);
         categoryNameTextView = view.findViewById(R.id.category_name_2);
-//        nestedScrollViewForSearchGroup = view.findViewById(R.id.fragment_group_search_recycler_view_nested_scroll_view);
 
-//        accountLoadingView = view.findViewById(R.id.search_group_progress);
-//        addNewAccountLoadingSpinViewKit = view.findViewById(R.id.add_new_account_loading_spin_view_kit);
-//        accountLoadingView.setIndeterminateDrawable(new Wave());
-//        addNewAccountLoadingSpinViewKit.setIndeterminateDrawable(new Wave());
-//        accountLoadingView.setVisibility(View.GONE);
+        searchButton.setOnClickListener(v -> {
 
-//        nestedScrollViewForSearchGroup.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener) (v, scrollX, scrollY, oldScrollX, oldScrollY) -> {
-//            if (scrollY == v.getChildAt(0).getMeasuredHeight() - v.getMeasuredHeight()) {
-//                int c = 0;
-//                String groupSearchKeyWord = keywordEditText.getEditableText().toString();
-//                currentPage += 1;
-//                Log.i("DDD", String.valueOf(currentPage));
-////                Bundle bundle = this.getArguments();
-////
-////                if (bundle != null) {
-////                    String categoryId = bundle.getString(Constants.CATEGORY_KEY, null);
-////                    if (categoryId != null) {
-////
-////                    }
-////                }
-////                groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
-//                performSearch();
-//            }
-//        });
-
-
-        searchButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                currentPage = 1;
-                groupSearchResultsAdapter.clearResult();
-                loadFirstPage();
-            }
+            currentPage = 1;
+            groupSearchResultsAdapter.clearResult();
+            loadFirstPage();
         });
 
         Bundle bundle = this.getArguments();
@@ -227,20 +170,10 @@ public class GroupsFragment extends Fragment {
             if (categoryId != null) {
                 resetPaginationAndAdapterData();
                 categoryCardLayout.setVisibility(View.VISIBLE);
-
-//                String groupSearchKeyWord = keywordEditText.getEditableText().toString();
-//                Log.i("PPM", categoryId);
-//
-//                groupSearchViewModel.searchGroupsAndCategoryWithPagination(groupSearchKeyWord, categoryId, currentPage, 6);
-                performSearch();
-
-
                 keywordEditText.setHint(getString(R.string.group_name_in) + " " + categoryName);
                 categoryNameTextView.setText(categoryName);
                 String groupCountText = categoryGroupCount + " " + (getString(R.string.groups)).toLowerCase(Locale.ROOT);
                 groupCountInCategoryTextView.setText(groupCountText);
-
-
             }
         }
 
@@ -249,6 +182,13 @@ public class GroupsFragment extends Fragment {
         return view;
     }
 
+    private String getCategoryId() {
+        Bundle bundle = this.getArguments();
+        String categoryId = null;
+        if (bundle != null)
+            categoryId = bundle.getString(Constants.CATEGORY_KEY, null);
+        return categoryId;
+    }
 
     private void loadNextPage() {
 
@@ -259,10 +199,8 @@ public class GroupsFragment extends Fragment {
             public void onResponse(Call<GetAllGroupsResponse> call, Response<GetAllGroupsResponse> response) {
                 groupSearchResultsAdapter.removeLoadingFooter();
                 isLoading = false;
-
                 List<GroupResponse> results = response.body().groups;
                 TOTAL_PAGES = (response.body().total / PAGES_SIZE) + 1;
-
                 groupSearchResultsAdapter.addAll(results);
                 if (currentPage != TOTAL_PAGES) {
                     groupSearchResultsAdapter.addLoadingFooter();
@@ -270,7 +208,6 @@ public class GroupsFragment extends Fragment {
                 } else {
                     isLastPage = true;
                 }
-
             }
 
             @Override
@@ -294,8 +231,6 @@ public class GroupsFragment extends Fragment {
                     TOTAL_PAGES += 1;
                 }
 
-//                progressBar.setVisibility(View.GONE);
-
                 groupSearchResultsAdapter.addAll(results);
 
                 if (currentPage <= TOTAL_PAGES) {
@@ -312,34 +247,6 @@ public class GroupsFragment extends Fragment {
                 t.printStackTrace();
             }
         });
-    }
-
-    public void initialSearch() {
-
-        //RESET
-        resetPaginationAndAdapterData();
-
-
-        performSearch();
-    }
-
-    private void performSearch() {
-//        accountLoadingView.setVisibility(View.VISIBLE);
-        String groupSearchKeyWord = keywordEditText.getEditableText().toString();
-        Bundle bundle = this.getArguments();
-        String categoryId = null;
-        if (bundle != null) {
-            categoryId = bundle.getString(Constants.CATEGORY_KEY, null);
-
-            if (categoryId != null) {
-                groupSearchViewModel.searchGroupsAndCategoryWithPagination(groupSearchKeyWord, categoryId, currentPage, 6);
-            } else {
-                groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
-            }
-        } else {
-            groupSearchViewModel.searchGroupWithPagination(groupSearchKeyWord, currentPage, 6);
-        }
-//        accountLoadingView.setVisibility(View.GONE);
     }
 
     private void resetPaginationAndAdapterData() {
