@@ -452,7 +452,17 @@ public class AccountFragment extends Fragment {
                         .into(userProfileImage);
             }
 
+            if (googleSignInAccount.isExpired()) {
+//                googleSignInAccount.getAccount().
+//                GoogleSignInAccount _currentUser;
+//                _currentUser.to
+                Log.i("isExpired**", "TRUE");
+            } else {
+                Log.i("isExpired**", "FALSE");
+            }
+
             if (googleSignInAccount.getIdToken() != null) {
+
                 Log.i("Token**", googleSignInAccount.getIdToken());
 
             } else {
