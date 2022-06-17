@@ -194,59 +194,61 @@ public class GroupsFragment extends Fragment {
 
         String groupSearchKeyWord = keywordEditText.getEditableText().toString();
 
-        groupService.searchGroupsWithPagination(groupSearchKeyWord, currentPage, PAGES_SIZE).enqueue(new Callback<GetAllGroupsResponse>() {
-            @Override
-            public void onResponse(Call<GetAllGroupsResponse> call, Response<GetAllGroupsResponse> response) {
-                groupSearchResultsAdapter.removeLoadingFooter();
-                isLoading = false;
-                List<GroupResponse> results = response.body().groups;
-                TOTAL_PAGES = (response.body().total / PAGES_SIZE) + 1;
-                groupSearchResultsAdapter.addAll(results);
-                if (currentPage != TOTAL_PAGES) {
-                    groupSearchResultsAdapter.addLoadingFooter();
-                    isLastPage = false;
-                } else {
-                    isLastPage = true;
-                }
-            }
+        groupService.searchGroupsAndCategoryWithPagination(groupSearchKeyWord, getCategoryId(), currentPage, PAGES_SIZE)
+                .enqueue(new Callback<GetAllGroupsResponse>() {
+                    @Override
+                    public void onResponse(Call<GetAllGroupsResponse> call, Response<GetAllGroupsResponse> response) {
+                        groupSearchResultsAdapter.removeLoadingFooter();
+                        isLoading = false;
+                        List<GroupResponse> results = response.body().groups;
+                        TOTAL_PAGES = (response.body().total / PAGES_SIZE) + 1;
+                        groupSearchResultsAdapter.addAll(results);
+                        if (currentPage != TOTAL_PAGES) {
+                            groupSearchResultsAdapter.addLoadingFooter();
+                            isLastPage = false;
+                        } else {
+                            isLastPage = true;
+                        }
+                    }
 
-            @Override
-            public void onFailure(Call<GetAllGroupsResponse> call, Throwable t) {
-                t.printStackTrace();
-            }
-        });
+                    @Override
+                    public void onFailure(Call<GetAllGroupsResponse> call, Throwable t) {
+                        t.printStackTrace();
+                    }
+                });
     }
 
 
     private void loadFirstPage() {
         String groupSearchKeyWord = keywordEditText.getEditableText().toString();
-        groupService.searchGroupsWithPagination(groupSearchKeyWord, currentPage, PAGES_SIZE).enqueue(new Callback<GetAllGroupsResponse>() {
-            @Override
-            public void onResponse(Call<GetAllGroupsResponse> call, Response<GetAllGroupsResponse> response) {
+        groupService.searchGroupsAndCategoryWithPagination(groupSearchKeyWord, getCategoryId(), currentPage, PAGES_SIZE)
+                .enqueue(new Callback<GetAllGroupsResponse>() {
+                    @Override
+                    public void onResponse(Call<GetAllGroupsResponse> call, Response<GetAllGroupsResponse> response) {
 
-                List<GroupResponse> results = response.body().groups;
-                TOTAL_PAGES = (response.body().total / PAGES_SIZE);
+                        List<GroupResponse> results = response.body().groups;
+                        TOTAL_PAGES = (response.body().total / PAGES_SIZE);
 
-                if ((response.body().total % PAGES_SIZE) != 0) {
-                    TOTAL_PAGES += 1;
-                }
+                        if ((response.body().total % PAGES_SIZE) != 0) {
+                            TOTAL_PAGES += 1;
+                        }
 
-                groupSearchResultsAdapter.addAll(results);
+                        groupSearchResultsAdapter.addAll(results);
 
-                if (currentPage <= TOTAL_PAGES) {
-                    groupSearchResultsAdapter.addLoadingFooter();
-                    isLastPage = false;
-                } else {
-                    isLastPage = true;
-                }
+                        if (currentPage <= TOTAL_PAGES) {
+                            groupSearchResultsAdapter.addLoadingFooter();
+                            isLastPage = false;
+                        } else {
+                            isLastPage = true;
+                        }
 
-            }
+                    }
 
-            @Override
-            public void onFailure(Call<GetAllGroupsResponse> call, Throwable t) {
-                t.printStackTrace();
-            }
-        });
+                    @Override
+                    public void onFailure(Call<GetAllGroupsResponse> call, Throwable t) {
+                        t.printStackTrace();
+                    }
+                });
     }
 
     private void resetPaginationAndAdapterData() {
