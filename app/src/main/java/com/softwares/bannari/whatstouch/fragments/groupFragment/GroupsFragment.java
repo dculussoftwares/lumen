@@ -266,6 +266,7 @@ public class GroupsFragment extends Fragment {
                 groupSearchResultsAdapter.addAll(results);
                 if (currentPage != TOTAL_PAGES) {
                     groupSearchResultsAdapter.addLoadingFooter();
+                    isLastPage = false;
                 } else {
                     isLastPage = true;
                 }
@@ -299,6 +300,7 @@ public class GroupsFragment extends Fragment {
 
                 if (currentPage <= TOTAL_PAGES) {
                     groupSearchResultsAdapter.addLoadingFooter();
+                    isLastPage = false;
                 } else {
                     isLastPage = true;
                 }
