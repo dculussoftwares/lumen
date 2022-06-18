@@ -7,20 +7,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/layout_background_2"
     android:orientation="vertical"
-
-
     tools:context="com.softwares.bannari.whatstouch.fragments.HomeScreenFragment">
-
-    <!-- TODO: Update blank fragment cardview_application_adss -->
-    <!--    <androidx.constraintlayout.widget.ConstraintLayout-->
-
-    <!--        android:layout_width="match_parent"-->
-    <!--        android:layout_height="match_parent"-->
-    <!--        android:layout_marginBottom="70dp">-->
-
-    <!--      -->
-
-    <!--    </androidx.constraintlayout.widget.ConstraintLayout>-->
 
     <RelativeLayout
         android:id="@+id/groupHeaderRelativeLayout"
@@ -75,72 +62,9 @@
         app:layout_constraintTop_toBottomOf="@+id/groupHeaderRelativeLayout">
 
         <include
-            layout="@layout/category_card_view_2"
+            layout="@layout/add_new_group_form"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
     </LinearLayout>
-
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/search_keyword"
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="8dp"
-        app:endIconMode="clear_text"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/category_card_layout">
-
-        <com.google.android.material.textfield.TextInputEditText
-
-            android:id="@+id/fragment_group_search_keyword"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
-
-    </com.google.android.material.textfield.TextInputLayout>
-
-    <Button
-        android:id="@+id/create_new_group_btn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="8dp"
-        android:background="@drawable/default_button_2"
-        android:backgroundTint="@color/sky_blue"
-        android:fontFamily="@font/open_sans"
-        android:text="@string/search"
-        android:textColor="@color/white"
-        android:textStyle="bold"
-        app:backgroundTint="@color/sky_blue"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/search_keyword"
-
-        >
-
-    </Button>
-
-
-    <androidx.recyclerview.widget.RecyclerView
-
-        android:id="@+id/fragment_group_search_recycler_view"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-    <!--    <LinearLayout-->
-    <!--        android:layout_width="match_parent"-->
-    <!--        android:layout_height="wrap_content"-->
-    <!--        android:orientation="vertical"-->
-    <!--        app:layout_constraintEnd_toEndOf="parent"-->
-    <!--        app:layout_constraintStart_toStartOf="parent"-->
-    <!--        app:layout_constraintTop_toBottomOf="@+id/create_new_group_btn">-->
-
-
-    <!--    </LinearLayout>-->
-
-
 </LinearLayout>
