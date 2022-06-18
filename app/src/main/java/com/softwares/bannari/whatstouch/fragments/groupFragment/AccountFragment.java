@@ -53,6 +53,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GithubAuthProvider;
 import com.softwares.bannari.whatstouch.R;
+import com.softwares.bannari.whatstouch.activity.MyGroupsActivity;
 import com.softwares.bannari.whatstouch.adapters.MyGroupsAdapter;
 import com.softwares.bannari.whatstouch.adapters.TagsAutoCompleteAdapter;
 import com.softwares.bannari.whatstouch.api.APIClient;
@@ -83,7 +84,7 @@ public class AccountFragment extends Fragment {
     LinearLayout afterSignInLinearLayout, userLoggerOutLinearLayout;
     TextView userNameWithWelcomeMessage, postGroupCreateMessageTextView;
     private FirebaseAuth firebaseAuth;
-    private Button createNewGroupBtn, cancelGroupCreation, chooseGroupImageBtn, addTagsFromAutoCompleteBtn, saveNewGroupBtn;
+    private Button createNewGroupBtn, cancelGroupCreation, chooseGroupImageBtn, addTagsFromAutoCompleteBtn, saveNewGroupBtn, myGroupBtn, creatNewGroupBtn;
     private NestedScrollView addGroupViewContainer, myGroupViewContainer;
     private MyGroupsAdapter myGroupsAdapter;
     private MyGroupsViewModel myGroupsViewModel;
@@ -149,6 +150,8 @@ public class AccountFragment extends Fragment {
         choosedTagsChipGroup = view.findViewById(R.id.choosed_group_tags_by_auto_complete);
         addTagsFromAutoCompleteBtn = view.findViewById(R.id.add_tags_from_auto_complete_btn);
         saveNewGroupBtn = view.findViewById(R.id.save_new_group);
+        myGroupBtn = view.findViewById(R.id.my_groups_btn);
+        creatNewGroupBtn = view.findViewById(R.id.create_new_grp_btn);
         postGroupCreateMessageTextView = view.findViewById(R.id.post_group_create_message);
         postGroupCreateMessageTextView.setVisibility(View.GONE);
 
@@ -253,6 +256,24 @@ public class AccountFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 validateNewGroupCreation();
+            }
+        });
+
+        myGroupBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getActivity(), MyGroupsActivity.class);
+                intent.putExtra("option", "MyGroup");
+                startActivity(intent);
+            }
+        });
+
+        creatNewGroupBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getActivity(), MyGroupsActivity.class);
+                intent.putExtra("option", "CreateGroup");
+                startActivity(intent);
             }
         });
 

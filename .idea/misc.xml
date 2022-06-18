@@ -57,6 +57,7 @@
         <entry key="app/src/main/res/layout/activity_intro.xml" value="0.15104166666666666" />
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.3104166666666667" />
         <entry key="app/src/main/res/layout/activity_main2.xml" value="0.1984375" />
+        <entry key="app/src/main/res/layout/activity_my_groups.xml" value="0.2861111111111111" />
         <entry key="app/src/main/res/layout/activity_onboarding.xml" value="0.21510416666666668" />
         <entry key="app/src/main/res/layout/activity_video_player.xml" value="0.3880208333333333" />
         <entry key="app/src/main/res/layout/ad_template_small.xml" value="0.15104166666666666" />
@@ -82,10 +83,12 @@
         <entry key="app/src/main/res/layout/features_list.xml" value="0.375" />
         <entry key="app/src/main/res/layout/fragment_accounts.xml" value="0.2534722222222222" />
         <entry key="app/src/main/res/layout/fragment_categories.xml" value="0.3794749403341289" />
+        <entry key="app/src/main/res/layout/fragment_create_new_groups.xml" value="0.22870370370370371" />
         <entry key="app/src/main/res/layout/fragment_dashboard.xml" value="0.2125" />
         <entry key="app/src/main/res/layout/fragment_group_detail.xml" value="0.2630208333333333" />
         <entry key="app/src/main/res/layout/fragment_groups.xml" value="0.31296296296296294" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.2824074074074074" />
+        <entry key="app/src/main/res/layout/fragment_my_groups.xml" value="0.1" />
         <entry key="app/src/main/res/layout/fragment_notifications.xml" value="0.2125" />
         <entry key="app/src/main/res/layout/fragment_saved_status.xml" value="0.19895833333333332" />
         <entry key="app/src/main/res/layout/fragment_today_status.xml" value="0.2708333333333333" />

@@ -33,10 +33,13 @@
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:usesCleartextTraffic="true"
-        android:theme="@style/Theme.WhatsTouch">
+        android:theme="@style/Theme.WhatsTouch"
+        android:usesCleartextTraffic="true">
         <activity
             android:name=".activity.GroupsActvity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.MyGroupsActivity"
             android:exported="false" />
 
         <meta-data
