@@ -14,12 +14,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.Observer;
-import androidx.lifecycle.ViewModelProviders;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
@@ -27,56 +22,26 @@ import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
-import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.FirebaseAuth;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.activity.MyGroupsActivity;
-import com.softwares.bannari.whatstouch.adapters.MyGroupsAdapter;
-import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
-import com.softwares.bannari.whatstouch.viewmodels.MyGroupsViewModel;
 
 public class AccountFragment extends Fragment {
 
     GoogleSignInOptions googleSignInOptions;
     GoogleSignInClient googleSignInClient;
-    ImageView googleSignInImage, userProfileImage, chooseGroupImageView;
+    ImageView googleSignInImage, userProfileImage;
     LinearLayout signInLinearLayout;
     LinearLayout afterSignInLinearLayout, userLoggerOutLinearLayout;
-    TextView userNameWithWelcomeMessage, postGroupCreateMessageTextView;
-    private Button createNewGroupBtn, myGroupBtn, creatNewGroupBtn;
-    private NestedScrollView addGroupViewContainer, myGroupViewContainer;
-    private MyGroupsAdapter myGroupsAdapter;
-    private MyGroupsViewModel myGroupsViewModel;
+    TextView userNameWithWelcomeMessage;
+    private Button myGroupBtn, creatNewGroupBtn;
 
-
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        myGroupsAdapter = new MyGroupsAdapter(getContext());
-        myGroupsViewModel = ViewModelProviders.of(this).get(MyGroupsViewModel.class);
-        myGroupsViewModel.init();
-        myGroupsViewModel.getMyGroupsResponseLiveData().observe(this, new Observer<GetAllGroupsResponse>() {
-            @Override
-            public void onChanged(GetAllGroupsResponse getAllGroupsResponse) {
-                if (getAllGroupsResponse != null) {
-                    myGroupsAdapter.setResult(getAllGroupsResponse.groups);
-                }
-            }
-        });
-    }
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         super.onCreateView(inflater, container, savedInstanceState);
         View view = inflater.inflate(R.layout.fragment_accounts, container, false);
-
-        RecyclerView recyclerView = view.findViewById(R.id.my_group_recycler_view);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
-        recyclerView.setAdapter(myGroupsAdapter);
-
-
         return view;
     }
 
@@ -89,11 +54,7 @@ public class AccountFragment extends Fragment {
         userLoggerOutLinearLayout = requireActivity().findViewById(R.id.user_logger_out_linear_layout);
         userNameWithWelcomeMessage = requireActivity().findViewById(R.id.user_name_with_welcome_message);
         userProfileImage = requireActivity().findViewById(R.id.user_image);
-        createNewGroupBtn = requireActivity().findViewById(R.id.create_new_group_btn);
 
-
-        addGroupViewContainer = requireActivity().findViewById(R.id.add_groups_view_container);
-        myGroupViewContainer = requireActivity().findViewById(R.id.my_groups_view_containers);
 
         myGroupBtn = view.findViewById(R.id.my_groups_btn);
         creatNewGroupBtn = view.findViewById(R.id.create_new_grp_btn);
@@ -107,37 +68,21 @@ public class AccountFragment extends Fragment {
 
 
         googleSignInClient = GoogleSignIn.getClient(requireContext(), googleSignInOptions);
-        showInitialViewUI();
 
-        myGroupBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(getActivity(), MyGroupsActivity.class);
-                intent.putExtra("option", "MyGroup");
-                startActivity(intent);
-            }
+
+        myGroupBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), MyGroupsActivity.class);
+            intent.putExtra("option", "MyGroup");
+            startActivity(intent);
         });
 
-        creatNewGroupBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(getActivity(), MyGroupsActivity.class);
-                intent.putExtra("option", "CreateGroup");
-                startActivity(intent);
-            }
+        creatNewGroupBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), MyGroupsActivity.class);
+            intent.putExtra("option", "CreateGroup");
+            startActivity(intent);
         });
 
 
-    }
-
-    private void showInitialViewUI() {
-        myGroupViewContainer.setVisibility(View.VISIBLE);
-        addGroupViewContainer.setVisibility(View.GONE);
-    }
-
-    private void showCreateGroupViewUI() {
-        myGroupViewContainer.setVisibility(View.GONE);
-        addGroupViewContainer.setVisibility(View.VISIBLE);
     }
 
 
@@ -145,8 +90,8 @@ public class AccountFragment extends Fragment {
     public void onActivityCreated(@Nullable Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
         GoogleSignInAccount googleSignInAccount = GoogleSignIn.getLastSignedInAccount(requireContext());
-        if (googleSignInAccount != null) {
-            showMyAccountUI();
+        if (googleSignInAccount != null && !googleSignInAccount.isExpired()) {
+            showMyAccountOptionsUI();
 
         } else {
             showSignUI();
@@ -154,19 +99,12 @@ public class AccountFragment extends Fragment {
 
 
         googleSignInImage.setOnClickListener(v -> processSignIn());
-        userLoggerOutLinearLayout.setOnClickListener(v -> googleSignInClient.signOut().addOnCompleteListener(new OnCompleteListener<Void>() {
-            @Override
-            public void onComplete(@NonNull Task<Void> task) {
-                FirebaseAuth.getInstance().signOut();
-
-                Log.i("Mur", "Signed out...");
-                Toast.makeText(getContext(), "Signed out successfully", Toast.LENGTH_LONG).show();
-                showSignUI();
-
-            }
+        userLoggerOutLinearLayout.setOnClickListener(v -> googleSignInClient.signOut().addOnCompleteListener(task -> {
+            Log.i("Mur", "Signed out...");
+            Toast.makeText(getContext(), "Signed out successfully", Toast.LENGTH_LONG).show();
+            showSignUI();
         }));
 
-        createNewGroupBtn.setOnClickListener(v -> showCreateGroupViewUI());
 
     }
 
@@ -181,7 +119,7 @@ public class AccountFragment extends Fragment {
         super.onResume();
         GoogleSignInAccount googleSignInAccount = GoogleSignIn.getLastSignedInAccount(requireContext());
 
-        if (googleSignInAccount != null) {
+        if (googleSignInAccount != null && !googleSignInAccount.isExpired()) {
             String welcomeWithUserName = requireActivity().getString(R.string.welcome) + " " + googleSignInAccount.getDisplayName();
             userNameWithWelcomeMessage.setText(welcomeWithUserName);
 
@@ -193,14 +131,6 @@ public class AccountFragment extends Fragment {
                         .into(userProfileImage);
             }
 
-            if (googleSignInAccount.isExpired()) {
-//                googleSignInAccount.getAccount().
-//                GoogleSignInAccount _currentUser;
-//                _currentUser.to
-                Log.i("isExpired**", "TRUE");
-            } else {
-                Log.i("isExpired**", "FALSE");
-            }
 
             if (googleSignInAccount.getIdToken() != null) {
 
@@ -209,19 +139,7 @@ public class AccountFragment extends Fragment {
             } else {
                 Log.i("Mur", "it is null");
             }
-
-            if (googleSignInAccount.getServerAuthCode() != null) {
-                Log.i("Token*-", googleSignInAccount.getIdToken());
-
-            } else {
-                Log.i("Mur", "it is null");
-            }
-
-            myGroupsViewModel.myGroups();
-
         }
-
-
     }
 
 
@@ -232,7 +150,7 @@ public class AccountFragment extends Fragment {
             Task<GoogleSignInAccount> accountTask = GoogleSignIn.getSignedInAccountFromIntent(data);
             try {
                 GoogleSignInAccount account = accountTask.getResult(ApiException.class);
-                showMyAccountUI();
+                showMyAccountOptionsUI();
 
             } catch (ApiException exception) {
                 Toast.makeText(getContext(), "Error while signing on Activity result", Toast.LENGTH_LONG).show();
@@ -251,7 +169,7 @@ public class AccountFragment extends Fragment {
 
     }
 
-    private void showMyAccountUI() {
+    private void showMyAccountOptionsUI() {
         signInLinearLayout.setVisibility(View.GONE);
         afterSignInLinearLayout.setVisibility(View.VISIBLE);
     }

@@ -10,21 +10,6 @@
 
 
     <Button
-        android:id="@+id/create_new_group_btn"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="8dp"
-        android:background="@drawable/default_button_2"
-        android:backgroundTint="@color/sky_blue"
-        android:fontFamily="@font/open_sans"
-        android:text="@string/create_new_group"
-        android:textColor="@color/white"
-        android:textStyle="bold"
-        app:backgroundTint="@color/sky_blue" />
-
-    <Button
         android:id="@+id/my_groups_btn"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -70,17 +55,7 @@
         app:SpinKit_Color="@color/loading_wave" />
 
 
-    <include
 
-        layout="@layout/add_new_group_form"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-
-    <include
-
-        layout="@layout/my_group_views"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
 
 
 </LinearLayout>
