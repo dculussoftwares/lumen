@@ -161,9 +161,9 @@ public class AccountFragment extends Fragment {
 
 
         googleSignInOptions = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestIdToken("201657331591-pga8alf7kt3vfh16frq682jeodpoiep4.apps.googleusercontent.com")
+//                .requestIdToken("201657331591-pga8alf7kt3vfh16frq682jeodpoiep4.apps.googleusercontent.com")
                 .requestEmail()
-//                .requestServerAuthCode("201657331591-pga8alf7kt3vfh16frq682jeodpoiep4.apps.googleusercontent.com", true)
+                .requestServerAuthCode("201657331591-pga8alf7kt3vfh16frq682jeodpoiep4.apps.googleusercontent.com", true)
                 .build();
 
 //        GoogleSignInAccount _currentUser;
