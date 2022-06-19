@@ -155,10 +155,12 @@ public class CreateNewGroupsFragment extends Fragment {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 String selectedTag = (String) addGroupChooseTagsAutoComplete.getAdapter().getItem(position);
-                choosedTagsArrayList.add(selectedTag);
-                Chip c = new Chip(requireContext());
-                c.setText(selectedTag);
-                choosedTagsChipGroup.addView(c);
+                if (!choosedTagsArrayList.contains(selectedTag)) {
+                    choosedTagsArrayList.add(selectedTag);
+                    Chip c = new Chip(requireContext());
+                    c.setText(selectedTag);
+                    choosedTagsChipGroup.addView(c);
+                }
             }
         });
 
