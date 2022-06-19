@@ -2,10 +2,12 @@ package com.softwares.bannari.whatstouch.fragments.groupFragment;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.database.Cursor;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -36,18 +38,24 @@ import com.softwares.bannari.whatstouch.adapters.TagsAutoCompleteAdapter;
 import com.softwares.bannari.whatstouch.api.APIClient;
 import com.softwares.bannari.whatstouch.api.APIInterface;
 import com.softwares.bannari.whatstouch.api.ConnectionsResponseModel;
+import com.softwares.bannari.whatstouch.groups.models.AddGroupPhotoResponseModel;
 import com.softwares.bannari.whatstouch.groups.models.CategoriesResponse;
 import com.softwares.bannari.whatstouch.groups.models.CreateGroupRequestBody;
 import com.softwares.bannari.whatstouch.groups.models.CreateGroupResponseModel;
 import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
+import com.softwares.bannari.whatstouch.groups.models.RealPathUtils;
 import com.softwares.bannari.whatstouch.viewmodels.TagsSearchViewModel;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
+import okhttp3.MediaType;
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -62,6 +70,9 @@ public class CreateNewGroupsFragment extends Fragment {
     ArrayList<String> choosedTags = new ArrayList<>();
     private ProgressBar accountLoadingView, addNewAccountLoadingSpinViewKit;
     HashMap<String, String> categoriesKeyValues = new HashMap<>();
+    APIInterface apiInterface;
+    File file;
+    Uri fileUri;
 
 
     @Nullable
@@ -176,7 +187,7 @@ public class CreateNewGroupsFragment extends Fragment {
             }
         });
 
-
+        apiInterface = APIClient.getApiClientWithCredential(requireContext()).create(APIInterface.class);
     }
 
 
@@ -231,8 +242,6 @@ public class CreateNewGroupsFragment extends Fragment {
 
         }
 
-        APIInterface apiInterface = APIClient.getApiClientWithCredential(requireContext()).create(APIInterface.class);
-
 
         List<ConnectionsResponseModel> connnectionList = new ArrayList<>();
         connnectionList.add(new ConnectionsResponseModel(whatsAppGroupLink, whatsAppGroupLink, 0, "WHATSAPP"));
@@ -245,12 +254,40 @@ public class CreateNewGroupsFragment extends Fragment {
             categoryId = categoriesKeyValues.get(categoryAutoCompleteTextView.getText().toString());
 
 
+//            RequestBody requestFile = RequestBody.create(MediaType.parse(requireActivity().getContentResolver().getType(fileUri)), file);
+//            RequestBody descBody = RequestBody.create(MediaType.parse("text/plain"), desc);
+
+//            File file = new File(getRealPathFromURI(fileUri));
+//            file = new File(fileUri.toString());
+
+            String realPath = RealPathUtils.getRealPath(requireContext(), fileUri);
+            RequestBody requestFile = RequestBody.create(MediaType.parse("multipart/form-data"), realPath);
+
+            MultipartBody.Part multipartBody = MultipartBody.Part.createFormData("file", file.getName(), requestFile);
+
+
+            Call<AddGroupPhotoResponseModel> call2 = apiInterface.addGroupPhoto("GroupsImage", multipartBody);
+            call2.enqueue(new Callback<AddGroupPhotoResponseModel>() {
+                @Override
+                public void onResponse(Call<AddGroupPhotoResponseModel> call, Response<AddGroupPhotoResponseModel> response) {
+
+                    AddGroupPhotoResponseModel body = response.body();
+                    int c = 0;
+                }
+
+                @Override
+                public void onFailure(Call<AddGroupPhotoResponseModel> call, Throwable t) {
+                    int c = 0;
+                }
+            });
+
+
             Call<CreateGroupResponseModel> call = apiInterface.addGroup(new CreateGroupRequestBody(
                     groupName,
                     categoryId,
 
                     "No announcements",
-                    "string",
+                    "GroupsImage/file-47d260ab-f877-40ea-ae55-054a9c65a5fd",
                     choosedTags,
                     connnectionList
             ));
@@ -316,6 +353,10 @@ public class CreateNewGroupsFragment extends Fragment {
             Uri uri = Objects.requireNonNull(data).getData();
             chooseGroupImageView.setImageURI(uri);
 
+            file = new File(uri.toString());
+            fileUri = uri;
+            int x = 0;
+
         } else if (resultCode == ImagePicker.RESULT_ERROR) {
             Toast.makeText(requireContext(), ImagePicker.getError(data), Toast.LENGTH_SHORT).show();
         } else {
@@ -375,6 +416,58 @@ public class CreateNewGroupsFragment extends Fragment {
 
             return null;
         }
+    }
+
+//    private String getRealPathFromURI(Uri contentUri) {
+//        String[] proj = {MediaStore.Images.Media.DATA};
+//        CursorLoader loader = new CursorLoader(requireContext(), contentUri, proj, null, null, null);
+//        Cursor cursor = loader.loadInBackground();
+//        int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
+//        cursor.moveToFirst();
+//        String result = cursor.getString(column_index);
+//        cursor.close();
+//        return result;
+//    }
+
+//    public String getRealPathFromURI( Uri contentUri) {
+//        Log.d("imin", "onClick: in image conversion");
+//
+//        Cursor cursor = null;
+//        try {
+//            String[] proj = {MediaStore.Images.Media.DATA};
+//
+//
+//            ContentResolver contentResolver = requireContext().getContentResolver();
+//            cursor = contentResolver.query(contentUri, proj, null, null, null);
+//
+//
+//            int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
+//            cursor.moveToFirst();
+//            Log.d("imin", "onClick: in image conversion try");
+//
+//            return cursor.getString(column_index);
+//        } finally {
+//            Log.d("imin", "onClick: in image conversion finally");
+//
+//            if (cursor != null) {
+//                cursor.close();
+//            }
+//        }
+//    }
+
+    public String getRealPathFromURI(Uri contentUri) {
+
+        String[] proj = {MediaStore.Images.Media.DATA};
+        Cursor cursor = requireActivity().managedQuery(contentUri, proj, null, null,
+                null);
+        int column_index = cursor
+                .getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
+        if (cursor.moveToFirst()) {
+            return cursor.getString(column_index);
+        } else {
+            return null;
+        }
+
     }
 
 }
