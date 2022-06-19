@@ -151,12 +151,14 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<RecyclerView
     public void removeLoadingFooter() {
         isLoadingAdded = false;
 
-        int position = groupResponses.size() - 1;
-        GroupResponse result = getItem(position);
+        if (groupResponses.size() != 0) {
+            int position = groupResponses.size() - 1;
+            GroupResponse result = getItem(position);
 
-        if (result != null) {
-            groupResponses.remove(position);
-            notifyItemRemoved(position);
+            if (result != null) {
+                groupResponses.remove(position);
+                notifyItemRemoved(position);
+            }
         }
     }
 
@@ -165,6 +167,7 @@ public class GroupSearchResultsAdapter extends RecyclerView.Adapter<RecyclerView
             add(result);
         }
     }
+
     public GroupResponse getItem(int position) {
         return groupResponses.get(position);
     }
