@@ -98,7 +98,6 @@ public class CreateNewGroupsFragment extends Fragment {
         addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
 
 
-
         chooseGroupImageBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -177,7 +176,6 @@ public class CreateNewGroupsFragment extends Fragment {
                 validateNewGroupCreation();
             }
         });
-
 
 
     }
@@ -259,11 +257,11 @@ public class CreateNewGroupsFragment extends Fragment {
                 public void onResponse(Call<CreateGroupResponseModel> call, Response<CreateGroupResponseModel> response) {
 
                     CreateGroupResponseModel body = response.body();
-                    if ((!response.isSuccessful()) && response.body() != null && response.body().groupId != null) {
+                    if (response.isSuccessful() && response.body() != null && response.body().groupId != null) {
                         Toast.makeText(requireContext(), R.string.create_new_group_success_message, Toast.LENGTH_LONG).show();
-                        postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
+                        postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_success_message));
                         postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
-
+                        addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
                         resetCreateNewForm();
                     } else {
                         addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
