@@ -43,7 +43,6 @@ import com.softwares.bannari.whatstouch.groups.models.CategoriesResponse;
 import com.softwares.bannari.whatstouch.groups.models.CreateGroupRequestBody;
 import com.softwares.bannari.whatstouch.groups.models.CreateGroupResponseModel;
 import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
-import com.softwares.bannari.whatstouch.groups.models.RealPathUtils;
 import com.softwares.bannari.whatstouch.viewmodels.TagsSearchViewModel;
 
 import java.io.File;
@@ -53,9 +52,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-import okhttp3.MediaType;
 import okhttp3.MultipartBody;
-import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -253,72 +250,72 @@ public class CreateNewGroupsFragment extends Fragment {
 
             categoryId = categoriesKeyValues.get(categoryAutoCompleteTextView.getText().toString());
 
+            String fileName = InputStreamRequestBody.Companion.getFileName(requireContext(), fileUri);
 
-//            RequestBody requestFile = RequestBody.create(MediaType.parse(requireActivity().getContentResolver().getType(fileUri)), file);
-//            RequestBody descBody = RequestBody.create(MediaType.parse("text/plain"), desc);
+            InputStreamRequestBody inputStreamRequestBody = new InputStreamRequestBody(requireContext(), fileUri);
+            MultipartBody.Part multipartBody = MultipartBody.Part.createFormData("file", fileName, inputStreamRequestBody);
 
-//            File file = new File(getRealPathFromURI(fileUri));
-//            file = new File(fileUri.toString());
-
-            String realPath = RealPathUtils.getRealPath(requireContext(), fileUri);
-            RequestBody requestFile = RequestBody.create(MediaType.parse("multipart/form-data"), realPath);
-
-            MultipartBody.Part multipartBody = MultipartBody.Part.createFormData("file", file.getName(), requestFile);
-
-
-            Call<AddGroupPhotoResponseModel> call2 = apiInterface.addGroupPhoto("GroupsImage", multipartBody);
-            call2.enqueue(new Callback<AddGroupPhotoResponseModel>() {
+            Call<AddGroupPhotoResponseModel> addGroupPhotoCall = apiInterface.addGroupPhoto("GroupsImage", multipartBody);
+            String finalGroupName = groupName;
+            addGroupPhotoCall.enqueue(new Callback<AddGroupPhotoResponseModel>() {
                 @Override
                 public void onResponse(Call<AddGroupPhotoResponseModel> call, Response<AddGroupPhotoResponseModel> response) {
+                    if (response.isSuccessful() && response.body() != null && response.body().assetKey != null) {
+                        String imageAssetKey = response.body().assetKey;
+                        Call<CreateGroupResponseModel> addGroupCall = apiInterface.addGroup(new CreateGroupRequestBody(
+                                finalGroupName,
+                                categoryId,
+                                "No announcements",
+                                imageAssetKey,
+                                choosedTags,
+                                connnectionList
+                        ));
+                        addGroupCall.enqueue(new Callback<CreateGroupResponseModel>() {
+                            @RequiresApi(api = Build.VERSION_CODES.M)
+                            @Override
+                            public void onResponse(Call<CreateGroupResponseModel> call, Response<CreateGroupResponseModel> response) {
 
-                    AddGroupPhotoResponseModel body = response.body();
-                    int c = 0;
+                                CreateGroupResponseModel body = response.body();
+                                if (response.isSuccessful() && response.body() != null && response.body().groupId != null) {
+                                    Toast.makeText(requireContext(), R.string.create_new_group_success_message, Toast.LENGTH_LONG).show();
+                                    postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_success_message));
+                                    postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
+                                    addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
+                                    resetCreateNewForm();
+                                } else {
+                                    addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
+                                    postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
+                                    postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
+                                }
+
+
+                            }
+
+                            @Override
+                            public void onFailure(Call<CreateGroupResponseModel> call, Throwable t) {
+                                addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
+                                postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
+                                postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
+                            }
+                        });
+                    } else {
+                        addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
+                        postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_upload_group_photo_message));
+                        postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
+                    }
                 }
 
                 @Override
                 public void onFailure(Call<AddGroupPhotoResponseModel> call, Throwable t) {
-                    int c = 0;
-                }
-            });
 
-
-            Call<CreateGroupResponseModel> call = apiInterface.addGroup(new CreateGroupRequestBody(
-                    groupName,
-                    categoryId,
-
-                    "No announcements",
-                    "GroupsImage/file-47d260ab-f877-40ea-ae55-054a9c65a5fd",
-                    choosedTags,
-                    connnectionList
-            ));
-            call.enqueue(new Callback<CreateGroupResponseModel>() {
-                @RequiresApi(api = Build.VERSION_CODES.M)
-                @Override
-                public void onResponse(Call<CreateGroupResponseModel> call, Response<CreateGroupResponseModel> response) {
-
-                    CreateGroupResponseModel body = response.body();
-                    if (response.isSuccessful() && response.body() != null && response.body().groupId != null) {
-                        Toast.makeText(requireContext(), R.string.create_new_group_success_message, Toast.LENGTH_LONG).show();
-                        postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_success_message));
-                        postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
-                        addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
-                        resetCreateNewForm();
-                    } else {
-                        addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
-                        postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
-                        postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
-                    }
-
-
-                }
-
-                @Override
-                public void onFailure(Call<CreateGroupResponseModel> call, Throwable t) {
                     addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
-                    postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_message));
+                    postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_failed_upload_group_photo_message));
                     postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
+
                 }
             });
+
+
         } else {
             postGroupCreateMessageTextView.setText(requireContext().getString(R.string.create_new_group_validation_failed_message));
             postGroupCreateMessageTextView.setVisibility(View.VISIBLE);
