@@ -12,7 +12,6 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
@@ -44,22 +43,25 @@ import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
 import com.softwares.bannari.whatstouch.viewmodels.TagsSearchViewModel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
 public class CreateNewGroupsFragment extends Fragment {
-    private Button createNewGroupBtn, cancelGroupCreation, chooseGroupImageBtn, addTagsFromAutoCompleteBtn, saveNewGroupBtn, myGroupBtn, creatNewGroupBtn;
-    ImageView googleSignInImage, userProfileImage, chooseGroupImageView;
+    private Button cancelGroupCreation, chooseGroupImageBtn, addTagsFromAutoCompleteBtn, saveNewGroupBtn;
+    ImageView chooseGroupImageView;
     private TextInputEditText groupNameTextInputEditText, addGroupWhatsappLinkNameTextInputEditText, addGroupTelegramLinkNameTextInputEditText;
     private AutoCompleteTextView categoryAutoCompleteTextView, addGroupChooseTagsAutoComplete;
     private ChipGroup choosedTagsChipGroup;
-    TextView userNameWithWelcomeMessage, postGroupCreateMessageTextView;
+    TextView postGroupCreateMessageTextView;
     ArrayList<String> choosedTags = new ArrayList<>();
     private ProgressBar accountLoadingView, addNewAccountLoadingSpinViewKit;
+    HashMap<String, String> categoriesKeyValues = new HashMap<>();
 
 
     @Nullable
@@ -85,7 +87,6 @@ public class CreateNewGroupsFragment extends Fragment {
         choosedTagsChipGroup = view.findViewById(R.id.choosed_group_tags_by_auto_complete);
         addTagsFromAutoCompleteBtn = view.findViewById(R.id.add_tags_from_auto_complete_btn);
         saveNewGroupBtn = view.findViewById(R.id.save_new_group);
-        myGroupBtn = view.findViewById(R.id.my_groups_btn);
         postGroupCreateMessageTextView = view.findViewById(R.id.post_group_create_message);
         postGroupCreateMessageTextView.setVisibility(View.GONE);
 
@@ -98,17 +99,11 @@ public class CreateNewGroupsFragment extends Fragment {
         addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
 
 
-        chooseGroupImageBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                ImagePicker.with(CreateNewGroupsFragment.this)
-
-                        .crop(3f, 2f)
-                        .compress(1024)
-                        .maxResultSize(1080, 1080)
-                        .start();
-            }
-        });
+        chooseGroupImageBtn.setOnClickListener(v -> ImagePicker.with(CreateNewGroupsFragment.this)
+                .crop(3f, 2f)
+                .compress(1024)
+                .maxResultSize(1080, 1080)
+                .start());
 
         ArrayList<String> choosedTagsArrayList = new ArrayList<>();
         for (String tag : choosedTagsArrayList) {
@@ -150,16 +145,13 @@ public class CreateNewGroupsFragment extends Fragment {
             addGroupChooseTagsAutoComplete.setText("");
         });
 
-        addGroupChooseTagsAutoComplete.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                String selectedTag = (String) addGroupChooseTagsAutoComplete.getAdapter().getItem(position);
-                if (!choosedTagsArrayList.contains(selectedTag)) {
-                    choosedTagsArrayList.add(selectedTag);
-                    Chip c = new Chip(requireContext());
-                    c.setText(selectedTag);
-                    choosedTagsChipGroup.addView(c);
-                }
+        addGroupChooseTagsAutoComplete.setOnItemClickListener((parent, view1, position, id) -> {
+            String selectedTag = (String) addGroupChooseTagsAutoComplete.getAdapter().getItem(position);
+            if (!choosedTagsArrayList.contains(selectedTag)) {
+                choosedTagsArrayList.add(selectedTag);
+                Chip c = new Chip(requireContext());
+                c.setText(selectedTag);
+                choosedTagsChipGroup.addView(c);
             }
         });
 
@@ -174,6 +166,13 @@ public class CreateNewGroupsFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 validateNewGroupCreation();
+            }
+        });
+
+        cancelGroupCreation.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                resetCreateNewForm();
             }
         });
 
@@ -242,9 +241,13 @@ public class CreateNewGroupsFragment extends Fragment {
 
         if (isValidForm) {
             addNewAccountLoadingSpinViewKit.setVisibility(View.VISIBLE);
+
+            categoryId = categoriesKeyValues.get(categoryAutoCompleteTextView.getText().toString());
+
+
             Call<CreateGroupResponseModel> call = apiInterface.addGroup(new CreateGroupRequestBody(
                     groupName,
-                    "cat-0ecb31a2-592a-4f5b-a4f4-989cf04568ea",
+                    categoryId,
 
                     "No announcements",
                     "string",
@@ -341,12 +344,14 @@ public class CreateNewGroupsFragment extends Fragment {
 
                         requireActivity().runOnUiThread(() -> {
                             List<CategoriesResponse> categoriesResponseList = response.body().categories;
-                            ArrayList<String> categoriesArrayList = new ArrayList<>();
                             for (CategoriesResponse categoriesResponse :
                                     categoriesResponseList) {
 
-                                categoriesArrayList.add(categoriesResponse.name);
+
+                                categoriesKeyValues.put(categoriesResponse.name, categoriesResponse.id);
                             }
+                            Set<String> categoriesList = categoriesKeyValues.keySet();
+                            ArrayList<String> categoriesArrayList = new ArrayList<>(categoriesList);
 
                             ArrayAdapter<String> adapter = new ArrayAdapter<String>
                                     (requireContext(), android.R.layout.select_dialog_item, categoriesArrayList);
