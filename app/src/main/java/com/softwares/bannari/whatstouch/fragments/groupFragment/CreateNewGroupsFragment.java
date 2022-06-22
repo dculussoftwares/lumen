@@ -2,12 +2,10 @@ package com.softwares.bannari.whatstouch.fragments.groupFragment;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.database.Cursor;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -28,6 +26,7 @@ import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProviders;
 
+import com.bumptech.glide.Glide;
 import com.github.dhaval2404.imagepicker.ImagePicker;
 import com.github.ybq.android.spinkit.style.Wave;
 import com.google.android.material.chip.Chip;
@@ -38,11 +37,13 @@ import com.softwares.bannari.whatstouch.adapters.TagsAutoCompleteAdapter;
 import com.softwares.bannari.whatstouch.api.APIClient;
 import com.softwares.bannari.whatstouch.api.APIInterface;
 import com.softwares.bannari.whatstouch.api.ConnectionsResponseModel;
+import com.softwares.bannari.whatstouch.api.GroupDetailResponseModel;
 import com.softwares.bannari.whatstouch.groups.models.AddGroupPhotoResponseModel;
 import com.softwares.bannari.whatstouch.groups.models.CategoriesResponse;
 import com.softwares.bannari.whatstouch.groups.models.CreateGroupRequestBody;
 import com.softwares.bannari.whatstouch.groups.models.CreateGroupResponseModel;
 import com.softwares.bannari.whatstouch.groups.models.GetAllCategoriesResponse;
+import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.viewmodels.TagsSearchViewModel;
 
 import java.io.File;
@@ -65,7 +66,7 @@ public class CreateNewGroupsFragment extends Fragment {
     private ChipGroup choosedTagsChipGroup;
     TextView postGroupCreateMessageTextView;
     ArrayList<String> choosedTags = new ArrayList<>();
-    private ProgressBar accountLoadingView, addNewAccountLoadingSpinViewKit;
+    private ProgressBar categoryLoadingView, groupDetailLoadingView, addNewAccountLoadingSpinViewKit;
     HashMap<String, String> categoriesKeyValues = new HashMap<>();
     APIInterface apiInterface;
     File file;
@@ -99,11 +100,14 @@ public class CreateNewGroupsFragment extends Fragment {
         postGroupCreateMessageTextView.setVisibility(View.GONE);
 
 
-        accountLoadingView = view.findViewById(R.id.account_loading_spin_view_kit);
+        categoryLoadingView = view.findViewById(R.id.category_loading_view);
+        groupDetailLoadingView = view.findViewById(R.id.group_detail_loading);
         addNewAccountLoadingSpinViewKit = view.findViewById(R.id.add_new_account_loading_spin_view_kit);
-        accountLoadingView.setIndeterminateDrawable(new Wave());
+        categoryLoadingView.setIndeterminateDrawable(new Wave());
+        groupDetailLoadingView.setIndeterminateDrawable(new Wave());
         addNewAccountLoadingSpinViewKit.setIndeterminateDrawable(new Wave());
-        accountLoadingView.setVisibility(View.GONE);
+        categoryLoadingView.setVisibility(View.GONE);
+        groupDetailLoadingView.setVisibility(View.GONE);
         addNewAccountLoadingSpinViewKit.setVisibility(View.GONE);
 
 
@@ -340,6 +344,11 @@ public class CreateNewGroupsFragment extends Fragment {
     public void onStart() {
         super.onStart();
         new LoadCategoryWebTask().execute();
+        Bundle bundle = this.getArguments();
+        if (bundle != null) {
+            String groupId = bundle.getString(Constants.GROUP_ID_KEY, null);
+            new LoadGroupDetailWebTask(groupId).execute();
+        }
     }
 
     @Override
@@ -369,7 +378,7 @@ public class CreateNewGroupsFragment extends Fragment {
             APIInterface apiInterface = APIClient.getApiClient().create(APIInterface.class);
             Call<GetAllCategoriesResponse> call = apiInterface.getCategories();
             requireActivity().runOnUiThread(() -> {
-                accountLoadingView.setVisibility(View.VISIBLE);
+                categoryLoadingView.setVisibility(View.VISIBLE);
             });
 
             call.enqueue(new Callback<GetAllCategoriesResponse>() {
@@ -396,7 +405,7 @@ public class CreateNewGroupsFragment extends Fragment {
                             categoryAutoCompleteTextView.setAdapter(adapter);
 
 
-                            accountLoadingView.setVisibility(View.GONE);
+                            categoryLoadingView.setVisibility(View.GONE);
                         });
                     }
 
@@ -405,7 +414,7 @@ public class CreateNewGroupsFragment extends Fragment {
                 @Override
                 public void onFailure(Call<GetAllCategoriesResponse> call, Throwable t) {
                     requireActivity().runOnUiThread(() -> {
-                        accountLoadingView.setVisibility(View.GONE);
+                        categoryLoadingView.setVisibility(View.GONE);
                     });
                 }
             });
@@ -415,56 +424,72 @@ public class CreateNewGroupsFragment extends Fragment {
         }
     }
 
-//    private String getRealPathFromURI(Uri contentUri) {
-//        String[] proj = {MediaStore.Images.Media.DATA};
-//        CursorLoader loader = new CursorLoader(requireContext(), contentUri, proj, null, null, null);
-//        Cursor cursor = loader.loadInBackground();
-//        int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-//        cursor.moveToFirst();
-//        String result = cursor.getString(column_index);
-//        cursor.close();
-//        return result;
-//    }
+    public class LoadGroupDetailWebTask extends AsyncTask<Void, Void, String> {
 
-//    public String getRealPathFromURI( Uri contentUri) {
-//        Log.d("imin", "onClick: in image conversion");
-//
-//        Cursor cursor = null;
-//        try {
-//            String[] proj = {MediaStore.Images.Media.DATA};
-//
-//
-//            ContentResolver contentResolver = requireContext().getContentResolver();
-//            cursor = contentResolver.query(contentUri, proj, null, null, null);
-//
-//
-//            int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-//            cursor.moveToFirst();
-//            Log.d("imin", "onClick: in image conversion try");
-//
-//            return cursor.getString(column_index);
-//        } finally {
-//            Log.d("imin", "onClick: in image conversion finally");
-//
-//            if (cursor != null) {
-//                cursor.close();
-//            }
-//        }
-//    }
+        final String groupId;
 
-    public String getRealPathFromURI(Uri contentUri) {
-
-        String[] proj = {MediaStore.Images.Media.DATA};
-        Cursor cursor = requireActivity().managedQuery(contentUri, proj, null, null,
-                null);
-        int column_index = cursor
-                .getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-        if (cursor.moveToFirst()) {
-            return cursor.getString(column_index);
-        } else {
-            return null;
+        public LoadGroupDetailWebTask(String groupId) {
+            this.groupId = groupId;
         }
 
+        @Override
+        protected String doInBackground(Void... voids) {
+            APIInterface apiInterface;
+            apiInterface = APIClient.getApiClient().create(APIInterface.class);
+            Call<GroupDetailResponseModel> call = apiInterface.getGroupDetail(groupId);
+
+            requireActivity().runOnUiThread(() -> {
+                groupDetailLoadingView.setVisibility(View.VISIBLE);
+            });
+
+            call.enqueue(new Callback<GroupDetailResponseModel>() {
+                @Override
+                public void onResponse(Call<GroupDetailResponseModel> call, Response<GroupDetailResponseModel> response) {
+
+                    if (response.body() != null) {
+                        GroupDetailResponseModel groupDetailResponseModel = response.body();
+                        requireActivity().runOnUiThread(() -> {
+                            groupNameTextInputEditText.setText(groupDetailResponseModel.groupName);
+                            categoryAutoCompleteTextView.setText(groupDetailResponseModel.category);
+                            for (ConnectionsResponseModel con :
+                                    groupDetailResponseModel.connections) {
+                                if (con.connectionType.equals(Constants.WHATSAPP_CONNECTION_TYPE)) {
+                                    addGroupWhatsappLinkNameTextInputEditText.setText(con.link);
+                                }
+
+                                if (con.connectionType.equals(Constants.TELEGRAM_CONNECTION_TYPE)) {
+                                    addGroupTelegramLinkNameTextInputEditText.setText(con.link);
+                                }
+
+                            }
+
+                            for (String tag : groupDetailResponseModel.tags) {
+                                Chip c = new Chip(requireContext());
+                                c.setText(tag);
+                                choosedTagsChipGroup.addView(c);
+                            }
+
+                            Glide.with(requireContext())
+                                    .load(groupDetailResponseModel.imageKey)
+                                    .into(chooseGroupImageView);
+
+                        });
+                        groupDetailLoadingView.setVisibility(View.GONE);
+
+                    } else {
+                        groupDetailLoadingView.setVisibility(View.GONE);
+                    }
+
+                }
+
+                @Override
+                public void onFailure(Call<GroupDetailResponseModel> call, Throwable t) {
+                    groupDetailLoadingView.setVisibility(View.GONE);
+                }
+            });
+
+            return null;
+        }
     }
 
 }

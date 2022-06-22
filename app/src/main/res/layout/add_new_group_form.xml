@@ -16,7 +16,16 @@
         android:orientation="vertical">
 
         <com.github.ybq.android.spinkit.SpinKitView
-            android:id="@+id/account_loading_spin_view_kit"
+            android:id="@+id/category_loading_view"
+            style="@style/SpinKitView.Large.Circle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            app:SpinKit_Color="@color/loading_wave" />
+
+        <com.github.ybq.android.spinkit.SpinKitView
+            android:id="@+id/group_detail_loading"
             style="@style/SpinKitView.Large.Circle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

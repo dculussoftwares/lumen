@@ -186,20 +186,11 @@ public class GroupDetailFragment extends Fragment {
                             Glide.with(requireContext())
                                     .load(groupDetailResponseModel.imageKey)
                                     .into(groupImageView);
-
-//                            Glide.with(holder.itemView)
-//                                    .load(groupResponse.imageKey)
-//                                    .into(holder.thumbnailImageView);
-//                            Glide.with(context)
-//                                    .load(application_ads.getApplicationIcon())
-//                                    .override(holder.applicationIcon.getWidth(), holder.applicationIcon.getHeight())
-//                                    .into(holder.applicationIcon);
-
                         });
 
-                        int x = 0;
+
                     } else {
-                        int x = 0;
+
                     }
 
                 }

@@ -1,5 +1,7 @@
 package com.softwares.bannari.whatstouch.fragments.groupFragment;
 
+import static com.softwares.bannari.whatstouch.models.Constants.GROUP_ID_KEY;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,16 +18,34 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.adapters.MyGroupsAdapter;
 import com.softwares.bannari.whatstouch.groups.models.GetAllGroupsResponse;
+import com.softwares.bannari.whatstouch.helpers.GroupEditDetailListeners;
 import com.softwares.bannari.whatstouch.viewmodels.MyGroupsViewModel;
 
 public class MyGroupsFragment extends Fragment {
     private MyGroupsAdapter myGroupsAdapter;
     private MyGroupsViewModel myGroupsViewModel;
+    private GroupEditDetailListeners groupEditDetailListeners;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
+
+
+        groupEditDetailListeners = new GroupEditDetailListeners() {
+            @Override
+            public void openEditWindow(String groupId) {
+
+
+                Bundle bundle = new Bundle();
+                bundle.putString(GROUP_ID_KEY, groupId);
+                CreateNewGroupsFragment createNewGroupsFragment = new CreateNewGroupsFragment();
+                createNewGroupsFragment.setArguments(bundle);
+
+                loadFragment(createNewGroupsFragment);
+            }
+        };
+
         super.onCreate(savedInstanceState);
-        myGroupsAdapter = new MyGroupsAdapter(getContext());
+        myGroupsAdapter = new MyGroupsAdapter(getContext(), groupEditDetailListeners);
         myGroupsViewModel = ViewModelProviders.of(this).get(MyGroupsViewModel.class);
         myGroupsViewModel.init();
         myGroupsViewModel.getMyGroupsResponseLiveData().observe(this, new Observer<GetAllGroupsResponse>() {
@@ -36,6 +56,16 @@ public class MyGroupsFragment extends Fragment {
                 }
             }
         });
+    }
+
+    private void loadFragment(Fragment fragment) {
+
+        if (fragment != null) {
+            requireActivity().getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.my_group_frame_container, fragment)
+                    .commit();
+        }
     }
 
     @Nullable

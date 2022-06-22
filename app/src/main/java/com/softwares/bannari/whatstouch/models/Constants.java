@@ -63,6 +63,9 @@ public class Constants {
     public static final String CATEGORY_GROUP_COUNT = "CATEGORY_GROUP_COUNT";
     public static final String CATEGORY_IMAGE_KEY = "CATEGORY_IMAGE_KEY";
 
+    public static final String WHATSAPP_CONNECTION_TYPE = "WHATSAPP";
+    public static final String TELEGRAM_CONNECTION_TYPE = "TELEGRAM";
+
 
     static {
         String sb = Environment.getExternalStorageDirectory() +
