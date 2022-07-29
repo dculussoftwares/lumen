@@ -40,6 +40,9 @@ public interface APIInterface {
     @POST("group")
     Call<CreateGroupResponseModel> addGroup(@Body CreateGroupRequestBody createGroupRequestBody);
 
+    @PUT("group")
+    Call<CreateGroupResponseModel> updateGroup(@Body CreateGroupRequestBody createGroupRequestBody);
+
     @Multipart
     @PUT("file")
     Call<AddGroupPhotoResponseModel> addGroupPhoto(@Query("fileType") String fileType, @Part MultipartBody.Part file);
