@@ -24,7 +24,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProviders;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
 import com.github.dhaval2404.imagepicker.ImagePicker;
@@ -125,7 +125,7 @@ public class CreateNewGroupsFragment extends Fragment {
         }
 
 
-        TagsSearchViewModel tagsSearchViewModel = ViewModelProviders.of(this).get(TagsSearchViewModel.class);
+        TagsSearchViewModel tagsSearchViewModel = new ViewModelProvider(this).get(TagsSearchViewModel.class);
 
         addGroupChooseTagsAutoComplete.addTextChangedListener(new TextWatcher() {
             @Override

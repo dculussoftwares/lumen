@@ -22,7 +22,7 @@ public class DailyNotifiedBroadcast extends BroadcastReceiver {
         Intent resultIntent = new Intent(context, MainActivity.class);
         resultIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 
-        PendingIntent mainActivityPendingIntent = PendingIntent.getActivity(context, 0, resultIntent, 0);
+        PendingIntent mainActivityPendingIntent = PendingIntent.getActivity(context, 0, resultIntent, PendingIntent.FLAG_IMMUTABLE);
 
 
 
@@ -33,7 +33,7 @@ public class DailyNotifiedBroadcast extends BroadcastReceiver {
                 .setLargeIcon(myBitmap)
                 .setStyle(new NotificationCompat.BigPictureStyle()
                         .bigPicture(myBitmap)
-                        .bigLargeIcon(null))
+                        .bigLargeIcon((Bitmap) null))
                 .setContentIntent(mainActivityPendingIntent)
                 .setPriority(NotificationCompat.PRIORITY_HIGH);
 

@@ -50,6 +50,7 @@ import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.utils.AppUtil;
 import com.softwares.bannari.whatstouch.utils.CustomLinearLayoutManager;
 import com.softwares.bannari.whatstouch.utils.GalleryManager;
+import com.softwares.bannari.whatstouch.utils.UsageMonitor;
 import com.softwares.bannari.whatstouch.utils.Util;
 import com.softwares.bannari.whatstouch.adapters.ApplicationAdsAdapter;
 import com.softwares.bannari.whatstouch.adapters.ApplicationUsageAdapter;
@@ -71,10 +72,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import bot.box.appusage.contract.PackageContracts;
-import bot.box.appusage.handler.Monitor;
-import bot.box.appusage.model.AppData;
-import bot.box.appusage.utils.DurationRange;
 import retrofit2.Call;
 import retrofit2.Callback;
 import ru.tinkoff.scrollingpagerindicator.ScrollingPagerIndicator;
@@ -174,7 +171,7 @@ public class HomeScreenFragment extends Fragment {
         permissionSwitch.setChecked(false);
         permissionSwitch.addSwitchObserver((switchView, isChecked) -> {
             if (isChecked) {
-                Monitor.requestUsagePermission();
+                UsageMonitor.requestUsagePermission(requireContext());
                 Bundle bundle = new Bundle();
                 bundle.putString("permission", "enabled");
                 mFirebaseAnalytics.logEvent("usage_permission", bundle);
@@ -190,7 +187,7 @@ public class HomeScreenFragment extends Fragment {
             mFirebaseAnalytics.logEvent("btn_application_link_share", bundle);
         });
 
-        if (Monitor.hasUsagePermission()) {
+        if (UsageMonitor.hasUsagePermission(requireContext())) {
             applicationUsagePreviewLayout.setVisibility(View.GONE);
         } else {
             applicationUsagePreviewLayout.setVisibility(View.VISIBLE);
@@ -271,7 +268,6 @@ public class HomeScreenFragment extends Fragment {
 
 
         applicationUsagePreviewAdapter = new ApplicationUsagePreviewAdapter(getContext(), appUsagePreviewArrayList);
-        appUsagePreviewRecyclerView.setHasFixedSize(true);
         final Handler applicationUsagePreviewHandler = new Handler(Looper.getMainLooper());
         final Runnable applicationUsagePreviewRunnable = new Runnable() {
             int count = 0;
@@ -300,7 +296,6 @@ public class HomeScreenFragment extends Fragment {
         appUsagePreviewIndicator.attachToRecyclerView(appUsagePreviewRecyclerView);
 
         latestUpdatesProgressBar.setVisibility(View.GONE);
-        lastUpdatesRecyclerView.setHasFixedSize(true);
         lastUpdatesRecyclerView.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false));
 
 
@@ -309,13 +304,13 @@ public class HomeScreenFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        if (Monitor.hasUsagePermission()) {
+        if (UsageMonitor.hasUsagePermission(requireContext())) {
             initAppUsage();
         } else {
             permissionSwitch.setChecked(false);
         }
         if (applicationUsagePreviewLayout != null) {
-            if (Monitor.hasUsagePermission()) {
+            if (UsageMonitor.hasUsagePermission(requireContext())) {
 
                 applicationUsagePreviewLayout.setVisibility(View.GONE);
             } else {
@@ -366,45 +361,13 @@ public class HomeScreenFragment extends Fragment {
         ArrayList<AppItem> allAppUsageList = new ArrayList<>();
 
         for (String packageName : strings) {
-            AppItem appItem = new AppItem();
-
-            Monitor.scan().queryFor(new PackageContracts.View() {
-
-                @Override
-                public void getUsageForPackage(AppData appData, int duration) {
-                    if (appData.mName != null) {
-                        appItem.mEventTime = appData.mEventTime;
-                        appItem.mUsageTime = appData.mUsageTime;
-                        appItem.mCount = appData.mCount;
-                        appItem.mName = appData.mName;
-                        Long[] dataUsage = getDataUsage(appData.mPackageName);
-                        appItem.wifiData = dataUsage[0];
-                        appItem.mobileData = dataUsage[1];
-                        appItem.mPackageName = appData.mPackageName;
-
-
-                    }
-                }
-
-                @Override
-                public void showProgress() {
-
-                }
-
-                @Override
-                public void hideProgress() {
-                    allAppUsageList.add(appItem);
-
-                    if (applicationUsageAdapter != null)
-                        applicationUsageAdapter.notifyDataSetChanged();
-                    if (allAppUsageList.size() <= 0 && Monitor.hasUsagePermission()) {
-                        applicationUsageEmptyMsgLayout.setVisibility(View.VISIBLE);
-                    } else {
-                        applicationUsageEmptyMsgLayout.setVisibility(View.GONE);
-                    }
-                }
-
-            }).whichPackage(packageName).fetchFor(DurationRange.TODAY);
+            AppItem appItem = UsageMonitor.getTodayUsage(requireContext(), packageName);
+            if (appItem != null) {
+                Long[] dataUsage = getDataUsage(packageName);
+                appItem.wifiData = dataUsage[0];
+                appItem.mobileData = dataUsage[1];
+                allAppUsageList.add(appItem);
+            }
         }
 
         applicationUsageAdapter = new ApplicationUsageAdapter(getContext(), allAppUsageList);
@@ -414,7 +377,7 @@ public class HomeScreenFragment extends Fragment {
         appUsageRecyclerView.setAdapter(applicationUsageAdapter);
         applicationUsageAdapter.notifyDataSetChanged();
 
-        if (allAppUsageList.size() <= 0 && Monitor.hasUsagePermission()) {
+        if (allAppUsageList.size() <= 0 && UsageMonitor.hasUsagePermission(requireContext())) {
             applicationUsageEmptyMsgLayout.setVisibility(View.VISIBLE);
         } else {
             applicationUsageEmptyMsgLayout.setVisibility(View.GONE);

@@ -2,9 +2,9 @@ package com.softwares.bannari.whatstouch.utils;
 
 import com.google.android.gms.ads.AdListener;
 import com.google.android.gms.ads.AdLoader;
-import com.google.android.gms.ads.formats.UnifiedNativeAd;
+import com.google.android.gms.ads.nativead.NativeAd;
 
-public abstract class AdUnifiedListening extends AdListener implements UnifiedNativeAd.OnUnifiedNativeAdLoadedListener
+public abstract class AdUnifiedListening extends AdListener implements NativeAd.OnNativeAdLoadedListener
 {
     private AdLoader adLoader;
 

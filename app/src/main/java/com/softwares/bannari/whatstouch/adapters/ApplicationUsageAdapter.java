@@ -15,6 +15,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.utils.AppUtil;
+import com.softwares.bannari.whatstouch.utils.UsageMonitor;
 import com.softwares.bannari.whatstouch.models.AppItem;
 
 import java.text.SimpleDateFormat;
@@ -23,7 +24,6 @@ import java.util.Date;
 import java.util.Locale;
 
 import antonkozyriatskyi.circularprogressindicator.CircularProgressIndicator;
-import bot.box.appusage.utils.UsageUtils;
 
 public class ApplicationUsageAdapter extends RecyclerView.Adapter<ApplicationUsageAdapter.ViewHolder> {
 
@@ -52,12 +52,12 @@ public class ApplicationUsageAdapter extends RecyclerView.Adapter<ApplicationUsa
 
 
         Glide.with(context)
-                .load(UsageUtils.parsePackageIcon(appItem.mPackageName, R.mipmap.ic_launcher)).
+                .load(UsageMonitor.getPackageIcon(context, appItem.mPackageName, R.mipmap.ic_launcher)).
                 transition(new DrawableTransitionOptions().crossFade())
                 .into(holder.appIconImageView);
 
-        holder.mobileDataUsage.setText(UsageUtils.humanReadableByteCount(appItem.mobileData));
-        holder.wifiDataUsage.setText(UsageUtils.humanReadableByteCount(appItem.wifiData));
+        holder.mobileDataUsage.setText(UsageMonitor.humanReadableByteCount(appItem.mobileData));
+        holder.wifiDataUsage.setText(UsageMonitor.humanReadableByteCount(appItem.wifiData));
         holder.appUsageLastLaunch.setText(new SimpleDateFormat("yyyy.MM.dd HH:mm:ss", Locale.getDefault()).format(new Date(appItem.mEventTime)));
         holder.appUsageLaunchTimes.setText(appItem.mCount + " " + context.getResources().getString(R.string.times));
         holder.appUsageAppName.setText(appItem.mName);

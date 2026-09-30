@@ -22,7 +22,7 @@ public class AdsManager
     public void createUnifiedAds(int unitid, AdUnifiedListening listening)
     {
         AdLoader.Builder builder = new AdLoader.Builder(ctx,ctx.getString(unitid));
-        builder.forUnifiedNativeAd(listening);
+        builder.forNativeAd(listening);
         builder.withAdListener(listening);
         AdLoader adload= builder.build();
         adload.loadAd(new AdRequest.Builder().build());
@@ -31,7 +31,7 @@ public class AdsManager
     public void createUnifiedAds(int numads, int unitid, AdUnifiedListening listening)
     {
         AdLoader.Builder builder = new AdLoader.Builder(ctx,ctx.getString(unitid));
-        builder.forUnifiedNativeAd(listening);
+        builder.forNativeAd(listening);
         builder.withAdListener(listening);
         AdLoader adload= builder.build();
         adload.loadAds(new AdRequest.Builder().build(),numads);

@@ -116,7 +116,6 @@ public class SavedStatusFragment extends Fragment {
         super.onActivityCreated(savedInstanceState);
 
         galleryLoadingProgressBar.setIndeterminateDrawable(new Wave());
-        galleryRecyclerView.setHasFixedSize(true);
         galleryRecyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
         savedStatusEmpty.setVisibility(View.GONE);
         emptyMsgForSavedStatus.setText(R.string.saved_empty_msg);

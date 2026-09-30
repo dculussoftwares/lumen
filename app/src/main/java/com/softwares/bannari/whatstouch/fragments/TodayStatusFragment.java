@@ -153,7 +153,6 @@ public class TodayStatusFragment extends Fragment implements LifecycleObserver {
 
         galleryLoadingProgressBar.setIndeterminateDrawable(new Wave());
 //        galleryLoadingProgressBar.setBackgroundColor(getActivity().getResources().getColor(R.color.sky_blue));
-        galleryRecyclerView.setHasFixedSize(true);
         galleryRecyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
         animationController = AnimationUtils.loadLayoutAnimation(getActivity(), R.anim.layout_animation_from_bottom);
         todayStatusEmpty.setVisibility(View.GONE);

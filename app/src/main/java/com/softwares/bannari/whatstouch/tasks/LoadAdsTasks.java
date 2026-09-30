@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.os.AsyncTask;
 
-import com.google.android.gms.ads.formats.UnifiedNativeAd;
+import com.google.android.gms.ads.nativead.NativeAd;
 import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.utils.AdUnifiedListening;
@@ -18,7 +18,7 @@ public class LoadAdsTasks extends AsyncTask<Void, Void, Void> {
     final Activity activity;
     AdsManager adsManager;
 //    final TemplateView templateView;
-    UnifiedNativeAd unifiedNativeAd;
+    NativeAd unifiedNativeAd;
 
     public LoadAdsTasks( Context context, Activity activity) {
         this.context = context;
@@ -40,7 +40,7 @@ public class LoadAdsTasks extends AsyncTask<Void, Void, Void> {
         }
         adsManager.createUnifiedAds(BuildConfig.DEBUG ? R.string.ads_native_uid_demo : R.string.ads_native_main_screen, new AdUnifiedListening() {
             @Override
-            public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAds) {
+            public void onNativeAdLoaded(NativeAd unifiedNativeAds) {
                 unifiedNativeAd = unifiedNativeAds;
                 if (activity != null && activity.isDestroyed()) {
                     unifiedNativeAd.destroy();

@@ -16,7 +16,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProviders;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -86,7 +86,7 @@ public class GroupsFragment extends Fragment {
         groupSearchResultsAdapter = new GroupSearchResultsAdapter(getContext(), openGroupDetailListener);
 
 
-        groupSearchViewModel = ViewModelProviders.of(this).get(GroupSearchViewModel.class);
+        groupSearchViewModel = new ViewModelProvider(this).get(GroupSearchViewModel.class);
         groupSearchViewModel.init();
 
         groupSearchViewModel.getAllGroupsResponseLiveData().observe(this, getAllGroupsResponse -> {

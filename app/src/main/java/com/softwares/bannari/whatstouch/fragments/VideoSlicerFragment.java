@@ -165,7 +165,6 @@ public class VideoSlicerFragment extends Fragment {
         shareNowBtn.setVisibility(View.GONE);
         cancelTirmingBtn.setVisibility(View.GONE);
         olderCutsProgressBar.setVisibility(View.GONE);
-        olderCutsRecyclerView.setHasFixedSize(true);
         olderCutsRecyclerView.setLayoutManager(new LinearLayoutManager(getActivity(), LinearLayoutManager.HORIZONTAL, false));
         perVideoProgress.setMaxProgress(100);
         totalVideoProgress.setMaxProgress(100);

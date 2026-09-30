@@ -14,7 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.bitmap.BitmapTransitionOptions;
 import com.bumptech.glide.request.RequestOptions;
-import com.google.android.gms.ads.formats.UnifiedNativeAd;
+import com.google.android.gms.ads.nativead.NativeAd;
 //import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.models.MediaModel;
@@ -50,10 +50,10 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         totalDataList.addAll(mediaModelList);
 
         AdsManager adsManager = new AdsManager(context);
-        final List<UnifiedNativeAd> ads = new ArrayList<>();
+        final List<NativeAd> ads = new ArrayList<>();
         adsManager.createUnifiedAds(2, false ? R.string.ads_native_uid_demo : R.string.ads_native_latest_oldercuts, new AdUnifiedListening() {
             @Override
-            public void onUnifiedNativeAdLoaded(UnifiedNativeAd unifiedNativeAd) {
+            public void onNativeAdLoaded(NativeAd unifiedNativeAd) {
                 ads.add(unifiedNativeAd);
                 if (!getAdLoader().isLoading()) {
                     if (ads.size() >= 1 && totalDataList.size() >= 3)
@@ -157,7 +157,7 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     @Override
     public int getItemViewType(int position) {
-        return totalDataList.get(position) instanceof UnifiedNativeAd ? TYPE_AD : TYPE_NORMAL;
+        return totalDataList.get(position) instanceof NativeAd ? TYPE_AD : TYPE_NORMAL;
     }
 
 }

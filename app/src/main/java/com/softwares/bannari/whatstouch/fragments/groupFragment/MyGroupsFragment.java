@@ -11,7 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
-import androidx.lifecycle.ViewModelProviders;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -46,7 +46,7 @@ public class MyGroupsFragment extends Fragment {
 
         super.onCreate(savedInstanceState);
         myGroupsAdapter = new MyGroupsAdapter(getContext(), groupEditDetailListeners);
-        myGroupsViewModel = ViewModelProviders.of(this).get(MyGroupsViewModel.class);
+        myGroupsViewModel = new ViewModelProvider(this).get(MyGroupsViewModel.class);
         myGroupsViewModel.init();
         myGroupsViewModel.getMyGroupsResponseLiveData().observe(this, new Observer<GetAllGroupsResponse>() {
             @Override

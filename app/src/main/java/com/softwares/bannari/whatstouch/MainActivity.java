@@ -17,12 +17,23 @@ import android.util.Log;
 import android.view.Window;
 import android.view.WindowManager;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.IntentSenderRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.fragment.app.Fragment;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.snackbar.Snackbar;
+import com.google.android.play.core.appupdate.AppUpdateManager;
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
+import com.google.android.play.core.appupdate.AppUpdateOptions;
+import com.google.android.play.core.install.InstallStateUpdatedListener;
+import com.google.android.play.core.install.model.AppUpdateType;
+import com.google.android.play.core.install.model.InstallStatus;
+import com.google.android.play.core.install.model.UpdateAvailability;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.nabinbhandari.android.permissions.PermissionHandler;
 import com.nabinbhandari.android.permissions.Permissions;
@@ -36,6 +47,7 @@ import com.softwares.bannari.whatstouch.helpers.BottomNavigationBehavior;
 import com.softwares.bannari.whatstouch.helpers.DialogClickListener;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast;
+import com.softwares.bannari.whatstouch.utils.UsageMonitor;
 import com.suddenh4x.ratingdialog.AppRating;
 import com.suddenh4x.ratingdialog.buttons.ConfirmButtonClickListener;
 import com.suddenh4x.ratingdialog.preferences.MailSettings;
@@ -44,17 +56,22 @@ import com.suddenh4x.ratingdialog.preferences.RatingThreshold;
 import java.util.ArrayList;
 import java.util.Calendar;
 
-import bot.box.appusage.handler.Monitor;
-import eu.dkaratzas.android.inapp.update.InAppUpdateManager;
-import eu.dkaratzas.android.inapp.update.InAppUpdateStatus;
-
 /*OMM NAMA SHIVAYA,PARAVATHY,BANNARI AMMAN,AMMAN,OMM MURUGA,VINAYAGA,BHARAMA,VISHNU,KRISHANA,DURGAI,MUTHU MUNIYAPA,ANANAITHU KADAVULGALUM THUNAI*/
 
-public class MainActivity extends LocalizationActivity implements InAppUpdateManager.InAppUpdateHandler {
+public class MainActivity extends LocalizationActivity {
     BottomNavigationView homeBottomNavigationView;
     private static final int REQ_CODE_VERSION_UPDATE = 530;
     private static final int REQUEST_ACTION_OPEN_DOCUMENT_TREE = 534;
     private FirebaseAnalytics mFirebaseAnalytics;
+    private AppUpdateManager appUpdateManager;
+    private final InstallStateUpdatedListener installStateUpdatedListener = state -> {
+        if (state.installStatus() == InstallStatus.DOWNLOADED) {
+            showUpdateReadySnackbar();
+        }
+    };
+    private final ActivityResultLauncher<IntentSenderRequest> appUpdateLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartIntentSenderForResult(), result -> {
+            });
     Bundle buttonBundles;
     SharedPreferences sharedPref;
     boolean isUserFirstTime;
@@ -76,14 +93,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         setContentView(R.layout.activity_main);
 
         createNotificationChannnel();
-        InAppUpdateManager inAppUpdateManager = InAppUpdateManager.Builder(this, REQ_CODE_VERSION_UPDATE)
-                .resumeUpdates(true) // Resume the update, if the update was stalled. Default is true
-                .mode(eu.dkaratzas.android.inapp.update.Constants.UpdateMode.FLEXIBLE)
-                .snackBarMessage(getString(R.string.in_app_update_msg))
-                .snackBarAction(getString(R.string.in_app_update_restart))
-                .handler(this);
-
-        inAppUpdateManager.checkForAppUpdate();
+        checkForAppUpdate();
 
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
         buttonBundles = new Bundle();
@@ -95,49 +105,27 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         homeBottomNavigationView.setOnItemSelectedListener(item -> {
             Fragment fragment;
             String buttonName;
-            switch (item.getItemId()) {
-                case R.id.home:
-                    fragment = new HomeScreenFragment();
-                    loadFragment(fragment);
-                    buttonName = "Home_Fragment_Button";
-                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
-                    break;
-
-                case R.id.status:
-
-                    fragment = new TodayStatusFragment();
-                    loadFragment(fragment);
-                    buttonName = "Status_Fragment_Button";
-                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
-                    break;
-
-                case R.id.saved:
-
-                    fragment = new SavedStatusFragment();
-                    loadFragment(fragment);
-                    buttonName = "Saved_Fragment_Button";
-                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
-                    break;
-
-                case R.id.vedio:
-
-                    fragment = new VideoSlicerFragment();
-                    loadFragment(fragment);
-                    buttonName = "Video_Fragment_Button";
-                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
-                    break;
-
-
-                case R.id.settings:
-                    fragment = new SettingsFragment();
-                    loadFragment(fragment);
-                    buttonName = "Settings_Fragment_Button";
-                    buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(item.getItemId()));
-                    break;
-
-                default:
-                    return false;
+            int itemId = item.getItemId();
+            if (itemId == R.id.home) {
+                fragment = new HomeScreenFragment();
+                buttonName = "Home_Fragment_Button";
+            } else if (itemId == R.id.status) {
+                fragment = new TodayStatusFragment();
+                buttonName = "Status_Fragment_Button";
+            } else if (itemId == R.id.saved) {
+                fragment = new SavedStatusFragment();
+                buttonName = "Saved_Fragment_Button";
+            } else if (itemId == R.id.vedio) {
+                fragment = new VideoSlicerFragment();
+                buttonName = "Video_Fragment_Button";
+            } else if (itemId == R.id.settings) {
+                fragment = new SettingsFragment();
+                buttonName = "Settings_Fragment_Button";
+            } else {
+                return false;
             }
+            loadFragment(fragment);
+            buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(itemId));
             mFirebaseAnalytics.logEvent(buttonName, buttonBundles);
             return true;
         });
@@ -174,7 +162,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
         calendar.set(Calendar.SECOND, 10);
 
         Intent dailyNotifyRemainder = new Intent(MainActivity.this, DailyNotifiedBroadcast.class);
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(MainActivity.this, 0, dailyNotifyRemainder, 0);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(MainActivity.this, 0, dailyNotifyRemainder, PendingIntent.FLAG_IMMUTABLE);
         AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
 
         sharedPref =
@@ -254,7 +242,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
                         PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
                 boolean monitorDialogVisibility = sharedPref.getBoolean
                         (getResources().getString(R.string.dont_ask_again_for_usage_access), false);
-                if (!Monitor.hasUsagePermission() && !monitorDialogVisibility) {
+                if (!UsageMonitor.hasUsagePermission(MainActivity.this) && !monitorDialogVisibility) {
 
                     ActionDialog actionDialog = new ActionDialog(getResources().getString(R.string.usage_access_title), getResources().getString(R.string.usage_access_subject)
                             , getResources().getString(R.string.usage_access_positive), getResources().getString(R.string.usage_access_negative), R.drawable.usageaccesshelper, MainActivity.this,
@@ -262,7 +250,7 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
                             new DialogClickListener() {
                                 @Override
                                 public void positiveClick(ActionDialog actionDialog) {
-                                    Monitor.requestUsagePermission();
+                                    UsageMonitor.requestUsagePermission(MainActivity.this);
                                     actionDialog.dismiss();
                                 }
 
@@ -321,18 +309,42 @@ public class MainActivity extends LocalizationActivity implements InAppUpdateMan
 
     }
 
-    @Override
-    public void onInAppUpdateError(int code, Throwable error) {
-        /*
-         * Called when some error occurred. See Constants class for more details
-         */
+    private void checkForAppUpdate() {
+        appUpdateManager = AppUpdateManagerFactory.create(this);
+        appUpdateManager.registerListener(installStateUpdatedListener);
+        appUpdateManager.getAppUpdateInfo().addOnSuccessListener(appUpdateInfo -> {
+            if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
+                    && appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)) {
+                appUpdateManager.startUpdateFlowForResult(appUpdateInfo, appUpdateLauncher,
+                        AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build());
+            }
+        });
+    }
+
+    private void showUpdateReadySnackbar() {
+        Snackbar.make(findViewById(android.R.id.content), R.string.in_app_update_msg, Snackbar.LENGTH_INDEFINITE)
+                .setAction(R.string.in_app_update_restart, v -> appUpdateManager.completeUpdate())
+                .show();
     }
 
     @Override
-    public void onInAppUpdateStatus(InAppUpdateStatus status) {
-        /*
-         * Called when the update status change occurred. See Constants class for more details
-         */
+    protected void onResume() {
+        super.onResume();
+        if (appUpdateManager != null) {
+            appUpdateManager.getAppUpdateInfo().addOnSuccessListener(appUpdateInfo -> {
+                if (appUpdateInfo.installStatus() == InstallStatus.DOWNLOADED) {
+                    showUpdateReadySnackbar();
+                }
+            });
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (appUpdateManager != null) {
+            appUpdateManager.unregisterListener(installStateUpdatedListener);
+        }
+        super.onDestroy();
     }
 
     private void createNotificationChannnel() {

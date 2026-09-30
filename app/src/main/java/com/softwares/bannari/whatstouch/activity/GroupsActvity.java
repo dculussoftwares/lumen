@@ -26,24 +26,17 @@ public class GroupsActvity extends AppCompatActivity {
         homeBottomNavigationView.setItemIconTintList(null);
         homeBottomNavigationView.setOnItemSelectedListener(item -> {
             Fragment fragment;
-            switch (item.getItemId()) {
-
-                case R.id.groups_bn:
-                    fragment = new GroupsFragment();
-                    loadFragment(fragment);
-                    break;
-                case R.id.categories:
-                    fragment = new CategoriesFragment();
-                    loadFragment(fragment);
-                    break;
-
-                case R.id.account:
-                    fragment = new AccountFragment();
-                    loadFragment(fragment);
-                    break;
-                default:
-                    return false;
+            int itemId = item.getItemId();
+            if (itemId == R.id.groups_bn) {
+                fragment = new GroupsFragment();
+            } else if (itemId == R.id.categories) {
+                fragment = new CategoriesFragment();
+            } else if (itemId == R.id.account) {
+                fragment = new AccountFragment();
+            } else {
+                return false;
             }
+            loadFragment(fragment);
             return true;
         });
     }

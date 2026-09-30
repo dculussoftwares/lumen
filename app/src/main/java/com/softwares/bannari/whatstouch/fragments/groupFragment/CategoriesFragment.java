@@ -14,7 +14,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.Observer;
-import androidx.lifecycle.ViewModelProviders;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -52,7 +52,7 @@ public class CategoriesFragment extends Fragment {
             }
         };
         categoriesAdapter = new CategoriesAdapter(getContext(), getActivity(), openGroupsByCategoryIdListener);
-        categoriesViewModel = ViewModelProviders.of(this).get(CategoriesViewModel.class);
+        categoriesViewModel = new ViewModelProvider(this).get(CategoriesViewModel.class);
         categoriesViewModel.init();
         categoriesViewModel.getAllCategoriesResponseLiveData().observe(this, new Observer<GetAllCategoriesResponse>() {
             @Override
