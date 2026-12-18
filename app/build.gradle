@@ -14,8 +14,8 @@ android {
         minSdk = 24
         targetSdk = 37
         // CI passes -PversionName / -PversionCode (derived from the release tag); local builds use these defaults.
-        versionCode = (findProperty('versionCode') ?: 49).toString().toInteger()
-        versionName = findProperty('versionName') ?: "1.1.49"
+        versionCode = (findProperty('versionCode') ?: 50).toString().toInteger()
+        versionName = findProperty('versionName') ?: "1.1.50"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
