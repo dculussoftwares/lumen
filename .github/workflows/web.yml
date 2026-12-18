@@ -1,0 +1,85 @@
+name: web
+
+# The website (site/public: plain static files) at https://lumen.dculus.com, on Cloudflare Workers static assets.
+# PR: check the Worker bundle with a dry run. Merge to master: `wrangler deploy` a new version of the Worker.
+# The Worker and its custom domain are created by Terraform (dculus-infra, stacks/global-cloudflare/lumen-site.tf); this workflow never
+# creates or deletes Cloudflare resources. Third-party actions are pinned to commit SHAs.
+
+on:
+  pull_request:
+    paths:
+      - "site/**"
+      - ".github/workflows/web.yml"
+  push:
+    branches: [master]
+    paths:
+      - "site/**"
+      - ".github/workflows/web.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: web-${{ github.event.pull_request.number || 'master' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: site
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+      - name: Check required files
+        run: |
+          for f in index.html privacy.html 404.html app-ads.txt robots.txt; do test -s "public/$f" || { echo "::error::public/$f is missing"; exit 1; }; done
+          grep -q '^google.com, pub-1763933782558190, DIRECT, f08c47fec0942fa0$' public/app-ads.txt
+      - run: npx --yes wrangler@4.158.0 deploy --dry-run
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The Cloudflare edit token is a secret of this environment, which only accepts the master branch (Terraform).
+    environment:
+      name: prod
+      url: https://lumen.dculus.com
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+      # Terraform (dculus-infra, terraform.yml) creates the Worker. Wait for it instead of letting wrangler create it,
+      # which would leave Terraform unable to create its own copy.
+      - name: Wait for the Worker created by Terraform
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          account="$(jq -r .account_id < <(sed 's|^ *//.*||' wrangler.jsonc))"
+          worker="$(jq -r .name < <(sed 's|^ *//.*||' wrangler.jsonc))"
+          for _ in $(seq 1 20); do
+            if curl -fsS -o /dev/null -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$account/workers/workers/$worker"; then
+              exit 0
+            fi
+            echo "Worker $worker not created yet; waiting for the infra workflow (apply-cloudflare)."
+            sleep 30
+          done
+          echo "::error::Worker $worker does not exist. Run the infra workflow first."
+          exit 1
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.158.0 deploy
