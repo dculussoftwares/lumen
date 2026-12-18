@@ -14,13 +14,15 @@ import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.util.Log;
-import android.view.Window;
-import android.view.WindowManager;
+import android.view.View;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.IntentSenderRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.fragment.app.Fragment;
 
@@ -47,7 +49,6 @@ import com.softwares.bannari.whatstouch.helpers.BottomNavigationBehavior;
 import com.softwares.bannari.whatstouch.helpers.DialogClickListener;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast;
-import com.softwares.bannari.whatstouch.utils.UsageMonitor;
 import com.suddenh4x.ratingdialog.AppRating;
 import com.suddenh4x.ratingdialog.buttons.ConfirmButtonClickListener;
 import com.suddenh4x.ratingdialog.preferences.MailSettings;
@@ -86,11 +87,10 @@ public class MainActivity extends LocalizationActivity {
 
         super.onCreate(savedInstanceState);
 
-        setStatusBar(this);
-
         requestAllPermission();
 
         setContentView(R.layout.activity_main);
+        applyWindowInsets();
 
         createNotificationChannnel();
         checkForAppUpdate();
@@ -98,7 +98,9 @@ public class MainActivity extends LocalizationActivity {
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
         buttonBundles = new Bundle();
 
-        loadFragment(new HomeScreenFragment());
+        if (savedInstanceState == null) {
+            loadFragment(new HomeScreenFragment());
+        }
 
         homeBottomNavigationView = findViewById(R.id.home_navigation);
         homeBottomNavigationView.setItemIconTintList(null);
@@ -160,6 +162,9 @@ public class MainActivity extends LocalizationActivity {
         calendar.set(Calendar.HOUR_OF_DAY, 19);
         calendar.set(Calendar.MINUTE, 15);
         calendar.set(Calendar.SECOND, 10);
+        if (calendar.getTimeInMillis() <= System.currentTimeMillis()) {
+            calendar.add(Calendar.DAY_OF_YEAR, 1);
+        }
 
         Intent dailyNotifyRemainder = new Intent(MainActivity.this, DailyNotifiedBroadcast.class);
         PendingIntent pendingIntent = PendingIntent.getBroadcast(MainActivity.this, 0, dailyNotifyRemainder, PendingIntent.FLAG_IMMUTABLE);
@@ -169,20 +174,38 @@ public class MainActivity extends LocalizationActivity {
                 PreferenceManager.getDefaultSharedPreferences(this);
         boolean dailyNotification = sharedPref.getBoolean
                 (getResources().getString(R.string.daily_notification_key), false);
-        if (!dailyNotification) {
-            alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pendingIntent);
-        } else {
-            alarmManager.cancel(pendingIntent);
+        if (alarmManager != null) {
+            try {
+                if (!dailyNotification) {
+                    alarmManager.setRepeating(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pendingIntent);
+                } else {
+                    alarmManager.cancel(pendingIntent);
+                }
+            } catch (SecurityException e) {
+                Log.w(TAG, "Unable to schedule daily reminder", e);
+            }
         }
 
 
     }
 
-    public void setStatusBar(Activity activity) {
-        Window window = activity.getWindow();
-        window.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
-        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-        window.setStatusBarColor(activity.getResources().getColor(R.color.my_statusbar_color));
+    /**
+     * Android 15+ enforces edge-to-edge for apps targeting 35+, so window.setStatusBarColor() no longer
+     * has any effect. Paint the status bar area ourselves and keep content out of the system bars.
+     */
+    private void applyWindowInsets() {
+        final View root = findViewById(R.id.main_root);
+        final View nav = findViewById(R.id.home_navigation);
+        if (root == null || nav == null) return;
+        root.setBackgroundColor(getResources().getColor(R.color.my_statusbar_color));
+        final int navPaddingBottom = nav.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, bars.top, bars.right, 0);
+            nav.setPadding(nav.getPaddingLeft(), nav.getPaddingTop(), nav.getPaddingRight(), navPaddingBottom + bars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+        ViewCompat.requestApplyInsets(root);
     }
 
     @Override
@@ -199,11 +222,12 @@ public class MainActivity extends LocalizationActivity {
 
     private void loadFragment(Fragment fragment) {
 
-        if (fragment != null) {
+        if (fragment != null && !isFinishing() && !isDestroyed()) {
+            // State may already be saved when a nav tap races with a task switch.
             getSupportFragmentManager()
                     .beginTransaction()
                     .replace(R.id.main_frame_container, fragment)
-                    .commit();
+                    .commitAllowingStateLoss();
         }
     }
 
@@ -213,12 +237,34 @@ public class MainActivity extends LocalizationActivity {
 
         ArrayList<String> permissionList = new ArrayList<>();
 
-        permissionList.add(Manifest.permission.READ_PHONE_STATE);
-        permissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
-        permissionList.add(Manifest.permission.READ_EXTERNAL_STORAGE);
-        requestNativePermissions(permissionList);
-//        }
+        // Scoped storage: the legacy storage permissions are only meaningful on older releases.
+        // On Android 13+ they can never be granted, so requesting them would loop forever.
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
+            permissionList.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        }
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
+            permissionList.add(Manifest.permission.READ_EXTERNAL_STORAGE);
+        }
+        if (permissionList.isEmpty()) {
+            onStoragePermissionsReady();
+        } else {
+            requestNativePermissions(permissionList);
+        }
+        requestNotificationPermission();
+    }
 
+    private void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS);
+        }
+    }
+
+    private final ActivityResultLauncher<String> notificationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+            });
+
+    private void onStoragePermissionsReady() {
     }
 
     private void requestNativePermissions(ArrayList<String> permissionList) {
@@ -237,42 +283,7 @@ public class MainActivity extends LocalizationActivity {
         Permissions.check(this, permissionList.toArray(new String[permissionList.size()]), rationale, options, new PermissionHandler() {
             @Override
             public void onGranted() {
-
-                sharedPref =
-                        PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-                boolean monitorDialogVisibility = sharedPref.getBoolean
-                        (getResources().getString(R.string.dont_ask_again_for_usage_access), false);
-                if (!UsageMonitor.hasUsagePermission(MainActivity.this) && !monitorDialogVisibility) {
-
-                    ActionDialog actionDialog = new ActionDialog(getResources().getString(R.string.usage_access_title), getResources().getString(R.string.usage_access_subject)
-                            , getResources().getString(R.string.usage_access_positive), getResources().getString(R.string.usage_access_negative), R.drawable.usageaccesshelper, MainActivity.this,
-
-                            new DialogClickListener() {
-                                @Override
-                                public void positiveClick(ActionDialog actionDialog) {
-                                    UsageMonitor.requestUsagePermission(MainActivity.this);
-                                    actionDialog.dismiss();
-                                }
-
-                                @Override
-                                public void negativeClick(ActionDialog actionDialog) {
-                                    actionDialog.dismiss();
-                                }
-
-                                @Override
-                                public void doNotAskAgain(boolean status) {
-                                    Log.i("Omm", status + "");
-                                    SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-                                    SharedPreferences.Editor editor = prefs.edit();
-                                    editor.putBoolean(getResources().getString(R.string.dont_ask_again_for_usage_access), status);
-                                    editor.commit();
-                                }
-
-
-                            }, true);
-                    actionDialog.showDialog();
-
-                }
+                onStoragePermissionsReady();
             }
 
             @Override
@@ -313,7 +324,8 @@ public class MainActivity extends LocalizationActivity {
         appUpdateManager = AppUpdateManagerFactory.create(this);
         appUpdateManager.registerListener(installStateUpdatedListener);
         appUpdateManager.getAppUpdateInfo().addOnSuccessListener(appUpdateInfo -> {
-            if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
+            if (!isFinishing() && !isDestroyed()
+                    && appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
                     && appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)) {
                 appUpdateManager.startUpdateFlowForResult(appUpdateInfo, appUpdateLauncher,
                         AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build());
@@ -322,6 +334,7 @@ public class MainActivity extends LocalizationActivity {
     }
 
     private void showUpdateReadySnackbar() {
+        if (isFinishing() || isDestroyed()) return;
         Snackbar.make(findViewById(android.R.id.content), R.string.in_app_update_msg, Snackbar.LENGTH_INDEFINITE)
                 .setAction(R.string.in_app_update_restart, v -> appUpdateManager.completeUpdate())
                 .show();
@@ -350,13 +363,15 @@ public class MainActivity extends LocalizationActivity {
     private void createNotificationChannnel() {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            CharSequence name = "WhatsTouchChannel";
-            String description = "WhatsTouch Notifi Channel";
+            CharSequence name = "Lumen Channel";
+            String description = "Lumen notifications";
             int importance = NotificationManager.IMPORTANCE_DEFAULT;
             NotificationChannel channel = new NotificationChannel("dailyNotify", name, importance);
             channel.setDescription(description);
             NotificationManager notificationManager = getSystemService(NotificationManager.class);
-            notificationManager.createNotificationChannel(channel);
+            if (notificationManager != null) {
+                notificationManager.createNotificationChannel(channel);
+            }
         }
     }
 

@@ -2,64 +2,21 @@ package com.softwares.bannari.whatstouch.tasks;
 
 import android.app.Activity;
 import android.content.Context;
-import android.os.AsyncTask;
 
-import com.google.android.gms.ads.nativead.NativeAd;
-import com.softwares.bannari.whatstouch.BuildConfig;
-import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.utils.AdUnifiedListening;
-import com.softwares.bannari.whatstouch.utils.AdsManager;
+/**
+ * Previously loaded a native ad on a background thread (AdLoader must be used on the main thread)
+ * and never rendered it (template view is disabled), which created invalid impressions and
+ * leaked ads. Kept as a no-op shim so existing call sites (execute/cancel) keep working.
+ */
+public class LoadAdsTasks {
 
-import java.util.Objects;
-
-public class LoadAdsTasks extends AsyncTask<Void, Void, Void> {
-
-    final Context context;
-    final Activity activity;
-    AdsManager adsManager;
-//    final TemplateView templateView;
-    NativeAd unifiedNativeAd;
-
-    public LoadAdsTasks( Context context, Activity activity) {
-        this.context = context;
-        this.activity = activity;
-//        this.templateView = templateView;
+    public LoadAdsTasks(Context context, Activity activity) {
     }
 
-    @Override
-    protected void onPreExecute() {
-        super.onPreExecute();
-        adsManager = new AdsManager(context);
-//        templateView.setVisibility(View.GONE);
+    public void execute() {
     }
 
-    @Override
-    protected Void doInBackground(Void... voids) {
-        if (activity == null) {
-            return null;
-        }
-        adsManager.createUnifiedAds(BuildConfig.DEBUG ? R.string.ads_native_uid_demo : R.string.ads_native_main_screen, new AdUnifiedListening() {
-            @Override
-            public void onNativeAdLoaded(NativeAd unifiedNativeAds) {
-                unifiedNativeAd = unifiedNativeAds;
-                if (activity != null && activity.isDestroyed()) {
-                    unifiedNativeAd.destroy();
-                    return;
-                }
-                Objects.requireNonNull(activity).runOnUiThread(() -> {
-
-
-//                    NativeTemplateStyle styles = new NativeTemplateStyle.Builder()
-//                            .withMainBackgroundColor(new ColorDrawable(Color.parseColor("#ffffff")))
-//                            .build();
-//                    templateView.setStyles(styles);
-//                    if (unifiedNativeAd != null) {
-//                        templateView.setNativeAd(unifiedNativeAd);
-//                        templateView.setVisibility(View.VISIBLE);
-//                    }
-                });
-            }
-        });
-        return null;
+    public boolean cancel(boolean mayInterruptIfRunning) {
+        return true;
     }
 }

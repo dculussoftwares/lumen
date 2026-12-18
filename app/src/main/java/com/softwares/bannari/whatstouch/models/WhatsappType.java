@@ -1,7 +1,7 @@
 package com.softwares.bannari.whatstouch.models;
 
 public enum WhatsappType {
-    NormalWhatsapp(Constants.NEW_NORMAL_WHATSUP_PATH, Constants.OLD_NORMAL_WHATSUP_PATH), BusinessWhatsapp(Constants.NEW_BUSINESS_WHATSUP_PATH, Constants.OLD_BUSINESS_WHATSUP_PATH), GBWhatsapp(Constants.NEW_GB_WHATSUP_PATH, Constants.OLD_GB_WHATSUP_PATH);
+    NormalWhatsapp(Constants.NEW_NORMAL_WHATSUP_PATH, Constants.OLD_NORMAL_WHATSUP_PATH), BusinessWhatsapp(Constants.NEW_BUSINESS_WHATSUP_PATH, Constants.OLD_BUSINESS_WHATSUP_PATH);
 
     private final String newStatusUriPath;
     private final String oldStatusUriPath;

@@ -1,7 +1,5 @@
 package com.softwares.bannari.whatstouch.ads;
 
-import static androidx.lifecycle.Lifecycle.Event.ON_START;
-
 import android.app.Activity;
 import android.app.Application;
 import android.os.Bundle;
@@ -9,8 +7,8 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.lifecycle.LifecycleObserver;
-import androidx.lifecycle.OnLifecycleEvent;
+import androidx.lifecycle.DefaultLifecycleObserver;
+import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.ProcessLifecycleOwner;
 
 import com.google.android.gms.ads.AdError;
@@ -23,7 +21,7 @@ import com.softwares.bannari.whatstouch.utils.AppUtil;
 
 import java.util.Date;
 
-public class AppOpenManager implements LifecycleObserver, Application.ActivityLifecycleCallbacks {
+public class AppOpenManager implements DefaultLifecycleObserver, Application.ActivityLifecycleCallbacks {
     private static final String LOG_TAG = "AppOpenManager";
 
     private static String AD_UNIT_ID;
@@ -45,8 +43,8 @@ public class AppOpenManager implements LifecycleObserver, Application.ActivityLi
         ProcessLifecycleOwner.get().getLifecycle().addObserver(this);
     }
 
-    @OnLifecycleEvent(ON_START)
-    public void onStart() {
+    @Override
+    public void onStart(@NonNull LifecycleOwner owner) {
         showAdIfAvailable();
         Log.d(LOG_TAG, "onStart");
     }
@@ -54,6 +52,13 @@ public class AppOpenManager implements LifecycleObserver, Application.ActivityLi
 
     public void showAdIfAvailable() {
 
+        // Never on first launch/onboarding, never without an activity, and only with consent.
+        final Activity activity = currentActivity;
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()
+                || activity instanceof com.softwares.bannari.whatstouch.onboarding.IntroActivity
+                || !MyApplication.isAdsReady()) {
+            return;
+        }
         if (!isShowingAd && isAdAvailable()) {
             Log.d(LOG_TAG, "Will show ad.");
 
@@ -68,7 +73,10 @@ public class AppOpenManager implements LifecycleObserver, Application.ActivityLi
                         }
 
                         @Override
-                        public void onAdFailedToShowFullScreenContent(AdError adError) {
+                        public void onAdFailedToShowFullScreenContent(@NonNull AdError adError) {
+                            AppOpenManager.this.appOpenAd = null;
+                            isShowingAd = false;
+                            fetchAd();
                         }
 
                         @Override
@@ -78,7 +86,7 @@ public class AppOpenManager implements LifecycleObserver, Application.ActivityLi
                     };
 
             appOpenAd.setFullScreenContentCallback(fullScreenContentCallback);
-            appOpenAd.show(currentActivity);
+            appOpenAd.show(activity);
 
         } else {
             Log.d(LOG_TAG, "Can not show ad.");
@@ -93,7 +101,7 @@ public class AppOpenManager implements LifecycleObserver, Application.ActivityLi
     public void fetchAd() {
         // We will implement this below.
 
-        if (isAdAvailable()) {
+        if (isAdAvailable() || !MyApplication.isAdsReady()) {
             return;
         }
 

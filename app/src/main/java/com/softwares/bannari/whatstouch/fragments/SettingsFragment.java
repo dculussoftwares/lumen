@@ -24,7 +24,7 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        mFirebaseAnalytics = FirebaseAnalytics.getInstance(Objects.requireNonNull(getContext()));
+        mFirebaseAnalytics = FirebaseAnalytics.getInstance(requireContext());
         Bundle bundle = new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "SettingsScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
@@ -38,8 +38,9 @@ public class SettingsFragment extends PreferenceFragmentCompat {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
 
         View view = super.onCreateView(inflater, container, savedInstanceState);
-        assert view != null;
-        view.setBackgroundColor(getResources().getColor(R.color.layout_background_start));
+        if (view != null) {
+            view.setBackgroundColor(getResources().getColor(R.color.layout_background_start));
+        }
         return view;
     }
 
@@ -64,7 +65,9 @@ public class SettingsFragment extends PreferenceFragmentCompat {
         if (languagePreference != null) {
             languagePreference.setOnPreferenceChangeListener((Preference.OnPreferenceChangeListener) ($noName_0, newValue) -> {
                 String language = newValue.toString();
-                ((MainActivity) requireActivity()).changeLang(language);
+                if (getActivity() instanceof MainActivity) {
+                    ((MainActivity) getActivity()).changeLang(language);
+                }
                 return true;
             });
         }

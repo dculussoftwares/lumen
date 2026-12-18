@@ -4,7 +4,7 @@ import android.content.Context;
 
 import com.google.android.gms.ads.AdLoader;
 import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.MobileAds;
+import com.softwares.bannari.whatstouch.ads.MyApplication;
 
 public class AdsManager
 {
@@ -12,15 +12,16 @@ public class AdsManager
     public AdsManager(Context ctx)
     {
         this.ctx = ctx;
-        MobileAds.initialize(ctx, initializationStatus -> {
-
-        });
+        // MobileAds is initialised once in MyApplication after UMP consent.
     }
 
 
 
     public void createUnifiedAds(int unitid, AdUnifiedListening listening)
     {
+        if (!MyApplication.isAdsReady()) {
+            return;
+        }
         AdLoader.Builder builder = new AdLoader.Builder(ctx,ctx.getString(unitid));
         builder.forNativeAd(listening);
         builder.withAdListener(listening);
@@ -30,6 +31,9 @@ public class AdsManager
 
     public void createUnifiedAds(int numads, int unitid, AdUnifiedListening listening)
     {
+        if (!MyApplication.isAdsReady()) {
+            return;
+        }
         AdLoader.Builder builder = new AdLoader.Builder(ctx,ctx.getString(unitid));
         builder.forNativeAd(listening);
         builder.withAdListener(listening);

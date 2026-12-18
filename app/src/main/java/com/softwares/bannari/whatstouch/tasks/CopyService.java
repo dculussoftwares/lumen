@@ -30,8 +30,13 @@ public class CopyService extends IntentService {
     @Override
     protected void onHandleIntent(@Nullable Intent intent) {
 
-        assert intent != null;
+        if (intent == null) {
+            return;
+        }
         arrayList = (ArrayList<String>) intent.getSerializableExtra("paths");
+        if (arrayList == null) {
+            return;
+        }
         for (int i = arrayList.size() - 1; i >= 0; i--) {
 
             Random random = new Random(1000);

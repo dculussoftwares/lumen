@@ -1,11 +1,10 @@
 <resources>
-    <string name="app_name">WhatsTouch</string>
+    <string name="app_name">Lumen: Status Saver</string>
     <string name="our_apps">Our Apps</string>
     <string name="view_all">View All</string>
     <string name="settings">Settings</string>
     <string name="wa_business">Business</string>
     <string name="normal">Normal</string>
-    <string name="gb">GB</string>
     <string name="video_splitter">Slicer</string>
     <string name="saved">Saved</string>
     <string name="save">Save</string>
@@ -37,13 +36,10 @@
     <string name="video_spitter">Video Slicer</string>
     <string name="video_spitter_subject">Put whole movie as status</string>
     <string name="cancel">Cancel</string>
-    <string name="add_tags">Add</string>
     <string name="share_now">Share Now</string>
     <string name="older_cuts">Older cuts</string>
     <string name="file_selection_error_msg">Sorry :( Not able to handle this File with the hardware with our Algorithm</string>
 
-    <string name="groups">Groups</string>
-    <string name="groups_subject">Join the groups around the world</string>
 
 
     <string name="today_only">*Today Stats</string>
@@ -54,7 +50,6 @@
     <string name="hide_navigation_menu_key" translatable="false">HIDE_NAVIGATION_KEY</string>
     <string name="disable_animation_key" translatable="false">DISABLE_ANIMATION_KEY</string>
     <string name="daily_notification_key" translatable="false">DAILY_NOTIFICATION_KEY</string>
-    <string name="dont_ask_again_for_usage_access" translatable="false">DONT_ASK_AGAIN_FOR_USAGE_ACCESS</string>
 
     <!--DIA LOUGE S-->
 
@@ -63,14 +58,10 @@
     <string name="exit_app">No, continue</string>
     <string name="permission_title">Permission request</string>
     <string name="permission_request_goto_settings_msg">"You have denied some permissions. Please allow all permissions at [Setting] > [Permissions] screen, Go Now"</string>
-    <string name="permission_request_msg">Our app needs Phone and Gallery permissions to work without any issues. It is 100% Genuine app</string>
+    <string name="permission_request_msg">Our app needs storage access to find and save your statuses. Your files stay on your device.</string>
 
 
     <string name="latest_updates">Latest Updates</string>
-    <string name="usage_access_title">Usage Access Required</string>
-    <string name="usage_access_subject">We need this permission to manage the usage of WhatsApp</string>
-    <string name="usage_access_positive">Go now (Highly recommended)</string>
-    <string name="usage_access_negative">No, continue</string>
 
     <string name="hide_navigation_menu">Hide Bottom Menus</string>
     <string name="enable_animation">Enable animation</string>
@@ -83,19 +74,15 @@
     <string name="today_empty_msg">No status found, Watch status on WhatsApp, then come again </string>
     <string name="saved_empty_msg">No saved items found</string>
     <string name="older_cuts_empty_msg">No sliced videos found</string>
-    <string name="application_usage_empty_msg">Will show statistics, Once you start using WhatsApp</string>
 
     <string name="toast_install">INSTALL</string>
     <string name="toast_n_wh_tittle">WhatsApp not installed</string>
     <string name="toast_body">Click the Install button below, If you installed just now, restart the WhatsTouch</string>
     <string name="toast_b_wh_tittle">Business WhatsApp not installed</string>
-    <string name="toast_gb_wh_tittle">GB WhatsApp not installed</string>
-    <string name="toast_gb_wh_body">Google play store not recommending GB WhatsApp, proceed install by continuing with own risk (This is TELEGRAM group link, get up to date version from this channel)</string>
     <string name="n_whatsup_link" translatable="false">https://play.google.com/store/apps/details?id=com.whatsapp</string>
     <string name="b_whatsup_link" translatable="false">https://play.google.com/store/apps/details?id=com.whatsapp.w4b</string>
-    <string name="gb_whatsup_link" translatable="false">https://t.me/GBWhats</string>
 
-    <string name="sharing_msg">Hey,\n\n   Did you surprise how I downloaded status in WhatsApp? I am using WhatsTouch, Here you can download all type of status, put whole movie as Video status and manage your WhatsApp like howmuch you spend data and time etc... \n\nGet it for free at Play store, https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
+    <string name="sharing_msg">Hey,\n\n   Did you surprise how I downloaded status in WhatsApp? I am using Lumen, Here you can download all type of status, put whole movie as Video status and manage your WhatsApp like howmuch you spend data and time etc... \n\nGet it for free at Play store, https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
 
     <string name="app_link">""</string>
 
@@ -106,7 +93,7 @@
     <string name="saved_to">Saved to</string>
     <string name="selected"> selected</string>
     <string name="daily_notifi_settings_title">Notification</string>
-    <string name="daily_notifi_settings_descrpi">Disable complete notification from WhatsTouch</string>
+    <string name="daily_notifi_settings_descrpi">Disable complete notification from Lumen</string>
     <string name="daily_notifi_title">Moments are gold</string>
     <string name="daily_notifi_descrpi">Download your favourite moments before going to delete</string>
     <string name="theme">Theme</string>
@@ -121,9 +108,7 @@
     <string name="choose_language" translatable="false">Choose language</string>
 
     <string name="save_whatsup_status">Save WhatsApp status</string>
-    <string name="save_status_desc">You can save status form Normal WhatsApp, Business WhatsApp and GB WhatsApp</string>
-    <string name="track_daily_whatsup_usage">Track daily WhatsApp Usage</string>
-    <string name="track_daily_whatsup_usage_desc">you can track analytics like time spent, data usage, number of times opened and last launch time on WhatsApp</string>
+    <string name="save_status_desc">You can save status form WhatsApp and WhatsApp Business</string>
     <string name="put_whole_movies_as_whatsup_status">Put whole movies as WhatsApp Status</string>
     <string name="put_whole_movies_as_whatsup_status_desc">Is WhatsApp restrict you put 30 sec as Status ?, Use our Video slicer, Put whole movie as WhatsApp status</string>
     <string name="choose_your_lang">Choose you language</string>
@@ -151,45 +136,15 @@
     <string name="deleting">Deleting</string>
     <string name="items_selected">\"item(s) selected\"</string>
 
-    <string name="groups_bn">Groups</string>
-    <string name="categories">Category</string>
-    <string name="group_detail">Group detail</string>
-    <string name="group_name_1">Group name</string>
-    <string name="choose_categories">Choose categories</string>
-    <string name="account">Account</string>
-    <string name="my_account">My Account</string>
-    <string name="search_groups">Search Groups</string>
-    <string name="group_name">Search Groups</string>
-    <string name="group_name_in">Search Groups in </string>
-    <string name="search">Search</string>
-    <string name="create_new_group">Create New Group</string>
-    <string name="create_new_group_failed_message">Failed to create Group, Try again</string>
-    <string name="create_new_group_failed_upload_group_photo_message">Failed to Group photo, Try again</string>
-    <string name="create_new_group_validation_failed_message">Validation failed, Fill missing fields</string>
-    <string name="create_new_group_success_message">Group Created successfully</string>
-    <string name="my_groups">My Groups</string>
-    <string name="add_group">Add Group</string>
-    <string name="created_new_group_succesfully">Created new Group successfully</string>
-    <string name="joins">joins</string>
-    <string name="join">Join</string>
-    <string name="sign_with_google_message">Sign with Google to add the Groups</string>
-    <string name="user_logout">Logout</string>
-    <string name="welcome">Welcome</string>
-    <string name="tags">Tags</string>
-    <string name="group_details">Group details</string>
-    <string name="choose_tags">Choose Tags</string>
-    <string name="connections">Connections</string>
-    <string name="whatsapp_group_name">Whatsapp Group Name</string>
-    <string name="whatsapp_group_link">Whatsapp Group Link</string>
-    <string name="telegram_group_name">Telegram Group Name</string>
-    <string name="telegram_group_link">Telegram Group Link</string>
 
-    <string name="telegram">Telegram</string>
     <string name="whatsapp">Whatsapp</string>
-    <string name="group_link">Group Link</string>
-    <string name="required_field">This field is required</string>
-    <string name="required_field_social">Atleast one social media group link is required</string>
-    <string name="required_field_choosed_tags">Atleast one 2 tags are required</string>
 
 
+    <string-array name="report_group_reasons">
+        <item>Illegal content</item>
+        <item>Abusive or hateful content</item>
+        <item>Sexual or explicit content</item>
+        <item>Spam or scam</item>
+        <item>Other</item>
+    </string-array>
 </resources>

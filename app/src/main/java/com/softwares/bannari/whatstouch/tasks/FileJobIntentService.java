@@ -44,6 +44,9 @@ public class FileJobIntentService extends JobIntentService {
     protected void onHandleWork(@NonNull @NotNull Intent intent) {
         uriPathList = (ArrayList<String>) intent.getSerializableExtra("paths");
         String action = intent.getAction();
+        if (uriPathList == null || action == null) {
+            return;
+        }
 
 
         switch (action) {
@@ -59,14 +62,14 @@ public class FileJobIntentService extends JobIntentService {
                 Bundle bundle = new Bundle();
                 bundle.putBoolean(DELETE_JOB_ACTION_STATUS, true);
                 bundle.putInt(DELETE_JOB_PROGRESS_TOTAL_COUNT, uriPathList.size());
-                sendBroadcast(new Intent().setAction(DELETE_JOB_PROGRESS_ACTION).putExtras(bundle));
+                sendBroadcast(new Intent().setPackage(getPackageName()).setAction(DELETE_JOB_PROGRESS_ACTION).putExtras(bundle));
 
                 if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
                     for (int i = 0; i < uriPathList.size(); i++) {
                         FileUtils.deleteAssetsInGallery(uriPathList.get(i), getApplicationContext());
 
                         bundle.putInt(DELETE_JOB_PROGRESS_COUNT, i + 1);
-                        sendBroadcast(new Intent().setAction(DELETE_JOB_PROGRESS_ACTION).putExtras(bundle));
+                        sendBroadcast(new Intent().setPackage(getPackageName()).setAction(DELETE_JOB_PROGRESS_ACTION).putExtras(bundle));
                     }
                 } else {
                     for (String path : uriPathList) {
@@ -74,7 +77,7 @@ public class FileJobIntentService extends JobIntentService {
                     }
                 }
                 bundle.putBoolean(DELETE_JOB_ACTION_STATUS, false);
-                sendBroadcast(new Intent().setAction(DELETE_JOB_PROGRESS_ACTION).putExtras(bundle));
+                sendBroadcast(new Intent().setPackage(getPackageName()).setAction(DELETE_JOB_PROGRESS_ACTION).putExtras(bundle));
 
             }
         }

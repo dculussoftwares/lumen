@@ -1,11 +1,15 @@
 package com.softwares.bannari.whatstouch.utils;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
-import android.os.StrictMode;
+import android.util.Log;
+
+import androidx.core.content.FileProvider;
 
 import com.softwares.bannari.whatstouch.R;
 
@@ -34,65 +38,102 @@ public class Util {
     }
 
     public static void shareMultipleFiles(String path, Activity activity) {
-
+        if (path == null || activity == null) return;
         File folder = new File(path);
         final File[] sortedByDate = folder.listFiles();
-        if (Objects.requireNonNull(sortedByDate).length == 0) {
+        if (sortedByDate == null || sortedByDate.length == 0) {
             return;
         }
 
         Arrays.sort(sortedByDate, LastModifiedFileComparator.LASTMODIFIED_COMPARATOR);
-        shareMultiple(Arrays.asList(sortedByDate), activity);
-    }
-
-    private static void shareMultiple(List<File> files, Activity activity) {
-        StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
-        StrictMode.setVmPolicy(builder.build());
-
         ArrayList<Uri> uris = new ArrayList<>();
-        for (File file : files) {
-            uris.add(Uri.fromFile(file));
+        for (File file : sortedByDate) {
+            Uri uri = toShareableUri(activity, Uri.fromFile(file));
+            if (uri != null) uris.add(uri);
         }
         startShareIntent(activity, uris);
     }
 
     public static void shareMultipleWithPath(List<String> files, Activity activity) {
-        StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
-        StrictMode.setVmPolicy(builder.build());
-
-        if (files.size() == 0) {
+        if (files == null || files.size() == 0 || activity == null) {
             return;
         }
         ArrayList<Uri> uris = new ArrayList<>();
         for (String file : files) {
-            uris.add(Uri.parse(file));
+            if (file == null) continue;
+            Uri uri = Uri.parse(file);
+            if (uri.getScheme() == null) {
+                uri = Uri.fromFile(new File(file));
+            }
+            uri = toShareableUri(activity, uri);
+            if (uri != null) uris.add(uri);
         }
         startShareIntent(activity, uris);
     }
 
+    /**
+     * file:// URIs must never leave the app on API 24+ (FileUriExposedException / unreadable on
+     * scoped storage), so they are mapped to our FileProvider. content:// URIs are passed through.
+     */
+    public static Uri toShareableUri(Context context, Uri uri) {
+        if (uri == null) return null;
+        if ("file".equals(uri.getScheme()) && uri.getPath() != null) {
+            try {
+                return FileProvider.getUriForFile(context, context.getPackageName() + ".provider", new File(uri.getPath()));
+            } catch (IllegalArgumentException e) {
+                Log.w("Util", "File is outside FileProvider paths: " + uri, e);
+                return null;
+            }
+        }
+        return uri;
+    }
+
     private static void startShareIntent(Activity activity, ArrayList<Uri> uris) {
+        if (uris.isEmpty()) return;
         final Intent intent = new Intent(Intent.ACTION_SEND_MULTIPLE);
-        intent.setType("video/*");
+        intent.setType("*/*");
         intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
-        activity.startActivity(Intent.createChooser(intent, activity.getResources().getString(R.string.share_to)));
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        ClipData clipData = ClipData.newRawUri("", uris.get(0));
+        for (int i = 1; i < uris.size(); i++) {
+            clipData.addItem(new ClipData.Item(uris.get(i)));
+        }
+        intent.setClipData(clipData);
+        try {
+            activity.startActivity(Intent.createChooser(intent, activity.getResources().getString(R.string.share_to)));
+        } catch (ActivityNotFoundException e) {
+            Log.w("Util", "No activity to share with", e);
+        }
     }
 
     public static void shareText(Activity activity, String shareBody) {
-
+        if (activity == null) return;
         Intent intent = new Intent(Intent.ACTION_SEND);
 
         intent.setType("text/plain");
         intent.putExtra(Intent.EXTRA_TEXT, shareBody);
 
-        activity.startActivity(Intent.createChooser(intent, activity.getResources().getString(R.string.share_to)));
+        try {
+            activity.startActivity(Intent.createChooser(intent, activity.getResources().getString(R.string.share_to)));
+        } catch (ActivityNotFoundException e) {
+            Log.w("Util", "No activity to share with", e);
+        }
     }
 
     public static void openBrowser(String url, Context context) {
+        if (url == null || context == null) return;
         if (!url.startsWith("http://") && !url.startsWith("https://"))
-            url = "http://" + url;
+            url = "https://" + url;
         Intent i = new Intent(Intent.ACTION_VIEW);
         i.setData(Uri.parse(url));
-        context.startActivity(i);
+        if (!(context instanceof Activity)) {
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        }
+        try {
+            context.startActivity(i);
+        } catch (ActivityNotFoundException e) {
+            Log.w("Util", "No browser available", e);
+        }
     }
 
 
@@ -112,25 +153,27 @@ public class Util {
     }
 
     public static Bitmap.CompressFormat getImageFormat(String type) {
-
-
-        if (type.equals(Bitmap.CompressFormat.PNG.name())) {
-            return Bitmap.CompressFormat.PNG;
-        } else if (type.equals(Bitmap.CompressFormat.JPEG.name())) {
-            return Bitmap.CompressFormat.JPEG;
-        } else if (type.equals(Bitmap.CompressFormat.WEBP.name())) {
-            return Bitmap.CompressFormat.WEBP;
-        } else {
+        if (type == null) {
             return Bitmap.CompressFormat.JPEG;
         }
-
-
+        String t = type.toLowerCase(java.util.Locale.ROOT);
+        if (t.equals("png") || t.equals("image/png")) {
+            return Bitmap.CompressFormat.PNG;
+        } else if (t.equals("webp") || t.equals("image/webp")) {
+            return Bitmap.CompressFormat.WEBP;
+        }
+        return Bitmap.CompressFormat.JPEG;
     }
 
     public static void deleteRecursive(File fileOrDirectory) {
-        if (fileOrDirectory.isDirectory())
-            for (File child : Objects.requireNonNull(fileOrDirectory.listFiles()))
-                deleteRecursive(child);
+        if (fileOrDirectory == null) return;
+        if (fileOrDirectory.isDirectory()) {
+            File[] children = fileOrDirectory.listFiles();
+            if (children != null) {
+                for (File child : children)
+                    deleteRecursive(child);
+            }
+        }
 
         fileOrDirectory.delete();
     }

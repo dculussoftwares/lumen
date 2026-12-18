@@ -18,7 +18,7 @@ import java.util.Objects;
 public class Splitter {
 
     private final SplitterDelegate delegate;
-    private boolean stop = false;
+    private volatile boolean stop = false;
 
     public Splitter(SplitterDelegate splitterDelegate) {
         this.delegate = splitterDelegate;
@@ -40,18 +40,23 @@ public class Splitter {
             this.delegate.started();
         }
         int cutSequence = 1;
-        while ((((double) iteration) < videoTotalLength) && (!stop)) {
-            int singleSplitDuration = iteration + (splitDuration * 1000);
-            String cuttedVideoName = desLocation + File.separator + "Part_" + cutSequence + ".mp4";
-            assert delegate != null;
-            delegate.parts(cutSequence);
+        try {
+            while ((((double) iteration) < videoTotalLength) && (!stop)) {
+                int singleSplitDuration = iteration + (splitDuration * 1000);
+                String cuttedVideoName = desLocation + File.separator + "Part_" + cutSequence + ".mp4";
+                if (delegate != null) {
+                    delegate.parts(cutSequence);
+                }
 
-            trim(iteration, singleSplitDuration, cuttedVideoName, trackCount, mediaExtractor, uri, context);
-            cutSequence++;
-            iteration = singleSplitDuration;
+                trim(iteration, singleSplitDuration, cuttedVideoName, trackCount, mediaExtractor, uri, context);
+                cutSequence++;
+                iteration = singleSplitDuration;
 
+            }
+        } finally {
+            mediaExtractor.release();
         }
-        if (this.delegate != null) {
+        if (this.delegate != null && !stop) {
             this.delegate.completed();
         }
 
@@ -78,10 +83,16 @@ public class Splitter {
             iterations = 4096;
         }
         MediaMetadataRetriever mediaMetadataRetriever = new MediaMetadataRetriever();
-        mediaMetadataRetriever.setDataSource(context, uri);
-        String extractMetadata = mediaMetadataRetriever.extractMetadata(24);
-        if (extractMetadata != null && (parseInt = Integer.parseInt(extractMetadata)) >= 0) {
-            mediaMuxer.setOrientationHint(parseInt);
+        try {
+            mediaMetadataRetriever.setDataSource(context, uri);
+            String extractMetadata = mediaMetadataRetriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION);
+            if (extractMetadata != null && (parseInt = Integer.parseInt(extractMetadata)) >= 0) {
+                mediaMuxer.setOrientationHint(parseInt);
+            }
+        } catch (RuntimeException e) {
+            e.printStackTrace();
+        } finally {
+            mediaMetadataRetriever.release();
         }
         if (startTime > 0) {
             mediaExtractor.seekTo(startTime * 1000, 2);
@@ -90,7 +101,7 @@ public class Splitter {
         MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
         try {
             mediaMuxer.start();
-            while (true) {
+            while (!stop) {
                 bufferInfo.offset = 0;
                 bufferInfo.size = mediaExtractor.readSampleData(allocate, 0);
                 if (bufferInfo.size >= 0) {
@@ -99,7 +110,10 @@ public class Splitter {
                         break;
                     }
                     bufferInfo.flags = 1;
-                    mediaMuxer.writeSampleData(hashMap.get(mediaExtractor.getSampleTrackIndex()), allocate, bufferInfo);
+                    Integer muxerTrack = hashMap.get(mediaExtractor.getSampleTrackIndex());
+                    if (muxerTrack != null) {
+                        mediaMuxer.writeSampleData(muxerTrack, allocate, bufferInfo);
+                    }
                     mediaExtractor.advance();
                 } else {
                     bufferInfo.size = 0;
@@ -109,7 +123,9 @@ public class Splitter {
                 double endTimeInSec = endTime * 1000;
                 double points = bufferInfo.presentationTimeUs / endTimeInSec;
                 double percentage = points * 100;
-                this.delegate.progress(percentage);
+                if (this.delegate != null) {
+                    this.delegate.progress(Math.min(percentage, 100d));
+                }
 
             }
             mediaMuxer.stop();

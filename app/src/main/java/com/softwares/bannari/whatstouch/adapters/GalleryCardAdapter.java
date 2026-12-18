@@ -2,6 +2,7 @@ package com.softwares.bannari.whatstouch.adapters;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.net.Uri;
 import android.os.Build;
 import android.view.LayoutInflater;
@@ -49,22 +50,8 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         this.mediaModelList = mediaModelList;
         totalDataList.addAll(mediaModelList);
 
-        AdsManager adsManager = new AdsManager(context);
-        final List<NativeAd> ads = new ArrayList<>();
-        adsManager.createUnifiedAds(2, false ? R.string.ads_native_uid_demo : R.string.ads_native_latest_oldercuts, new AdUnifiedListening() {
-            @Override
-            public void onNativeAdLoaded(NativeAd unifiedNativeAd) {
-                ads.add(unifiedNativeAd);
-                if (!getAdLoader().isLoading()) {
-                    if (ads.size() >= 1 && totalDataList.size() >= 3)
-                        totalDataList.add(0, ads.get(0));
-                    if (mediaModelList.size() >= 3 && ads.size() >= 2 && totalDataList.size() >= 3)
-                        totalDataList.add(2, ads.get(1));
-                    notifyDataSetChanged();
-                }
-
-            }
-        });
+        // Native ads are intentionally not injected here: this adapter has no ad view type, and
+        // inserting a NativeAd into the list made onBindViewHolder throw ClassCastException.
         notifyDataSetChanged();
 
     }
@@ -80,74 +67,78 @@ public class GalleryCardAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         return new LatestUpdatesGalleryViewHolders(view);
     }
 
+    private static Activity activityOf(Context context) {
+        while (context instanceof ContextWrapper) {
+            if (context instanceof Activity) return (Activity) context;
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        return null;
+    }
+
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        int viewType = getItemViewType(position);
-//        if (viewType == TYPE_AD) {
-//            AdTemplateViewHolderCard vh = (AdTemplateViewHolderCard) holder;
-//            vh.setUnifiedNativeAd((UnifiedNativeAd) totalDataList.get(position));
-//            return;
-//        }
-
-        LatestUpdatesGalleryViewHolders latestUpdatesGalleryViewHolders = (LatestUpdatesGalleryViewHolders) holder;
+        if (!(totalDataList.get(position) instanceof MediaModel)) {
+            return;
+        }
+        LatestUpdatesGalleryViewHolders vh = (LatestUpdatesGalleryViewHolders) holder;
         MediaModel mediaModel = (MediaModel) totalDataList.get(position);
 
+        Object source = (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q && mediaModel.getLegacyPath() != null)
+                ? mediaModel.getLegacyPath()
+                : (mediaModel.getUriPath() != null ? Uri.parse(mediaModel.getUriPath()) : mediaModel.getLegacyPath());
+        if (source != null) {
+            RequestOptions centerCrop = new RequestOptions().override(vh.olderCutsThumbnail.getWidth(), vh.olderCutsThumbnail.getHeight()).centerCrop();
+            Glide.with(vh.itemView).asBitmap().apply(centerCrop).load(source).transition(BitmapTransitionOptions.withCrossFade()).into(vh.olderCutsThumbnail);
+        }
 
-        RequestOptions centerCrop = new RequestOptions().override(latestUpdatesGalleryViewHolders.olderCutsThumbnail.getWidth(), latestUpdatesGalleryViewHolders.olderCutsThumbnail.getHeight()).centerCrop();
-        Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getLegacyPath() != null ? mediaModel.getLegacyPath() : Uri.parse(mediaModel.getUriPath())).transition(BitmapTransitionOptions.withCrossFade()).into(latestUpdatesGalleryViewHolders.olderCutsThumbnail);
+        vh.olderCutsThumbnail.setOnClickListener(view -> method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList));
 
-
-        latestUpdatesGalleryViewHolders.olderCutsThumbnail.setOnClickListener(view -> method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList));
-
-        latestUpdatesGalleryViewHolders.galleryViewDeleteBtn.setOnClickListener(v -> {
+        vh.galleryViewDeleteBtn.setOnClickListener(v -> {
 
             ArrayList<String> selectedMedia = new ArrayList<>();
 
             if (mediaModel.setLegacyFolderPath != null) {
-
                 if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
                     selectedMedia.add(mediaModel.getFolderUriPath());
                 } else {
                     selectedMedia.add(mediaModel.setLegacyFolderPath);
                 }
-
             } else if (mediaModel.getUriPath() != null || mediaModel.getLegacyPath() != null) {
-
                 if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
                     selectedMedia.add(mediaModel.getUriPath());
                 } else {
                     selectedMedia.add(mediaModel.getLegacyPath());
                 }
-
             }
+            selectedMedia.removeAll(java.util.Collections.singleton((String) null));
+            if (selectedMedia.isEmpty()) return;
 
-            new DeleteService(selectedMedia, context).delete();
+            new DeleteService(selectedMedia, context.getApplicationContext()).delete();
 
-            totalDataList.remove(position);
+            totalDataList.remove(mediaModel);
             notifyDataSetChanged();
         });
 
         if (mediaModel.setLegacyFolderPath == null || mediaModel.setLegacyFolderPath.length() == 0) {
-            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> {
-
+            vh.shareBtn.setOnClickListener(view -> {
+                Activity activity = activityOf(context);
+                if (activity == null) return;
                 final ArrayList<String> selectedPaths = new ArrayList<>();
-
-                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-                    selectedPaths.add(mediaModel.getUriPath());
-                } else {
-                    selectedPaths.add(mediaModel.getLegacyPath());
-                }
-
-
-                Util.shareMultipleWithPath(selectedPaths, (Activity) context);
+                String path = Build.VERSION.SDK_INT > Build.VERSION_CODES.Q ? mediaModel.getUriPath() : mediaModel.getLegacyPath();
+                if (path == null) path = mediaModel.getUriPath();
+                if (path == null) return;
+                selectedPaths.add(path);
+                Util.shareMultipleWithPath(selectedPaths, activity);
             });
         } else {
-            latestUpdatesGalleryViewHolders.shareBtn.setOnClickListener(view -> Util.shareMultipleFiles(mediaModel.setLegacyFolderPath, (Activity) context));
+            vh.shareBtn.setOnClickListener(view -> {
+                Activity activity = activityOf(context);
+                if (activity != null) {
+                    Util.shareMultipleFiles(mediaModel.setLegacyFolderPath, activity);
+                }
+            });
         }
-        if (mediaModel.mediaType == MediaType.PHOTO) {
-            latestUpdatesGalleryViewHolders.galleryViewPlayBtn.setVisibility(View.GONE);
-        } else
-            latestUpdatesGalleryViewHolders.galleryViewPlayBtn.setVisibility(View.VISIBLE);
+        vh.galleryViewPlayBtn.setVisibility(mediaModel.mediaType == MediaType.PHOTO ? View.GONE : View.VISIBLE);
     }
 
     @Override

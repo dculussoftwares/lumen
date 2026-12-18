@@ -25,6 +25,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.annotation.Nullable;
 import androidx.cardview.widget.CardView;
 import androidx.fragment.app.Fragment;
@@ -69,6 +70,7 @@ public class SavedStatusFragment extends Fragment {
     MultiSelectionListners multiSelectionListners;
     public final ArrayList<String> selectedMediaPath = new ArrayList<>();
     View selectionActionBar;
+    private boolean receiverRegistered = false;
 
     public SavedStatusFragment() {
     }
@@ -80,7 +82,6 @@ public class SavedStatusFragment extends Fragment {
         Bundle bundle = new Bundle();
         bundle.putString(FirebaseAnalytics.Param.SCREEN_NAME, "SavedScreen");
         mFirebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
-        requireActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
     }
 
     @Nullable
@@ -109,11 +110,10 @@ public class SavedStatusFragment extends Fragment {
         downloadAllSection = view.findViewById(R.id.download_all_selected);
         selectionActionBar = view.findViewById(R.id.selection_action_bar);
         noOfSelectedItem = view.findViewById(R.id.no_of_selected_item);
+        setupViews();
     }
 
-    @Override
-    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
-        super.onActivityCreated(savedInstanceState);
+    private void setupViews() {
 
         galleryLoadingProgressBar.setIndeterminateDrawable(new Wave());
         galleryRecyclerView.setLayoutManager(new GridLayoutManager(getActivity(), 3));
@@ -126,15 +126,13 @@ public class SavedStatusFragment extends Fragment {
             mFirebaseAnalytics.logEvent("btn_application_link_share", buttonBundles);
         });
         mediaTypeChipGroup.setOnCheckedChangeListener((group, checkedId) -> {
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
-            loadGalleryTask.execute();
+            reloadGallery();
         });
 
         removeAllSection.setOnClickListener(v -> {
-            galleryAdapter.removeAllItems();
+            if (galleryAdapter != null) galleryAdapter.removeAllItems();
             selectedMediaPath.clear();
-            loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
-            loadGalleryTask.execute();
+            reloadGallery();
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_remove_all_in_saved_status", buttonBundles);
@@ -144,7 +142,9 @@ public class SavedStatusFragment extends Fragment {
         shareAllSelection.setOnClickListener(v -> {
 
 
-            Util.shareMultipleWithPath(selectedMediaPath, getActivity());
+            if (getActivity() != null) {
+                Util.shareMultipleWithPath(new ArrayList<>(selectedMediaPath), getActivity());
+            }
             selectedMediaPath.clear();
 
             Bundle buttonBundles = new Bundle();
@@ -153,13 +153,10 @@ public class SavedStatusFragment extends Fragment {
         });
         deleteAllSelection.setOnClickListener(v -> {
             if (selectedMediaPath.size() != 0) {
-                new DeleteService(selectedMediaPath, getContext()).delete();
-
-                deleteActionDialog = new DeleteActionDialog(getString(R.string.deleting), selectedMediaPath.size() + " " + getString(R.string.items_selected), selectedMediaPath.size(), getActivity());
-
+                final ArrayList<String> toDelete = new ArrayList<>(selectedMediaPath);
+                deleteActionDialog = new DeleteActionDialog(getString(R.string.deleting), toDelete.size() + " " + getString(R.string.items_selected), toDelete.size(), requireActivity());
                 deleteActionDialog.showDialog();
-
-                galleryAdapter.notifyDataSetChanged();
+                new DeleteService(toDelete, requireContext().getApplicationContext()).delete();
 
                 selectedMediaPath.clear();
                 Toast.makeText(getContext(), getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
@@ -211,11 +208,36 @@ public class SavedStatusFragment extends Fragment {
     public void onResume() {
         super.onResume();
         selectionActionBar.setVisibility(View.GONE);
-        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
-        loadGalleryTask.execute();
+        reloadGallery();
+        if (loadAdsTask != null) {
+            loadAdsTask.cancel(true);
+        }
         loadAdsTask = new LoadAdsTasks(getContext(), getActivity());
         loadAdsTask.execute();
-        requireActivity().registerReceiver(deleteBroadcastReciver, new IntentFilter(DELETE_JOB_PROGRESS_ACTION));
+        if (!receiverRegistered) {
+            ContextCompat.registerReceiver(requireContext(), deleteBroadcastReciver,
+                    new IntentFilter(DELETE_JOB_PROGRESS_ACTION), ContextCompat.RECEIVER_NOT_EXPORTED);
+            receiverRegistered = true;
+        }
+    }
+
+    private void reloadGallery() {
+        if (!isAdded() || getView() == null || mediaTypeChipGroup == null) return;
+        if (loadGalleryTask != null) {
+            loadGalleryTask.cancel(true);
+        }
+        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
+        loadGalleryTask.execute();
+    }
+
+    private void unregisterDeleteReceiver() {
+        if (!receiverRegistered) return;
+        receiverRegistered = false;
+        try {
+            requireContext().unregisterReceiver(deleteBroadcastReciver);
+        } catch (Exception e) {
+            Log.w("SavedStatus", "unregister failed", e);
+        }
     }
 
     @Override
@@ -227,11 +249,8 @@ public class SavedStatusFragment extends Fragment {
         if (loadAdsTask != null) {
             loadAdsTask.cancel(true);
         }
-        try {
-            requireActivity().unregisterReceiver(deleteBroadcastReciver);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        unregisterDeleteReceiver();
+        galleryAdapter = null;
     }
 
     @SuppressLint("StaticFieldLeak")
@@ -243,6 +262,7 @@ public class SavedStatusFragment extends Fragment {
         ArrayList galleryList = new ArrayList<>();
         final View todayStatusEmpty;
         final View selectionAction;
+        private final int checkedMediaId;
         final OnClick onClick = (OnClick) position -> {
 
             Bundle bundle = new Bundle();
@@ -263,21 +283,25 @@ public class SavedStatusFragment extends Fragment {
             this.shotsCount = shotsCount;
             this.todayStatusEmpty = todayStatusEmpty;
             this.selectionAction = selectionAction;
+            this.checkedMediaId = mediaTypeChipGroup.getCheckedChipId();
         }
 
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-            requireActivity().runOnUiThread(() -> {
-                galleryLoadingProgressBar.setVisibility(View.VISIBLE);
-                selectionAction.setVisibility(View.GONE);
-            });
+            galleryLoadingProgressBar.setVisibility(View.VISIBLE);
+            selectionAction.setVisibility(View.GONE);
         }
 
         @Override
         protected Void doInBackground(Void... voids) {
 
-            galleryList = mediaTypeChipGroupCheckedAction(mediaTypeChipGroup.getCheckedChipId());
+            try {
+                galleryList = mediaTypeChipGroupCheckedAction(checkedMediaId);
+            } catch (Exception e) {
+                Log.e("SavedStatus", "Gallery load failed", e);
+                galleryList = new ArrayList<>();
+            }
 
             return null;
         }
@@ -286,7 +310,8 @@ public class SavedStatusFragment extends Fragment {
         protected void onPostExecute(Void aVoid) {
 
             super.onPostExecute(aVoid);
-            requireActivity().runOnUiThread(() -> {
+            if (!isAdded() || getView() == null || isCancelled()) return;
+            {
                 galleryLoadingProgressBar.setVisibility(View.GONE);
                 galleryAdapter = new GalleryAdapter(method, getContext(), multiSelectionListners);
                 galleryAdapter.setGallery(galleryList);
@@ -298,14 +323,14 @@ public class SavedStatusFragment extends Fragment {
                 }
                 galleryRecyclerView.setAdapter(galleryAdapter);
                 SharedPreferences sharedPref =
-                        PreferenceManager.getDefaultSharedPreferences(getContext());
+                        PreferenceManager.getDefaultSharedPreferences(requireContext());
                 boolean animationOption = sharedPref.getBoolean
                         (getResources().getString(R.string.disable_animation_key), false);
                 if (animationOption) {
                     galleryRecyclerView.setLayoutAnimation(animationController);
                 }
                 galleryAdapter.notifyDataSetChanged();
-            });
+            }
         }
     }
 
@@ -344,8 +369,7 @@ public class SavedStatusFragment extends Fragment {
                     deleteActionDialog.setProgressValue(deletedItemCount);
                     if (!deleteState) {
                         deleteActionDialog.dismiss();
-                        loadGalleryTask = new LoadGalleryTask(mediaTypeChipGroup, galleryRecyclerView, galleryLoadingProgressBar, shotsCount, savedStatusEmpty, selectionActionBar);
-                        loadGalleryTask.execute();
+                        reloadGallery();
                         galleryAdapter.notifyDataSetChanged();
                     }
                 }
@@ -356,11 +380,6 @@ public class SavedStatusFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        try {
-            requireActivity().unregisterReceiver(deleteBroadcastReciver);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        unregisterDeleteReceiver();
     }
 }
-

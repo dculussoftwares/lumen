@@ -95,73 +95,75 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
         return new GalleryViewHolder(view);
     }
 
+    private static Object loadModelFor(MediaModel mediaModel) {
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q && mediaModel.getLegacyPath() != null) {
+            return mediaModel.getLegacyPath();
+        }
+        return mediaModel.getUriPath() != null ? Uri.parse(mediaModel.getUriPath()) : mediaModel.getLegacyPath();
+    }
+
+    private static String pathOf(MediaModel mediaModel) {
+        String path = Build.VERSION.SDK_INT > Build.VERSION_CODES.Q ? mediaModel.getUriPath() : mediaModel.getLegacyPath();
+        return path != null ? path : mediaModel.getUriPath();
+    }
+
+    private static void applySelection(GalleryViewHolder vh, boolean selected) {
+        vh.selected_media.setVisibility(selected ? View.VISIBLE : View.GONE);
+        vh.un_selected_media.setVisibility(selected ? View.GONE : View.VISIBLE);
+        if (!selected) {
+            vh.selected_media.setBackgroundColor(Color.TRANSPARENT);
+        }
+    }
+
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        int itemViewType = getItemViewType(position);
-//        if (itemViewType == TYPE_AD) {
-//            AdTemplateViewHolder vh = (AdTemplateViewHolder) holder;
-//            vh.setUnifiedNativeAd((UnifiedNativeAd) totalDataList.get(position));
-//            return;
-//        }
+        if (!(totalDataList.get(position) instanceof MediaModel)) {
+            return;
+        }
         GalleryViewHolder galleryViewHolder = (GalleryViewHolder) holder;
         MediaModel mediaModel = (MediaModel) totalDataList.get(position);
-        RequestOptions centerCrop = new RequestOptions().override(galleryViewHolder.imageView.getWidth(), galleryViewHolder.imageView.getHeight()).centerCrop();
-        Glide.with(context).asBitmap().apply(centerCrop).load(mediaModel.getLegacyPath() != null ? mediaModel.getLegacyPath() : Uri.parse(mediaModel.getUriPath())).transition(BitmapTransitionOptions.withCrossFade()).into(galleryViewHolder.imageView);
-        if (mediaModel.mediaType == MediaType.PHOTO) {
-            galleryViewHolder.imageViewPlay.setVisibility(View.GONE);
-        } else if (mediaModel.mediaType == MediaType.VIDEO) {
-            galleryViewHolder.imageViewPlay.setVisibility(View.VISIBLE);
-        } else {
-            galleryViewHolder.imageViewPlay.setVisibility(View.GONE);
+        Object source = loadModelFor(mediaModel);
+        if (source != null) {
+            RequestOptions centerCrop = new RequestOptions().override(galleryViewHolder.imageView.getWidth(), galleryViewHolder.imageView.getHeight()).centerCrop();
+            Glide.with(galleryViewHolder.itemView).asBitmap().apply(centerCrop).load(source).transition(BitmapTransitionOptions.withCrossFade()).into(galleryViewHolder.imageView);
         }
+        galleryViewHolder.imageViewPlay.setVisibility(mediaModel.mediaType == MediaType.VIDEO ? View.VISIBLE : View.GONE);
+        applySelection(galleryViewHolder, mediaModel.isSelected);
 
         galleryViewHolder.imageView.setOnClickListener(view -> {
             if (isLongSelected) {
-                clickItem(galleryViewHolder, position);
+                toggle(galleryViewHolder, mediaModel);
             } else {
-                method.click(mediaModel.index, (ArrayList<MediaModel>) mediaModelList);
+                method.click(mediaModel.index, mediaModelList);
             }
         });
 
         galleryViewHolder.imageView.setOnLongClickListener(v -> {
-            mediaModel.isSelected = true;
             isLongSelected = true;
             multiSelectionListners.selectActionBar(true);
-            clickItem(galleryViewHolder, position);
+            if (!mediaModel.isSelected) {
+                toggle(galleryViewHolder, mediaModel);
+            }
             return true;
         });
         galleryViewHolder.un_selected_media.setOnClickListener(v -> {
-            mediaModel.isSelected = true;
             isLongSelected = true;
             multiSelectionListners.selectActionBar(true);
-            clickItem(galleryViewHolder, position);
-//            return true;
+            if (!mediaModel.isSelected) {
+                toggle(galleryViewHolder, mediaModel);
+            }
         });
     }
 
-    private void clickItem(GalleryViewHolder galleryViewHolder, int position) {
-        if (galleryViewHolder.selected_media.getVisibility() == View.GONE) {
-            galleryViewHolder.selected_media.setVisibility(View.VISIBLE);
-            galleryViewHolder.un_selected_media.setVisibility(View.GONE);
-            Object mediaModel = totalDataList.get(position);
-            if ((mediaModel instanceof MediaModel)) {
-                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-                    multiSelectionListners.selectedItem(((MediaModel) mediaModel).getUriPath());
-                } else {
-                    multiSelectionListners.selectedItem(((MediaModel) mediaModel).getLegacyPath());
-                }
-
-            }
+    private void toggle(GalleryViewHolder vh, MediaModel mediaModel) {
+        mediaModel.isSelected = !mediaModel.isSelected;
+        applySelection(vh, mediaModel.isSelected);
+        String path = pathOf(mediaModel);
+        if (path == null) return;
+        if (mediaModel.isSelected) {
+            multiSelectionListners.selectedItem(path);
         } else {
-            galleryViewHolder.selected_media.setVisibility(View.GONE);
-            galleryViewHolder.un_selected_media.setVisibility(View.VISIBLE);
-            galleryViewHolder.selected_media.setBackgroundColor(Color.TRANSPARENT);
-
-            Object mediaModel = totalDataList.get(position);
-            if ((mediaModel instanceof MediaModel)) {
-                multiSelectionListners.removedItem(((MediaModel) mediaModel).uriPath);
-            }
-
+            multiSelectionListners.removedItem(path);
         }
     }
 
@@ -177,6 +179,12 @@ public class GalleryAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 
     public void removeAllItems() {
         isLongSelected = false;
+        for (Object o : totalDataList) {
+            if (o instanceof MediaModel) {
+                ((MediaModel) o).isSelected = false;
+            }
+        }
         multiSelectionListners.selectActionBar(false);
+        notifyDataSetChanged();
     }
 }

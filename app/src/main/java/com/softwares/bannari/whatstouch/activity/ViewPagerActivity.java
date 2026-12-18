@@ -1,5 +1,7 @@
 package com.softwares.bannari.whatstouch.activity;
 
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -17,7 +19,11 @@ import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.viewpager.widget.ViewPager;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
@@ -35,6 +41,8 @@ import com.softwares.bannari.whatstouch.utils.ZoomOutTransformation;
 import com.softwares.bannari.whatstouch.adapters.ViewPagerAdapter;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.MediaModel;
+import com.softwares.bannari.whatstouch.models.MediaType;
+import com.softwares.bannari.whatstouch.utils.Util;
 import com.softwares.bannari.whatstouch.models.Method;
 import com.softwares.bannari.whatstouch.models.ViewPagerModel;
 import com.softwares.bannari.whatstouch.tasks.DeleteService;
@@ -78,8 +86,16 @@ public class ViewPagerActivity extends LocalizationActivity {
 
         Intent in = getIntent();
         int selectedPosition = in.getIntExtra("position", 0);
-        showArray = (ArrayList<MediaModel>) getIntent().getSerializableExtra("GL");
-        ViewPagerModel viewPagerModel = (ViewPagerModel) getIntent().getSerializableExtra(Constants.VIEW_PAGER_MODEL);
+        showArray = readMediaList(in);
+        ViewPagerModel viewPagerModel = readViewPagerModel(in);
+        if (showArray == null || showArray.isEmpty() || viewPagerModel == null) {
+            // Nothing to show (e.g. process was recreated without extras).
+            finish();
+            return;
+        }
+        if (selectedPosition < 0 || selectedPosition >= showArray.size()) {
+            selectedPosition = 0;
+        }
 
         myAnim = AnimationUtils.loadAnimation(ViewPagerActivity.this, R.anim.bounce);
 
@@ -90,7 +106,7 @@ public class ViewPagerActivity extends LocalizationActivity {
 
 
         Sprite doubleBounce = new Wave();
-        doubleBounce.setColor(R.color.loading_wave);
+        doubleBounce.setColor(ContextCompat.getColor(this, R.color.loading_wave));
         ProgressBar progressBar = findViewById(R.id.viewpager_spinkit);
         progressBar.setIndeterminateDrawable(doubleBounce);
         progressBar.setVisibility(View.GONE);
@@ -120,8 +136,11 @@ public class ViewPagerActivity extends LocalizationActivity {
         toolbar.setTitle("");
         setSupportActionBar(toolbar);
 
-        Objects.requireNonNull(getSupportActionBar()).setDisplayHomeAsUpEnabled(true);
-        getSupportActionBar().setDisplayShowHomeEnabled(true);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setDisplayShowHomeEnabled(true);
+        }
+        applyBottomInset();
 
         ZoomOutTransformation zoomOutTransformation = new ZoomOutTransformation();
         viewPager.setPageTransformer(true, zoomOutTransformation);
@@ -131,12 +150,12 @@ public class ViewPagerActivity extends LocalizationActivity {
 
         downloadLayout.setOnClickListener(view -> {
             download.startAnimation(myAnim);
+            MediaModel current = currentMedia();
+            if (current == null) return;
             ArrayList<String> selectedMedia = new ArrayList<>();
-            if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-                selectedMedia.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
-            } else {
-                selectedMedia.add(showArray.get(viewPager.getCurrentItem()).getLegacyPath());
-            }
+            String path = pathOf(current);
+            if (path == null) return;
+            selectedMedia.add(path);
 
             new DownloadService(selectedMedia, getApplicationContext()).download();
 
@@ -146,28 +165,28 @@ public class ViewPagerActivity extends LocalizationActivity {
         });
         repostLayout.setOnClickListener(view -> {
             repost.startAnimation(myAnim);
-            MediaModel mediaModel = showArray.get(viewPager.getCurrentItem());
-            method.share(mediaModel.getUriPath(), mediaModel.mediaType);
+            MediaModel mediaModel = currentMedia();
+            if (mediaModel == null || mediaModel.getUriPath() == null) return;
+            shareMedia(mediaModel);
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent("btn_in_view_pager_repost", buttonBundles);
         });
         deleteLayout.setOnClickListener(view -> {
             delete.startAnimation(myAnim);
-            if (showArray.size() != 0) {
+            MediaModel current = currentMedia();
+            if (current != null) {
 
                 ArrayList<String> mediaArrayList = new ArrayList<>();
-                if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-                    mediaArrayList.add(showArray.get(viewPager.getCurrentItem()).getUriPath());
-                } else {
-                    mediaArrayList.add(showArray.get(viewPager.getCurrentItem()).getLegacyPath());
+                String path = pathOf(current);
+                if (path != null) {
+                    mediaArrayList.add(path);
+                    new DeleteService(mediaArrayList, getApplicationContext()).delete();
                 }
 
-                new DeleteService(mediaArrayList, getApplicationContext()).delete();
-
-                showArray.remove(viewPager.getCurrentItem());
+                showArray.remove(current);
                 showAdapter.notifyDataSetChanged();
                 if (showArray.size() == 0) {
-                    onBackPressed();
+                    finish();
                 }
                 Toast.makeText(ViewPagerActivity.this, getResources().getString(R.string.delete_msg), Toast.LENGTH_SHORT).show();
             }
@@ -177,18 +196,19 @@ public class ViewPagerActivity extends LocalizationActivity {
 
         profileLayout.setOnClickListener(view -> {
             profile.startAnimation(myAnim);
-            Uri uri;
-            if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-                uri = Uri.parse(showArray.get(viewPager.getCurrentItem()).getUriPath());
-            } else {
-                uri = FileProvider.getUriForFile(ViewPagerActivity.this, BuildConfig.APPLICATION_ID + ".provider", new File(showArray.get(viewPager.getCurrentItem()).getLegacyPath()));
-
-            }
+            MediaModel current = currentMedia();
+            Uri uri = current == null ? null : Util.toShareableUri(this, current.getUriPath() != null
+                    ? Uri.parse(current.getUriPath()) : Uri.fromFile(new File(current.getLegacyPath())));
+            if (uri == null) return;
             Intent intents = new Intent(Intent.ACTION_ATTACH_DATA);
-            intents.setDataAndType(uri, "image/jpg");
+            intents.setDataAndType(uri, "image/*");
             intents.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            intents.putExtra("mimeType", "image/jpg");
-            startActivityForResult(Intent.createChooser(intents, "Set image as"), 200);
+            intents.putExtra("mimeType", "image/*");
+            try {
+                startActivity(Intent.createChooser(intents, getString(R.string.set_as_profile)));
+            } catch (ActivityNotFoundException e) {
+                Toast.makeText(this, R.string.file_selection_error_msg, Toast.LENGTH_SHORT).show();
+            }
 
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(view.getId()));
             mFirebaseAnalytics.logEvent("btn_in_view_pager_profile", buttonBundles);
@@ -213,31 +233,117 @@ public class ViewPagerActivity extends LocalizationActivity {
 
         interstitialAdsRunnable = () -> {
             try {
-                if (mAdManagerInterstitialAd != null) {
+                if (mAdManagerInterstitialAd != null && !isFinishing() && !isDestroyed()) {
                     PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-                    boolean isScreenOn = pm.isScreenOn();
-                    if (isScreenOn) {
+                    if (pm != null && pm.isInteractive()) {
                         mAdManagerInterstitialAd.show(this);
+                        mAdManagerInterstitialAd = null;
                     }
-
                 }
+            } catch (Exception e) {
+                // Ad failures must never take the screen down.
             } finally {
-                interstitialAdsHandler.postDelayed(interstitialAdsRunnable, 60000);
+                if (!isFinishing() && !isDestroyed()) {
+                    interstitialAdsHandler.postDelayed(interstitialAdsRunnable, 60000);
+                }
             }
         };
-        interstitialAdsHandler.postDelayed(interstitialAdsRunnable, 10000);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (interstitialAdsRunnable != null) {
+            interstitialAdsHandler.removeCallbacks(interstitialAdsRunnable);
+            interstitialAdsHandler.postDelayed(interstitialAdsRunnable, 10000);
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (interstitialAdsRunnable != null) {
+            interstitialAdsHandler.removeCallbacks(interstitialAdsRunnable);
+        }
+        super.onPause();
+    }
+
+    private MediaModel currentMedia() {
+        if (showArray == null || viewPager == null) return null;
+        int position = viewPager.getCurrentItem();
+        if (position < 0 || position >= showArray.size()) return null;
+        return showArray.get(position);
+    }
+
+    private static String pathOf(MediaModel model) {
+        String path = Build.VERSION.SDK_INT > Build.VERSION_CODES.Q ? model.getUriPath() : model.getLegacyPath();
+        return path != null ? path : model.getUriPath();
+    }
+
+    private void shareMedia(MediaModel mediaModel) {
+        Uri uri = Util.toShareableUri(this, Uri.parse(mediaModel.getUriPath()));
+        if (uri == null) return;
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType(mediaModel.mediaType == MediaType.PHOTO ? "image/*" : "video/*");
+        shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.app_link));
+        shareIntent.putExtra(Intent.EXTRA_STREAM, uri);
+        shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        shareIntent.setClipData(ClipData.newRawUri("", uri));
+        try {
+            startActivity(Intent.createChooser(shareIntent, getString(R.string.share_to)));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, R.string.file_selection_error_msg, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /** Keeps the bottom action bar above the navigation bar (edge-to-edge is enforced on API 35+). */
+    private void applyBottomInset() {
+        final View root = findViewById(R.id.image_show_root);
+        final View bottom = findViewById(R.id.bottom_actions);
+        if (root == null || bottom == null) return;
+        final int basePadding = bottom.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            bottom.setPadding(bottom.getPaddingLeft() , bottom.getPaddingTop(), bottom.getPaddingRight(), basePadding + bars.bottom);
+            // Left/right cutout padding for the pager content.
+            v.setPadding(bars.left, 0, bars.right, 0);
+            // Let the StatusBarView (child) still receive the top inset.
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(root);
+    }
+
+    @SuppressWarnings({"unchecked", "deprecation"})
+    private static ArrayList<MediaModel> readMediaList(Intent intent) {
+        try {
+            Object extra = intent.getSerializableExtra("GL");
+            return extra instanceof ArrayList ? (ArrayList<MediaModel>) extra : null;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    private static ViewPagerModel readViewPagerModel(Intent intent) {
+        try {
+            Object extra = intent.getSerializableExtra(Constants.VIEW_PAGER_MODEL);
+            return extra instanceof ViewPagerModel ? (ViewPagerModel) extra : null;
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     @Override
     public boolean onSupportNavigateUp() {
-        onBackPressed();
+        getOnBackPressedDispatcher().onBackPressed();
         return true;
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        interstitialAdsHandler.removeCallbacks(interstitialAdsRunnable);
+        if (interstitialAdsHandler != null && interstitialAdsRunnable != null) {
+            interstitialAdsHandler.removeCallbacks(interstitialAdsRunnable);
+        }
     }
 
 }

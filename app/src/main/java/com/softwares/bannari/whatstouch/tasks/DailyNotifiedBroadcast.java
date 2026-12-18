@@ -35,9 +35,18 @@ public class DailyNotifiedBroadcast extends BroadcastReceiver {
                         .bigPicture(myBitmap)
                         .bigLargeIcon((Bitmap) null))
                 .setContentIntent(mainActivityPendingIntent)
+                .setAutoCancel(true)
                 .setPriority(NotificationCompat.PRIORITY_HIGH);
 
-        NotificationManagerCompat notificationManager= NotificationManagerCompat.from(context);
-        notificationManager.notify(200,notificationBuilder.build());
+        NotificationManagerCompat notificationManager = NotificationManagerCompat.from(context);
+        // POST_NOTIFICATIONS is a runtime permission on Android 13+; skip silently if not granted.
+        if (!notificationManager.areNotificationsEnabled()) {
+            return;
+        }
+        try {
+            notificationManager.notify(200, notificationBuilder.build());
+        } catch (SecurityException ignored) {
+            // POST_NOTIFICATIONS revoked.
+        }
     }
 }

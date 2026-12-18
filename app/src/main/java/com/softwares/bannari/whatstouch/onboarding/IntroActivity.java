@@ -5,8 +5,6 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -40,16 +38,17 @@ public class IntroActivity extends LocalizationActivity implements AdapterView.O
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         mFirebaseAnalytics = FirebaseAnalytics.getInstance(this);
-        requestWindowFeature(Window.FEATURE_NO_TITLE);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
 
         if (restorePreData()) {
             Intent mainActivity = new Intent(getApplicationContext(), MainActivity.class);
             startActivity(mainActivity);
             finish();
+            return;
         }
 
         setContentView(R.layout.activity_intro);
+        // Layout is padded for system bars (edge-to-edge); replace splash drawable behind the bars.
+        getWindow().setBackgroundDrawableResource(R.color.white);
 
 
         btnNext = findViewById(R.id.btn_next);
@@ -78,7 +77,6 @@ public class IntroActivity extends LocalizationActivity implements AdapterView.O
         final List<ScreenItem> mList = new ArrayList<>();
         mList.add(new ScreenItem(getResources().getString(R.string.choose_your_lang), getResources().getString(R.string.choose_your_lang_desc), R.drawable.translate));
         mList.add(new ScreenItem(getResources().getString(R.string.save_whatsup_status), getResources().getString(R.string.save_status_desc), R.drawable.nav_today_image));
-        mList.add(new ScreenItem(getResources().getString(R.string.track_daily_whatsup_usage), getResources().getString(R.string.track_daily_whatsup_usage_desc), R.drawable.nav_house));
         mList.add(new ScreenItem(getResources().getString(R.string.put_whole_movies_as_whatsup_status), getResources().getString(R.string.put_whole_movies_as_whatsup_status_desc), R.drawable.nav_video_editing));
 
         //Setup viewPager

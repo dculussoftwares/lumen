@@ -5,7 +5,11 @@ import static com.softwares.bannari.whatstouch.utils.Util.shareMultipleFiles;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
+import android.media.MediaScannerConnection;
+import android.net.Uri;
+import android.os.Build;
 import android.content.Intent;
 import android.media.MediaMetadataRetriever;
 import android.os.AsyncTask;
@@ -22,6 +26,8 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
@@ -62,7 +68,8 @@ import antonkozyriatskyi.circularprogressindicator.CircularProgressIndicator;
 import ru.tinkoff.scrollingpagerindicator.ScrollingPagerIndicator;
 
 public class VideoSlicerFragment extends Fragment {
-    private static final int REQUEST_FOR_VIDEO_FILE = 1000;
+    private final ActivityResultLauncher<String> pickVideoLauncher =
+            registerForActivityResult(new ActivityResultContracts.GetContent(), this::onVideoPicked);
     long instances = 1;
     Thread thread;
     Splitter splitter;
@@ -90,10 +97,20 @@ public class VideoSlicerFragment extends Fragment {
     AdsManager adsManager;
     private FirebaseAnalytics mFirebaseAnalytics;
 
+    private void runOnUi(Runnable r) {
+        Activity a = getActivity();
+        if (a == null || !isAdded()) return;
+        a.runOnUiThread(() -> {
+            if (isAdded() && getView() != null) {
+                r.run();
+            }
+        });
+    }
+
     final Runnable runnable = () -> {
         try {
 
-            requireActivity().runOnUiThread(() -> {
+            runOnUi(() -> {
                 perVideoProgress.setCurrentProgress(0);
                 totalVideoProgress.setCurrentProgress(0);
                 activeProgressTheme();
@@ -111,7 +128,8 @@ public class VideoSlicerFragment extends Fragment {
         adsManager = new AdsManager(getContext());
         List<String> permissionReqlist = new ArrayList<>();
 
-        if (!PermissionUtil.isGranted((requireContext()), Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+        // WRITE_EXTERNAL_STORAGE is only grantable up to API 29; on newer versions it is permanently denied.
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q && !PermissionUtil.isGranted((requireContext()), Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
             permissionReqlist.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
 
         }
@@ -154,13 +172,10 @@ public class VideoSlicerFragment extends Fragment {
         olderCutsIndicator = view.findViewById(R.id.galler_view_indicator);
         emptyMsgForLatestUpdates = view.findViewById(R.id.empty_message);
         shareBtn = view.findViewById(R.id.share_button);
-//        templateAdsView = view.findViewById(R.id.my_template);
-
+        setupViews();
     }
 
-    @Override
-    public void onActivityCreated(@Nullable Bundle savedInstanceState) {
-        super.onActivityCreated(savedInstanceState);
+    private void setupViews() {
         olderCutsEmpty.setVisibility(View.GONE);
         shareNowBtn.setVisibility(View.GONE);
         cancelTirmingBtn.setVisibility(View.GONE);
@@ -170,10 +185,12 @@ public class VideoSlicerFragment extends Fragment {
         totalVideoProgress.setMaxProgress(100);
         selectVedio.setOnClickListener(v -> {
             cancelFlag = false;
-            Intent intent = new Intent();
-            intent.setType("video/*");
-            intent.setAction(Intent.ACTION_GET_CONTENT);
-            startActivityForResult(intent, REQUEST_FOR_VIDEO_FILE);
+            try {
+                pickVideoLauncher.launch("video/*");
+            } catch (Exception e) {
+                Toast.makeText(requireContext(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show();
+                return;
+            }
             graphicsHandler.postDelayed(runnable, 0);
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
@@ -183,7 +200,7 @@ public class VideoSlicerFragment extends Fragment {
         initialGraphicsRunnable1 = () -> {
             if (getActivity() == null)
                 return;
-            getActivity().runOnUiThread(() -> {
+            runOnUi(() -> {
                 perVideoProgress.setCurrentProgress(100);
                 totalVideoProgress.setCurrentProgress(100);
             });
@@ -193,7 +210,7 @@ public class VideoSlicerFragment extends Fragment {
         initialGraphicsRunnable2 = () -> {
             if (getActivity() == null)
                 return;
-            getActivity().runOnUiThread(() -> {
+            runOnUi(() -> {
                 perVideoProgress.setCurrentProgress(0);
                 totalVideoProgress.setCurrentProgress(0);
             });
@@ -204,7 +221,9 @@ public class VideoSlicerFragment extends Fragment {
         cancelTirmingBtn.setOnClickListener(v -> {
             cancelFlag = true;
             cancelProgressTheme();
-            splitter.cancel();
+            if (splitter != null) {
+                splitter.cancel();
+            }
             if (thread != null) {
                 thread.interrupt();
             }
@@ -213,14 +232,13 @@ public class VideoSlicerFragment extends Fragment {
             graphicsHandler.postDelayed(runnable, 2000);
 
             cancelTirmingBtn.setVisibility(View.GONE);
-            olderCutsTask = new OlderCutsTask(getContext(), Constants.CUT_VIDEO_SAVING_PATH, olderCutsRecyclerView, olderCutsIndicator, olderCutsProgressBar);
-            olderCutsTask.execute();
+            loadOlderCuts();
             Bundle buttonBundles = new Bundle();
             buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
             mFirebaseAnalytics.logEvent("btn_in_slicer_cancel_trim", buttonBundles);
         });
         shareNowBtn.setOnClickListener(v -> {
-            if (lastSelectedFile != null) {
+            if (lastSelectedFile != null && getActivity() != null) {
                 shareMultipleFiles(lastSelectedFile, getActivity());
                 Bundle buttonBundles = new Bundle();
                 buttonBundles.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(v.getId()));
@@ -249,15 +267,24 @@ public class VideoSlicerFragment extends Fragment {
     public void onResume() {
         super.onResume();
 
-        olderCutsTask = new OlderCutsTask(getContext(), Constants.CUT_VIDEO_SAVING_PATH, olderCutsRecyclerView, olderCutsIndicator, olderCutsProgressBar);
-        olderCutsTask.execute();
+        loadOlderCuts();
         loadAdsTask = new LoadAdsTasks( getContext(), getActivity());
         loadAdsTask.execute();
+    }
+
+    private void loadOlderCuts() {
+        if (!isAdded() || getView() == null) return;
+        if (olderCutsTask != null) {
+            olderCutsTask.cancel(true);
+        }
+        olderCutsTask = new OlderCutsTask(requireContext().getApplicationContext(), Constants.CUT_VIDEO_SAVING_PATH, olderCutsRecyclerView, olderCutsIndicator, olderCutsProgressBar);
+        olderCutsTask.execute();
     }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        graphicsHandler.removeCallbacksAndMessages(null);
         if (olderCutsTask != null) {
             olderCutsTask.cancel(true);
         }
@@ -307,12 +334,11 @@ public class VideoSlicerFragment extends Fragment {
         final Context context;
         final String baseCutVideoSavingPath;
         final RecyclerView olderCutsRecyclerView;
-        File[] cutVideoFolderList;
-        File[] cutVideoList = null;
         final ProgressBar olderCutsProgressBar;
 
         GalleryCardAdapter galleryCardAdapter;
         final ArrayList<MediaModel> olderCutsArrayList = new ArrayList<>();
+        final ArrayList<File> validFolders = new ArrayList<>();
         final ArrayList<MediaModel> cuttedVideoArrayList = new ArrayList<>();
         final ScrollingPagerIndicator olderCutsIndicator;
 
@@ -327,85 +353,36 @@ public class VideoSlicerFragment extends Fragment {
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-            final File[] files = new File(Constants.CUT_VIDEO_SAVING_PATH).listFiles();
-            if (files != null) {
-
-                cutVideoFolderList = files;
-            }
-            requireActivity().runOnUiThread(() -> {
-                olderCutsProgressBar.setVisibility(View.VISIBLE);
-            });
-
+            olderCutsProgressBar.setVisibility(View.VISIBLE);
         }
 
         @Override
         protected String doInBackground(Void... voids) {
-            if (cutVideoFolderList != null && cutVideoFolderList.length > 0) {
-                requireActivity().runOnUiThread(() -> olderCutsEmpty.setVisibility(View.GONE)
-                );
-
-                Arrays.sort(cutVideoFolderList, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
+            try {
+                final File[] folders = new File(baseCutVideoSavingPath).listFiles();
+                if (folders == null) return null;
+                Arrays.sort(folders, LastModifiedFileComparator.LASTMODIFIED_REVERSE);
                 int index = 0;
-                for (File cutVideoFolder : cutVideoFolderList) {
-                    cutVideoList = new File(cutVideoFolder.getAbsolutePath()).listFiles();
+                for (File cutVideoFolder : folders) {
+                    if (isCancelled()) return null;
+                    File[] cutVideoList = cutVideoFolder.listFiles();
                     if (cutVideoList != null && cutVideoList.length > 0) {
                         MediaModel model = new MediaModel();
                         model.mediaType = MediaType.VIDEO;
 
                         model.setLegacyFolderPath = cutVideoFolder.getAbsolutePath();
-                        DocumentFile documentFolder = DocumentFile.fromFile(cutVideoFolder);
-                        model.setFolderUriPath(documentFolder.getUri().toString());
+                        model.setFolderUriPath(DocumentFile.fromFile(cutVideoFolder).getUri().toString());
 
                         model.setLegacyPath(cutVideoList[0].getAbsolutePath());
-                        DocumentFile documentFile = DocumentFile.fromFile(cutVideoList[0]);
-                        model.setUriPath(documentFile.getUri().toString());
+                        model.setUriPath(DocumentFile.fromFile(cutVideoList[0]).getUri().toString());
 
                         model.index = index++;
                         olderCutsArrayList.add(model);
-
-                        /*
-                        * if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                    MediaModel model = new MediaModel();
-                    model.mediaType = MediaType.VIDEO;
-                    model.setLegacyPath(file.getAbsolutePath());
-                    DocumentFile documentFile = DocumentFile.fromFile(file);
-                    model.setUriPath(documentFile.getUri().toString());
-                    model.index = index++;
-                    galleryArrayList.add(model);
-                }
-                        * */
+                        validFolders.add(cutVideoFolder);
                     }
                 }
-
-                OnClick onClick = (OnClick) position -> {
-                    File[] cuttedVideoList = new File(cutVideoFolderList[position].getAbsolutePath()).listFiles();
-                    cuttedVideoArrayList.clear();
-                    if (cuttedVideoList != null) {
-                        for (File cutVideo : cuttedVideoList) {
-                            MediaModel mediaModel = new MediaModel();
-                            mediaModel.setLegacyPath(cutVideo.getAbsolutePath());
-                            DocumentFile documentFile = DocumentFile.fromFile(cutVideo);
-                            mediaModel.setUriPath(documentFile.getUri().toString());
-                            mediaModel.mediaType = MediaType.VIDEO;
-                            cuttedVideoArrayList.add(mediaModel);
-                        }
-                    }
-
-                    Bundle bundle = new Bundle();
-                    bundle.putSerializable("galleryList", olderCutsArrayList);
-                    Intent intent = new Intent(getActivity(), ViewPagerActivity.class);
-                    intent.putExtra("GL", cuttedVideoArrayList);
-                    intent.putExtra("position", position);
-                    intent.putExtra(Constants.VIEW_PAGER_MODEL, new ViewPagerModel(true, true, false, true));
-                    startActivity(intent);
-                };
-                Method method = new Method((requireActivity()), onClick);
-                galleryCardAdapter = new GalleryCardAdapter(method, getContext());
-                galleryCardAdapter.setGallery(olderCutsArrayList);
-
-            } else {
-                requireActivity().runOnUiThread(() -> olderCutsEmpty.setVisibility(View.VISIBLE)
-                );
+            } catch (Exception e) {
+                Log.w("VideoSlicer", "Listing older cuts failed", e);
             }
             return null;
         }
@@ -413,136 +390,143 @@ public class VideoSlicerFragment extends Fragment {
         @Override
         protected void onPostExecute(String s) {
             super.onPostExecute(s);
-            requireActivity().runOnUiThread(() -> {
-                olderCutsProgressBar.setVisibility(View.GONE);
-                olderCutsRecyclerView.setAdapter(galleryCardAdapter);
-                if (galleryCardAdapter != null) {
-                    galleryCardAdapter.notifyDataSetChanged();
-                    olderCutsIndicator.attachToRecyclerView(olderCutsRecyclerView);
+            if (!isAdded() || getView() == null || isCancelled()) return;
+            olderCutsProgressBar.setVisibility(View.GONE);
+            if (olderCutsArrayList.isEmpty()) {
+                olderCutsEmpty.setVisibility(View.VISIBLE);
+                olderCutsRecyclerView.setAdapter(null);
+                return;
+            }
+            olderCutsEmpty.setVisibility(View.GONE);
+            OnClick onClick = position -> {
+                if (!isAdded() || position < 0 || position >= validFolders.size()) return;
+                File[] cuttedVideoList = validFolders.get(position).listFiles();
+                cuttedVideoArrayList.clear();
+                if (cuttedVideoList != null) {
+                    Arrays.sort(cuttedVideoList);
+                    for (File cutVideo : cuttedVideoList) {
+                        MediaModel mediaModel = new MediaModel();
+                        mediaModel.setLegacyPath(cutVideo.getAbsolutePath());
+                        mediaModel.setUriPath(DocumentFile.fromFile(cutVideo).getUri().toString());
+                        mediaModel.mediaType = MediaType.VIDEO;
+                        mediaModel.index = cuttedVideoArrayList.size();
+                        cuttedVideoArrayList.add(mediaModel);
+                    }
                 }
-            });
-
-//            latestUpdatesProgressBar.setVisibility(View.GONE);
-        }
-
-        @Override
-        protected void onProgressUpdate(Void... values) {
-            super.onProgressUpdate(values);
+                if (cuttedVideoArrayList.isEmpty()) return;
+                Intent intent = new Intent(requireActivity(), ViewPagerActivity.class);
+                intent.putExtra("GL", cuttedVideoArrayList);
+                intent.putExtra("position", 0);
+                intent.putExtra(Constants.VIEW_PAGER_MODEL, new ViewPagerModel(true, true, false, true));
+                startActivity(intent);
+            };
+            Method method = new Method(requireActivity(), onClick);
+            galleryCardAdapter = new GalleryCardAdapter(method, requireContext());
+            galleryCardAdapter.setGallery(olderCutsArrayList);
+            olderCutsRecyclerView.setAdapter(galleryCardAdapter);
+            galleryCardAdapter.notifyDataSetChanged();
+            olderCutsIndicator.attachToRecyclerView(olderCutsRecyclerView);
         }
     }
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+    private void onVideoPicked(@Nullable Uri uri) {
+        if (!isAdded() || getView() == null) return;
         cancelTirmingBtn.setVisibility(View.VISIBLE);
         shareNowBtn.setVisibility(View.GONE);
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_FOR_VIDEO_FILE && resultCode == RESULT_OK) {
-            if (data != null && data.getData() != null) {
-
-                try {
-
-                    MediaMetadataRetriever retriever = new MediaMetadataRetriever();
-                    retriever.setDataSource(getContext(), data.getData());
-                    String duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
-                    DataStorage.getInstance().setSplitDuration(Constants.DEFAULT_VIDEO_CUT_LENGTH);
-                    @SuppressLint("SimpleDateFormat") final String outputPath = Constants.CUT_VIDEO_SAVING_PATH + File.separator + Constants.VIDEO_CUT_FOLDER_NAME + new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
-                    times = Integer.parseInt(duration) / (Constants.DEFAULT_VIDEO_CUT_LENGTH * 1000L);
-                    if (remaining != 0) {
-                        times += 1;
-                    }
-                    totalParts = times;
-                    totalVideoProgress.setMaxProgress(times);
-                    lastSelectedFile = outputPath;
-                    Log.i("Omm**", outputPath);
-                    File file = new File(outputPath);
-                    if (!file.exists()) {
-                        file.mkdir();
-                    }
-
-                    thread = new Thread(
-                            () -> {
-                                try {
-                                    splitter = new Splitter(new SplitterDelegate() {
-                                        @Override
-                                        public void started() {
-
-
-                                        }
-
-                                        @Override
-                                        public void progress(double progress) {
-                                            requireActivity().runOnUiThread(() -> {
-                                                perVideoProgress.setCurrentProgress((int) (progress));
-                                                perVideoProgress.setProgressTextAdapter(PERCENTAGE_TEXT_ADAPTER);
-
-                                            });
-                                        }
-
-                                        @Override
-                                        public void parts(long parts) {
-                                            requireActivity().runOnUiThread(() -> {
-
-                                                if (!(parts < totalParts))
-                                                    totalParts = parts;
-                                                totalVideoProgress.setCurrentProgress(parts);
-                                                totalVideoProgress.setProgressTextAdapter(TIME_TEXT_ADAPTER);
-
-                                            });
-
-                                        }
-
-                                        @Override
-                                        public void completed() {
-
-                                            requireActivity().runOnUiThread(() -> {
-                                                totalParts = 0;
-                                                perVideoProgress.setCurrentProgress(100);
-                                                perVideoProgress.setProgressTextAdapter(PERCENTAGE_TEXT_ADAPTER);
-                                                Toast.makeText(getActivity(), getString(R.string.saved_to) + outputPath, Toast.LENGTH_SHORT).show();
-                                                cancelTirmingBtn.setVisibility(View.GONE);
-                                                shareNowBtn.setVisibility(View.VISIBLE);
-                                                if (!cancelFlag) {
-                                                    cancelFlag = false;
-                                                    finishProgressTheme();
-                                                }
-                                            });
-                                            olderCutsTask = new OlderCutsTask(getContext(), Constants.CUT_VIDEO_SAVING_PATH, olderCutsRecyclerView, olderCutsIndicator, olderCutsProgressBar);
-                                            olderCutsTask.execute();
-                                            Bundle bundle = new Bundle();
-                                            bundle.putString("result", "Success");
-                                            mFirebaseAnalytics.logEvent("slicer_action", bundle);
-                                        }
-                                    });
-                                    Log.i("kali", data.getData().getPath());
-                                    splitter.split(outputPath, Double.parseDouble(duration), data.getData(), getContext());
-                                } catch (Exception e) {
-                                    requireActivity().runOnUiThread(() -> {
-                                        Toast.makeText(getActivity(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show();
-                                    });
-                                    e.printStackTrace();
-                                }
-
-                            }
-                    );
-                    thread.start();
-                } catch (Exception e) {
-                    requireActivity().runOnUiThread(() -> {
-                        Toast.makeText(getActivity(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show();
-                    });
-                    Bundle bundle = new Bundle();
-                    bundle.putString("result", "Failure");
-                    mFirebaseAnalytics.logEvent("slicer_action", bundle);
-                    e.printStackTrace();
-
-                }
-            }
-        } else {
+        if (uri == null) {
             cancelTirmingBtn.setVisibility(View.GONE);
-            requireActivity().runOnUiThread(this::cancelProgressTheme);
+            cancelProgressTheme();
             graphicsHandler.postDelayed(runnable, 2000);
+            return;
+        }
+        final Context appContext = requireContext().getApplicationContext();
+        MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+        try {
+            retriever.setDataSource(appContext, uri);
+            String duration = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+            if (duration == null) throw new IllegalArgumentException("No duration");
+            final double durationMs = Double.parseDouble(duration);
+            DataStorage.getInstance().setSplitDuration(Constants.DEFAULT_VIDEO_CUT_LENGTH);
+            @SuppressLint("SimpleDateFormat") final String outputPath = Constants.CUT_VIDEO_SAVING_PATH + File.separator + Constants.VIDEO_CUT_FOLDER_NAME + new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+            times = (long) Math.ceil(durationMs / (Constants.DEFAULT_VIDEO_CUT_LENGTH * 1000L));
+            totalParts = times;
+            totalVideoProgress.setMaxProgress(times);
+            lastSelectedFile = outputPath;
+            File file = new File(outputPath);
+            if (!file.exists() && !file.mkdirs()) {
+                throw new java.io.IOException("Unable to create " + outputPath);
+            }
 
+            thread = new Thread(() -> {
+                try {
+                    splitter = new Splitter(new SplitterDelegate() {
+                        @Override
+                        public void started() {
+                        }
+
+                        @Override
+                        public void progress(double progress) {
+                            runOnUi(() -> {
+                                perVideoProgress.setCurrentProgress((int) (progress));
+                                perVideoProgress.setProgressTextAdapter(PERCENTAGE_TEXT_ADAPTER);
+                            });
+                        }
+
+                        @Override
+                        public void parts(long parts) {
+                            runOnUi(() -> {
+                                if (!(parts < totalParts))
+                                    totalParts = parts;
+                                totalVideoProgress.setCurrentProgress(parts);
+                                totalVideoProgress.setProgressTextAdapter(TIME_TEXT_ADAPTER);
+                            });
+                        }
+
+                        @Override
+                        public void completed() {
+                            runOnUi(() -> {
+                                totalParts = 0;
+                                perVideoProgress.setCurrentProgress(100);
+                                perVideoProgress.setProgressTextAdapter(PERCENTAGE_TEXT_ADAPTER);
+                                Toast.makeText(requireContext(), getString(R.string.saved_to) + outputPath, Toast.LENGTH_SHORT).show();
+                                cancelTirmingBtn.setVisibility(View.GONE);
+                                shareNowBtn.setVisibility(View.VISIBLE);
+                                if (!cancelFlag) {
+                                    finishProgressTheme();
+                                }
+                                loadOlderCuts();
+                            });
+                            File[] outputs = new File(outputPath).listFiles();
+                            if (outputs != null && outputs.length > 0) {
+                                String[] paths = new String[outputs.length];
+                                for (int i = 0; i < outputs.length; i++) paths[i] = outputs[i].getAbsolutePath();
+                                MediaScannerConnection.scanFile(appContext, paths, null, null);
+                            }
+                            Bundle bundle = new Bundle();
+                            bundle.putString("result", "Success");
+                            mFirebaseAnalytics.logEvent("slicer_action", bundle);
+                        }
+                    });
+                    splitter.split(outputPath, durationMs, uri, appContext);
+                } catch (Exception e) {
+                    runOnUi(() -> Toast.makeText(requireContext(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show());
+                    Log.e("VideoSlicer", "Split failed", e);
+                }
+            });
+            thread.start();
+        } catch (Exception e) {
+            Toast.makeText(requireContext(), R.string.file_selection_error_msg, Toast.LENGTH_LONG).show();
+            cancelTirmingBtn.setVisibility(View.GONE);
+            Bundle bundle = new Bundle();
+            bundle.putString("result", "Failure");
+            mFirebaseAnalytics.logEvent("slicer_action", bundle);
+            Log.e("VideoSlicer", "Unable to read selected video", e);
+        } finally {
+            try {
+                retriever.release();
+            } catch (Exception ignored) {
+            }
         }
     }
 
 }
-

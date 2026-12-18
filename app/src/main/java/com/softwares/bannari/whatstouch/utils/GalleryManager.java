@@ -9,8 +9,10 @@ import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.UriPermission;
 import android.net.Uri;
 import android.os.Build;
+import android.util.Log;
 
 import androidx.documentfile.provider.DocumentFile;
 
@@ -20,360 +22,164 @@ import com.softwares.bannari.whatstouch.models.WhatsappType;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Objects;
+import java.util.List;
+import java.util.Locale;
 
+/**
+ * Reads WhatsApp statuses (legacy file path and/or SAF tree) and the app's own saved statuses.
+ * Every method is null-safe and never throws: failures yield an empty / partial list.
+ */
 public class GalleryManager {
-    public static ArrayList<MediaModel> getStatus(WhatsappType whatsupType, Context context) {
+    private static final String TAG = "GalleryManager";
 
-        SharedPreferences preferences = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
-        String uriString = preferences.getString(whatsupType.toString(), null);
+    private static final int FILTER_PHOTO = 1;
+    private static final int FILTER_VIDEO = 2;
+    private static final int FILTER_ALL = FILTER_PHOTO | FILTER_VIDEO;
 
+    // ---------------------------------------------------------------- SAF access helpers
 
-        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
+    /** True when a tree URI is stored for the type AND the app still holds a persisted read grant for it. */
+    public static boolean hasStatusAccess(Context context, WhatsappType type) {
         try {
-            int index = 0;
-            if (new File(whatsupType.getOldStatusUriPath()).exists()) {
-                final File[] files = new File(whatsupType.getOldStatusUriPath()).listFiles();
-                if (files != null) {
-                    for (File file : files) {
-
-                        if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                            MediaModel model = new MediaModel();
-                            model.mediaType = MediaType.PHOTO;
-                            model.setLegacyPath(file.getAbsolutePath());
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-                        if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                            MediaModel model = new MediaModel();
-                            model.mediaType = MediaType.VIDEO;
-                            model.setLegacyPath(file.getAbsolutePath());
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-                    }
+            String uriString = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE).getString(type.toString(), null);
+            if (uriString == null || uriString.isEmpty()) return false;
+            Uri uri = Uri.parse(uriString);
+            for (UriPermission permission : context.getContentResolver().getPersistedUriPermissions()) {
+                if (permission.getUri().equals(uri) && permission.isReadPermission()) {
+                    return true;
                 }
             }
-
-            if (uriString != null) {
-                Uri uri = Uri.parse(uriString);
-                DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
-                assert docFile != null;
-                if (Objects.requireNonNull(docFile).exists()) {
-                    final DocumentFile[] documentFiles = docFile.listFiles();
-
-                    if (documentFiles.length > 0) {
-                        for (DocumentFile file : documentFiles) {
-                            if (Objects.requireNonNull(file.getName()).endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                                MediaModel model = new MediaModel(file.getUri().getPath());
-                                model.mediaType = MediaType.PHOTO;
-                                model.setUriPath(file.getUri().toString());
-                                model.index = index++;
-                                galleryArrayList.add(model);
-
-                            }
-                            if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                                MediaModel model = new MediaModel(file.getUri().getPath());
-                                model.mediaType = MediaType.VIDEO;
-                                model.setUriPath(file.getUri().toString());
-                                model.index = index++;
-                                galleryArrayList.add(model);
-                            }
-                        }
-                    }
-                }
-            }
-
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.w(TAG, "hasStatusAccess failed", e);
         }
-        return galleryArrayList;
+        return false;
+    }
+
+    public static void clearStatusAccess(Context context, WhatsappType type) {
+        try {
+            SharedPreferences prefs = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
+            if (prefs.contains(type.toString())) {
+                prefs.edit().remove(type.toString()).apply();
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "clearStatusAccess failed", e);
+        }
+    }
+
+    // ---------------------------------------------------------------- WhatsApp statuses
+
+    public static ArrayList<MediaModel> getStatus(WhatsappType whatsupType, Context context) {
+        return loadWhatsappStatus(whatsupType, context, FILTER_ALL);
     }
 
     public static ArrayList<MediaModel> getPhotoStatus(WhatsappType whatsupType, Context context) {
-
-        SharedPreferences preferences = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
-        String uriString = preferences.getString(whatsupType.toString(), null);
-
-
-        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
-        try {
-            int index = 0;
-
-            if (new File(whatsupType.getOldStatusUriPath()).exists()) {
-                final File[] files = new File(whatsupType.getOldStatusUriPath()).listFiles();
-                if (files != null) {
-                    for (File file : files) {
-
-                        if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                            MediaModel model = new MediaModel();
-                            model.mediaType = MediaType.PHOTO;
-                            model.setLegacyPath(file.getAbsolutePath());
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-
-                    }
-                }
-            }
-
-            if (uriString != null) {
-                Uri uri = Uri.parse(uriString);
-                DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
-                if (Objects.requireNonNull(docFile).exists()) {
-                    DocumentFile[] listFiles = docFile.listFiles();
-
-                    if (listFiles.length > 0) {
-                        for (DocumentFile file : listFiles) {
-
-                            if (Objects.requireNonNull(file.getName()).endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                                MediaModel model = new MediaModel(file.getUri().getPath());
-                                model.mediaType = MediaType.PHOTO;
-                                model.setUriPath(file.getUri().toString());
-                                model.index = index++;
-                                galleryArrayList.add(model);
-                            }
-
-                        }
-                    }
-                }
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return galleryArrayList;
+        return loadWhatsappStatus(whatsupType, context, FILTER_PHOTO);
     }
 
     public static ArrayList<MediaModel> getVedioStatus(WhatsappType whatsupType, Context context) {
-
-        SharedPreferences preferences = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
-        String uriString = preferences.getString(whatsupType.toString(), null);
-
-
-        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
-        try {
-            int index = 0;
-            if (new File(whatsupType.getOldStatusUriPath()).exists()) {
-                final File[] files = new File(whatsupType.getOldStatusUriPath()).listFiles();
-                if (files != null) {
-                    for (File file : files) {
-
-                        if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                            MediaModel model = new MediaModel();
-                            model.mediaType = MediaType.VIDEO;
-//                        model.setAbsolutePath(file.getAbsolutePath());
-                            model.setLegacyPath(file.getAbsolutePath());
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-                    }
-                }
-            }
-
-            if (uriString != null) {
-                Uri uri = Uri.parse(uriString);
-                DocumentFile docFile = DocumentFile.fromTreeUri(context, uri);
-                if (Objects.requireNonNull(docFile).exists()) {
-                    DocumentFile[] listFiles = docFile.listFiles();
-
-                    if (listFiles.length > 0) {
-                        for (DocumentFile file : listFiles) {
-                            if (Objects.requireNonNull(file.getName()).endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                                MediaModel model = new MediaModel(file.getUri().getPath());
-                                model.mediaType = MediaType.VIDEO;
-                                model.setUriPath(file.getUri().toString());
-                                model.index = index++;
-                                galleryArrayList.add(model);
-                            }
-                        }
-                    }
-                }
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return galleryArrayList;
+        return loadWhatsappStatus(whatsupType, context, FILTER_VIDEO);
     }
 
-    public static ArrayList getSavedAllStatus() {
+    private static ArrayList<MediaModel> loadWhatsappStatus(WhatsappType whatsupType, Context context, int filter) {
+        ArrayList<MediaModel> list = new ArrayList<>();
+        if (whatsupType == null || context == null) return list;
 
-        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
-        int index = 0;
-
-
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-            if (new File(NEW_SAVED_STATUS_IMAGES_PATH).exists()) {
-                final File[] files = new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles();
-                if (files != null) {
-                    for (File file : files) {
-                        if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                            MediaModel model = new MediaModel();
-                            model.mediaType = MediaType.PHOTO;
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-                    }
-                }
-            }
-
-            if (new File(NEW_SAVED_STATUS_VIDEO_PATH).exists()) {
-                final File[] files = new File(NEW_SAVED_STATUS_VIDEO_PATH).listFiles();
-                if (files != null) {
-                    for (File file : files) {
-
-                        if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                            MediaModel model = new MediaModel();
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.mediaType = MediaType.VIDEO;
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-                    }
-                }
-            }
-        } else {
-
-            if (new File(OLD_STATUS_SAVING_PATH).exists()) {
-                final File[] files = new File(OLD_STATUS_SAVING_PATH).listFiles();
-                if (files != null) {
-                    for (File file : files) {
-
-                        if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                            MediaModel model = new MediaModel();
-                            model.mediaType = MediaType.PHOTO;
-                            model.setLegacyPath(file.getAbsolutePath());
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-                        if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                            MediaModel model = new MediaModel();
-                            model.mediaType = MediaType.VIDEO;
-                            model.setLegacyPath(file.getAbsolutePath());
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-                    }
-                }
-            }
-
+        // Legacy direct file access (only works before scoped storage is enforced).
+        try {
+            addFilesFromDirectory(new File(whatsupType.getOldStatusUriPath()), filter, true, list);
+        } catch (Exception e) {
+            Log.w(TAG, "legacy listing failed", e);
         }
 
+        // SAF tree granted by the user.
+        try {
+            String uriString = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE).getString(whatsupType.toString(), null);
+            if (uriString != null && !uriString.isEmpty() && hasStatusAccess(context, whatsupType)) {
+                DocumentFile docFile = DocumentFile.fromTreeUri(context, Uri.parse(uriString));
+                if (docFile != null && docFile.exists()) {
+                    for (DocumentFile file : docFile.listFiles()) {
+                        MediaType type = typeOf(file.getName(), filter);
+                        if (type == null) continue;
+                        MediaModel model = new MediaModel(file.getUri().getPath());
+                        model.mediaType = type;
+                        model.setUriPath(file.getUri().toString());
+                        model.index = list.size();
+                        list.add(model);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "SAF listing failed", e);
+        }
+        return list;
+    }
 
-        return galleryArrayList;
+    // ---------------------------------------------------------------- saved statuses
+
+    public static ArrayList getSavedAllStatus() {
+        return loadSaved(FILTER_ALL);
     }
 
     public static ArrayList getSavedPhotoStatus() {
-
-        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
-
-
-        int index = 0;
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-            if (new File(NEW_SAVED_STATUS_IMAGES_PATH).exists()) {
-                final File[] files = new File(NEW_SAVED_STATUS_IMAGES_PATH).listFiles();
-                if (files != null) {
-                    for (File file : files) {
-                        if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                            MediaModel model = new MediaModel();
-                            model.mediaType = MediaType.PHOTO;
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-                    }
-                }
-            }
-        } else {
-
-            if (new File(OLD_STATUS_SAVING_PATH).exists()) {
-                final File[] files = new File(OLD_STATUS_SAVING_PATH).listFiles();
-                if (files != null) {
-                    for (File file : files) {
-
-                        if (file.getName().endsWith(".jpg") || file.getName().endsWith(".jpeg") || file.getName().endsWith(".png")) {
-                            MediaModel model = new MediaModel();
-                            model.mediaType = MediaType.PHOTO;
-                            model.setLegacyPath(file.getAbsolutePath());
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-
-                    }
-                }
-            }
-
-        }
-
-
-        return galleryArrayList;
+        return loadSaved(FILTER_PHOTO);
     }
 
     public static ArrayList getSavedVideoStatus() {
+        return loadSaved(FILTER_VIDEO);
+    }
 
-        ArrayList<MediaModel> galleryArrayList = new ArrayList<>();
-
-
-        int index = 0;
-
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) {
-            if (new File(NEW_SAVED_STATUS_VIDEO_PATH).exists()) {
-                final File[] files = new File(NEW_SAVED_STATUS_VIDEO_PATH).listFiles();
-                if (files != null) {
-                    for (File file : files) {
-
-                        if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                            MediaModel model = new MediaModel();
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.mediaType = MediaType.VIDEO;
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-                    }
+    private static ArrayList<MediaModel> loadSaved(int filter) {
+        ArrayList<MediaModel> list = new ArrayList<>();
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                // On API 29 the rest of the app still takes the "legacy path" branches, so keep it populated there.
+                boolean legacy = Build.VERSION.SDK_INT == Build.VERSION_CODES.Q;
+                if ((filter & FILTER_PHOTO) != 0) {
+                    addFilesFromDirectory(new File(NEW_SAVED_STATUS_IMAGES_PATH), FILTER_PHOTO, legacy, list);
                 }
-            }
-
-        } else {
-            if (new File(OLD_STATUS_SAVING_PATH).exists()) {
-                final File[] files = new File(OLD_STATUS_SAVING_PATH).listFiles();
-                if (files != null) {
-                    for (File file : files) {
-                        if (file.getName().endsWith(".mp4") || file.getName().endsWith(".avi") || file.getName().endsWith(".mkv") || file.getName().endsWith(".gif")) {
-                            MediaModel model = new MediaModel();
-                            model.mediaType = MediaType.VIDEO;
-                            model.setLegacyPath(file.getAbsolutePath());
-                            DocumentFile documentFile = DocumentFile.fromFile(file);
-                            model.setUriPath(documentFile.getUri().toString());
-                            model.index = index++;
-                            galleryArrayList.add(model);
-                        }
-                    }
+                if ((filter & FILTER_VIDEO) != 0) {
+                    addFilesFromDirectory(new File(NEW_SAVED_STATUS_VIDEO_PATH), FILTER_VIDEO, legacy, list);
                 }
+            } else {
+                addFilesFromDirectory(new File(OLD_STATUS_SAVING_PATH), filter, true, list);
             }
+        } catch (Exception e) {
+            Log.w(TAG, "saved listing failed", e);
         }
+        return list;
+    }
 
+    // ---------------------------------------------------------------- helpers
 
-        return galleryArrayList;
+    private static void addFilesFromDirectory(File dir, int filter, boolean setLegacyPath, List<MediaModel> out) {
+        if (dir == null || !dir.isDirectory()) return;
+        File[] files = dir.listFiles();
+        if (files == null) return;
+        for (File file : files) {
+            if (!file.isFile()) continue;
+            MediaType type = typeOf(file.getName(), filter);
+            if (type == null) continue;
+            MediaModel model = new MediaModel();
+            model.mediaType = type;
+            if (setLegacyPath) {
+                model.setLegacyPath(file.getAbsolutePath());
+            }
+            model.setUriPath(DocumentFile.fromFile(file).getUri().toString());
+            model.index = out.size();
+            out.add(model);
+        }
+    }
+
+    /** Returns the media type for a file name if it matches the filter, otherwise null. */
+    private static MediaType typeOf(String name, int filter) {
+        if (name == null) return null;
+        String n = name.toLowerCase(Locale.ROOT);
+        if ((filter & FILTER_PHOTO) != 0 && (n.endsWith(".jpg") || n.endsWith(".jpeg") || n.endsWith(".png"))) {
+            return MediaType.PHOTO;
+        }
+        if ((filter & FILTER_VIDEO) != 0 && (n.endsWith(".mp4") || n.endsWith(".avi") || n.endsWith(".mkv") || n.endsWith(".gif"))) {
+            return MediaType.VIDEO;
+        }
+        return null;
     }
 }
-

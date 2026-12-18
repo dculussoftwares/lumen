@@ -1,9 +1,17 @@
-name: Deploy App CI
+name: Release to Play
 
+# Releases are cut deliberately: push a tag (git tag v1.1.49 && git push --tags) to ship to production,
+# or run manually and pick a track (default: internal testing). CI (ci.yml) gates every PR/master push.
 on:
   push:
-    branches: [ master ]
+    tags: [ 'v*' ]
   workflow_dispatch:
+    inputs:
+      track:
+        description: Play track
+        type: choice
+        options: [ internal, alpha, beta, production ]
+        default: internal
 
 permissions:
   contents: read
@@ -67,7 +75,7 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
           packageName: com.softwares.bannari.whatstouch
           releaseFiles: app/build/outputs/bundle/release/app-release.aab
-          track: production
+          track: ${{ github.event_name == 'push' && 'production' || inputs.track }}
           inAppUpdatePriority: 2
           whatsNewDirectory: whatsnew/
           mappingFile: app/build/outputs/mapping/release/mapping.txt

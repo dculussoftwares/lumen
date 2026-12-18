@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">வாட்ஸ் டச்</string>
+    <string name="app_name">Lumen: Status Saver</string>
     <string name="our_apps">நமது செயலிகள் </string>
     <string name="view_all">அனைத்தையும் காட்டு</string>
     <string name="settings">அமைப்புகள்</string>
     <string name="wa_business">பிசினஸ்</string>
     <string name="normal">இயல்பானது</string>
-    <string name="gb">ஜிபி</string>
     <string name="video_splitter">துண்டு</string>
     <string name="saved">சேமித்தது</string>
     <string name="status">ஸ்டேட்டஸ்</string>
@@ -54,14 +53,10 @@
     <string name="exit_app">இல்லை, தொடரவும்</string>
     <string name="permission_title">அனுமதி கோரிக்கை</string>
     <string name="permission_request_goto_settings_msg">"சில அனுமதிகளை மறுத்துள்ளீர்கள். எல்லா அனுமதிகளையும் வழங்கிட [Setting] > [Permissions] க்கு செல்லவும், இப்பொழுது செல்"</string>
-    <string name="permission_request_msg">எந்தவொரு சிக்கலும் இல்லாமல் செயல்பட, தொலைபேசி மற்றும் கேலரி அனுமதிகள் தேவை. இது 100% உண்மையான பயன்பாட்டுக்காக</string>
+    <string name="permission_request_msg">எந்தவொரு சிக்கலும் இல்லாமல் செயல்பட, ஸ்டேட்டஸ்களைக் கண்டறிந்து சேமிக்க சேமிப்பக அணுகல் தேவை. உங்கள் கோப்புகள் உங்கள் சாதனத்திலேயே இருக்கும்.</string>
 
 
     <string name="latest_updates">சமீபத்திய புதுப்பிப்புகள்</string>
-    <string name="usage_access_title">பயன்பாட்டு அணுகல் தேவை</string>
-    <string name="usage_access_subject">வாட்ஸ்அப்பின் பயன்பாட்டை நிர்வகிக்க எங்களுக்கு இந்த அனுமதி தேவை</string>
-    <string name="usage_access_positive">இப்போது செல்லுங்கள் (மிகவும் பரிந்துரைக்கப்படுகிறது)</string>
-    <string name="usage_access_negative">இல்லை, தொடரவும்</string>
 
     <string name="hide_navigation_menu">கீழே உள்ள மெனுக்களை மறைக்க</string>
     <string name="enable_animation">அனிமேஷனை இயக்கு</string>
@@ -74,14 +69,11 @@
     <string name="today_empty_msg">சமீபத்திய ஸ்டேட்டஸ் எதுவும் கிடைக்கவில்லை, வாட்ஸ்அப்பில் ஸ்டேட்டஸ் பாருங்கள், பின்னர் மீண்டும் வாருங்கள் </string>
     <string name="saved_empty_msg">சேமிப்பு காலி</string>
     <string name="older_cuts_empty_msg">வெட்டப்பட்ட வீடியோக்கள் எதுவும் கிடைக்கவில்லை</string>
-    <string name="application_usage_empty_msg">நீங்கள் வாட்ஸ்அப்பைப் பயன்படுத்தத் தொடங்கியவுடன் புள்ளிவிவரங்களைக் காண்பிக்கும்</string>
 
     <string name="toast_install">நிறுவு</string>
     <string name="toast_n_wh_tittle">வாட்ஸ்அப் நிறுவப்படவில்லை</string>
     <string name="toast_body">கீழே உள்ள நிறுவு பொத்தானைக் கிளிக் செய்க, நீங்கள் இப்போது நிறுவியிருந்தால், வாட்ஸ்டச்யை மறுதொடக்கம் செய்யுங்கள்</string>
     <string name="toast_b_wh_tittle">பிசினஸ் வாட்ஸ்அப் நிறுவப்படவில்லை</string>
-    <string name="toast_gb_wh_tittle">ஜிபி வாட்ஸ்அப் நிறுவப்படவில்லை</string>
-    <string name="toast_gb_wh_body">கூகிள் பிளே ஸ்டோர் ஜிபி வாட்ஸ்அப்பை பரிந்துரைக்கவில்லை, சொந்த ஆபத்துடன் தொடர்வதன் மூலம் நிறுவலைத் தொடரவும் (இது டெலிகிராம் குழு இணைப்பு, இந்த சேனலில் இருந்து புதுப்பித்த பதிப்பைப் பெறுங்கள்)</string>
 
 
     <string name="sharing_msg">Hey,\n\n
@@ -99,7 +91,7 @@
     <string name="selected"> தேர்ந்தெடுக்கப்பட்டது</string>
 
     <string name="daily_notifi_settings_title">அறிவிப்பு</string>
-    <string name="daily_notifi_settings_descrpi">WhatsTouch இலிருந்து முழுமையான அறிவிப்பை முடக்கு</string>
+    <string name="daily_notifi_settings_descrpi">Lumen இலிருந்து முழுமையான அறிவிப்பை முடக்கு</string>
     <string name="daily_notifi_title">கணங்கள் தங்கமாகும்</string>
     <string name="daily_notifi_descrpi">நீக்குவதற்கு முன் உங்களுக்கு பிடித்த தருணங்களைப் பதிவிறக்கவும்</string>
     <string name="theme">வண்ணம்</string>
@@ -110,8 +102,6 @@
     <string name="next">அடுத்தது</string>
     <string name="save_whatsup_status">வாட்ஸ்அப் ஸ்டேட்டஸ்களை சேமிக்கலாம்</string>
     <string name="save_status_desc">நீங்கள் இயல்பான வாட்ஸ்அப், பிசினஸ் வாட்ஸ்அப் மற்றும் ஜிபி வாட்ஸ்அப்-ளிடம் இருந்து ஸ்டேட்டஸ்களை சேமிக்கலாம்</string>
-    <string name="track_daily_whatsup_usage">தினசரி வாட்ஸ்அப் பயன்பாட்டைக் கண்காணிகலாம்</string>
-    <string name="track_daily_whatsup_usage_desc">செலவழித்த நேரம், தரவு பயன்பாடு, திறக்கப்பட்ட நேரங்கள் மற்றும் வாட்ஸ்அப்பில் கடைசியாக வெளியீட்டு நேரம் போன்ற பகுப்பாய்வுகளை கண்காணிகலாம்</string>
     <string name="put_whole_movies_as_whatsup_status">முழு திரைப்படங்களையும் வாட்ஸ்அப் ஸ்டேட்டஸ் ஆக வைக்கலாம்</string>
     <string name="put_whole_movies_as_whatsup_status_desc">30 வினாடிகள் மட்டுமே ஸ்டேட்டஸ் வைக்க வாட்ஸ்அப் தடைசெய்கிறதா?, நமது வீடியோ ஸ்லைசரைப் பயன்படுத்தவும், முழு திரைப்படத்தையும் வாட்ஸ்அப் ஸ்டேட்டஸ் ஆக வைக்கலாம்</string>
     <string name="choose_your_lang">உங்கள் மொழியைத் தேர்வுசெய்க</string>
@@ -128,48 +118,15 @@
     <string name="deleting">நீக்குகிறது</string>
     <string name="items_selected">\"தேர்ந்தெடுக்கப்பட்டது\"</string>
 
-    <string name="groups">Groups</string>
-    <string name="groups_bn">Groups</string>
-    <string name="groups_subject">Join the groups around the world</string>
-    <string name="categories">Category</string>
-    <string name="choose_categories">Choose categories</string>
-    <string name="account">Account</string>
-    <string name="search_groups">Search Groups</string>
-    <string name="group_name">Group Name</string>
-    <string name="search">Search</string>
-    <string name="joins">joins</string>
-    <string name="my_account">My Account</string>
-    <string name="sign_with_google_message">Sign with Google to add the Groups</string>
-    <string name="user_logout">Logout</string>
-    <string name="welcome">Welcome</string>
-    <string name="add_group">Add Group</string>
-    <string name="created_new_group_succesfully">Created new Group successfully</string>
-    <string name="create_new_group">Create New Group</string>
-    <string name="create_new_group_failed_message">Failed to create Group, Try again</string>
-    <string name="create_new_group_failed_upload_group_photo_message">Failed to Group photo, Try again</string>
-    <string name="create_new_group_validation_failed_message">Validation failed, Fill missing fields</string>
-    <string name="create_new_group_success_message">GroupCreated successfully</string>
-    <string name="my_groups">My Groups</string>
-    <string name="tags">Tags</string>
-    <string name="choose_tags">Choose Tags</string>
-    <string name="connections">Connections</string>
-    <string name="whatsapp_group_name">Whatsapp Group Name</string>
-    <string name="whatsapp_group_link">Whatsapp Group Link</string>
-    <string name="telegram_group_name">Telegram Group Name</string>
-    <string name="telegram_group_link">Telegram Group Link</string>
-    <string name="group_details">Group details</string>
     <string name="save">Save</string>
 
-    <string name="telegram">Telegram</string>
     <string name="whatsapp">Whatsapp</string>
-    <string name="group_link">Group Link</string>
-    <string name="group_name_in">Search Groups in </string>
-    <string name="group_detail">Group detail</string>
-    <string name="join">Join</string>
-    <string name="group_name_1">Group name</string>
-    <string name="add_tags">Add</string>
-    <string name="required_field">This field is required</string>
-    <string name="required_field_social">Atleast one social media group link is required</string>
-    <string name="required_field_choosed_tags">Atleast one 2 tags are required</string>
 
+    <string-array name="report_group_reasons">
+        <item>சட்டவிரோத உள்ளடக்கம்</item>
+        <item>அவதூறான அல்லது வெறுப்பு உள்ளடக்கம்</item>
+        <item>பாலியல் அல்லது வெளிப்படையான உள்ளடக்கம்</item>
+        <item>ஸ்பேம் அல்லது மோசடி</item>
+        <item>மற்றவை</item>
+    </string-array>
 </resources>

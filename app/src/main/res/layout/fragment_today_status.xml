@@ -53,7 +53,7 @@
                     android:layout_marginEnd="10dp"
                     android:background="@null"
                     android:src="@drawable/share"
-                    android:tint="@color/headLine_text_color_1" />
+                    app:tint="@color/headLine_text_color_1" />
 
             </RelativeLayout>
 
@@ -138,19 +138,6 @@
                             app:chipStrokeWidth="@dimen/chip_stroke_width"
                             app:iconStartPadding="@dimen/chip_icon_start_padding" />
 
-                        <com.google.android.material.chip.Chip
-                            android:id="@+id/gb_whatsup_type"
-                            style="@style/CustomChipWhatsupTypeChoice"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/gb"
-                            android:textAppearance="@style/chipTextappearance"
-                            app:chipCornerRadius="@dimen/chip_corner"
-                            app:chipIcon="@drawable/whatsapp_gb"
-                            app:chipIconEnabled="true"
-                            app:chipMinHeight="@dimen/chip_height"
-                            app:chipStrokeWidth="@dimen/chip_stroke_width"
-                            app:iconStartPadding="@dimen/chip_icon_start_padding" />
 
 
                     </com.google.android.material.chip.ChipGroup>

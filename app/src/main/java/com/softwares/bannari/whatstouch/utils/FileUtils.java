@@ -1,22 +1,19 @@
 package com.softwares.bannari.whatstouch.utils;
 
-import static com.softwares.bannari.whatstouch.utils.Util.getImageExtension;
-import static com.softwares.bannari.whatstouch.utils.Util.getImageFormat;
-
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
-import android.graphics.Bitmap;
+import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Build;
-import android.os.Environment;
-import android.os.ParcelFileDescriptor;
+import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 import android.util.Log;
+import android.webkit.MimeTypeMap;
 
 import androidx.documentfile.provider.DocumentFile;
 
-import com.softwares.bannari.whatstouch.R;
+import com.softwares.bannari.whatstouch.models.Constants;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -24,176 +21,221 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.Locale;
 
+/**
+ * Saving statuses to the gallery and deleting them again. Nothing in here throws: failures are
+ * logged and the operation is skipped so one bad item can't kill a whole batch / the service.
+ */
 public class FileUtils {
     private static final String TAG = "FileUtils";
 
-    public static void addToGallery(String uriPath, Context context) {
-        Log.i("siva", uriPath);
-        Uri uri = (Uri.parse(uriPath));
-        String type = context.getContentResolver().getType(uri);
-        if (!type.equals("video/mp4")) {
-            FileUtils.addImageToGallery(uri, context);
-        } else {
-            FileUtils.addVideoToGallery(Uri.parse(uriPath), context);
+    /** Relative folder names under Pictures/ and Movies/. Must match Constants.NEW_SAVED_STATUS_*. */
+    private static final String IMAGE_RELATIVE_PATH = android.os.Environment.DIRECTORY_PICTURES + File.separator + Constants.APP_NAME;
+    private static final String VIDEO_RELATIVE_PATH = android.os.Environment.DIRECTORY_MOVIES + File.separator + Constants.APP_NAME + File.separator + "VideoStatus";
 
+    public static void addToGallery(String uriPath, Context context) {
+        if (uriPath == null || context == null) return;
+        try {
+            Uri uri = Uri.parse(uriPath);
+            if (uri.getScheme() == null) {
+                uri = Uri.fromFile(new File(uriPath));
+            }
+            String type = resolveMimeType(context, uri);
+            if (type != null && type.startsWith("video/")) {
+                addVideoToGallery(uri, context);
+            } else {
+                addImageToGallery(uri, context);
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "addToGallery failed for " + uriPath, e);
         }
     }
 
     public static void addVideoToGallery(Uri uri, Context context) {
-        File videoFile = new File(uri.getPath());
-        Uri uriSavedVideo;
-        File createdvideo;
+        String name = displayNameOf(uri);
+        if (!name.contains(".")) name = name + ".mp4";
+        String mime = resolveMimeType(context, uri);
+        if (mime == null || !mime.startsWith("video/")) mime = "video/mp4";
+        saveToGallery(uri, context, name, mime, true);
+    }
+
+    public static void addImageToGallery(Uri uri, Context context) {
+        String mime = resolveMimeType(context, uri);
+        if (mime == null || !mime.startsWith("image/")) mime = "image/jpeg";
+        String ext = MimeTypeMap.getSingleton().getExtensionFromMimeType(mime);
+        if (ext == null) ext = "jpg";
+        saveToGallery(uri, context, System.currentTimeMillis() + "." + ext, mime, false);
+    }
+
+    private static void saveToGallery(Uri source, Context context, String displayName, String mime, boolean video) {
         ContentResolver resolver = context.getContentResolver();
-        String path = videoFile.getAbsolutePath();
-        String videoFileName = path.substring(path.lastIndexOf("/") + 1);
-        ContentValues valuesvideos;
-        valuesvideos = new ContentValues();
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            File fx = new File(Environment.DIRECTORY_MOVIES, context.getString(R.string.app_name) + File.separator + "VideoStatus");
-            Log.i(TAG, "addVideoToGallery: " + fx.toString());
-            valuesvideos.put(MediaStore.Video.Media.RELATIVE_PATH, fx.toString());
-            valuesvideos.put(MediaStore.Video.Media.TITLE, videoFileName);
-            valuesvideos.put(MediaStore.Video.Media.DISPLAY_NAME, videoFileName);
-            valuesvideos.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
-            valuesvideos.put(MediaStore.Video.Media.DATE_ADDED, System.currentTimeMillis() / 1000);
-            Uri collection = MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
-            uriSavedVideo = resolver.insert(collection, valuesvideos);
-        } else {
-            String directory = Environment.getExternalStorageDirectory().getAbsolutePath() + File.separator + Environment.DIRECTORY_MOVIES + File.separator + context.getString(R.string.app_name);
-            createdvideo = new File(directory, videoFileName);
-            valuesvideos.put(MediaStore.Video.Media.TITLE, videoFileName);
-            valuesvideos.put(MediaStore.Video.Media.DISPLAY_NAME, videoFileName);
-            valuesvideos.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
-            valuesvideos.put(MediaStore.Video.Media.DATE_ADDED, System.currentTimeMillis() / 1000);
-            valuesvideos.put(MediaStore.Video.Media.DATA, createdvideo.getAbsolutePath());
-            uriSavedVideo = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, valuesvideos);
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            valuesvideos.put(MediaStore.Video.Media.DATE_TAKEN, System.currentTimeMillis());
-            valuesvideos.put(MediaStore.Video.Media.IS_PENDING, 1);
-        }
-
-        ParcelFileDescriptor pfd;
-        try {
-            pfd = resolver.openFileDescriptor(uriSavedVideo, "w");
-            FileOutputStream out = new FileOutputStream(pfd.getFileDescriptor());
-//            FileInputStream in = new FileInputStream(videoFile);
-            InputStream in = context.getContentResolver().openInputStream(uri);
-            byte[] buf = new byte[8192];
-            int len;
-            while ((len = in.read(buf)) > 0) {
-                out.write(buf, 0, len);
+            Uri collection = video
+                    ? MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+                    : MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.MediaColumns.DISPLAY_NAME, displayName);
+            values.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+            values.put(MediaStore.MediaColumns.RELATIVE_PATH, video ? VIDEO_RELATIVE_PATH : IMAGE_RELATIVE_PATH);
+            values.put(MediaStore.MediaColumns.IS_PENDING, 1);
+            Uri target = null;
+            try {
+                target = resolver.insert(collection, values);
+                if (target == null) {
+                    Log.e(TAG, "MediaStore insert returned null");
+                    return;
+                }
+                try (InputStream in = resolver.openInputStream(source);
+                     OutputStream out = resolver.openOutputStream(target, "w")) {
+                    if (in == null || out == null) throw new IOException("Unable to open streams");
+                    copy(in, out);
+                }
+                values.clear();
+                values.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                resolver.update(target, values, null, null);
+            } catch (Exception e) {
+                Log.e(TAG, "Saving to MediaStore failed", e);
+                if (target != null) {
+                    try {
+                        resolver.delete(target, null, null);
+                    } catch (Exception ignored) {
+                    }
+                }
             }
-            out.close();
-            in.close();
-            pfd.close();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            valuesvideos.clear();
-            valuesvideos.put(MediaStore.Video.Media.IS_PENDING, 0);
-            resolver.update(uriSavedVideo, valuesvideos, null, null);
+        } else {
+            File dir = new File(Constants.OLD_STATUS_SAVING_PATH);
+            if (!dir.exists() && !dir.mkdirs()) {
+                Log.e(TAG, "Unable to create " + dir);
+                return;
+            }
+            File dest = new File(dir, displayName);
+            try (InputStream in = resolver.openInputStream(source);
+                 OutputStream out = new FileOutputStream(dest)) {
+                if (in == null) throw new IOException("Unable to open source");
+                copy(in, out);
+                MediaScannerConnection.scanFile(context, new String[]{dest.getAbsolutePath()}, new String[]{mime}, null);
+            } catch (Exception e) {
+                Log.e(TAG, "Saving to legacy storage failed", e);
+                //noinspection ResultOfMethodCallIgnored
+                dest.delete();
+            }
         }
     }
 
-
-    public static void addImageToGallery(Uri uri, Context context) {
-        String type = context.getContentResolver().getType(uri);
-
-        Bitmap.CompressFormat format = getImageFormat(type);
-
-        try {
-            Bitmap bitmap = MediaStore.Images.Media.getBitmap(context.getContentResolver(), uri);
-            Uri collection = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
-
-            File imageFolder = new File(Environment.DIRECTORY_PICTURES, context.getString(R.string.app_name));
-
-            long date = System.currentTimeMillis();
-            String extension = getImageExtension(format);
-
-            Log.i("Omm", "saveImage: " + imageFolder.toString());
-            ContentValues newImage = new ContentValues();
-
-
-            newImage.put(MediaStore.Images.Media.DISPLAY_NAME, date + "." + extension);
-            newImage.put(MediaStore.MediaColumns.MIME_TYPE, "image/" + extension);
-            newImage.put(MediaStore.MediaColumns.DATE_ADDED, date);
-            newImage.put(MediaStore.MediaColumns.DATE_MODIFIED, date);
-            newImage.put(MediaStore.MediaColumns.SIZE, bitmap.getByteCount());
-            newImage.put(MediaStore.MediaColumns.WIDTH, bitmap.getWidth());
-            newImage.put(MediaStore.MediaColumns.HEIGHT, bitmap.getHeight());
-            newImage.put(MediaStore.MediaColumns.RELATIVE_PATH, imageFolder.toString());
-            newImage.put(MediaStore.Images.Media.IS_PENDING, 1);
-
-            Uri newImageUri = context.getContentResolver().insert(collection, newImage);
-
-            final OutputStream outputStream = context.getContentResolver().openOutputStream(newImageUri, "w");
-            bitmap.compress(format, 100, outputStream);
-            newImage.clear();
-            newImage.put(MediaStore.Images.Media.IS_PENDING, 0);
-            context.getContentResolver().update(newImageUri, newImage, null, null);
-
-        } catch (IOException e) {
-            e.printStackTrace();
+    private static void copy(InputStream in, OutputStream out) throws IOException {
+        byte[] buf = new byte[16 * 1024];
+        int len;
+        while ((len = in.read(buf)) > 0) {
+            out.write(buf, 0, len);
         }
+        out.flush();
+    }
+
+    private static String displayNameOf(Uri uri) {
+        String path = uri.getLastPathSegment();
+        if (path == null) path = uri.getPath();
+        if (path == null) return System.currentTimeMillis() + ".mp4";
+        int slash = path.lastIndexOf('/');
+        String name = slash >= 0 ? path.substring(slash + 1) : path;
+        int colon = name.lastIndexOf(':');
+        if (colon >= 0) name = name.substring(colon + 1);
+        return name.isEmpty() ? System.currentTimeMillis() + ".mp4" : name;
+    }
+
+    private static String resolveMimeType(Context context, Uri uri) {
+        String type = null;
+        try {
+            type = context.getContentResolver().getType(uri);
+        } catch (Exception ignored) {
+        }
+        if (type == null || type.equals("application/octet-stream")) {
+            String name = displayNameOf(uri).toLowerCase(Locale.ROOT);
+            int dot = name.lastIndexOf('.');
+            if (dot >= 0) {
+                String guessed = MimeTypeMap.getSingleton().getMimeTypeFromExtension(name.substring(dot + 1));
+                if (guessed != null) type = guessed;
+            }
+        }
+        return type;
     }
 
     public static void deleteAssetsInGallery(String uriPath, Context context) {
-        Log.i(TAG, "sivaUriPath *" + uriPath);
-        if (uriPath.startsWith("content")) {
-            DocumentFile srcDoc = DocumentFile.fromSingleUri(context, Uri.parse(uriPath));
-            assert srcDoc != null;
-            srcDoc.delete();
-        } else if (uriPath.startsWith("file")) {
-            final String absolutePath = new File(Uri.parse(uriPath).getPath()).getAbsolutePath();
-            deleteFileFromMediaStore(context, absolutePath);
+        if (uriPath == null || context == null) return;
+        Log.i(TAG, "delete " + uriPath);
+        try {
+            Uri uri = Uri.parse(uriPath);
+            String scheme = uri.getScheme();
+            if ("content".equals(scheme)) {
+                if (DocumentsContract.isDocumentUri(context, uri) || uri.getPath() != null && uri.getPath().contains("/document/")) {
+                    DocumentFile srcDoc = DocumentFile.fromSingleUri(context, uri);
+                    if (srcDoc != null) {
+                        srcDoc.delete();
+                    }
+                } else {
+                    context.getContentResolver().delete(uri, null, null);
+                }
+            } else if ("file".equals(scheme) && uri.getPath() != null) {
+                File target = new File(uri.getPath());
+                deleteFileOrFolder(context, target);
+            } else if (scheme == null) {
+                deleteFileOrFolder(context, new File(uriPath));
+            }
+        } catch (SecurityException e) {
+            // Not our file (e.g. media owned by a previous install) -> needs user consent; skip.
+            Log.w(TAG, "Not allowed to delete " + uriPath, e);
+        } catch (Exception e) {
+            Log.e(TAG, "delete failed for " + uriPath, e);
         }
-
     }
 
+    private static void deleteFileOrFolder(Context context, File target) {
+        if (target.isDirectory()) {
+            File[] children = target.listFiles();
+            if (children != null) {
+                for (File child : children) {
+                    deleteFileOrFolder(context, child);
+                }
+            }
+            //noinspection ResultOfMethodCallIgnored
+            target.delete();
+            return;
+        }
+        String path = target.getAbsolutePath();
+        boolean deleted = target.delete();
+        if (!deleted) {
+            // Fall back to MediaStore (works for media this app inserted on Q+).
+            deleteFileFromMediaStore(context, path);
+        } else {
+            MediaScannerConnection.scanFile(context, new String[]{path}, null, null);
+        }
+    }
 
-    public static void deleteFileFromMediaStore(
-            Context context, String fileFullPath) {
+    public static void deleteFileFromMediaStore(Context context, String fileFullPath) {
+        if (fileFullPath == null) return;
         File file = new File(fileFullPath);
 
-        String absolutePath, canonicalPath;
-        try {
-            absolutePath = file.getAbsolutePath();
-        } catch (Exception ex) {
-            absolutePath = null;
-        }
-        try {
-            canonicalPath = file.getCanonicalPath();
-        } catch (Exception ex) {
-            canonicalPath = null;
-        }
-
         ArrayList<String> paths = new ArrayList<>();
-
-        if (absolutePath != null) paths.add(absolutePath);
-        if (canonicalPath != null && !canonicalPath.equalsIgnoreCase(absolutePath))
-            paths.add(canonicalPath);
-
-        if (paths.size() == 0) return;
+        try {
+            paths.add(file.getAbsolutePath());
+            String canonical = file.getCanonicalPath();
+            if (!canonical.equalsIgnoreCase(paths.get(0))) paths.add(canonical);
+        } catch (Exception ex) {
+            // keep whatever we have
+        }
+        if (paths.isEmpty()) return;
 
         ContentResolver resolver = context.getContentResolver();
         Uri uri = MediaStore.Files.getContentUri("external");
-
-        boolean deleted = false;
-
         for (String path : paths) {
-            int result = resolver.delete(uri,
-                    MediaStore.Files.FileColumns.DATA + "=?",
-                    new String[]{path});
-
-            if (result != 0) deleted = true;
+            try {
+                resolver.delete(uri, MediaStore.Files.FileColumns.DATA + "=?", new String[]{path});
+            } catch (SecurityException e) {
+                Log.w(TAG, "MediaStore delete not permitted for " + path, e);
+            } catch (Exception e) {
+                Log.w(TAG, "MediaStore delete failed for " + path, e);
+            }
         }
-
     }
 
 }
