@@ -177,3 +177,6 @@ jobs:
           whatsNewDirectory: whatsnew/
           track: ${{ github.event.inputs.track || 'internal' }}
           status: draft
+          # Play rejects automatic commits while the app has changes waiting in the console (listing, declarations, an
+          # appeal). The release stays a draft either way; you send it for review from the Play Console.
+          changesNotSentForReview: true
