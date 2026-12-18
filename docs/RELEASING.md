@@ -11,7 +11,10 @@ production in Play Console. Re-run for an existing tag, or pick another track, v
 Version: `versionName` = tag without `v`; `versionCode = MAJOR*1_000_000 + MINOR*10_000 + PATCH*100 + build`
 (build = N of `-rcN`, 99 for a final tag). Local builds default to 1.1.49 / 49.
 
-Repo secrets: `SIGNING_KEY` (base64 keystore), `ALIAS`, `KEY_STORE_PASSWORD`, `KEY_PASSWORD`, `SERVICE_ACCOUNT_JSON`
-(Play API service account; must have *Release to testing tracks* in Play Console). PRs run `ci.yml` (tests, lint, R8 build).
+Secrets live in the GitHub environment `release` (v* tags only): `SIGNING_KEY` (base64 keystore), `ALIAS`,
+`KEY_STORE_PASSWORD`, `KEY_PASSWORD`. PRs run `ci.yml` (tests, lint, R8 build).
 
-TODO (like Vesper): replace `SERVICE_ACCOUNT_JSON` with keyless Workload Identity Federation via dculus-infra.
+Play upload is keyless: the `play-upload` job logs in through GCP Workload Identity Federation as
+`play-publisher-lumen@vesper-prod-31275.iam.gserviceaccount.com`, which only the `release` environment of this repo can
+use. The pool, service account and the `release`/`prod` environments are managed in the Vesper repo (`infra/seed`,
+`infra/github`). That account must be invited to the Lumen app in Play Console with *Release to testing tracks*.
