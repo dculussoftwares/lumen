@@ -22,6 +22,10 @@ on:
         type: choice
         options: [ internal, alpha, beta, production ]
         default: internal
+      not_sent_for_review:
+        description: Commit without sending for review (only when the console has pending changes that Play would otherwise reject)
+        type: boolean
+        default: false
 
 concurrency:
   group: release-${{ github.event.inputs.tag || github.ref }}
@@ -178,5 +182,6 @@ jobs:
           track: ${{ github.event.inputs.track || 'internal' }}
           status: draft
           # Play rejects automatic commits while the app has changes waiting in the console (listing, declarations, an
-          # appeal). The release stays a draft either way; you send it for review from the Play Console.
-          changesNotSentForReview: true
+          # appeal), and rejects this flag when it has none. Default is off; tick "not_sent_for_review" when re-running
+          # in the first case. The release stays a draft either way; you send it for review from the Play Console.
+          changesNotSentForReview: ${{ github.event.inputs.not_sent_for_review == 'true' }}
