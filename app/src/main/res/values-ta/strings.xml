@@ -1,132 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lumen: Status Saver</string>
-    <string name="our_apps">நமது செயலிகள் </string>
-    <string name="view_all">அனைத்தையும் காட்டு</string>
-    <string name="settings">அமைப்புகள்</string>
-    <string name="wa_business">பிசினஸ்</string>
-    <string name="normal">இயல்பானது</string>
-    <string name="video_splitter">துண்டு</string>
-    <string name="saved">சேமித்தது</string>
-    <string name="status">ஸ்டேட்டஸ்</string>
-    <string name="home">தொடக்கம்</string>
-    <string name="application_ads_install">நிறுவு</string>
-    <string name="application_ads_review">4/5</string>
-    <string name="today_status">இன்றைய ஸ்டேட்டஸ்</string>
-    <string name="today_status_subject">சேமிக்கவும், மறுபதிவு செய்யவும் மற்றும் பகிரவும்</string>
-    <string name="today_status_count">0</string>
-    <string name="today_status_shots">மல்டிமீடியாகள்</string>
-    <string name="all">எல்லாம்</string>
-    <string name="photos">படங்கள்</string>
-    <string name="video">வீடியோக்கள்</string>
-    <string name="set_as_profile">ப்ரொபைல்</string>
     <string name="delete">நீக்கு</string>
-    <string name="delete_msg">வெற்றிகரமாக நீக்கப்பட்டது</string>
     <string name="repost">ஸ்டேட்டஸ் ஆக வய்</string>
-    <string name="download">பதிவிறக்கம்</string>
     <string name="share_to">பகிர்</string>
-    <string name="saved_status">சேமித்த ஸ்டேட்டஸ்</string>
-    <string name="saved_status_subject">சேமித்த ஸ்டேட்டஸ் பார்க்கவும், மறுபதிவு செய்யவும்</string>
 
 
-    <string name="application_name">செயலியின் பெயர்</string>
-    <string name="time_spent">செலவிட்ட நேரம் </string>
-    <string name="select_video">வீடியோவைத் தேர்ந்தெடு</string>
 
 
-    <string name="video_spitter">வீடியோ துண்டாக்கி</string>
-    <string name="video_spitter_subject">முழு திரைப்படத்தையும் ஸ்டேட்டஸாக வைக்கவும்</string>
     <string name="cancel">ரத்துசெய்</string>
-    <string name="share_now">இப்போது பகிரவும்</string>
-    <string name="older_cuts">பழைய வெட்டுக்கள்</string>
-    <string name="file_selection_error_msg">மன்னிக்கவும் :( எங்கள் அல்காரிதம் மூலம் இந்த கோப்பை கையாள முடியவில்லை</string>
 
 
-    <string name="today_only">*இன்றைய புள்ளிவிவரங்கள்</string>
-    <string name="times">முறை</string>
 
     <!--DIA LOUGE S-->
 
 
-    <string name="enable_whatsup_monitor">வாட்ஸ்அப் கண்காணிப்பை இயக்கு</string>
-    <string name="grant_permission">ஆம், அனுமதிகளை வழங்கவும்</string>
-    <string name="exit_app">இல்லை, தொடரவும்</string>
-    <string name="permission_title">அனுமதி கோரிக்கை</string>
-    <string name="permission_request_goto_settings_msg">"சில அனுமதிகளை மறுத்துள்ளீர்கள். எல்லா அனுமதிகளையும் வழங்கிட [Setting] > [Permissions] க்கு செல்லவும், இப்பொழுது செல்"</string>
-    <string name="permission_request_msg">எந்தவொரு சிக்கலும் இல்லாமல் செயல்பட, ஸ்டேட்டஸ்களைக் கண்டறிந்து சேமிக்க சேமிப்பக அணுகல் தேவை. உங்கள் கோப்புகள் உங்கள் சாதனத்திலேயே இருக்கும்.</string>
 
 
-    <string name="latest_updates">சமீபத்திய புதுப்பிப்புகள்</string>
-
-    <string name="hide_navigation_menu">கீழே உள்ள மெனுக்களை மறைக்க</string>
-    <string name="enable_animation">அனிமேஷனை இயக்கு</string>
-    <string name="enable_animation_description">இன்று மற்றும் சேமித்த ஸ்டேட்டஸ் அனிமேஷனை இயக்கவும்</string>
-    <string name="hide_navigation_menu_description">ஸ்க்ரோலிங் செய்யும் போது கீழ் மெனுக்களை மறைக்க </string>
-
-    <string name="empty_msg">காலி, இயக்கப்பட்டிருக்காவிட்டால் அனுமதியைச் சரிபார்க்கவும்</string>
-    <string name="empty">காலி !!!</string>
-    <string name="latest_updates_empty_msg">சமீபத்திய ஸ்டேட்டஸ் எதுவும் கிடைக்கவில்லை</string>
-    <string name="today_empty_msg">சமீபத்திய ஸ்டேட்டஸ் எதுவும் கிடைக்கவில்லை, வாட்ஸ்அப்பில் ஸ்டேட்டஸ் பாருங்கள், பின்னர் மீண்டும் வாருங்கள் </string>
-    <string name="saved_empty_msg">சேமிப்பு காலி</string>
-    <string name="older_cuts_empty_msg">வெட்டப்பட்ட வீடியோக்கள் எதுவும் கிடைக்கவில்லை</string>
-
-    <string name="toast_install">நிறுவு</string>
-    <string name="toast_n_wh_tittle">வாட்ஸ்அப் நிறுவப்படவில்லை</string>
-    <string name="toast_body">கீழே உள்ள நிறுவு பொத்தானைக் கிளிக் செய்க, நீங்கள் இப்போது நிறுவியிருந்தால், வாட்ஸ்டச்யை மறுதொடக்கம் செய்யுங்கள்</string>
-    <string name="toast_b_wh_tittle">பிசினஸ் வாட்ஸ்அப் நிறுவப்படவில்லை</string>
 
 
-    <string name="sharing_msg">Hey,\n\n
-வாட்ஸ்அப்பில் ஸ்டேட்டஸ் நான் எவ்வாறு பதிவிறக்கம் செய்தேன் என்று நீங்கள் ஆச்சரியப்பட்டீர்களா?
-        நான் வாட்ஸ்டச்சைப் பயன்படுத்துகிறேன், இங்கே நீங்கள் எல்லா வகையான ஸ்டேட்டஸ்களையும் பதிவிறக்கம் செய்யலாம், முழு திரைப்படத்தையும் வீடியோ ஸ்டேட்டஸ் ஆக வைக்கலாம் மற்றும் தரவு மற்றும் நேரத்தை நீங்கள் எவ்வளவு நேரம் வாட்ஸ்அப்-யில் செலவு செய்கிறீர்கள் போன்றவற்றை நிர்வகிக்கலாம்
-        \n\nபிளே ஸ்டோரில் இப்போது இலவசமாகப் பெறுங்கள், https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
 
-    <string name="app_link">""</string>
 
-    <string name="download_msg">மீடியா வாட்ஸ்டச் கோப்புறையில் சேமிக்கப்படுகிறது</string>
-    <string name="rational_usage_access_tittle">தயவுசெய்து அனைத்து அனுமதியையும் வழங்குவதன் மூலம் ...</string>
+
+
+
     <string name="in_app_update_msg">ஒரு புதுப்பிப்பு இப்போது பதிவிறக்கம் செய்யப்பட்டுள்ளது.</string>
     <string name="in_app_update_restart">மறுதொடக்கம்</string>
-    <string name="saved_to">இல் சேமிக்கப்பட்டது</string>
-    <string name="selected"> தேர்ந்தெடுக்கப்பட்டது</string>
 
-    <string name="daily_notifi_settings_title">அறிவிப்பு</string>
-    <string name="daily_notifi_settings_descrpi">Lumen இலிருந்து முழுமையான அறிவிப்பை முடக்கு</string>
-    <string name="daily_notifi_title">கணங்கள் தங்கமாகும்</string>
-    <string name="daily_notifi_descrpi">நீக்குவதற்கு முன் உங்களுக்கு பிடித்த தருணங்களைப் பதிவிறக்கவும்</string>
-    <string name="theme">வண்ணம்</string>
-    <string name="general">பொது</string>
-    <string name="language">மொழி</string>
-    <string name="change_language">மொழியை மாற்றுங்கள்</string>
 
-    <string name="next">அடுத்தது</string>
-    <string name="save_whatsup_status">வாட்ஸ்அப் ஸ்டேட்டஸ்களை சேமிக்கலாம்</string>
-    <string name="save_status_desc">நீங்கள் இயல்பான வாட்ஸ்அப், பிசினஸ் வாட்ஸ்அப் மற்றும் ஜிபி வாட்ஸ்அப்-ளிடம் இருந்து ஸ்டேட்டஸ்களை சேமிக்கலாம்</string>
-    <string name="put_whole_movies_as_whatsup_status">முழு திரைப்படங்களையும் வாட்ஸ்அப் ஸ்டேட்டஸ் ஆக வைக்கலாம்</string>
-    <string name="put_whole_movies_as_whatsup_status_desc">30 வினாடிகள் மட்டுமே ஸ்டேட்டஸ் வைக்க வாட்ஸ்அப் தடைசெய்கிறதா?, நமது வீடியோ ஸ்லைசரைப் பயன்படுத்தவும், முழு திரைப்படத்தையும் வாட்ஸ்அப் ஸ்டேட்டஸ் ஆக வைக்கலாம்</string>
-    <string name="choose_your_lang">உங்கள் மொழியைத் தேர்வுசெய்க</string>
-    <string name="choose_your_lang_desc">நாங்கள் தற்போது ஆங்கிலம் மற்றும் தமிழை ஆதரிக்கிறோம்</string>
-    <string name="lets_go">ஆரம்பிக்கலாமா !!!</string>
-    <string name="you_choosen_this_language">நீங்கள் தமிழை தேர்தெடுத்துளீர்கள்</string>
-    <string name="choose_theme">தீம் தேர்வு</string>
 
-    <string name="external_file_access_title">கோப்பு அணுகளுக்கு அனுமதி தேவை</string>
-    <string name="external_file_access_subject">கூகிள் ஆண்ட்ராய்டு 10+ சாதனக் கொள்கையின்படி, எங்களுக்கு கோப்பு அணுகளுக்கு அனுமதி தேவை</string>
-    <string name="external_file_access_positive">வழங்குகள்</string>
-    <string name="external_file_access_negative">இல்லை</string>
-    <string name="dont_ask_again">மீண்டும் கேட்க வேண்டாம்</string>
-    <string name="deleting">நீக்குகிறது</string>
-    <string name="items_selected">\"தேர்ந்தெடுக்கப்பட்டது\"</string>
 
-    <string name="save">Save</string>
 
-    <string name="whatsapp">Whatsapp</string>
 
-    <string-array name="report_group_reasons">
-        <item>சட்டவிரோத உள்ளடக்கம்</item>
-        <item>அவதூறான அல்லது வெறுப்பு உள்ளடக்கம்</item>
-        <item>பாலியல் அல்லது வெளிப்படையான உள்ளடக்கம்</item>
-        <item>ஸ்பேம் அல்லது மோசடி</item>
-        <item>மற்றவை</item>
-    </string-array>
 </resources>

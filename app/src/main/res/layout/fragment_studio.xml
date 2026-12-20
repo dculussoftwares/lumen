@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:overScrollMode="ifContentScrolls">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <TextView
+            style="@style/Lumen.Text.TitleLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:lineSpacingMultiplier="1.05"
+            android:text="@string/studio_title"
+            android:textSize="28sp" />
+
+        <TextView
+            style="@style/Lumen.Text.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/studio_subtitle"
+            android:textSize="14sp" />
+
+        <!-- Video card -->
+        <FrameLayout
+            android:id="@+id/studio_card"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/bg_media_page"
+            android:clipToOutline="true">
+
+            <ImageView
+                android:id="@+id/studio_frame"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <ImageButton
+                android:id="@+id/studio_pick"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_pick_circle"
+                android:contentDescription="@string/studio_pick"
+                android:src="@drawable/ic_plus"
+                app:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/studio_pick_label"
+                style="@style/Lumen.Text.Row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal|bottom"
+                android:layout_marginBottom="22dp"
+                android:text="@string/studio_pick"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/studio_name"
+                style="@style/Lumen.Text.Badge"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:layout_gravity="top|start"
+                android:layout_margin="14dp"
+                android:background="@drawable/bg_pill_scrim"
+                android:ellipsize="middle"
+                android:gravity="center"
+                android:maxWidth="220dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:textColor="@color/white"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/studio_change"
+                style="@style/Lumen.Button.Soft"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_gravity="top|end"
+                android:layout_margin="6dp"
+                android:minHeight="44dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/studio_change"
+                android:textSize="13sp"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/studio_details"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/studio_strip"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_media_page"
+                android:clipToOutline="true"
+                android:orientation="horizontal" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/studio_count"
+                    style="@style/Lumen.Text.Title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/studio_fits"
+                    style="@style/Lumen.Text.Badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="22dp"
+                    android:background="@drawable/bg_pill_soft"
+                    android:gravity="center"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="9dp"
+                    android:text="@string/studio_fits"
+                    android:textColor="@color/lumen_action" />
+
+                <TextView
+                    android:id="@+id/studio_total"
+                    style="@style/Lumen.Text.Secondary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    style="@style/Lumen.Text.Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:accessibilityHeading="true"
+                    android:text="@string/studio_clip_length" />
+
+                <LinearLayout
+                    android:id="@+id/studio_lengths"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp">
+
+                <include
+                    android:id="@+id/studio_number"
+                    layout="@layout/row_switch" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/studio_hint"
+                style="@style/Lumen.Text.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="10dp"
+                android:lineSpacingMultiplier="1.15"
+                android:text="@string/studio_hint_lossless"
+                android:textSize="12.5sp" />
+
+            <LinearLayout
+                android:id="@+id/studio_actions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/studio_save"
+                    style="@style/Lumen.Button.Quiet"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/lumen_pill_height"
+                    android:layout_weight="1"
+                    android:text="@string/studio_save" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/studio_post"
+                    style="@style/Lumen.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/lumen_pill_height"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1.6"
+                    android:text="@string/studio_post"
+                    app:icon="@drawable/ic_repost" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/studio_progress_box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="18dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/studio_progress_text"
+                        style="@style/Lumen.Text.Row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/studio_progress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:max="1000"
+                        app:indicatorColor="@color/lumen_hero"
+                        app:trackColor="@color/lumen_soft"
+                        app:trackCornerRadius="3dp"
+                        app:trackThickness="6dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/studio_cancel"
+                    style="@style/Lumen.Text.Link"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/lumen_touch"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:text="@string/cancel" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

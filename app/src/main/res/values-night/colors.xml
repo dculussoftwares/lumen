@@ -1,20 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="textColor">#FFFFFF</color>
-    <color name="headLine_text_color_1">#FFFFFF</color>
-    <color name="layout_background_start">#2A2E43</color>
-    <color name="layout_background_end">#2A2E43</color>
-    <color name="layout_background_start_2">#2A2E43</color>
-    <color name="layout_background_end_2">#2A2E43</color>
-    <color name="app_usage_ui">#353A50</color>
-    <color name="color_text_1">@color/yellow_sandal_color</color>
-    <color name="progress_bar_active">@color/sky_blue</color>
-    <color name="navigation_bkg">#353A50</color>
-    <color name="navigation_text">@color/white</color>
-    <color name="selection_dark">#C840E9</color>
-    <color name="selection_fancyBackground">@color/fancyBackground</color>
-    <color name="selection_dark_line_color">#353A50</color>
-    <color name="textColor2">#454F63</color>
-    <color name="check_box_color">#C840E9</color>
-    <color name="loading_wave">@color/check_box_color</color>
 </resources>

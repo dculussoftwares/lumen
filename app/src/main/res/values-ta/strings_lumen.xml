@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Time left -->
+    <string name="left_any_moment">எந்த நேரமும்</string>
+    <string name="left_any_moment_short">இப்போது</string>
+    <string name="left_minutes">~%1$d நி</string>
+    <string name="left_hours">~%1$d ம</string>
+    <string name="left_hours_minutes">~%1$d ம %2$d நி</string>
+    <string name="left_minutes_compact">~%1$dநி</string>
+    <string name="left_hours_compact">~%1$dம</string>
+    <string name="left_hours_minutes_compact">~%1$dம%2$dநி</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">இன்று</string>
+    <string name="nav_kept">சேமித்தவை</string>
+    <string name="nav_long_video">நீண்ட வீடியோ</string>
+    <string name="nav_you">நீங்கள்</string>
+
+    <!-- Notifications -->
+    <string name="channel_expiring">விரைவில் மறையும்</string>
+    <string name="channel_expiring_desc">ஸ்டேட்டஸ் மறையப் போகும்போது சொல்லும்</string>
+    <string name="channel_auto_save">தானாகச் சேமி</string>
+    <string name="channel_auto_save_desc">உங்களுக்காக ஸ்டேட்டஸ் சேமிக்கப்பட்டபோது அமைதியான குறிப்பு</string>
+    <plurals name="alert_title">
+        <item quantity="one">%d ஸ்டேட்டஸ் 3 மணி நேரத்திற்குள் மறையும்</item>
+        <item quantity="other">%d ஸ்டேட்டஸ்கள் 3 மணி நேரத்திற்குள் மறையும்</item>
+    </plurals>
+    <string name="alert_text">போவதற்குள் சேமிக்கத் தட்டவும்.</string>
+    <string name="alert_keep_all">அனைத்தையும் சேமி</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">ஒரு ஸ்டேட்டஸ் ஒரு நாள் தான். முக்கியமானதைச் சேமியுங்கள்.</string>
+    <string name="welcome_body">நீங்கள் ஏற்கனவே பார்த்த ஸ்டேட்டஸ்களை Lumen உங்கள் கேலரிக்கு நகலெடுக்கும். கணக்கு இல்லை, எதுவும் பதிவேற்றப்படாது.</string>
+    <string name="welcome_step1_title">WhatsApp-இல் ஸ்டேட்டஸ் பாருங்கள்</string>
+    <string name="welcome_step1_body">இந்த போன் ஏற்கனவே பதிவிறக்கிய ஸ்டேட்டஸ்களை மட்டுமே Lumen பார்க்கும்.</string>
+    <string name="welcome_step2_title">ஸ்டேட்டஸ் கோப்புறையை ஒருமுறை இணைக்கவும்</string>
+    <string name="welcome_step2_body">சரியான இடத்தை நாங்கள் திறப்போம். “இந்த கோப்புறையைப் பயன்படுத்து”, பிறகு “அனுமதி” தட்டவும்.</string>
+    <string name="welcome_step3_title">சேமிக்க, மீண்டும் பகிர, பிரிக்க</string>
+    <string name="welcome_step3_body">அல்லது தானாகச் சேமிப்பை இயக்கி எதையும் தவறவிடாதீர்கள்.</string>
+    <string name="welcome_connect">WhatsApp-ஐ இணை</string>
+    <string name="welcome_disclaimer">Lumen, WhatsApp உடன் இணைந்தது அல்ல.</string>
+
+    <!-- Folders -->
+    <string name="folders_title">ஸ்டேட்டஸ் கோப்புறைகள்</string>
+    <string name="folders_intro">ஒவ்வொரு WhatsApp செயலியையும் ஒருமுறை அனுமதிக்குமாறு Android கேட்கும். தேர்வி இப்படி இருக்கும்.</string>
+    <string name="folders_picker_label">Android கோப்புறை தேர்வி</string>
+    <string name="folders_picker_crumb">Android › media › %1$s › WhatsApp › Media ›</string>
+    <string name="folders_picker_open_for_you">இங்கே உங்களுக்காகத் திறக்கிறோம்</string>
+    <string name="folders_picker_use">இந்த கோப்புறையைப் பயன்படுத்து</string>
+    <string name="folders_on_phone">இந்த போனில்</string>
+    <string name="folder_whatsapp">WhatsApp</string>
+    <string name="folder_business">WhatsApp Business</string>
+    <string name="folder_dual">இரட்டை WhatsApp</string>
+    <string name="folder_connected_count">இணைந்தது · இப்போது %1$d ஸ்டேட்டஸ்</string>
+    <string name="folder_connected_one">இணைந்தது · இப்போது 1 ஸ்டேட்டஸ்</string>
+    <string name="folder_connected_counting">இணைந்தது</string>
+    <string name="folder_found">கிடைத்தது · இன்னும் இணைக்கவில்லை</string>
+    <string name="folder_missing">கிடைக்கவில்லை. நிறுவிவிட்டு மீண்டும் வாருங்கள்.</string>
+    <string name="folder_reset">அணுகல் மீட்டமைக்கப்பட்டது · மீண்டும் இணைக்கவும்</string>
+    <string name="folder_dual_optional">விருப்பம் · இரட்டை அல்லது குளோன் செயலிக்கு</string>
+    <string name="folder_on">இயக்கம்</string>
+    <string name="folder_connect">இணை</string>
+    <string name="folder_reconnect">மீண்டும் இணை</string>
+    <string name="folders_wrong_title">அந்த கோப்புறையில் ஸ்டேட்டஸ் இல்லை.</string>
+    <string name="folders_wrong_body">WhatsApp › Media உள்ளே .Statuses-ஐத் தேர்ந்தெடுக்கவும். Lumen வேறெதையும் படிக்காது.</string>
+    <string name="folders_open_picker">கோப்புறை தேர்வியைத் திற</string>
+    <string name="folders_disconnect">ஒரு கோப்புறையைத் துண்டி</string>
+    <string name="folders_disconnect_title">எந்த கோப்புறையைத் துண்டிக்க?</string>
+    <string name="folders_none_connected">எந்த கோப்புறையும் இணைக்கப்படவில்லை.</string>
+    <string name="folders_disconnected">கோப்புறை துண்டிக்கப்பட்டது</string>
+    <string name="folders_picker_error">இந்த போனில் Android கோப்புறை தேர்வியைத் திறக்க முடியவில்லை.</string>
+    <string name="back">பின்செல்</string>
+
+    <!-- Today -->
+    <string name="app_wordmark" translatable="false">Lumen</string>
+    <string name="select_statuses">ஸ்டேட்டஸ்களைத் தேர்ந்தெடு</string>
+    <string name="tab_whatsapp">WhatsApp</string>
+    <string name="tab_business">Business</string>
+    <string name="tab_dual">இரட்டை</string>
+    <string name="hero_attention">உங்கள் கவனம் தேவை</string>
+    <string name="hero_clear">எல்லாம் சரி</string>
+    <string name="hero_safe">எல்லாம் பாதுகாப்பு</string>
+    <plurals name="hero_vanish">
+        <item quantity="one">3 மணி நேரத்திற்குள் மறையும்.</item>
+        <item quantity="other">3 மணி நேரத்திற்குள் மறையும்.</item>
+    </plurals>
+    <string name="hero_not_urgent">இன்னும் சேமிக்கவில்லை, விரைவில் மறைவது இல்லை.</string>
+    <string name="hero_all_kept">ஸ்டேட்டஸ்கள், அனைத்தும் சேமிக்கப்பட்டன.</string>
+    <string name="hero_next">அடுத்தது சுமார் %1$s-இல்.</string>
+    <string name="hero_keep_all">%1$d அனைத்தையும் சேமி</string>
+    <string name="expiring_first">முதலில் மறைவது</string>
+    <string name="see_all">%1$d அனைத்தும் பார்</string>
+    <string name="later_today">இன்று பிறகு</string>
+    <string name="auto_save_on">தானாகச் சேமிப்பு இயக்கம்</string>
+    <string name="auto_save_off">தானாகச் சேமிப்பு நிறுத்தம்</string>
+    <string name="photo">படம்</string>
+    <string name="video_with_length">வீடியோ · %1$s</string>
+    <string name="auto_saved_at">தானாகச் சேமிக்கப்பட்டது %1$s</string>
+    <string name="kept_pill">சேமித்தது</string>
+    <string name="keep">சேமி</string>
+    <string name="kept_state">சேமிக்கப்பட்டது</string>
+    <string name="selected_state">தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="not_selected_state">தேர்ந்தெடுக்கப்படவில்லை</string>
+    <string name="empty_title">புதியது எதுவும் இல்லை</string>
+    <string name="empty_body">WhatsApp-இல் பார்த்த பிறகு ஸ்டேட்டஸ்கள் இங்கே தோன்றும்.</string>
+    <string name="open_whatsapp">WhatsApp-ஐத் திற</string>
+    <string name="open_whatsapp_business">WhatsApp Business-ஐத் திற</string>
+    <string name="not_connected_title">WhatsApp-ஐ இணை</string>
+    <string name="not_connected_body">ஸ்டேட்டஸ் கோப்புறையைப் படிக்க ஒருமுறை உங்கள் அனுமதி தேவை. எதுவும் இந்த போனை விட்டுப் போகாது.</string>
+    <string name="source_not_connected_title">%1$s இணைக்கப்படவில்லை</string>
+    <string name="source_not_connected_body">அதன் ஸ்டேட்டஸ் கோப்புறையை ஒருமுறை அனுமதித்தால் ஸ்டேட்டஸ்கள் இங்கே தெரியும்.</string>
+    <string name="reconnect_title">%1$s அணுகல் மீட்டமைக்கப்பட்டது</string>
+    <string name="reconnect_body">WhatsApp புதுப்பிப்புக்குப் பிறகு</string>
+    <string name="away_title">நீங்கள் இல்லாதபோது தானாகச் சேமிக்கப்பட்டது</string>
+    <string name="away_body">%1$s · சேமித்தவை › தானாகச் சேமித்தவை-இல்</string>
+    <string name="alert_off_title">விரைவில் மறையும் எச்சரிக்கை நிறுத்தத்தில் உள்ளது</string>
+    <string name="alert_off_body">ஸ்டேட்டஸ் மறையும் முன் அறிய இயக்கவும்</string>
+    <string name="turn_on">இயக்கு</string>
+    <string name="kept_snack_one">1 ஸ்டேட்டஸ் சேமிக்கப்பட்டது · %1$s</string>
+    <string name="kept_snack_many">%1$d ஸ்டேட்டஸ்கள் சேமிக்கப்பட்டன · %2$s</string>
+    <string name="kept_snack_skipped">%1$d சேமிக்கப்பட்டது · %2$d ஏற்கனவே சேமித்தவை</string>
+    <string name="kept_snack_none">ஏற்கனவே சேமிக்கப்பட்டது</string>
+    <string name="keep_failed">அதை நகலெடுக்க முடியவில்லை. மீண்டும் முயலுங்கள்.</string>
+    <string name="view">பார்</string>
+
+    <!-- Select -->
+    <string name="selected_count">%1$d தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="select_all">அனைத்தையும் தேர்ந்தெடு</string>
+    <string name="select_none">நீக்கு</string>
+    <string name="cancel_selection">தேர்வை ரத்துசெய்</string>
+    <string name="keep_n">%1$d சேமி</string>
+    <string name="select_pick_some">ஸ்டேட்டஸ்களைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="select_skip_note_one">ஏற்கனவே சேமித்த 1 தவிர்க்கப்படும். வீடியோக்கள் முழு நீளத்தில் சேமிக்கப்படும்.</string>
+    <string name="select_skip_note_many">ஏற்கனவே சேமித்த %1$d தவிர்க்கப்படும். வீடியோக்கள் முழு நீளத்தில் சேமிக்கப்படும்.</string>
+    <string name="select_note">வீடியோக்கள் முழு நீளத்தில் சேமிக்கப்படும்.</string>
+    <string name="repost_to_status">என் ஸ்டேட்டஸில் மீண்டும் பகிர்</string>
+    <string name="share">பகிர்</string>
+    <string name="share_no_app">இதை ஏற்கும் செயலி எதுவும் இல்லை.</string>
+    <string name="ad_label">விளம்பரம்</string>
+    <string name="preparing">தயாராகிறது…</string>
+
+    <!-- Viewer -->
+    <string name="viewer_position">%2$d-இல் %1$d · %3$s</string>
+    <string name="viewed_today">இன்று %1$s-க்குப் பார்த்தது</string>
+    <string name="kept_on">%1$s அன்று சேமித்தது</string>
+    <string name="not_kept_yet">இன்னும் சேமிக்கவில்லை · %1$s</string>
+    <string name="kept_size">சேமித்தது · %1$s</string>
+    <string name="add_favourite">பிடித்தவையில் சேர்</string>
+    <string name="remove_favourite">பிடித்தவையிலிருந்து நீக்கு</string>
+    <string name="keep_clip">கிளிப்பைச் சேமி</string>
+    <string name="keep_whole_video">முழு வீடியோவையும் சேமி</string>
+    <string name="clip_range">%1$s – %2$s · %3$d வி</string>
+    <string name="clip_range_whole">முழு வீடியோ · %1$s</string>
+    <string name="play">இயக்கு</string>
+    <string name="video_error">இந்த வீடியோவை இயக்க முடியவில்லை.</string>
+    <string name="clip_saved">கிளிப் சேமிக்கப்பட்டது · %1$s</string>
+    <string name="clip_failed">அந்த கிளிப்பை வெட்ட முடியவில்லை.</string>
+    <string name="delete_kept">Lumen-இலிருந்து நீக்கு</string>
+    <string name="clock_pair">%1$s / %2$s</string>
+    <string name="delete_kept_confirm">இதை Lumen-இலிருந்து நீக்கவா? கேலரியிலிருந்தும் நீங்கிவிடும்.</string>
+    <string name="video_one">வீடியோ</string>
+
+    <!-- Repost sheet -->
+    <string name="repost_title">இந்த ஸ்டேட்டஸை மீண்டும் பகிர்</string>
+    <string name="repost_subtitle">WhatsApp திறக்கும். அங்கே உறுதிசெய்த பிறகே பகிரப்படும்.</string>
+    <string name="repost_whatsapp">என் ஸ்டேட்டஸ் · WhatsApp</string>
+    <string name="repost_whatsapp_sub">அதே தரம், வாட்டர்மார்க் இல்லை</string>
+    <string name="repost_business">என் ஸ்டேட்டஸ் · WhatsApp Business</string>
+    <string name="repost_business_sub">உங்கள் வணிகத் தொடர்புகளுக்கு</string>
+    <string name="repost_chat">அரட்டையில் அனுப்பு</string>
+    <string name="repost_chat_sub">ஒரு நபர் அல்லது குழுவைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="repost_other">பிற செயலிகள்</string>
+    <string name="repost_other_sub">Instagram, Telegram மற்றும் பல</string>
+    <string name="repost_note">இது வேறொருவரின் தருணம். உங்களுடையதாகப் பகிரும் முன் அவர்களிடம் கேளுங்கள்.</string>
+
+    <!-- You -->
+    <string name="you_title">நீங்கள்</string>
+    <string name="you_subtitle">சேமிப்பு, எச்சரிக்கைகள், தனியுரிமை</string>
+    <string name="private_eyebrow">வடிவமைப்பிலேயே தனிப்பட்டது</string>
+    <string name="private_headline">கணக்கு இல்லை.\nகிளவுட் இல்லை.</string>
+    <string name="private_body">நீங்கள் தேர்ந்தெடுத்த கோப்புறைகளை மட்டுமே Lumen படிக்கும்.</string>
+    <string name="section_saving">சேமிப்பு</string>
+    <string name="section_alerts">எச்சரிக்கைகளும் கோப்புறைகளும்</string>
+    <string name="pref_auto_save">புதிய ஸ்டேட்டஸ்களைத் தானாகச் சேமி</string>
+    <string name="pref_auto_save_sub">நீங்கள் பார்க்கும் ஒவ்வொன்றும்</string>
+    <string name="pref_gallery">போன் கேலரியில் காட்டு</string>
+    <string name="pref_gallery_sub">Pictures › Lumen மற்றும் Movies › Lumen</string>
+    <string name="pref_expiring">விரைவில் மறையும்</string>
+    <string name="pref_expiring_sub">3 மணி நேரத்திற்குள் மறையும், சேமிக்காதவை</string>
+    <string name="pref_folders">ஸ்டேட்டஸ் கோப்புறைகள்</string>
+    <string name="pref_folders_none">இன்னும் எதுவும் இணைக்கப்படவில்லை</string>
+    <string name="pref_folders_sub">%1$s · இணைந்தது</string>
+    <string name="manage">நிர்வகி</string>
+    <string name="pref_theme_language">தீம் மற்றும் மொழி</string>
+    <string name="edit">திருத்து</string>
+    <string name="you_footer">இலவசம். நீண்ட பட்டியல்களில் சிறிய விளம்பரம் மட்டும். பார்வையாளரில் ஒருபோதும் இல்லை, வாட்டர்மார்க் ஒருபோதும் இல்லை.</string>
+    <string name="theme_system">சிஸ்டம்</string>
+    <string name="theme_light">வெளிர்</string>
+    <string name="theme_dark">அடர்</string>
+    <string name="language_english">English</string>
+    <string name="language_tamil">தமிழ்</string>
+    <string name="theme_label">தீம்</string>
+    <string name="language_label">மொழி</string>
+    <string name="done">முடிந்தது</string>
+    <string name="notifications_blocked">Lumen-க்கு அறிவிப்புகள் நிறுத்தத்தில் உள்ளன. எச்சரிக்கைகள் பெற சிஸ்டம் அமைப்புகளில் இயக்கவும்.</string>
+    <string name="open_settings">அமைப்புகள்</string>
+
+    <!-- Kept -->
+    <string name="kept_title">சேமித்தவை</string>
+    <string name="search">தேடு</string>
+    <string name="search_hint">சேமித்தவற்றில் தேடு</string>
+    <string name="items_kept">பொருட்கள் சேமிக்கப்பட்டன · %1$s</string>
+    <string name="item_kept_one">பொருள் சேமிக்கப்பட்டது · %1$s</string>
+    <string name="free_up">%1$s இடம் விடு</string>
+    <string name="free_up_body">%1$d நகல்களையும், 30 நாட்களுக்கு மேல் பழைய %2$d தானாகச் சேமித்தவற்றையும் நீக்கும். பிடித்தவையும் ஆல்பம் பொருட்களும் இருக்கும்.</string>
+    <string name="free_up_body_dupes">%1$d நகல்களை நீக்கும். பிடித்தவையும் ஆல்பம் பொருட்களும் இருக்கும்.</string>
+    <string name="free_up_body_old">30 நாட்களுக்கு மேல் பழைய %1$d தானாகச் சேமித்தவற்றை நீக்கும். பிடித்தவையும் ஆல்பம் பொருட்களும் இருக்கும்.</string>
+    <string name="free_up_done">%1$s இடம் விடுவிக்கப்பட்டது</string>
+    <string name="free_up_action">இடம் விடு</string>
+    <string name="chip_all">அனைத்தும்</string>
+    <string name="chip_photos">படங்கள்</string>
+    <string name="chip_videos">வீடியோக்கள்</string>
+    <string name="chip_favourites">பிடித்தவை</string>
+    <string name="albums">ஆல்பங்கள்</string>
+    <string name="album_favourites">பிடித்தவை</string>
+    <string name="album_auto">தானாகச் சேமித்தவை</string>
+    <string name="album_new">புதிய ஆல்பம்</string>
+    <string name="album_items_one">1 பொருள்</string>
+    <string name="album_items_many">%1$d பொருட்கள்</string>
+    <string name="album_name_hint">ஆல்பம் பெயர்</string>
+    <string name="album_create">உருவாக்கு</string>
+    <string name="album_delete_title">“%1$s” ஆல்பத்தை நீக்கவா?</string>
+    <string name="album_delete_body">பொருட்கள் சேமித்தவையில் இருக்கும்.</string>
+    <string name="album_add_title">ஆல்பத்தில் சேர்</string>
+    <string name="album_added">“%1$s”-இல் சேர்க்கப்பட்டது</string>
+    <string name="showing_scope">%1$s காட்டுகிறது</string>
+    <string name="clear">நீக்கு</string>
+    <string name="kept_empty_title">இன்னும் எதுவும் சேமிக்கவில்லை</string>
+    <string name="kept_empty_body">இன்று திரையிலிருந்து ஒரு ஸ்டேட்டஸைச் சேமித்தால் அது இங்கே, உங்கள் கேலரியிலும் இருக்கும்.</string>
+    <string name="kept_empty_filtered">இங்கே இன்னும் எதுவும் இல்லை</string>
+    <string name="select_items">தேர்ந்தெடு</string>
+    <string name="delete_selected_title">Lumen-இலிருந்து %1$d நீக்கவா?</string>
+    <string name="delete_selected_body">போன் கேலரியிலிருந்தும் நீங்கிவிடும்.</string>
+    <string name="deleted_many">%1$d நீக்கப்பட்டது</string>
+    <string name="add_to_album">ஆல்பத்தில் சேர்</string>
+
+    <!-- Long video -->
+    <string name="studio_title">நீண்ட வீடியோவை\nஸ்டேட்டஸில் வையுங்கள்</string>
+    <string name="studio_subtitle">வரிசையாகப் பகிரும் கிளிப்களாக Lumen வெட்டும்.</string>
+    <string name="studio_pick">வீடியோவைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="studio_change">மாற்று</string>
+    <string name="studio_clips_of">%2$d வி கொண்ட %1$d கிளிப்கள்</string>
+    <string name="studio_clip_one">1 கிளிப் · %1$s</string>
+    <string name="studio_fits">ஸ்டேட்டஸுக்குப் பொருந்தும்</string>
+    <string name="studio_clip_length">கிளிப் நீளம்</string>
+    <string name="studio_seconds">%1$d வி</string>
+    <string name="studio_number">கிளிப்களுக்கு எண் இடு</string>
+    <string name="studio_number_sub">ஒரு மூலையில் 1/4, 2/4 சேர்க்கும்</string>
+    <string name="studio_number_sub_lossless">நிறுத்தம்: மீண்டும் என்கோட் செய்யாமல் வெட்டும். தரம் மாறாது.</string>
+    <string name="studio_save">கிளிப்களைச் சேமி</string>
+    <string name="studio_post">ஸ்டேட்டஸில் பகிர்</string>
+    <string name="studio_cutting">%2$d-இல் %1$d கிளிப்பை வெட்டுகிறது…</string>
+    <string name="studio_saved">%1$d கிளிப்கள் சேமித்தவையில் சேர்க்கப்பட்டன</string>
+    <string name="studio_failed">இந்த வீடியோவை வெட்ட முடியவில்லை. வேறொன்றை முயலுங்கள்.</string>
+    <string name="studio_more">+%1$d</string>
+    <string name="studio_hint_lossless">எண் இல்லாமல் வெட்டுவது தரம் இழக்காது, ஆனால் அருகிலுள்ள கீஃப்ரேமில் நிற்கும்; எனவே கிளிப் சற்று முன்பே தொடங்கலாம்.</string>
+</resources>

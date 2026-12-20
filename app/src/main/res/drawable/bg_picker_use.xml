@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <stroke android:width="3dp" android:color="@color/lumen_hero" />
+            <corners android:radius="21dp" />
+        </shape>
+    </item>
+    <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
+        <shape>
+            <solid android:color="#3B6FD8" />
+            <corners android:radius="18dp" />
+        </shape>
+    </item>
+</layer-list>

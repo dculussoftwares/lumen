@@ -37,6 +37,8 @@ public class MyApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        com.softwares.bannari.whatstouch.helpers.ThemeHelper.applyTheme(
+                new com.softwares.bannari.whatstouch.data.LumenPrefs(this).theme());
         appOpenManager = new AppOpenManager(this);
         registerActivityLifecycleCallbacks(new SimpleCallbacks() {
             @Override
@@ -63,6 +65,10 @@ public class MyApplication extends Application {
         if (content == null || content.getTag(com.softwares.bannari.whatstouch.R.id.tag_insets_applied) != null) {
             return;
         }
+        if (activity instanceof com.softwares.bannari.whatstouch.helpers.HandlesInsets) {
+            applyBarAppearance(activity);
+            return;
+        }
         content.setTag(com.softwares.bannari.whatstouch.R.id.tag_insets_applied, Boolean.TRUE);
         final int l = content.getPaddingLeft(), t = content.getPaddingTop(),
                 r = content.getPaddingRight(), b = content.getPaddingBottom();
@@ -75,14 +81,18 @@ public class MyApplication extends Application {
         });
         ViewCompat.requestApplyInsets(content);
 
-        // Bars are transparent on 15+; pick icon contrast from the current night mode.
-        boolean night = !(activity instanceof com.softwares.bannari.whatstouch.onboarding.IntroActivity)
-                && (activity.getResources().getConfiguration().uiMode
+        applyBarAppearance(activity);
+    }
+
+    /** Bars are transparent on 15+; pick icon contrast from the current night mode. */
+    private static void applyBarAppearance(Activity activity) {
+        boolean night = (activity.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        boolean dark = night || activity instanceof com.softwares.bannari.whatstouch.helpers.DarkScreen;
         WindowInsetsControllerCompat c = WindowCompat.getInsetsController(
                 activity.getWindow(), activity.getWindow().getDecorView());
-        c.setAppearanceLightStatusBars(!night);
-        c.setAppearanceLightNavigationBars(!night);
+        c.setAppearanceLightStatusBars(!dark);
+        c.setAppearanceLightNavigationBars(!dark);
     }
 
     private void requestConsent(Activity activity) {

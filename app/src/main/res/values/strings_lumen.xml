@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Time left (estimates, hence the tilde) -->
+    <string name="left_any_moment">Any moment</string>
+    <string name="left_any_moment_short">Now</string>
+    <string name="left_minutes">~%1$d m</string>
+    <string name="left_hours">~%1$d h</string>
+    <string name="left_hours_minutes">~%1$d h %2$d m</string>
+    <string name="left_minutes_compact">~%1$dm</string>
+    <string name="left_hours_compact">~%1$dh</string>
+    <string name="left_hours_minutes_compact">~%1$dh%2$dm</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_kept">Kept</string>
+    <string name="nav_long_video">Long video</string>
+    <string name="nav_you">You</string>
+
+    <!-- Notifications -->
+    <string name="channel_expiring">Expiring soon</string>
+    <string name="channel_expiring_desc">Tells you when statuses are about to vanish</string>
+    <string name="channel_auto_save">Auto-save</string>
+    <string name="channel_auto_save_desc">Quiet note when statuses were kept for you</string>
+    <plurals name="alert_title">
+        <item quantity="one">%d status vanishes within 3 hours</item>
+        <item quantity="other">%d statuses vanish within 3 hours</item>
+    </plurals>
+    <string name="alert_text">Tap to keep them before they are gone.</string>
+    <string name="alert_keep_all">Keep all</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">A status lasts a day. Keep the ones that matter.</string>
+    <string name="welcome_body">Lumen copies statuses you have already viewed into your gallery. No account, nothing uploaded.</string>
+    <string name="welcome_step1_title">Watch statuses in WhatsApp</string>
+    <string name="welcome_step1_body">Lumen only sees statuses this phone has already downloaded.</string>
+    <string name="welcome_step2_title">Connect the status folder, once</string>
+    <string name="welcome_step2_body">We open the right place. Tap Use this folder, then Allow.</string>
+    <string name="welcome_step3_title">Keep, repost or split</string>
+    <string name="welcome_step3_body">Or turn on auto-save and never miss one.</string>
+    <string name="welcome_connect">Connect WhatsApp</string>
+    <string name="welcome_disclaimer">Lumen is not affiliated with WhatsApp.</string>
+
+    <!-- Status folders -->
+    <string name="folders_title">Status folders</string>
+    <string name="folders_intro">Android asks you to allow each WhatsApp app once. Here is what the picker looks like.</string>
+    <string name="folders_picker_label">Android folder picker</string>
+    <string name="folders_picker_crumb">Android › media › %1$s › WhatsApp › Media ›</string>
+    <string name="folders_picker_open_for_you">We open it here for you</string>
+    <string name="folders_picker_use">USE THIS FOLDER</string>
+    <string name="folders_on_phone">On this phone</string>
+    <string name="folder_whatsapp">WhatsApp</string>
+    <string name="folder_business">WhatsApp Business</string>
+    <string name="folder_dual">Dual WhatsApp</string>
+    <string name="folder_connected_count">Connected · %1$d statuses now</string>
+    <string name="folder_connected_one">Connected · 1 status now</string>
+    <string name="folder_connected_counting">Connected</string>
+    <string name="folder_found">Found · not connected yet</string>
+    <string name="folder_missing">Not found. Install it, then come back.</string>
+    <string name="folder_reset">Access was reset · connect again</string>
+    <string name="folder_dual_optional">Optional · for a dual or clone app</string>
+    <string name="folder_on">On</string>
+    <string name="folder_connect">Connect</string>
+    <string name="folder_reconnect">Reconnect</string>
+    <string name="folders_wrong_title">That folder has no statuses.</string>
+    <string name="folders_wrong_body">Pick .Statuses inside WhatsApp › Media. Lumen reads nothing else.</string>
+    <string name="folders_open_picker">Open folder picker</string>
+    <string name="folders_disconnect">Disconnect a folder</string>
+    <string name="folders_disconnect_title">Disconnect which folder?</string>
+    <string name="folders_none_connected">No folder is connected.</string>
+    <string name="folders_disconnected">Folder disconnected</string>
+    <string name="folders_picker_error">Could not open the Android folder picker on this phone.</string>
+    <string name="back">Back</string>
+
+    <!-- Today -->
+    <string name="app_wordmark">Lumen</string>
+    <string name="select_statuses">Select statuses</string>
+    <string name="tab_whatsapp">WhatsApp</string>
+    <string name="tab_business">Business</string>
+    <string name="tab_dual">Dual</string>
+    <string name="hero_attention">Needs your attention</string>
+    <string name="hero_clear">All clear</string>
+    <string name="hero_safe">All safe</string>
+    <plurals name="hero_vanish">
+        <item quantity="one">vanishes within 3 hours.</item>
+        <item quantity="other">vanish within 3 hours.</item>
+    </plurals>
+    <string name="hero_not_urgent">not kept yet, none vanishing soon.</string>
+    <string name="hero_all_kept">statuses, all kept.</string>
+    <string name="hero_next">Next in about %1$s.</string>
+    <string name="hero_keep_all">Keep all %1$d</string>
+    <string name="expiring_first">Expiring first</string>
+    <string name="see_all">See all %1$d</string>
+    <string name="later_today">Later today</string>
+    <string name="auto_save_on">Auto-save on</string>
+    <string name="auto_save_off">Auto-save off</string>
+    <string name="photo">Photo</string>
+    <string name="video_with_length">Video · %1$s</string>
+    <string name="auto_saved_at">Auto-saved %1$s</string>
+    <string name="kept_pill">Kept</string>
+    <string name="keep">Keep</string>
+    <string name="kept_state">kept</string>
+    <string name="selected_state">selected</string>
+    <string name="not_selected_state">not selected</string>
+    <string name="empty_title">Nothing new yet</string>
+    <string name="empty_body">Statuses show up here after you watch them in WhatsApp.</string>
+    <string name="open_whatsapp">Open WhatsApp</string>
+    <string name="open_whatsapp_business">Open WhatsApp Business</string>
+    <string name="not_connected_title">Connect WhatsApp</string>
+    <string name="not_connected_body">Lumen needs your OK to read the status folder, once. Nothing leaves this phone.</string>
+    <string name="source_not_connected_title">%1$s is not connected</string>
+    <string name="source_not_connected_body">Allow its status folder once and its statuses show up here.</string>
+    <string name="reconnect_title">%1$s access reset</string>
+    <string name="reconnect_body">After a WhatsApp update</string>
+    <string name="away_title">Auto-saved while you were away</string>
+    <string name="away_body">%1$s · in Kept › Auto-saved</string>
+    <string name="alert_off_title">Expiring-soon alert is off</string>
+    <string name="alert_off_body">Turn it on to hear before statuses vanish</string>
+    <string name="turn_on">Turn on</string>
+    <string name="kept_snack_one">Kept 1 status · %1$s</string>
+    <string name="kept_snack_many">Kept %1$d statuses · %2$s</string>
+    <string name="kept_snack_skipped">Kept %1$d · %2$d already kept</string>
+    <string name="kept_snack_none">Already kept</string>
+    <string name="keep_failed">Could not copy that one. Try again.</string>
+    <string name="view">View</string>
+
+    <!-- Select -->
+    <string name="selected_count">%1$d selected</string>
+    <string name="select_all">Select all</string>
+    <string name="select_none">Clear</string>
+    <string name="cancel_selection">Cancel selection</string>
+    <string name="keep_n">Keep %1$d</string>
+    <string name="select_pick_some">Pick statuses</string>
+    <string name="select_skip_note_one">1 already kept is skipped. Videos keep at full length.</string>
+    <string name="select_skip_note_many">%1$d already kept are skipped. Videos keep at full length.</string>
+    <string name="select_note">Videos keep at full length.</string>
+    <string name="repost_to_status">Repost to my status</string>
+    <string name="share">Share</string>
+    <string name="share_no_app">No app can take this.</string>
+    <string name="ad_label">Ad</string>
+    <string name="preparing">Getting ready…</string>
+    <!-- Viewer -->
+    <string name="viewer_position">%1$d of %2$d · %3$s</string>
+    <string name="viewed_today">Viewed today %1$s</string>
+    <string name="kept_on">Kept %1$s</string>
+    <string name="not_kept_yet">Not kept yet · %1$s</string>
+    <string name="kept_size">Kept · %1$s</string>
+    <string name="add_favourite">Add to favourites</string>
+    <string name="remove_favourite">Remove from favourites</string>
+    <string name="keep_clip">Keep clip</string>
+    <string name="keep_whole_video">Keep whole video</string>
+    <string name="clip_range">%1$s – %2$s · %3$d s</string>
+    <string name="clip_range_whole">Whole video · %1$s</string>
+    <string name="play">Play</string>
+    <string name="video_error">This video could not be played.</string>
+    <string name="clip_saved">Clip kept · %1$s</string>
+    <string name="clip_failed">Could not cut that clip.</string>
+    <string name="delete_kept">Delete from Lumen</string>
+    <!-- Repost sheet -->
+    <string name="repost_title">Repost this status</string>
+    <string name="repost_subtitle">Opens WhatsApp. It posts only after you confirm there.</string>
+    <string name="repost_whatsapp">My status · WhatsApp</string>
+    <string name="repost_whatsapp_sub">Same quality, no watermark</string>
+    <string name="repost_business">My status · WhatsApp Business</string>
+    <string name="repost_business_sub">For your business contacts</string>
+    <string name="repost_chat">Send in a chat</string>
+    <string name="repost_chat_sub">Pick a person or group</string>
+    <string name="repost_other">Other apps</string>
+    <string name="repost_other_sub">Instagram, Telegram and more</string>
+    <string name="repost_note">It is someone else\'s moment. Ask them before you post it as your own.</string>
+    <string name="clock_pair">%1$s / %2$s</string>
+    <string name="delete_kept_confirm">Delete this from Lumen? It also leaves your gallery.</string>
+    <string name="video_one">Video</string>
+
+    <!-- You -->
+    <string name="you_title">You</string>
+    <string name="you_subtitle">Saving, alerts and privacy</string>
+    <string name="private_eyebrow">Private by design</string>
+    <string name="private_headline">No account.\nNo cloud.</string>
+    <string name="private_body">Lumen reads only the folders you chose.</string>
+    <string name="section_saving">Saving</string>
+    <string name="section_alerts">Alerts and folders</string>
+    <string name="pref_auto_save">Auto-save new statuses</string>
+    <string name="pref_auto_save_sub">Every status you view</string>
+    <string name="pref_gallery">Show in phone gallery</string>
+    <string name="pref_gallery_sub">Pictures › Lumen and Movies › Lumen</string>
+    <string name="pref_expiring">Expiring soon</string>
+    <string name="pref_expiring_sub">Under 3 hours left, not kept</string>
+    <string name="pref_folders">Status folders</string>
+    <string name="pref_folders_none">None connected yet</string>
+    <string name="pref_folders_sub">%1$s · connected</string>
+    <string name="manage">Manage</string>
+    <string name="pref_theme_language">Theme and language</string>
+    <string name="edit">Edit</string>
+    <string name="you_footer">Free, with a small ad in long lists. Never in the viewer, never a watermark.</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="language_english">English</string>
+    <string name="language_tamil">தமிழ்</string>
+    <string name="theme_label">Theme</string>
+    <string name="language_label">Language</string>
+    <string name="done">Done</string>
+    <string name="notifications_blocked">Notifications are off for Lumen. Turn them on in system settings to get alerts.</string>
+    <string name="open_settings">Settings</string>
+
+    <!-- Kept -->
+    <string name="kept_title">Kept</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Search kept</string>
+    <string name="items_kept">items kept · %1$s</string>
+    <string name="item_kept_one">item kept · %1$s</string>
+    <string name="free_up">Free up %1$s</string>
+    <string name="free_up_body">Remove %1$d duplicates and %2$d auto-saved items older than 30 days. Favourites and album items stay.</string>
+    <string name="free_up_body_dupes">Remove %1$d duplicate copies. Favourites and album items stay.</string>
+    <string name="free_up_body_old">Remove %1$d auto-saved items older than 30 days. Favourites and album items stay.</string>
+    <string name="free_up_done">Freed %1$s</string>
+    <string name="free_up_action">Free up</string>
+    <string name="chip_all">All</string>
+    <string name="chip_photos">Photos</string>
+    <string name="chip_videos">Videos</string>
+    <string name="chip_favourites">Favourites</string>
+    <string name="albums">Albums</string>
+    <string name="album_favourites">Favourites</string>
+    <string name="album_auto">Auto-saved</string>
+    <string name="album_new">New album</string>
+    <string name="album_items_one">1 item</string>
+    <string name="album_items_many">%1$d items</string>
+    <string name="album_name_hint">Album name</string>
+    <string name="album_create">Create</string>
+    <string name="album_delete_title">Delete album “%1$s”?</string>
+    <string name="album_delete_body">The items stay in Kept.</string>
+    <string name="album_add_title">Add to album</string>
+    <string name="album_added">Added to “%1$s”</string>
+    <string name="showing_scope">Showing %1$s</string>
+    <string name="clear">Clear</string>
+    <string name="kept_empty_title">Nothing kept yet</string>
+    <string name="kept_empty_body">Keep a status from Today and it will live here, in your gallery too.</string>
+    <string name="kept_empty_filtered">Nothing here yet</string>
+    <string name="select_items">Select</string>
+    <string name="delete_selected_title">Delete %1$d from Lumen?</string>
+    <string name="delete_selected_body">They also leave your phone gallery.</string>
+    <string name="deleted_many">Deleted %1$d</string>
+    <string name="add_to_album">Add to album</string>
+
+    <!-- Studio -->
+    <string name="studio_title">Put a long video\non Status</string>
+    <string name="studio_subtitle">Lumen cuts it into clips that post in order.</string>
+    <string name="studio_pick">Choose a video</string>
+    <string name="studio_change">Change</string>
+    <string name="studio_clips_of">%1$d clips of %2$d s</string>
+    <string name="studio_clip_one">1 clip · %1$s</string>
+    <string name="studio_fits">Fits Status</string>
+    <string name="studio_clip_length">Clip length</string>
+    <string name="studio_seconds">%1$d s</string>
+    <string name="studio_number">Number the clips</string>
+    <string name="studio_number_sub">Adds 1/4, 2/4 in a corner</string>
+    <string name="studio_number_sub_lossless">Off: cuts without re-encoding. Quality is untouched.</string>
+    <string name="studio_save">Save clips</string>
+    <string name="studio_post">Post to Status</string>
+    <string name="studio_cutting">Cutting clip %1$d of %2$d…</string>
+    <string name="studio_saved">Saved %1$d clips to Kept</string>
+    <string name="studio_failed">Could not cut this video. Try another.</string>
+    <string name="studio_more">+%1$d</string>
+    <string name="studio_hint_lossless">Without numbers the cuts are lossless but snap to the nearest keyframe, so a clip can start a moment early.</string>
+</resources>

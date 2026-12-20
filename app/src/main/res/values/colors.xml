@@ -1,63 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!--    <color name="black">#FF000000</color>-->
+    <!---->
 <!--    <color name="white">#FFFFFFFF</color>-->
 
 
-    <color name="colorPrimaryDark">#454F63</color>
-    <color name="colorAccent">#454F63</color>
-    <color name="my_statusbar_color">#454F63</color>
     <color name="white">#FFFFFF</color>
-    <color name="voilet">#3324F5</color>
-    <color name="chip_active">#CDCDCD</color>
-    <color name="loading_wave">@color/chip_active</color>
-    <color name="black">#000000</color>
-    <color name="chip_active_bg_whatup_type">#40C351</color>
 
 
 
 
-    <color name="sky_blue">#3ACCE1</color>
-    <color name="light_voilet">#665EFF</color>
-    <color name="text_color">#78849E</color>
-    <color name="grey_btn_color">#444F63</color>
-    <color name="pink_color">#FF4F9A</color>
-    <color name="sandal_color">#FF9057</color>
-    <color name="yellow_sandal_color">#FFB900</color>
-    <color name="green">#35BC48</color>
-    <color name="older_cut_end">#402A2E43</color>
-    <color name="older_cut_start">#403C424F</color>
-
-    <color name="colorGreyTransparent">#50000000</color>
 
 
-    <color name="fancyTitle">@color/yellow_sandal_color</color>
-    <color name="fancyBackground">#2A2E43</color>
-    <color name="fancyAction">#3ACCE1</color>
 
 
-    <color name="textColor">#454F63</color>
-    <color name="textColor2">#454F63</color>
-    <color name="headLine_text_color_1">#454F63</color>
-    <color name="layout_background_start">#FFFFFF</color>
-    <color name="layout_background_start_2">#E2FFFFFF</color>
-    <color name="layout_background_end">#F7F7FA</color>
-    <color name="layout_background_end_2">#DAF7F7FA</color>
 
-    <color name="app_usage_ui">@color/white</color>
-    <color name="color_text_1">@color/voilet</color>
-    <color name="progress_bar_active">@color/voilet</color>
 
-    <color name="navigation_bkg">@color/white</color>
-    <color name="navigation_text">@color/colorPrimaryDark</color>
 
-    <color name="selection_dark">#5773FF</color>
-    <color name="selection_fancyBackground">#F7F7FA</color>
-    <color name="selection_dark_line_color">#FFFFFF</color>
-    <color name="check_box_color">@color/sky_blue</color>
 
-    <color name="next_1">#8B88DC</color>
-    <color name="next_2">#0183C5</color>
+
 
 
 </resources>

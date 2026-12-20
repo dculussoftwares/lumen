@@ -1,0 +1,675 @@
+package com.softwares.bannari.whatstouch.ui;
+
+import android.content.Context;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.snackbar.Snackbar;
+import com.softwares.bannari.whatstouch.R;
+import com.softwares.bannari.whatstouch.data.KeepManager;
+import com.softwares.bannari.whatstouch.data.KeptMaintenance;
+import com.softwares.bannari.whatstouch.data.KeptStore;
+import com.softwares.bannari.whatstouch.data.LegacyImporter;
+import com.softwares.bannari.whatstouch.data.StatusItem;
+import com.softwares.bannari.whatstouch.data.TimeLeft;
+import com.softwares.bannari.whatstouch.utils.Bg;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+
+/** Kept: everything the person saved, the way a gallery would show it, with albums and a clean-up. */
+public class KeptFragment extends Fragment {
+    private static final int T_STATS = 0, T_CHIPS = 1, T_SECTION = 2, T_ALBUM = 3, T_NEW_ALBUM = 4, T_TILE = 5, T_EMPTY = 6;
+
+    private static final class Row {
+        final int type;
+        String title, action;
+        StatusItem item;
+        KeptStore.Album album;
+        int albumKind; // 0 favourites, 1 auto-saved, 2 user album
+        StatusItem cover;
+        int count;
+
+        Row(int type) {
+            this.type = type;
+        }
+    }
+
+    private final List<Row> rows = new ArrayList<>();
+    private final List<StatusItem> visible = new ArrayList<>();
+    private final Set<String> selected = new HashSet<>();
+    private boolean selecting;
+
+    private int filter = KeptStore.FILTER_ALL;
+    private long albumId = -1;
+    private String scopeTitle;
+    private String query = "";
+
+    private long totalCount, totalBytes;
+    private int favCount, autoCount;
+    private List<KeptStore.Album> albums = new ArrayList<>();
+    private StatusItem favCover, autoCover;
+    private KeptMaintenance.Plan plan;
+    private List<StatusItem> all = new ArrayList<>();
+    private int token;
+
+    private RecyclerView list;
+    private Adapter adapter;
+    private View loading, bar, searchBar, selectBar, dock;
+    private EditText searchInput;
+    private TextView selectCount, selectAll;
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_kept, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View v, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(v, savedInstanceState);
+        list = v.findViewById(R.id.kept_list);
+        loading = v.findViewById(R.id.kept_loading);
+        bar = v.findViewById(R.id.kept_bar);
+        searchBar = v.findViewById(R.id.kept_search_bar);
+        selectBar = v.findViewById(R.id.kept_select_bar);
+        dock = v.findViewById(R.id.kept_dock);
+        searchInput = v.findViewById(R.id.kept_search_input);
+        selectCount = v.findViewById(R.id.kept_select_count);
+        selectAll = v.findViewById(R.id.kept_select_all);
+
+        adapter = new Adapter();
+        GridLayoutManager lm = new GridLayoutManager(requireContext(), 3);
+        lm.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                int t = rows.get(position).type;
+                return t == T_TILE || t == T_ALBUM || t == T_NEW_ALBUM ? 1 : 3;
+            }
+        });
+        list.setLayoutManager(lm);
+        list.setAdapter(adapter);
+        list.setItemAnimator(null);
+        final int gap = (int) (4 * getResources().getDisplayMetrics().density);
+        list.addItemDecoration(new RecyclerView.ItemDecoration() {
+            @Override
+            public void getItemOffsets(@NonNull android.graphics.Rect out, @NonNull View view, @NonNull RecyclerView parent, @NonNull RecyclerView.State state) {
+                int p = parent.getChildAdapterPosition(view);
+                if (p < 0 || p >= rows.size()) return;
+                int t = rows.get(p).type;
+                if (t == T_TILE || t == T_ALBUM || t == T_NEW_ALBUM) out.set(gap, gap, gap, gap);
+                else out.set(0, 0, 0, gap * 2);
+            }
+        });
+
+        v.findViewById(R.id.kept_search).setOnClickListener(x -> openSearch(true));
+        v.findViewById(R.id.kept_search_close).setOnClickListener(x -> openSearch(false));
+        v.findViewById(R.id.kept_select).setOnClickListener(x -> setSelecting(true));
+        v.findViewById(R.id.kept_select_close).setOnClickListener(x -> setSelecting(false));
+        selectAll.setOnClickListener(x -> toggleSelectAll());
+        searchInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                query = s.toString().trim().toLowerCase(Locale.getDefault());
+                rebuild();
+            }
+        });
+        v.findViewById(R.id.dock_repost).setOnClickListener(x -> RepostSheet.show(requireActivity(), selectedItems(), null));
+        v.findViewById(R.id.dock_share).setOnClickListener(x -> shareSelected());
+        v.findViewById(R.id.dock_album).setOnClickListener(x -> chooseAlbum());
+        v.findViewById(R.id.dock_delete).setOnClickListener(x -> confirmDelete());
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        reload();
+    }
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+        if (!hidden) reload();
+        else if (selecting) setSelecting(false);
+    }
+
+    // ------------------------------------------------------------------ loading
+
+    private void reload() {
+        if (!isAdded() || isHidden() || getView() == null) return;
+        final Context app = requireContext().getApplicationContext();
+        final int f = filter;
+        final long a = albumId;
+        final int my = ++token;
+        if (rows.isEmpty()) loading.setVisibility(View.VISIBLE);
+        Bg.run(() -> {
+            LegacyImporter.importOnce(app);
+            KeptStore store = KeptStore.get(app);
+            List<StatusItem> items = KeptMaintenance.verified(app, store.library(f, a));
+            // The grid always needs the whole library for the album covers and the stats.
+            long[] stats = store.stats();
+            List<KeptStore.Album> albumList = store.albums();
+            int fav = store.count(KeptStore.FILTER_FAVOURITES);
+            int auto = store.count(KeptStore.FILTER_AUTO);
+            List<StatusItem> favs = store.library(KeptStore.FILTER_FAVOURITES, -1);
+            List<StatusItem> autos = store.library(KeptStore.FILTER_AUTO, -1);
+            final List<StatusItem> covers = new ArrayList<>();
+            for (KeptStore.Album al : albumList) {
+                List<StatusItem> inAlbum = store.library(KeptStore.FILTER_ALBUM, al.id);
+                covers.add(inAlbum.isEmpty() ? null : inAlbum.get(0));
+            }
+            final KeptStore.Album[] albumArray = albumList.toArray(new KeptStore.Album[0]);
+            StatusItem[] coverArray = covers.toArray(new StatusItem[0]);
+            Bg.post(() -> {
+                if (my != token || !isAdded() || getView() == null) return;
+                loading.setVisibility(View.GONE);
+                all = items;
+                totalCount = stats[0];
+                totalBytes = stats[1];
+                albums = new ArrayList<>(java.util.Arrays.asList(albumArray));
+                albumCovers = coverArray;
+                favCount = fav;
+                autoCount = auto;
+                favCover = favs.isEmpty() ? null : favs.get(0);
+                autoCover = autos.isEmpty() ? null : autos.get(0);
+                rebuild();
+                loadPlan(app, my);
+            });
+        });
+    }
+
+    private StatusItem[] albumCovers = new StatusItem[0];
+
+    private void loadPlan(final Context app, final int my) {
+        Bg.load(() -> KeptMaintenance.plan(app), p -> {
+            if (my != token || !isAdded() || p == null) return;
+            plan = p;
+            if (!rows.isEmpty() && rows.get(0).type == T_STATS) adapter.notifyItemChanged(0);
+        });
+    }
+
+    // ------------------------------------------------------------------ rows
+
+    private void rebuild() {
+        rows.clear();
+        visible.clear();
+
+        Row stats = new Row(T_STATS);
+        rows.add(stats);
+        rows.add(new Row(T_CHIPS));
+
+        boolean scoped = albumId >= 0 || filter == KeptStore.FILTER_AUTO;
+        boolean searching = !query.isEmpty();
+        if (!scoped && !searching && filter == KeptStore.FILTER_ALL) {
+            Row head = new Row(T_SECTION);
+            head.title = getString(R.string.albums);
+            rows.add(head);
+            Row fav = albumRow(0, getString(R.string.album_favourites), favCount, favCover, null);
+            Row auto = albumRow(1, getString(R.string.album_auto), autoCount, autoCover, null);
+            rows.add(fav);
+            rows.add(auto);
+            rows.add(new Row(T_NEW_ALBUM));
+            for (int i = 0; i < albums.size(); i++) {
+                rows.add(albumRow(2, albums.get(i).name, albums.get(i).count, i < albumCovers.length ? albumCovers[i] : null, albums.get(i)));
+            }
+        }
+        if (scoped) {
+            Row head = new Row(T_SECTION);
+            head.title = getString(R.string.showing_scope, scopeTitle == null ? "" : scopeTitle);
+            head.action = getString(R.string.clear);
+            rows.add(head);
+        }
+
+        List<StatusItem> shown = new ArrayList<>();
+        for (StatusItem i : all) if (matches(i)) shown.add(i);
+        visible.addAll(shown);
+
+        if (shown.isEmpty()) {
+            Row empty = new Row(T_EMPTY);
+            empty.title = totalCount == 0 ? getString(R.string.kept_empty_title) : getString(R.string.kept_empty_filtered);
+            empty.action = totalCount == 0 ? getString(R.string.kept_empty_body) : null;
+            rows.add(empty);
+        } else {
+            String lastMonth = null;
+            int thisYear = Calendar.getInstance().get(Calendar.YEAR);
+            for (StatusItem i : shown) {
+                Calendar c = Calendar.getInstance();
+                c.setTimeInMillis(i.keptAtMs);
+                String pattern = c.get(Calendar.YEAR) == thisYear ? "LLLL" : "LLLL yyyy";
+                String month = new SimpleDateFormat(pattern, Locale.getDefault()).format(new Date(i.keptAtMs));
+                if (!month.equals(lastMonth)) {
+                    Row m = new Row(T_SECTION);
+                    m.title = month;
+                    rows.add(m);
+                    lastMonth = month;
+                }
+                Row tile = new Row(T_TILE);
+                tile.item = i;
+                rows.add(tile);
+            }
+        }
+        adapter.notifyDataSetChanged();
+        updateSelectionUi();
+    }
+
+    private Row albumRow(int kind, String name, int count, StatusItem cover, KeptStore.Album album) {
+        Row r = new Row(T_ALBUM);
+        r.albumKind = kind;
+        r.title = name;
+        r.count = count;
+        r.cover = cover;
+        r.album = album;
+        return r;
+    }
+
+    private boolean matches(StatusItem i) {
+        if (!query.isEmpty()) {
+            String month = new SimpleDateFormat("LLLL", Locale.getDefault()).format(new Date(i.keptAtMs)).toLowerCase(Locale.getDefault());
+            String kind = getString(i.isVideo() ? R.string.chip_videos : R.string.chip_photos).toLowerCase(Locale.getDefault());
+            return i.name.toLowerCase(Locale.getDefault()).contains(query) || month.contains(query) || kind.contains(query);
+        }
+        return true;
+    }
+
+    private void setFilter(int f) {
+        filter = f;
+        albumId = -1;
+        scopeTitle = null;
+        query = "";
+        reload();
+    }
+
+    private void openAlbum(Row r) {
+        if (r.albumKind == 0) {
+            filter = KeptStore.FILTER_FAVOURITES;
+            albumId = -1;
+            scopeTitle = null;
+        } else if (r.albumKind == 1) {
+            filter = KeptStore.FILTER_AUTO;
+            albumId = -1;
+            scopeTitle = r.title;
+        } else {
+            filter = KeptStore.FILTER_ALBUM;
+            albumId = r.album.id;
+            scopeTitle = r.title;
+        }
+        reload();
+    }
+
+    // ------------------------------------------------------------------ search, selection
+
+    private void openSearch(boolean open) {
+        searchBar.setVisibility(open ? View.VISIBLE : View.GONE);
+        InputMethodManager imm = (InputMethodManager) requireContext().getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (open) {
+            searchInput.requestFocus();
+            imm.showSoftInput(searchInput, 0);
+        } else {
+            searchInput.setText("");
+            imm.hideSoftInputFromWindow(searchInput.getWindowToken(), 0);
+        }
+    }
+
+    private void setSelecting(boolean on) {
+        selecting = on;
+        selected.clear();
+        selectBar.setVisibility(on ? View.VISIBLE : View.GONE);
+        dock.setVisibility(on ? View.VISIBLE : View.GONE);
+        View nav = requireActivity().findViewById(R.id.home_navigation);
+        if (nav != null) nav.setVisibility(on ? View.GONE : View.VISIBLE);
+        adapter.notifyDataSetChanged();
+        updateSelectionUi();
+    }
+
+    private void toggleSelectAll() {
+        if (selected.size() == visible.size()) selected.clear();
+        else for (StatusItem i : visible) selected.add(i.uri);
+        adapter.notifyDataSetChanged();
+        updateSelectionUi();
+    }
+
+    private void updateSelectionUi() {
+        if (selectCount == null) return;
+        selectCount.setText(getString(R.string.selected_count, selected.size()));
+        selectAll.setText(selected.size() == visible.size() && !visible.isEmpty() ? R.string.select_none : R.string.select_all);
+        boolean any = !selected.isEmpty();
+        for (int id : new int[]{R.id.dock_repost, R.id.dock_share, R.id.dock_album, R.id.dock_delete}) {
+            View b = requireView().findViewById(id);
+            b.setEnabled(any);
+        }
+    }
+
+    private List<StatusItem> selectedItems() {
+        List<StatusItem> out = new ArrayList<>();
+        for (StatusItem i : visible) if (selected.contains(i.uri)) out.add(i);
+        return out;
+    }
+
+    private void shareSelected() {
+        final List<StatusItem> picked = selectedItems();
+        if (picked.isEmpty()) return;
+        final Context app = requireContext().getApplicationContext();
+        Bg.load(() -> ShareHelper.prepare(app, picked), uris -> {
+            if (isAdded() && uris != null) ShareHelper.send(requireContext(), uris, ShareHelper.allVideo(picked), ShareHelper.Target.ANY);
+        });
+    }
+
+    private void confirmDelete() {
+        final List<StatusItem> picked = selectedItems();
+        if (picked.isEmpty()) return;
+        new AlertDialog.Builder(requireContext(), R.style.Lumen_Dialog)
+                .setTitle(getString(R.string.delete_selected_title, picked.size()))
+                .setMessage(R.string.delete_selected_body)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete, (d, w) -> {
+                    final Context app = requireContext().getApplicationContext();
+                    Bg.run(() -> {
+                        for (StatusItem i : picked) KeepManager.remove(app, i);
+                        Bg.post(() -> {
+                            if (!isAdded()) return;
+                            setSelecting(false);
+                            reload();
+                            snack(getString(R.string.deleted_many, picked.size()));
+                        });
+                    });
+                })
+                .show();
+    }
+
+    private void chooseAlbum() {
+        final List<StatusItem> picked = selectedItems();
+        if (picked.isEmpty()) return;
+        final List<KeptStore.Album> choices = new ArrayList<>(albums);
+        String[] names = new String[choices.size() + 1];
+        for (int i = 0; i < choices.size(); i++) names[i] = choices.get(i).name;
+        names[choices.size()] = getString(R.string.album_new);
+        new AlertDialog.Builder(requireContext(), R.style.Lumen_Dialog)
+                .setTitle(R.string.album_add_title)
+                .setItems(names, (d, which) -> {
+                    if (which == choices.size()) askAlbumName(name -> addToAlbum(picked, -1, name));
+                    else addToAlbum(picked, choices.get(which).id, choices.get(which).name);
+                })
+                .show();
+    }
+
+    private void addToAlbum(final List<StatusItem> picked, final long id, final String name) {
+        final Context app = requireContext().getApplicationContext();
+        Bg.run(() -> {
+            KeptStore store = KeptStore.get(app);
+            long target = id >= 0 ? id : store.createAlbum(name);
+            for (StatusItem i : picked) if (i.keptId >= 0) store.setAlbum(i.keptId, target);
+            Bg.post(() -> {
+                if (!isAdded()) return;
+                setSelecting(false);
+                reload();
+                snack(getString(R.string.album_added, name));
+            });
+        });
+    }
+
+    private interface NameDone {
+        void done(String name);
+    }
+
+    private void askAlbumName(final NameDone then) {
+        final EditText input = new EditText(requireContext());
+        input.setHint(R.string.album_name_hint);
+        input.setSingleLine(true);
+        input.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        FrameLayoutHelper.pad(input, requireContext());
+        new AlertDialog.Builder(requireContext(), R.style.Lumen_Dialog)
+                .setTitle(R.string.album_new)
+                .setView(input)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.album_create, (d, w) -> {
+                    String name = input.getText().toString().trim();
+                    if (!name.isEmpty()) then.done(name);
+                })
+                .show();
+    }
+
+    private void createAlbumOnly() {
+        askAlbumName(name -> {
+            final Context app = requireContext().getApplicationContext();
+            Bg.run(() -> {
+                KeptStore.get(app).createAlbum(name);
+                Bg.post(this::reload);
+            });
+        });
+    }
+
+    private void confirmDeleteAlbum(final Row r) {
+        new AlertDialog.Builder(requireContext(), R.style.Lumen_Dialog)
+                .setTitle(getString(R.string.album_delete_title, r.title))
+                .setMessage(R.string.album_delete_body)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.delete, (d, w) -> {
+                    final Context app = requireContext().getApplicationContext();
+                    Bg.run(() -> {
+                        KeptStore.get(app).deleteAlbum(r.album.id);
+                        Bg.post(this::reload);
+                    });
+                })
+                .show();
+    }
+
+    private void freeUp() {
+        if (plan == null || plan.bytes <= 0) return;
+        final KeptMaintenance.Plan p = plan;
+        String body = p.duplicates > 0 && p.oldAutoSaves > 0 ? getString(R.string.free_up_body, p.duplicates, p.oldAutoSaves)
+                : p.duplicates > 0 ? getString(R.string.free_up_body_dupes, p.duplicates)
+                : getString(R.string.free_up_body_old, p.oldAutoSaves);
+        new AlertDialog.Builder(requireContext(), R.style.Lumen_Dialog)
+                .setTitle(getString(R.string.free_up, UiBits.size(requireContext(), p.bytes)))
+                .setMessage(body)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.free_up_action, (d, w) -> {
+                    final Context app = requireContext().getApplicationContext();
+                    Bg.run(() -> {
+                        KeptMaintenance.apply(app, p);
+                        Bg.post(() -> {
+                            if (!isAdded()) return;
+                            plan = null;
+                            reload();
+                            snack(getString(R.string.free_up_done, UiBits.size(app, p.bytes)));
+                        });
+                    });
+                })
+                .show();
+    }
+
+    private void snack(String msg) {
+        if (getView() == null) return;
+        Snackbar bar = Snackbar.make(getView(), msg, Snackbar.LENGTH_SHORT);
+        View nav = requireActivity().findViewById(R.id.home_navigation);
+        if (nav != null && nav.getVisibility() == View.VISIBLE) bar.setAnchorView(nav);
+        bar.show();
+    }
+
+    // ------------------------------------------------------------------ adapter
+
+    private final class Adapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+        @Override
+        public int getItemViewType(int position) {
+            return rows.get(position).type;
+        }
+
+        @NonNull
+        @Override
+        public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int type) {
+            LayoutInflater in = LayoutInflater.from(parent.getContext());
+            int layout;
+            switch (type) {
+                case T_STATS: layout = R.layout.item_kept_stats; break;
+                case T_CHIPS: layout = R.layout.item_kept_chips; break;
+                case T_SECTION: layout = R.layout.item_kept_section; break;
+                case T_ALBUM: layout = R.layout.item_kept_album; break;
+                case T_NEW_ALBUM: layout = R.layout.item_kept_new_album; break;
+                case T_TILE: layout = R.layout.tile_status; break;
+                default: layout = R.layout.empty_kept; break;
+            }
+            return new RecyclerView.ViewHolder(in.inflate(layout, parent, false)) {
+            };
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull RecyclerView.ViewHolder h, int position) {
+            Row r = rows.get(position);
+            View v = h.itemView;
+            switch (r.type) {
+                case T_STATS: bindStats(v); break;
+                case T_CHIPS: bindChips(v); break;
+                case T_SECTION: bindSection(v, r); break;
+                case T_ALBUM: bindAlbum(v, r); break;
+                case T_NEW_ALBUM: v.setOnClickListener(x -> createAlbumOnly()); break;
+                case T_TILE: bindTile(v, r); break;
+                default:
+                    ((TextView) v.findViewById(R.id.empty_title)).setText(r.title);
+                    TextView body = v.findViewById(R.id.empty_body);
+                    body.setText(r.action);
+                    body.setVisibility(r.action == null ? View.GONE : View.VISIBLE);
+            }
+        }
+
+        @Override
+        public int getItemCount() {
+            return rows.size();
+        }
+    }
+
+    private void bindStats(View v) {
+        ((TextView) v.findViewById(R.id.stats_count)).setText(String.valueOf(totalCount));
+        ((TextView) v.findViewById(R.id.stats_label)).setText(getString(totalCount == 1 ? R.string.item_kept_one : R.string.items_kept, UiBits.size(requireContext(), totalBytes)));
+        com.google.android.material.button.MaterialButton free = v.findViewById(R.id.stats_free);
+        boolean can = plan != null && plan.bytes > 0;
+        free.setVisibility(can ? View.VISIBLE : View.GONE);
+        if (can) {
+            free.setText(getString(R.string.free_up, UiBits.size(requireContext(), plan.bytes)));
+            free.setOnClickListener(x -> freeUp());
+        }
+    }
+
+    private void bindChips(View v) {
+        LinearLayout row = v.findViewById(R.id.chips_row);
+        row.removeAllViews();
+        int[] filters = {KeptStore.FILTER_ALL, KeptStore.FILTER_PHOTOS, KeptStore.FILTER_VIDEOS, KeptStore.FILTER_FAVOURITES};
+        int[] names = {R.string.chip_all, R.string.chip_photos, R.string.chip_videos, R.string.chip_favourites};
+        Typeface face = ResourcesCompat.getFont(requireContext(), R.font.jakarta_semibold);
+        for (int i = 0; i < filters.length; i++) {
+            final int f = filters[i];
+            boolean on = filter == f && albumId < 0;
+            TextView chip = new TextView(requireContext());
+            chip.setText(names[i]);
+            chip.setTypeface(face);
+            chip.setTextSize(14);
+            chip.setGravity(Gravity.CENTER);
+            chip.setMinHeight((int) (44 * getResources().getDisplayMetrics().density));
+            int pad = (int) (18 * getResources().getDisplayMetrics().density);
+            chip.setPadding(pad, 0, pad, 0);
+            chip.setBackgroundResource(on ? R.drawable.bg_tab_selected_pill : R.drawable.bg_chip_off);
+            chip.setTextColor(ContextCompat.getColor(requireContext(), on ? R.color.lumen_on_ink : R.color.lumen_muted));
+            chip.setSelected(on);
+            chip.setOnClickListener(x -> setFilter(f));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.setMarginEnd((int) (8 * getResources().getDisplayMetrics().density));
+            row.addView(chip, lp);
+        }
+    }
+
+    private void bindSection(View v, Row r) {
+        ((TextView) v.findViewById(R.id.section_title)).setText(r.title);
+        TextView action = v.findViewById(R.id.section_action);
+        action.setVisibility(r.action == null ? View.GONE : View.VISIBLE);
+        if (r.action != null) {
+            action.setText(r.action);
+            action.setOnClickListener(x -> setFilter(KeptStore.FILTER_ALL));
+        }
+    }
+
+    private void bindAlbum(View v, final Row r) {
+        ImageView cover = v.findViewById(R.id.album_cover);
+        ImageView icon = v.findViewById(R.id.album_icon);
+        ((TextView) v.findViewById(R.id.album_name)).setText(r.title);
+        ((TextView) v.findViewById(R.id.album_count)).setText(r.count == 1 ? getString(R.string.album_items_one) : getString(R.string.album_items_many, r.count));
+        if (r.cover != null) UiBits.thumb(cover, r.cover);
+        else {
+            com.bumptech.glide.Glide.with(cover).clear(cover);
+            cover.setImageDrawable(null);
+        }
+        icon.setVisibility(r.albumKind == 0 || r.albumKind == 1 ? View.VISIBLE : View.GONE);
+        icon.setImageResource(r.albumKind == 0 ? R.drawable.ic_star_badge : R.drawable.ic_clock_badge);
+        v.setOnClickListener(x -> openAlbum(r));
+        v.setOnLongClickListener(x -> {
+            if (r.albumKind != 2) return false;
+            confirmDeleteAlbum(r);
+            return true;
+        });
+    }
+
+    private void bindTile(View v, final Row r) {
+        final StatusItem item = r.item;
+        UiBits.thumb((ImageView) v.findViewById(R.id.tile_image), item);
+        v.findViewById(R.id.tile_time).setVisibility(View.GONE);
+        v.findViewById(R.id.tile_kept).setVisibility(View.GONE);
+        TextView length = v.findViewById(R.id.tile_length);
+        length.setVisibility(item.isVideo() ? View.VISIBLE : View.GONE);
+        if (item.isVideo()) length.setText(item.durationMs > 0 ? TimeLeft.clock(item.durationMs) : "");
+        v.findViewById(R.id.tile_star).setVisibility(item.favourite && !selecting ? View.VISIBLE : View.GONE);
+        boolean isSel = selected.contains(item.uri);
+        ImageView check = v.findViewById(R.id.tile_check);
+        check.setVisibility(selecting ? View.VISIBLE : View.GONE);
+        check.setImageResource(isSel ? R.drawable.bg_select_on : R.drawable.bg_select_off);
+        v.findViewById(R.id.tile_ring).setVisibility(selecting && isSel ? View.VISIBLE : View.GONE);
+        v.setContentDescription(UiBits.title(requireContext(), item) + (item.favourite ? ", " + getString(R.string.chip_favourites) : ""));
+        v.setOnClickListener(x -> {
+            if (selecting) {
+                if (!selected.remove(item.uri)) selected.add(item.uri);
+                adapter.notifyDataSetChanged();
+                updateSelectionUi();
+            } else {
+                ViewerActivity.open(requireActivity(), visible, visible.indexOf(item));
+            }
+        });
+        v.setOnLongClickListener(x -> {
+            if (!selecting) setSelecting(true);
+            selected.add(item.uri);
+            adapter.notifyDataSetChanged();
+            updateSelectionUi();
+            return true;
+        });
+    }
+}

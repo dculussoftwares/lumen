@@ -9,10 +9,10 @@
         <package android:name="com.whatsapp.w4b" />
     </queries>
 
-    <!-- Legacy storage access is only needed before scoped storage / on pre-Tiramisu devices. -->
+    <!-- Android 9 and older read the status folder directly. Android 10+ uses the folder the person picks. -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
+        android:maxSdkVersion="28" />
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
@@ -61,29 +61,26 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".activity.ViewPagerActivity"
+            android:name=".ui.FoldersActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.VideoPlayer"
+            android:name=".ui.SelectActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.ViewerActivity"
+            android:exported="false"
+            android:theme="@style/Theme.WhatsTouch.Media" />
 
         <meta-data
             android:name="preloaded_fonts"
             android:resource="@array/preloaded_fonts" />
 
-        <service
-            android:name=".tasks.CopyService"
-            android:exported="false"
-            tools:ignore="InnerclassSeparator" />
-
         <receiver
             android:name=".tasks.DailyNotifiedBroadcast"
             android:exported="false" />
-
-        <service
-            android:name=".tasks.FileJobIntentService"
-            android:exported="false"
-            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <receiver
+            android:name=".tasks.KeepAllReceiver"
+            android:exported="false" />
     </application>
 
 </manifest>

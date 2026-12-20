@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark companion of the Vesper palette (the design board only draws light). -->
+<resources>
+    <color name="lumen_ground">#0C150F</color>
+    <color name="lumen_card">#16231A</color>
+    <color name="lumen_ink">#E4EFE6</color>
+    <color name="lumen_on_ink">#0C150F</color>
+    <color name="lumen_muted">#A2B3A5</color>
+    <color name="lumen_hero">#2A8A37</color>
+    <color name="lumen_on_hero">#FFFFFF</color>
+    <color name="lumen_action">#7DD88B</color>
+    <color name="lumen_action_fill">#7DD88B</color>
+    <color name="lumen_soft">#1F3A26</color>
+    <color name="lumen_alert">#FF8187</color>
+    <color name="lumen_alert_soft">#3B1D20</color>
+    <color name="lumen_media">#0E2415</color>
+    <color name="lumen_line">#2B3B2F</color>
+    <color name="lumen_chip_scrim">#C70C150F</color>
+    <color name="lumen_hero_track">#47FFFFFF</color>
+    <color name="lumen_tile_fallback">#3C5543</color>
+</resources>

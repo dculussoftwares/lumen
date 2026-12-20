@@ -1,0 +1,8 @@
+<resources>
+    <!-- Android 12+ system splash: ground colour and the Lumen mark. -->
+    <style name="SplashTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowSplashScreenBackground">@color/lumen_ground</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/lumen_mark</item>
+        <item name="android:windowBackground">@color/lumen_ground</item>
+    </style>
+</resources>

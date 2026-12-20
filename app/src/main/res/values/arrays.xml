@@ -16,23 +16,5 @@
 
 <resources>
 
-    <string-array name="themeListArray">
-        <item>Light</item>
-        <item>Dark</item>
-        <item>Set by Battery Saver</item>
-    </string-array>
 
-    <string-array name="themeEntryArray">
-        <item>light</item>
-        <item>dark</item>
-        <item>default</item>
-    </string-array>
-    <string-array name="pref_language_list_titles" translatable="false">
-        <item>English</item>
-        <item>Tamil</item>
-    </string-array>
-    <string-array name="pref_language_list_values" translatable="false">
-        <item>en</item>
-        <item>ta</item>
-    </string-array>
 </resources>

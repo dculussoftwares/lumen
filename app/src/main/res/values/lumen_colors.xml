@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lumen design tokens: Keepsake in the Vesper language. Dark values live in values-night. -->
+<resources>
+    <color name="lumen_ground">#EDEDEB</color>
+    <color name="lumen_card">#FFFFFF</color>
+    <color name="lumen_ink">#163D22</color>
+    <color name="lumen_on_ink">#FFFFFF</color>
+    <color name="lumen_muted">#56604F</color>
+    <color name="lumen_hero">#2F9A3C</color>
+    <color name="lumen_on_hero">#FFFFFF</color>
+    <color name="lumen_action">#1F7A33</color>
+    <color name="lumen_action_fill">#23772F</color>
+    <color name="lumen_soft">#E8F5EA</color>
+    <color name="lumen_alert">#C21F26</color>
+    <color name="lumen_alert_soft">#FBE6E7</color>
+    <color name="lumen_media">#0E2415</color>
+    <color name="lumen_line">#D3D4D6</color>
+    <color name="lumen_chip_scrim">#C7163D22</color>
+    <color name="lumen_hero_track">#47FFFFFF</color>
+    <color name="lumen_tile_fallback">#7C9A8A</color>
+</resources>

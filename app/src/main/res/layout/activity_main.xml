@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_root"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lumen_ground"
     android:forceDarkAllowed="false"
-    android:layout_height="match_parent">
+    android:orientation="vertical">
 
     <FrameLayout
         android:id="@+id/main_frame_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-    <com.google.android.material.bottomnavigation.BottomNavigationView
+    <com.softwares.bannari.whatstouch.view.NavBar
         android:id="@+id/home_navigation"
-        style="@style/BottomNavigation"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:background="@color/navigation_bkg"
-        app:menu="@menu/navigation"
-        app:itemTextColor="@color/navigation_text"/>
-
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+        android:minHeight="@dimen/lumen_nav_height"
+        tools:ignore="UselessParent" />
+</LinearLayout>

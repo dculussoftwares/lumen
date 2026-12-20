@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.softwares.bannari.whatstouch.view.SquareFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground">
+
+    <ImageView
+        android:id="@+id/tile_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/lumen_tile_fallback"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <View
+        android:id="@+id/tile_ring"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_tile_ring"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tile_time"
+        style="@style/Lumen.Text.Badge"
+        android:layout_width="wrap_content"
+        android:layout_height="20dp"
+        android:layout_gravity="top|start"
+        android:layout_margin="6dp"
+        android:background="@drawable/bg_pill_scrim"
+        android:gravity="center"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:textColor="@color/white" />
+
+    <TextView
+        android:id="@+id/tile_length"
+        style="@style/Lumen.Text.Badge"
+        android:layout_width="wrap_content"
+        android:layout_height="20dp"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="6dp"
+        android:background="@drawable/bg_pill_scrim"
+        android:drawableStart="@drawable/ic_play_tiny"
+        android:gravity="center"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:textColor="@color/white" />
+
+    <ImageView
+        android:id="@+id/tile_kept"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="6dp"
+        android:background="@drawable/bg_kept_badge"
+        android:importantForAccessibility="no"
+        android:padding="5dp"
+        android:src="@drawable/ic_check_small" />
+
+    <ImageView
+        android:id="@+id/tile_star"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="6dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_star_badge" />
+
+    <ImageView
+        android:id="@+id/tile_check"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="6dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/bg_select_off"
+        android:visibility="gone" />
+</com.softwares.bannari.whatstouch.view.SquareFrameLayout>

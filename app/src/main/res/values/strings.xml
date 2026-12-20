@@ -1,150 +1,43 @@
 <resources>
     <string name="app_name">Lumen: Status Saver</string>
-    <string name="our_apps">Our Apps</string>
-    <string name="view_all">View All</string>
-    <string name="settings">Settings</string>
-    <string name="wa_business">Business</string>
-    <string name="normal">Normal</string>
-    <string name="video_splitter">Slicer</string>
-    <string name="saved">Saved</string>
-    <string name="save">Save</string>
-    <string name="status">Status</string>
-    <string name="home">Home</string>
-    <string name="application_ads_install">Install</string>
-    <string name="application_ads_review">4/5</string>
-    <string name="today_status">Today Status</string>
-    <string name="today_status_subject">Save, Repost and Share</string>
-    <string name="today_status_count">0</string>
-    <string name="today_status_shots">shots</string>
-    <string name="all">All</string>
-    <string name="photos">Photos</string>
-    <string name="video">Videos</string>
-    <string name="set_as_profile">Profile</string>
     <string name="delete">Delete</string>
-    <string name="delete_msg">Deleted Successfully</string>
     <string name="repost">Repost</string>
-    <string name="download">Download</string>
     <string name="share_to">Share to</string>
-    <string name="saved_status">Saved Status</string>
-    <string name="saved_status_subject">View, Repost the saved status</string>
-
-    <string name="application_name">Application Name</string>
-    <string name="time_spent">Time Spent </string>
-    <string name="select_video">Select the video</string>
 
 
-    <string name="video_spitter">Video Slicer</string>
-    <string name="video_spitter_subject">Put whole movie as status</string>
+
     <string name="cancel">Cancel</string>
-    <string name="share_now">Share Now</string>
-    <string name="older_cuts">Older cuts</string>
-    <string name="file_selection_error_msg">Sorry :( Not able to handle this File with the hardware with our Algorithm</string>
 
 
 
-    <string name="today_only">*Today Stats</string>
-    <string name="times">times</string>
 
 
-    <string name="card_numbering" translatable="false">1/5</string>
-    <string name="hide_navigation_menu_key" translatable="false">HIDE_NAVIGATION_KEY</string>
-    <string name="disable_animation_key" translatable="false">DISABLE_ANIMATION_KEY</string>
-    <string name="daily_notification_key" translatable="false">DAILY_NOTIFICATION_KEY</string>
 
     <!--DIA LOUGE S-->
 
-    <string name="enable_whatsup_monitor">Enable WhatsApp Monitor</string>
-    <string name="grant_permission">Yes, Grant permissions</string>
-    <string name="exit_app">No, continue</string>
-    <string name="permission_title">Permission request</string>
-    <string name="permission_request_goto_settings_msg">"You have denied some permissions. Please allow all permissions at [Setting] > [Permissions] screen, Go Now"</string>
-    <string name="permission_request_msg">Our app needs storage access to find and save your statuses. Your files stay on your device.</string>
 
 
-    <string name="latest_updates">Latest Updates</string>
 
-    <string name="hide_navigation_menu">Hide Bottom Menus</string>
-    <string name="enable_animation">Enable animation</string>
-    <string name="enable_animation_description">Enable animation in Today and Saved status</string>
-    <string name="hide_navigation_menu_description">Hide bottom menus while scrolling, REQUIRES RESTART </string>
 
-    <string name="empty_msg">Empty, Check permission if not enabled</string>
-    <string name="empty">Empty !!!</string>
-    <string name="latest_updates_empty_msg">No recent status found</string>
-    <string name="today_empty_msg">No status found, Watch status on WhatsApp, then come again </string>
-    <string name="saved_empty_msg">No saved items found</string>
-    <string name="older_cuts_empty_msg">No sliced videos found</string>
 
-    <string name="toast_install">INSTALL</string>
-    <string name="toast_n_wh_tittle">WhatsApp not installed</string>
-    <string name="toast_body">Click the Install button below, If you installed just now, restart the WhatsTouch</string>
-    <string name="toast_b_wh_tittle">Business WhatsApp not installed</string>
-    <string name="n_whatsup_link" translatable="false">https://play.google.com/store/apps/details?id=com.whatsapp</string>
-    <string name="b_whatsup_link" translatable="false">https://play.google.com/store/apps/details?id=com.whatsapp.w4b</string>
 
-    <string name="sharing_msg">Hey,\n\n   Did you surprise how I downloaded status in WhatsApp? I am using Lumen, Here you can download all type of status, put whole movie as Video status and manage your WhatsApp like howmuch you spend data and time etc... \n\nGet it for free at Play store, https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch</string>
 
-    <string name="app_link">""</string>
 
-    <string name="download_msg">Media is stored in WhatsTouch folder</string>
-    <string name="rational_usage_access_tittle">Please provide all permission so that you can ...</string>
     <string name="in_app_update_msg">An update has just been downloaded.</string>
     <string name="in_app_update_restart">RESTART</string>
-    <string name="saved_to">Saved to</string>
-    <string name="selected"> selected</string>
-    <string name="daily_notifi_settings_title">Notification</string>
-    <string name="daily_notifi_settings_descrpi">Disable complete notification from Lumen</string>
-    <string name="daily_notifi_title">Moments are gold</string>
-    <string name="daily_notifi_descrpi">Download your favourite moments before going to delete</string>
-    <string name="theme">Theme</string>
-    <string name="general">General</string>
-    <string name="language">Language</string>
-    <string name="change_language">Change Language</string>
 
-    <string name="next">Next</string>
 
-    <string name="tamil" translatable="false">தமிழ்/Tamil</string>
-    <string name="english" translatable="false">English</string>
-    <string name="choose_language" translatable="false">Choose language</string>
 
-    <string name="save_whatsup_status">Save WhatsApp status</string>
-    <string name="save_status_desc">You can save status form WhatsApp and WhatsApp Business</string>
-    <string name="put_whole_movies_as_whatsup_status">Put whole movies as WhatsApp Status</string>
-    <string name="put_whole_movies_as_whatsup_status_desc">Is WhatsApp restrict you put 30 sec as Status ?, Use our Video slicer, Put whole movie as WhatsApp status</string>
-    <string name="choose_your_lang">Choose you language</string>
-    <string name="choose_your_lang_desc">We are currently supporting English and Tamil(தமிழ்)</string>
-    <string name="lets_go">Lets go</string>
-    <string name="you_choosen_this_language">You had chosen English</string>
-    <string name="choose_theme">Choose theme</string>
 
     <!--AD UNINITS-->
     <string name="ads_native_uid_demo" translatable="false">ca-app-pub-3940256099942544/1044960115</string>
     <string name="ads_native_uid_gallery" translatable="false">ca-app-pub-1763933782558190/8046299762</string>
-    <string name="ads_native_latest_oldercuts" translatable="false">ca-app-pub-1763933782558190/5420136421</string>
-    <string name="ads_native_main_screen" translatable="false">ca-app-pub-1763933782558190/1480891418</string>
-    <string name="ads_interntial_view_gallery" translatable="false">ca-app-pub-1763933782558190/1226327270</string>
-    <string name="ads_interntial_view_gallery_demo" translatable="false">/6499/example/interstitial</string>
     <string name="ads_open_screen_ads_demo" translatable="false">ca-app-pub-3940256099942544/3419835294</string>
     <string name="ads_open_screen_ads" translatable="false">ca-app-pub-1763933782558190/3118726276</string>
 
 
-    <string name="external_file_access_title">File Access Required</string>
-    <string name="external_file_access_subject">As per Android 10+, device policy we need file access</string>
-    <string name="external_file_access_positive">Grant</string>
-    <string name="external_file_access_negative">No</string>
-    <string name="dont_ask_again">Don\'t ask again</string>
-    <string name="deleting">Deleting</string>
-    <string name="items_selected">\"item(s) selected\"</string>
 
 
-    <string name="whatsapp">Whatsapp</string>
 
 
-    <string-array name="report_group_reasons">
-        <item>Illegal content</item>
-        <item>Abusive or hateful content</item>
-        <item>Sexual or explicit content</item>
-        <item>Spam or scam</item>
-        <item>Other</item>
-    </string-array>
 </resources>

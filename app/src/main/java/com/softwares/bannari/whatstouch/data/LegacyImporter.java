@@ -1,0 +1,79 @@
+package com.softwares.bannari.whatstouch.data;
+
+import android.content.ContentUris;
+import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.MediaStore;
+import android.util.Log;
+
+import com.softwares.bannari.whatstouch.models.Constants;
+import com.softwares.bannari.whatstouch.models.MediaType;
+
+import java.io.File;
+
+/**
+ * Statuses saved by earlier versions (Pictures/WhatsTouch, Movies/WhatsTouch/VideoStatus) become
+ * part of Kept once, so nobody loses their library in the redesign.
+ */
+public final class LegacyImporter {
+    private static final String TAG = "LegacyImporter";
+
+    private LegacyImporter() {
+    }
+
+    public static void importOnce(Context context) {
+        LumenPrefs prefs = new LumenPrefs(context);
+        if (prefs.legacyImported()) return;
+        try {
+            boolean read;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                read = importCollection(context, MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
+                        "Pictures/" + Constants.APP_NAME + "/%", MediaType.PHOTO);
+                read &= importCollection(context, MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
+                        "Movies/" + Constants.APP_NAME + "/VideoStatus/%", MediaType.VIDEO);
+            } else {
+                read = importFolder(context, new File(Constants.OLD_STATUS_SAVING_PATH));
+            }
+            // Only done once the old saves could really be read; otherwise try again next time
+            // (for example before the storage permission has been answered).
+            if (read) prefs.setLegacyImported();
+        } catch (Exception e) {
+            Log.w(TAG, "legacy import failed", e);
+        }
+    }
+
+    private static boolean importCollection(Context context, Uri collection, String relativeLike, MediaType type) {
+        String[] projection = {MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME,
+                MediaStore.MediaColumns.SIZE, MediaStore.MediaColumns.DATE_ADDED};
+        try (Cursor c = context.getContentResolver().query(collection, projection,
+                MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ?", new String[]{relativeLike}, null)) {
+            if (c == null) return false;
+            KeptStore store = KeptStore.get(context);
+            while (c.moveToNext()) {
+                Uri uri = ContentUris.withAppendedId(collection, c.getLong(0));
+                StatusItem item = new StatusItem(uri.toString(), c.getString(1), type, c.getLong(3) * 1000L, c.getLong(2), null);
+                store.insert(item, uri.toString(), KeptStore.ORIGIN_LEGACY, true, "legacy:" + uri);
+            }
+            return true;
+        }
+    }
+
+    private static boolean importFolder(Context context, File dir) {
+        if (!dir.exists()) return true;
+        File[] files = dir.listFiles();
+        if (files == null) return false;
+        KeptStore store = KeptStore.get(context);
+        for (File f : files) {
+            if (!f.isFile()) continue;
+            String n = f.getName().toLowerCase();
+            MediaType type = n.endsWith(".mp4") ? MediaType.VIDEO : (n.endsWith(".jpg") || n.endsWith(".jpeg") || n.endsWith(".png")) ? MediaType.PHOTO : null;
+            if (type == null) continue;
+            Uri uri = Uri.fromFile(f);
+            StatusItem item = new StatusItem(uri.toString(), f.getName(), type, f.lastModified(), f.length(), null);
+            store.insert(item, uri.toString(), KeptStore.ORIGIN_LEGACY, true, "legacy:" + uri);
+        }
+        return true;
+    }
+}

@@ -1,10 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lumen">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22345E"/><stop offset="1" stop-color="#0C1330"/></linearGradient>
-    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="256" cy="256" r="150" fill="#F59E0B" opacity=".16"/>
-  <circle cx="256" cy="256" r="118" fill="url(#glow)"/>
-  <path d="M256 190v102M212 256l44 44 44-44M204 334h104" fill="none" stroke="#14213D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="Lumen">
+  <rect width="108" height="108" rx="26" fill="#2F9A3C"/>
+  <circle cx="54" cy="54" r="30" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="156 33" transform="rotate(150 54 54)"/>
+  <circle cx="54" cy="54" r="9" fill="#fff"/>
 </svg>

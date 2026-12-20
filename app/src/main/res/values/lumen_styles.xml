@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Three weights only: 200 for big numbers, 500 body, 700 titles and buttons (600 for row titles). -->
+    <style name="Lumen.Text" parent="">
+        <item name="android:fontFamily">@font/jakarta_medium</item>
+        <item name="android:textColor">@color/lumen_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Lumen.Text.Display" parent="Lumen.Text">
+        <item name="android:fontFamily">@font/jakarta_extralight</item>
+        <item name="android:textSize">72sp</item>
+        <item name="android:letterSpacing">-0.03</item>
+    </style>
+    <style name="Lumen.Text.Headline" parent="Lumen.Text">
+        <item name="android:fontFamily">@font/jakarta_extralight</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <style name="Lumen.Text.Title" parent="Lumen.Text">
+        <item name="android:fontFamily">@font/jakarta_bold</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+    <style name="Lumen.Text.TitleLarge" parent="Lumen.Text">
+        <item name="android:fontFamily">@font/jakarta_bold</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+    <style name="Lumen.Text.Row" parent="Lumen.Text">
+        <item name="android:fontFamily">@font/jakarta_semibold</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Lumen.Text.Body" parent="Lumen.Text">
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+    <style name="Lumen.Text.Secondary" parent="Lumen.Text">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/lumen_muted</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+    <style name="Lumen.Text.Eyebrow" parent="Lumen.Text">
+        <item name="android:fontFamily">@font/jakarta_bold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textColor">@color/lumen_muted</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="Lumen.Text.Link" parent="Lumen.Text">
+        <item name="android:fontFamily">@font/jakarta_bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/lumen_action</item>
+    </style>
+    <style name="Lumen.Text.Badge" parent="Lumen.Text">
+        <item name="android:fontFamily">@font/jakarta_bold</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- Surfaces -->
+
+    <!-- Buttons: 46 dp pills. -->
+    <style name="Lumen.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:fontFamily">@font/jakarta_bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:minHeight">@dimen/lumen_pill_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">23dp</item>
+        <item name="android:paddingStart">22dp</item>
+        <item name="android:paddingEnd">22dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">8dp</item>
+        <item name="elevation">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="backgroundTint">@color/lumen_ink</item>
+        <item name="android:textColor">@color/lumen_on_ink</item>
+        <item name="iconTint">@color/lumen_on_ink</item>
+        <item name="rippleColor">#33FFFFFF</item>
+    </style>
+    <style name="Lumen.Button.OnHero">
+        <item name="backgroundTint">@color/lumen_card</item>
+        <item name="android:textColor">@color/lumen_ink</item>
+        <item name="iconTint">@color/lumen_ink</item>
+        <item name="rippleColor">#22163D22</item>
+    </style>
+    <style name="Lumen.Button.Soft">
+        <item name="backgroundTint">@color/lumen_soft</item>
+        <item name="android:textColor">@color/lumen_action</item>
+        <item name="iconTint">@color/lumen_action</item>
+        <item name="rippleColor">#222F9A3C</item>
+    </style>
+    <style name="Lumen.Button.Quiet">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="android:textColor">@color/lumen_action</item>
+        <item name="iconTint">@color/lumen_action</item>
+        <item name="rippleColor">#222F9A3C</item>
+    </style>
+    <style name="Lumen.Button.Glass">
+        <item name="backgroundTint">#33FFFFFF</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="iconTint">@color/white</item>
+    </style>
+
+    <!-- 44 dp round icon button; tint the icon with app:tint on the ImageButton. -->
+    <style name="Lumen.IconButton" parent="">
+        <item name="android:layout_width">@dimen/lumen_touch</item>
+        <item name="android:layout_height">@dimen/lumen_touch</item>
+        <item name="android:background">@drawable/bg_icon_button</item>
+        <item name="android:scaleType">center</item>
+        <item name="tint">@color/lumen_ink</item>
+    </style>
+
+    <style name="Lumen.Dialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/Lumen.ShapeAppearance.Dialog</item>
+        <item name="colorSurface">@color/lumen_card</item>
+        <item name="colorOnSurface">@color/lumen_ink</item>
+        <item name="android:textColorPrimary">@color/lumen_ink</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Lumen.Button.Quiet</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Lumen.Button.Quiet</item>
+    </style>
+    <style name="Lumen.ShapeAppearance.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">30dp</item>
+    </style>
+    <style name="Lumen.ShapeAppearance.Sheet" parent="">
+        <item name="cornerFamilyTopLeft">rounded</item>
+        <item name="cornerFamilyTopRight">rounded</item>
+        <item name="cornerSizeTopLeft">30dp</item>
+        <item name="cornerSizeTopRight">30dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+    <style name="Lumen.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="shapeAppearanceOverlay">@style/Lumen.ShapeAppearance.Sheet</item>
+        <item name="backgroundTint">@color/lumen_card</item>
+    </style>
+    <style name="Lumen.BottomSheetDialog" parent="Theme.MaterialComponents.DayNight.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Lumen.BottomSheet</item>
+        <item name="android:navigationBarColor">@color/lumen_card</item>
+    </style>
+
+    <style name="Lumen.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch">
+        <item name="useMaterialThemeColors">false</item>
+        <item name="thumbTint">@color/lumen_switch_thumb</item>
+        <item name="trackTint">@color/lumen_switch_track</item>
+    </style>
+    <style name="Lumen.Radio" parent="Widget.MaterialComponents.CompoundButton.RadioButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/lumen_touch</item>
+        <item name="android:textColor">@color/lumen_ink</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@font/jakarta_semibold</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="buttonTint">@color/lumen_action_fill</item>
+    </style>
+</resources>

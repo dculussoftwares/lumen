@@ -24,6 +24,12 @@ public class Constants {
     public static final String OLD_STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";
     public static final String CUT_VIDEO_SAVING_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "SlicedVideos/";
     public static final String VIDEO_CUT_FOLDER_NAME = "Slice_";
+    /** Folder name Lumen keeps copies in: Pictures/Lumen and Movies/Lumen. */
+    public static final String GALLERY_DIR = "Lumen";
+    public static final String GALLERY_IMAGE_RELATIVE = Environment.DIRECTORY_PICTURES + File.separator + GALLERY_DIR;
+    public static final String GALLERY_VIDEO_RELATIVE = Environment.DIRECTORY_MOVIES + File.separator + GALLERY_DIR;
+    /** Copies made while "Show in phone gallery" is off live here, inside the app. */
+    public static final String PRIVATE_DIR = "Kept";
     public static final String VIEW_PAGER_MODEL = "ViewPagerModel";
     public static final String API_URL = "https://raw.githubusercontent.com/bannari-softwares/whatstouch-api/master/v1/ApplicationAds/";
     public static final String VIEW_ALL_URL = "https://play.google.com/store/apps/developer?id=Natheeshkumar";

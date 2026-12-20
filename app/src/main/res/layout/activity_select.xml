@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/select_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lumen_ground"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp">
+
+        <ImageButton
+            android:id="@+id/select_close"
+            style="@style/Lumen.IconButton"
+            android:contentDescription="@string/cancel_selection"
+            android:src="@drawable/ic_close"
+            app:tint="@color/lumen_ink" />
+
+        <TextView
+            android:id="@+id/select_count"
+            style="@style/Lumen.Text.Title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:accessibilityHeading="true"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/select_all"
+            style="@style/Lumen.Text.Link"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/lumen_touch"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minWidth="@dimen/lumen_touch"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="@string/select_all" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/select_grid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="20dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="16dp" />
+
+        <TextView
+            android:id="@+id/select_empty"
+            style="@style/Lumen.Text.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="@string/empty_title"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/select_note"
+        style="@style/Lumen.Text.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:drawableStart="@drawable/ic_info_small"
+        android:drawablePadding="8dp"
+        android:gravity="center_vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="8dp"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:id="@+id/select_dock"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_dock"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/select_keep"
+            style="@style/Lumen.Button.Soft"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:text="@string/select_pick_some"
+            android:textSize="16sp"
+            app:icon="@drawable/ic_bookmark" />
+
+        <ImageButton
+            android:id="@+id/select_repost"
+            style="@style/Lumen.IconButton"
+            android:layout_marginStart="6dp"
+            android:contentDescription="@string/repost_to_status"
+            android:src="@drawable/ic_repost"
+            app:tint="@color/lumen_on_ink_icon" />
+
+        <ImageButton
+            android:id="@+id/select_share"
+            style="@style/Lumen.IconButton"
+            android:contentDescription="@string/share"
+            android:src="@drawable/ic_share"
+            app:tint="@color/lumen_on_ink_icon" />
+    </LinearLayout>
+</LinearLayout>

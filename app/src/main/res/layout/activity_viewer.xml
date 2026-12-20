@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/viewer_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/lumen_media"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="12dp">
+
+        <ImageButton
+            android:id="@+id/viewer_back"
+            style="@style/Lumen.IconButton"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back"
+            app:tint="@color/white" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/viewer_title"
+                style="@style/Lumen.Text.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityHeading="true"
+                android:maxLines="1"
+                android:textColor="@color/white"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/viewer_sub"
+                style="@style/Lumen.Text.Secondary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textColor="#A9C2B0"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/viewer_delete"
+            style="@style/Lumen.IconButton"
+            android:contentDescription="@string/delete_kept"
+            android:src="@drawable/ic_trash"
+            android:visibility="gone"
+            app:tint="@color/white" />
+
+        <ImageButton
+            android:id="@+id/viewer_favourite"
+            style="@style/Lumen.IconButton"
+            android:contentDescription="@string/add_favourite"
+            android:src="@drawable/ic_star"
+            app:tint="@color/white" />
+    </LinearLayout>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewer_pager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1" />
+
+    <!-- Video: progress, time, clip window -->
+    <LinearLayout
+        android:id="@+id/viewer_video_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="20dp"
+        android:visibility="gone">
+
+        <SeekBar
+            android:id="@+id/viewer_seek"
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:layout_marginStart="-16dp"
+            android:layout_marginEnd="-4dp"
+            android:max="1000"
+            android:progressDrawable="@drawable/seek_progress"
+            android:splitTrack="false"
+            android:thumb="@drawable/seek_thumb" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/viewer_clock"
+                style="@style/Lumen.Text.Row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/white"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/viewer_time_video"
+                style="@style/Lumen.Text.Badge"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:gravity="center"
+                android:paddingStart="9dp"
+                android:paddingEnd="9dp" />
+        </LinearLayout>
+
+        <com.softwares.bannari.whatstouch.view.ClipRangeView
+            android:id="@+id/viewer_clip"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="0dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/viewer_range"
+                style="@style/Lumen.Text.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="#A9C2B0"
+                android:textSize="12.5sp" />
+
+            <TextView
+                android:id="@+id/viewer_whole"
+                style="@style/Lumen.Text.Link"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/lumen_touch"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:paddingStart="8dp"
+                android:text="@string/keep_whole_video"
+                android:textColor="@color/white"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Photo: time and size -->
+    <LinearLayout
+        android:id="@+id/viewer_photo_block"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:id="@+id/viewer_time_photo"
+            style="@style/Lumen.Text.Badge"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            android:gravity="center"
+            android:paddingStart="9dp"
+            android:paddingEnd="9dp" />
+
+        <TextView
+            android:id="@+id/viewer_state"
+            style="@style/Lumen.Text.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:textColor="#A9C2B0"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/viewer_keep"
+            style="@style/Lumen.Button.Soft"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/lumen_pill_height"
+            android:layout_weight="1.3"
+            android:text="@string/keep"
+            app:icon="@drawable/ic_bookmark" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/viewer_repost"
+            style="@style/Lumen.Button.Glass"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/lumen_pill_height"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1.3"
+            android:text="@string/repost"
+            app:icon="@drawable/ic_repost" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/viewer_share"
+            style="@style/Lumen.Button.Glass"
+            android:layout_width="@dimen/lumen_pill_height"
+            android:layout_height="@dimen/lumen_pill_height"
+            android:layout_marginStart="10dp"
+            android:contentDescription="@string/share"
+            android:insetLeft="0dp"
+            android:insetRight="0dp"
+            android:minWidth="0dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            app:icon="@drawable/ic_share"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp" />
+    </LinearLayout>
+</LinearLayout>
