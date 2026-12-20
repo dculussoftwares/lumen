@@ -9,7 +9,7 @@ R8 mapping to a GitHub Release, and uploads the AAB to the Play **internal** tra
 production in Play Console. Re-run for an existing tag, or pick another track, via Actions > release > Run workflow.
 
 Version: `versionName` = tag without `v`; `versionCode = MAJOR*1_000_000 + MINOR*10_000 + PATCH*100 + build`
-(build = N of `-rcN`, 99 for a final tag). Local builds default to 1.1.49 / 49.
+(build = N of `-rcN`, 99 for a final tag). Local builds default to 1.2.0 / 120099.
 
 Secrets live in the GitHub environment `release` (v* tags only): `SIGNING_KEY` (base64 keystore), `ALIAS`,
 `KEY_STORE_PASSWORD`, `KEY_PASSWORD`. PRs run `ci.yml` (tests, lint, R8 build).
