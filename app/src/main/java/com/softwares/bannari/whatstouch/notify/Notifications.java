@@ -1,5 +1,7 @@
 package com.softwares.bannari.whatstouch.notify;
 
+import androidx.core.app.NotificationCompat;
+import android.app.Notification;
 import android.Manifest;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -17,6 +19,8 @@ public final class Notifications {
     public static final String CHANNEL_EXPIRING = "expiring_soon";
     public static final String CHANNEL_AUTOSAVE = "auto_save";
     public static final int ID_EXPIRING = 301;
+    public static final String CHANNEL_WORKING = "working";
+    public static final int ID_WORKING = 303;
     /** Result of the "Keep all" button. */
     public static final int ID_KEEP_RESULT = 302;
 
@@ -37,8 +41,21 @@ public final class Notifications {
                 text.getString(R.string.channel_expiring), NotificationManager.IMPORTANCE_DEFAULT);
         expiring.setDescription(text.getString(R.string.channel_expiring_desc));
         nm.createNotificationChannel(expiring);
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL_WORKING,
+                text.getString(R.string.channel_working), NotificationManager.IMPORTANCE_LOW));
         // Auto-save never posted anything; drop the empty channel older builds created.
         nm.deleteNotificationChannel(CHANNEL_AUTOSAVE);
+    }
+
+    /** The quiet notification shown while Lumen is busy copying or cutting. */
+    public static Notification working(Context context, int title) {
+        ensureChannels(context);
+        return new NotificationCompat.Builder(context, CHANNEL_WORKING)
+                .setSmallIcon(R.drawable.ic_bookmark)
+                .setContentTitle(localized(context).getString(title))
+                .setProgress(0, 0, true)
+                .setOngoing(true)
+                .build();
     }
 
     /** False until the person allows notifications (Android 13+), or when the alert's channel is off. */

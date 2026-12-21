@@ -34,14 +34,6 @@ public class Constants {
     public static final int DEFAULT_VIDEO_CUT_LENGTH = 29;
     public static final int ADS_BASE_CONSTANT = 8;
 
-    public static final int REVIEW_MINIMUM_LAUNCH_TIMES = 5;
-    public static final int REVIEW_MINIMUM_DAYS = 7;
-    public static final int REVIEW_MINIMUM_LAUNCH_TIMES_TO_SHOW_AGAIN = 5;
-    public static final int REVIEW_MINIMUM_DAYS_TO_SHOW_AGAIN = 10;
-    public static final String REVIEW_FEEDBACK_EMAIL_ADDRESS = "bannarisoftwares@gmail.com";
-    public static final String REVIEW_FEEDBACK_EMAIL_SUBJECT = "Feedback Mail";
-    public static final String REVIEW_FEEDBACK_EMAIL_TEXT = "Dear Team, ";
-    public static final String REVIEW_FEEDBACK_EMAIL_ERROR = "Something went wrong";
 
 
     public static final String ANALYTICS_BUTTON_EVENT = "BUTTON_PRESS_EVENT";

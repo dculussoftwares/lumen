@@ -205,9 +205,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1.3"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
             android:text="@string/keep"
+            app:iconPadding="4dp"
             app:icon="@drawable/ic_bookmark" />
 
         <com.google.android.material.button.MaterialButton
@@ -217,9 +218,10 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:layout_weight="1.3"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
             android:text="@string/repost"
+            app:iconPadding="4dp"
             app:icon="@drawable/ic_repost" />
 
         <com.google.android.material.button.MaterialButton

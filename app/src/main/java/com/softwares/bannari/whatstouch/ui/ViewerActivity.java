@@ -64,6 +64,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class ViewerActivity extends AppCompatActivity implements HandlesInsets, DarkScreen {
     private static final String EXTRA_INDEX = "index";
     private static final int FRAMES = 8;
+    private static final String STATE_ASKING_DELETE = "asking_delete";
+    private AlertDialog deleteDialog;
     private static final String STATE_INDEX = "state_index", STATE_POSITION = "state_position",
             STATE_CLIP_START = "state_clip_start", STATE_CLIP_END = "state_clip_end";
 
@@ -185,6 +187,7 @@ public class ViewerActivity extends AppCompatActivity implements HandlesInsets, 
         findViewById(R.id.viewer_back).setOnClickListener(v -> finish());
         favourite.setOnClickListener(v -> toggleFavourite());
         delete.setOnClickListener(v -> confirmDelete());
+        if (savedInstanceState != null && savedInstanceState.getBoolean(STATE_ASKING_DELETE)) delete.post(this::confirmDelete);
         keep.setOnClickListener(v -> keepCurrent(false));
         findViewById(R.id.viewer_whole).setOnClickListener(v -> keepCurrent(true));
         repost.setOnClickListener(v -> repost());
@@ -229,6 +232,7 @@ public class ViewerActivity extends AppCompatActivity implements HandlesInsets, 
         outState.putLong(STATE_POSITION, player.getCurrentPosition());
         outState.putFloat(STATE_CLIP_START, clip.start());
         outState.putFloat(STATE_CLIP_END, clip.end());
+        outState.putBoolean(STATE_ASKING_DELETE, deleteDialog != null && deleteDialog.isShowing());
     }
 
     @Override
@@ -532,7 +536,7 @@ public class ViewerActivity extends AppCompatActivity implements HandlesInsets, 
     private void confirmDelete() {
         final StatusItem item = item();
         if (item == null) return;
-        new AlertDialog.Builder(this, R.style.Lumen_Dialog)
+        deleteDialog = new AlertDialog.Builder(this, R.style.Lumen_Dialog)
                 .setMessage(R.string.delete_kept_confirm)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.delete_kept, (d, w) -> {

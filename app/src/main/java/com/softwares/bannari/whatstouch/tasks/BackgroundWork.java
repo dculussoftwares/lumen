@@ -1,5 +1,6 @@
 package com.softwares.bannari.whatstouch.tasks;
 
+import androidx.work.OutOfQuotaPolicy;
 import android.content.Context;
 
 import androidx.work.ExistingPeriodicWorkPolicy;
@@ -49,6 +50,8 @@ public final class BackgroundWork {
     static void keepAll(Context context) {
         WorkManager.getInstance(context.getApplicationContext()).enqueueUniqueWork("lumen_keep_all",
                 ExistingWorkPolicy.KEEP, new OneTimeWorkRequest.Builder(ScanWorker.class)
-                        .setInputData(ScanWorker.keepAllInput()).build());
+                        .setInputData(ScanWorker.keepAllInput())
+                        // Someone tapped the button, so battery saver should not sit on it.
+                        .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST).build());
     }
 }

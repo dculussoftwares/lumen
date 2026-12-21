@@ -61,10 +61,12 @@ public class MyApplication extends Application {
     }
 
     /**
-     * Android 15+ (targetSdk 35+) forces edge-to-edge. Pad the content root by system bars,
-     * cutout and keyboard so toolbars / bottom nav / content are never drawn under them.
+     * Android 15+ forces edge-to-edge; older versions are switched to it too, so one layout serves all
+     * and the status bar takes the screen's own colour. Pad the content root by system bars, cutout and
+     * keyboard so toolbars / bottom nav / content are never drawn under them.
      */
     private static void applyEdgeToEdge(Activity activity) {
+        WindowCompat.setDecorFitsSystemWindows(activity.getWindow(), false);
         View content = activity.findViewById(android.R.id.content);
         if (content == null || content.getTag(com.softwares.bannari.whatstouch.R.id.tag_insets_applied) != null) {
             return;
@@ -88,7 +90,7 @@ public class MyApplication extends Application {
         applyBarAppearance(activity);
     }
 
-    /** Bars are transparent on 15+; pick icon contrast from the current night mode. */
+    /** Bars are transparent; pick icon contrast from the current night mode. */
     private static void applyBarAppearance(Activity activity) {
         boolean night = (activity.getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;

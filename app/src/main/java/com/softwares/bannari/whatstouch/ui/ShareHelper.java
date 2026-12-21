@@ -52,6 +52,12 @@ public final class ShareHelper {
     }
 
     private static Uri prepareOne(Context context, StatusItem item, File dir) {
+        // Long video clips are already plain files in our share folder.
+        Uri own = Uri.parse(item.uri);
+        if ((context.getPackageName() + ".provider").equals(own.getAuthority())
+                && own.getPath() != null && own.getPath().contains("/studio_")) {
+            return own;
+        }
         File tmp = null;
         try {
             String ext = item.name.contains(".") ? item.name.substring(item.name.lastIndexOf('.')) : (item.isVideo() ? ".mp4" : ".jpg");

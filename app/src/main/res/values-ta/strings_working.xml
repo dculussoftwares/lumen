@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_working">Lumen வேலை செய்கிறது</string>
+    <string name="working_keeping">ஸ்டேட்டஸ்கள் சேமிக்கப்படுகின்றன</string>
+    <string name="working_cutting">கிளிப்கள் தயாராகின்றன</string>
+</resources>
