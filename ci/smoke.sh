@@ -14,9 +14,11 @@ adb install "$OUT/smoke.apk"
 adb logcat -c
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 20
-if adb logcat -d | grep -E "FATAL EXCEPTION|ANR in $PKG" -A12 | grep -q "$PKG"; then
-  adb logcat -d | grep -B2 -A40 "FATAL EXCEPTION"
+# Read into files first: with pipefail, a "grep -q" that stops early makes its pipeline look failed.
+adb logcat -d >"$OUT/log.txt"
+if grep -A12 -E "FATAL EXCEPTION|ANR in $PKG" "$OUT/log.txt" >"$OUT/crash.txt" && grep -q "$PKG" "$OUT/crash.txt"; then
+  cat "$OUT/crash.txt"
   exit 1
 fi
-adb shell ps -A | grep -q "$PKG" || adb shell ps | grep -q "$PKG" || { echo "app is not running"; exit 1; }
+[ -n "$(adb shell pidof "$PKG" | tr -d '\r')" ] || { echo "app is not running"; grep "$PKG" "$OUT/log.txt" | tail -40; exit 1; }
 echo "release build started"
