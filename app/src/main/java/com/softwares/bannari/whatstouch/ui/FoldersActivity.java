@@ -32,7 +32,7 @@ public class FoldersActivity extends LocalizationActivity implements HandlesInse
     /** First run: after connecting, go straight to Today. */
     public static final String EXTRA_ONBOARDING = "onboarding";
 
-    private final FolderConnector connector = new FolderConnector(this, this, this);
+    private FolderConnector connector;
     private final Map<WhatsappType, Integer> counts = new EnumMap<>(WhatsappType.class);
     private LinearLayout rows;
     private View alert;
@@ -43,6 +43,8 @@ public class FoldersActivity extends LocalizationActivity implements HandlesInse
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Must be created here: the activity has no Context yet during field initialisation.
+        connector = new FolderConnector(this, this, this);
         setContentView(R.layout.activity_folders);
         onboarding = getIntent().getBooleanExtra(EXTRA_ONBOARDING, false);
         rows = findViewById(R.id.folders_rows);
