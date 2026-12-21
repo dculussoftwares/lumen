@@ -10,7 +10,8 @@ Applied by `.github/workflows/infra.yml`: plan on pull requests, apply on merge 
 | `cloudflare` | The website's Worker and its custom domain |
 | `github` | The `prod` and `release` environments |
 
-Managed elsewhere: the Play upload identity (Vesper repo), and the `dculus.com` zone itself (`dculus-infra`).
+Managed elsewhere: the `dculus.com` zone (`dculus-infra`), and the Play Console permissions of the upload identity
+(by hand).
 
 Public values are in `prod.env` and the `terraform.tfvars` files. Added by hand in GitHub:
 
