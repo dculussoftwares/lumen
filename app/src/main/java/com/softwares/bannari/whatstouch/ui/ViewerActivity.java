@@ -19,6 +19,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
@@ -34,7 +35,6 @@ import androidx.media3.ui.PlayerView;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
-import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.button.MaterialButton;
@@ -61,7 +61,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * Photo and video viewer. Dark, no ads. Swipe between statuses; keep, repost or share the one on
  * screen; for videos, choose a window and keep just that clip.
  */
-public class ViewerActivity extends LocalizationActivity implements HandlesInsets, DarkScreen {
+public class ViewerActivity extends AppCompatActivity implements HandlesInsets, DarkScreen {
     private static final String EXTRA_INDEX = "index";
     private static final int FRAMES = 8;
     private static final String STATE_INDEX = "state_index", STATE_POSITION = "state_position",
@@ -234,13 +234,18 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
     @Override
     protected void onStart() {
         super.onStart();
+        // Stopped in onStop to free the decoders; this keeps the video and the position.
+        if (player != null && player.getMediaItemCount() > 0 && player.getPlaybackState() == Player.STATE_IDLE) player.prepare();
         main.post(tick);
     }
 
     @Override
     protected void onStop() {
         main.removeCallbacks(tick);
-        if (player != null) player.pause();
+        if (player != null) {
+            player.pause();
+            player.stop();
+        }
         super.onStop();
     }
 
@@ -464,17 +469,24 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
         final String saved = cut ? getString(R.string.clip_saved, TimeLeft.clock(e - s))
                 : getString(R.string.kept_snack_one, UiBits.size(app, item.sizeBytes));
         final String failed = getString(cut ? R.string.clip_failed : R.string.keep_failed);
+        final String inAppOnly = getString(R.string.kept_app_only);
+        final AtomicBoolean stayedInApp = new AtomicBoolean();
         cutting.set(true);
         renderState();
-        Bg.load(() -> cut ? KeepManager.keepClip(app, item, s, e, new AtomicBoolean()) : KeepManager.keepOne(app, item, KeptStore.ORIGIN_MANUAL), id -> {
+        Bg.load(() -> {
+            long row = cut ? KeepManager.keepClip(app, item, s, e, new AtomicBoolean()) : KeepManager.keepOne(app, item, KeptStore.ORIGIN_MANUAL);
+            stayedInApp.set(KeepManager.stayedInApp(app, row));
+            return row;
+        }, id -> {
             cutting.set(false);
             boolean ok = id != null && id != -1;
             if (ok && !cut) item.kept = true;
+            String message = !ok ? failed : stayedInApp.get() ? inAppOnly : saved;
             ViewerActivity screen = active;
             if (screen == null || screen.isFinishing()) {
-                Toast.makeText(app, ok ? saved : failed, Toast.LENGTH_SHORT).show();
+                Toast.makeText(app, message, Toast.LENGTH_SHORT).show();
             } else {
-                screen.onKeepDone(item, ok ? saved : failed);
+                screen.onKeepDone(item, message);
             }
         });
     }

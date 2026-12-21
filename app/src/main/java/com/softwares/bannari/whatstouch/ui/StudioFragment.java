@@ -349,10 +349,6 @@ public class StudioFragment extends Fragment {
 
         private Application app;
 
-        /**
-         * Not an AndroidViewModel: LocalizationActivity replaces the application context, so the
-         * default factory cannot find the Application and crashes.
-         */
         void attach(Application application) {
             if (app != null) return;
             app = application;
@@ -492,7 +488,7 @@ public class StudioFragment extends Fragment {
             fraction = 0f;
             bump(status);
             Bg.load(() -> {
-                int[] result = new int[2]; // newly saved, already in Kept
+                int[] result = new int[3]; // newly saved, already in Kept, failed for lack of space
                 for (int i = 0; i < clips.size(); i++) {
                     final int at = i;
                     Bg.post(() -> {
@@ -505,13 +501,14 @@ public class StudioFragment extends Fragment {
                     long id = KeepManager.keepFile(app, f, "Lumen_" + System.currentTimeMillis() + "_" + (i + 1) + "of" + clips.size() + ".mp4", len, base + "|" + i);
                     if (id > 0) result[0]++;
                     else if (id == -2) result[1]++;
+                    else if (!KeepManager.hasRoomFor(app, f.length())) result[2]++;
                 }
                 return result;
             }, result -> {
                 saving = false;
                 int done = result == null ? 0 : result[0] + result[1];
                 if (done == 0) {
-                    post(R.string.keep_failed, false);
+                    post(result != null && result[2] > 0 ? R.string.studio_no_space : R.string.keep_failed, false);
                 } else if (done < clips.size()) {
                     post(R.string.studio_save_partial, true, done, clips.size());
                 } else if (result[0] == 0) {

@@ -481,7 +481,9 @@ public class TodayFragment extends Fragment implements FolderConnector.Callback,
             View root = getView();
             String msg;
             if (r.kept == 0 && r.skipped > 0) msg = getString(R.string.kept_snack_none);
+            else if (r.noSpace) msg = getString(R.string.studio_no_space);
             else if (r.failed > 0 && r.kept == 0) msg = getString(R.string.keep_failed);
+            else if (r.appOnly > 0) msg = getString(R.string.kept_app_only);
             else if (r.skipped > 0) msg = getString(R.string.kept_snack_skipped, r.kept, r.skipped);
             else if (r.kept == 1) msg = getString(R.string.kept_snack_one, UiBits.size(app, r.bytes));
             else msg = getString(R.string.kept_snack_many, r.kept, UiBits.size(app, r.bytes));

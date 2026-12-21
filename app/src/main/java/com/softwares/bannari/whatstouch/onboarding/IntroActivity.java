@@ -5,12 +5,14 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.softwares.bannari.whatstouch.data.LumenPrefs;
+import com.softwares.bannari.whatstouch.data.AppLanguage;
 import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.helpers.DarkScreen;
@@ -21,13 +23,14 @@ import com.softwares.bannari.whatstouch.ui.FoldersActivity;
  * The launcher activity. First run shows the Welcome screen; after that it just forwards to Today.
  * (The class name stays because the manifest and the Play listing point at it.)
  */
-public class IntroActivity extends LocalizationActivity implements HandlesInsets, DarkScreen {
+public class IntroActivity extends AppCompatActivity implements HandlesInsets, DarkScreen {
     private static final String PREFS = "myPrefs";
     private static final String KEY = "isIntroOpened";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AppLanguage.migrate(new LumenPrefs(this));
         if (introDone()) {
             startActivity(new Intent(this, MainActivity.class));
             finish();

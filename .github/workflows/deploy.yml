@@ -39,6 +39,8 @@ jobs:
     name: build-signed-aab
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # The signing secrets belong in this environment (v* tags only), not at repository level.
+    environment: release
     outputs:
       tag: ${{ steps.v.outputs.tag }}
     steps:

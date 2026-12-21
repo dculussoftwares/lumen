@@ -114,6 +114,18 @@ public final class KeptStore extends SQLiteOpenHelper {
         return out;
     }
 
+    /** Kept row id to the name of the album it is filed in. */
+    public synchronized Map<Long, String> albumNamesByItem() {
+        Map<Long, String> out = new HashMap<>();
+        Cursor c = getReadableDatabase().rawQuery("SELECT k._id, a.name FROM " + T + " k JOIN albums a ON k.album_id=a._id", null);
+        try {
+            while (c.moveToNext()) out.put(c.getLong(0), c.getString(1));
+        } finally {
+            c.close();
+        }
+        return out;
+    }
+
     // ------------------------------------------------------------------ writes
 
     /** Returns the new row id, or -1 when that status was already kept. */
@@ -126,7 +138,8 @@ public final class KeptStore extends SQLiteOpenHelper {
         v.put("size", item.sizeBytes);
         v.put("duration", item.durationMs);
         v.put("source_time", item.modifiedMs);
-        v.put("kept_at", System.currentTimeMillis());
+        // Imported saves keep their own date, so they do not all look new.
+        v.put("kept_at", origin == ORIGIN_LEGACY && item.modifiedMs > 0 ? item.modifiedMs : System.currentTimeMillis());
         v.put("origin", origin);
         v.put("in_gallery", inGallery ? 1 : 0);
         return getWritableDatabase().insertWithOnConflict(T, null, v, SQLiteDatabase.CONFLICT_IGNORE);

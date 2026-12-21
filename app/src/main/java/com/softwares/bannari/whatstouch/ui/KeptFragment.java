@@ -50,15 +50,18 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /** Kept: everything the person saved, the way a gallery would show it, with albums and a clean-up. */
 public class KeptFragment extends Fragment {
+    private static final int TILE_DP = 130;
     private static final int T_STATS = 0, T_CHIPS = 1, T_SECTION = 2, T_ALBUM = 3, T_NEW_ALBUM = 4, T_TILE = 5, T_EMPTY = 6;
 
     private static final class Row {
@@ -93,8 +96,16 @@ public class KeptFragment extends Fragment {
     private List<StatusItem> all = new ArrayList<>();
     private int token;
     private Set<Long> appOnly = new HashSet<>();
-    /** Waiting for the system "allow Lumen to delete?" dialog. */
-    private final List<StatusItem> awaitingSystemDelete = new ArrayList<>();
+    /** Album name of each filed item, for search. */
+    private Map<Long, String> albumNames = new HashMap<>();
+    /** The library has been read into this view. Until then there is nothing to filter. */
+    private boolean loaded;
+    private AlertDialog deleteDialog;
+    /** The delete question was open when the screen was rebuilt: ask again once loaded. */
+    private boolean askDeleteAgain;
+    private boolean restoreSearch;
+    /** Row ids waiting for the system "allow Lumen to delete?" dialog. */
+    private final List<Long> awaitingSystemDelete = new ArrayList<>();
     private int alreadyDeleted;
     /** Hashing the library is slow; it must not hold up saving and deleting on the shared pool. */
     private static final ExecutorService PLANNER = Executors.newSingleThreadExecutor();
@@ -117,6 +128,51 @@ public class KeptFragment extends Fragment {
     private EditText searchInput;
     private TextView selectCount, selectAll;
 
+    @Override
+    public void onCreate(@Nullable Bundle state) {
+        super.onCreate(state);
+        if (state == null) return;
+        filter = state.getInt("filter", KeptStore.FILTER_ALL);
+        albumId = state.getLong("album", -1);
+        scopeTitle = state.getString("scope");
+        query = state.getString("query", "");
+        restoreSearch = state.getBoolean("searching");
+        selecting = state.getBoolean("selecting");
+        ArrayList<String> picked = state.getStringArrayList("selected");
+        if (picked != null) selected.addAll(picked);
+        askDeleteAgain = state.getBoolean("ask_delete");
+        long[] waiting = state.getLongArray("awaiting_delete");
+        if (waiting != null) for (long id : waiting) awaitingSystemDelete.add(id);
+        alreadyDeleted = state.getInt("already_deleted");
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt("filter", filter);
+        out.putLong("album", albumId);
+        out.putString("scope", scopeTitle);
+        out.putString("query", query);
+        out.putBoolean("searching", searchBar == null ? restoreSearch : searchBar.getVisibility() == View.VISIBLE);
+        out.putBoolean("selecting", selecting);
+        out.putStringArrayList("selected", new ArrayList<>(selected));
+        out.putBoolean("ask_delete", askDeleteAgain || (deleteDialog != null && deleteDialog.isShowing()));
+        long[] waiting = new long[awaitingSystemDelete.size()];
+        for (int i = 0; i < waiting.length; i++) waiting[i] = awaitingSystemDelete.get(i);
+        out.putLongArray("awaiting_delete", waiting);
+        out.putInt("already_deleted", alreadyDeleted);
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (searchBar != null) restoreSearch = searchBar.getVisibility() == View.VISIBLE;
+        if (deleteDialog != null) deleteDialog.dismiss();
+        deleteDialog = null;
+        searchBar = null;
+        loaded = false;
+        super.onDestroyView();
+    }
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -137,12 +193,14 @@ public class KeptFragment extends Fragment {
         selectAll = v.findViewById(R.id.kept_select_all);
 
         adapter = new Adapter();
-        GridLayoutManager lm = new GridLayoutManager(requireContext(), 3);
+        // Three across on a phone, more on tablets and unfolded foldables.
+        final int columns = Math.max(3, getResources().getConfiguration().screenWidthDp / TILE_DP);
+        GridLayoutManager lm = new GridLayoutManager(requireContext(), columns);
         lm.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
                 int t = rows.get(position).type;
-                return t == T_TILE || t == T_ALBUM || t == T_NEW_ALBUM ? 1 : 3;
+                return t == T_TILE || t == T_ALBUM || t == T_NEW_ALBUM ? 1 : columns;
             }
         });
         list.setLayoutManager(lm);
@@ -165,6 +223,10 @@ public class KeptFragment extends Fragment {
         v.findViewById(R.id.kept_select).setOnClickListener(x -> setSelecting(true));
         v.findViewById(R.id.kept_select_close).setOnClickListener(x -> setSelecting(false));
         selectAll.setOnClickListener(x -> toggleSelectAll());
+        // Put search and selection back as they were before a rotation or theme change.
+        searchBar.setVisibility(restoreSearch ? View.VISIBLE : View.GONE);
+        searchInput.setText(restoreSearch ? query : "");
+        if (!restoreSearch) query = "";
         searchInput.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {
@@ -185,6 +247,9 @@ public class KeptFragment extends Fragment {
         v.findViewById(R.id.dock_album).setOnClickListener(x -> chooseAlbum());
         v.findViewById(R.id.dock_delete).setOnClickListener(x -> confirmDelete());
         requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), back);
+        if (selecting) showSelectionBars(true);
+        updateSelectionUi();
+        updateBack();
     }
 
     private void updateBack() {
@@ -236,11 +301,13 @@ public class KeptFragment extends Fragment {
             final KeptStore.Album[] albumArray = albumList.toArray(new KeptStore.Album[0]);
             StatusItem[] coverArray = covers.toArray(new StatusItem[0]);
             Set<Long> inAppOnly = store.appOnlyIds();
+            Map<Long, String> names = store.albumNamesByItem();
             Bg.post(() -> {
                 if (my != token || !isAdded() || getView() == null) return;
                 loading.setVisibility(View.GONE);
                 all = items;
                 appOnly = inAppOnly;
+                albumNames = names;
                 totalCount = stats[0];
                 totalBytes = stats[1];
                 albums = new ArrayList<>(java.util.Arrays.asList(albumArray));
@@ -249,7 +316,12 @@ public class KeptFragment extends Fragment {
                 autoCount = auto;
                 favCover = favs.isEmpty() ? null : favs.get(0);
                 autoCover = autos.isEmpty() ? null : autos.get(0);
+                loaded = true;
                 rebuild();
+                if (askDeleteAgain) {
+                    askDeleteAgain = false;
+                    confirmDelete();
+                }
                 loadPlan(app, my);
             });
         });
@@ -281,6 +353,8 @@ public class KeptFragment extends Fragment {
     // ------------------------------------------------------------------ rows
 
     private void rebuild() {
+        // Filtering an unread library would drop a restored selection.
+        if (!loaded) return;
         rows.clear();
         visible.clear();
 
@@ -311,7 +385,9 @@ public class KeptFragment extends Fragment {
         }
 
         List<StatusItem> shown = new ArrayList<>();
-        for (StatusItem i : all) if (matches(i)) shown.add(i);
+        SimpleDateFormat day = new SimpleDateFormat("d MMMM yyyy", Locale.getDefault());
+        SimpleDateFormat monthYear = new SimpleDateFormat("LLLL yyyy", Locale.getDefault());
+        for (StatusItem i : all) if (matches(i, day, monthYear)) shown.add(i);
         visible.addAll(shown);
         // Only what can be seen stays selected, so the count matches what an action will touch.
         Set<String> shownUris = new HashSet<>();
@@ -356,13 +432,15 @@ public class KeptFragment extends Fragment {
         return r;
     }
 
-    private boolean matches(StatusItem i) {
-        if (!query.isEmpty()) {
-            String month = new SimpleDateFormat("LLLL", Locale.getDefault()).format(new Date(i.keptAtMs)).toLowerCase(Locale.getDefault());
-            String kind = getString(i.isVideo() ? R.string.chip_videos : R.string.chip_photos).toLowerCase(Locale.getDefault());
-            return i.name.toLowerCase(Locale.getDefault()).contains(query) || month.contains(query) || kind.contains(query);
-        }
-        return true;
+    /** Search looks at the date kept, photo or video, the album and the file name. */
+    private boolean matches(StatusItem i, SimpleDateFormat day, SimpleDateFormat monthYear) {
+        if (query.isEmpty()) return true;
+        Date kept = new Date(i.keptAtMs);
+        String album = albumNames.get(i.keptId);
+        String text = i.name + "\n" + day.format(kept) + "\n" + monthYear.format(kept) + "\n"
+                + getString(i.isVideo() ? R.string.chip_videos : R.string.chip_photos)
+                + (album == null ? "" : "\n" + album);
+        return text.toLowerCase(Locale.getDefault()).contains(query);
     }
 
     private void setFilter(int f) {
@@ -407,13 +485,17 @@ public class KeptFragment extends Fragment {
     private void setSelecting(boolean on) {
         selecting = on;
         selected.clear();
+        showSelectionBars(on);
+        adapter.notifyDataSetChanged();
+        updateSelectionUi();
+        updateBack();
+    }
+
+    private void showSelectionBars(boolean on) {
         selectBar.setVisibility(on ? View.VISIBLE : View.GONE);
         dock.setVisibility(on ? View.VISIBLE : View.GONE);
         View nav = requireActivity().findViewById(R.id.home_navigation);
         if (nav != null) nav.setVisibility(on ? View.GONE : View.VISIBLE);
-        adapter.notifyDataSetChanged();
-        updateSelectionUi();
-        updateBack();
     }
 
     private void toggleSelectAll() {
@@ -452,7 +534,7 @@ public class KeptFragment extends Fragment {
     private void confirmDelete() {
         final List<StatusItem> picked = selectedItems();
         if (picked.isEmpty()) return;
-        new AlertDialog.Builder(requireContext(), R.style.Lumen_Dialog)
+        deleteDialog = new AlertDialog.Builder(requireContext(), R.style.Lumen_Dialog)
                 .setTitle(getString(R.string.delete_selected_title, picked.size()))
                 .setMessage(R.string.delete_selected_body)
                 .setNegativeButton(R.string.cancel, null)
@@ -482,12 +564,12 @@ public class KeptFragment extends Fragment {
     private boolean askSystemToDelete(List<StatusItem> failed, int done) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || failed.isEmpty()) return false;
         List<Uri> uris = new ArrayList<>();
-        List<StatusItem> asked = new ArrayList<>();
+        List<Long> asked = new ArrayList<>();
         for (StatusItem i : failed) {
             Uri uri = i.keptUri == null ? null : Uri.parse(i.keptUri);
             if (uri != null && MediaStore.AUTHORITY.equals(uri.getAuthority())) {
                 uris.add(uri);
-                asked.add(i);
+                asked.add(i.keptId);
             }
         }
         // Anything else that failed cannot be helped by the system dialog.
@@ -507,7 +589,7 @@ public class KeptFragment extends Fragment {
 
     private void onSystemDelete(ActivityResult result) {
         if (!isAdded()) return;
-        final List<StatusItem> asked = new ArrayList<>(awaitingSystemDelete);
+        final List<Long> asked = new ArrayList<>(awaitingSystemDelete);
         awaitingSystemDelete.clear();
         if (result.getResultCode() != Activity.RESULT_OK) {
             reload();
@@ -517,7 +599,11 @@ public class KeptFragment extends Fragment {
         final Context app = requireContext().getApplicationContext();
         final int done = alreadyDeleted + asked.size();
         Bg.run(() -> {
-            for (StatusItem i : asked) KeepManager.forget(app, i);
+            KeptStore store = KeptStore.get(app);
+            for (long id : asked) {
+                StatusItem row = store.byId(id);
+                if (row != null) KeepManager.forget(app, row);
+            }
             Bg.post(() -> {
                 if (!isAdded()) return;
                 reload();
@@ -812,7 +898,8 @@ public class KeptFragment extends Fragment {
         v.setOnClickListener(x -> {
             if (selecting) {
                 if (!selected.remove(item.uri)) selected.add(item.uri);
-                adapter.notifyDataSetChanged();
+                int at = rows.indexOf(r);
+                if (at >= 0) adapter.notifyItemChanged(at);
                 updateSelectionUi();
             } else {
                 ViewerActivity.open(requireActivity(), visible, visible.indexOf(item));

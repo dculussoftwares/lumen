@@ -227,7 +227,7 @@
             style="@style/Lumen.Text.Row"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:minHeight="44dp"
+            android:minHeight="@dimen/lumen_touch"
             android:background="?attr/selectableItemBackground"
             android:gravity="center"
             android:paddingStart="12dp"

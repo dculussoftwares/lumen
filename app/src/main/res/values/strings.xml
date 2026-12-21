@@ -30,9 +30,8 @@
 
 
     <!--AD UNINITS-->
-    <string name="ads_native_uid_demo" translatable="false">ca-app-pub-3940256099942544/1044960115</string>
+    <string name="ads_native_uid_demo" translatable="false">ca-app-pub-3940256099942544/2247696110</string>
     <string name="ads_native_uid_gallery" translatable="false">ca-app-pub-1763933782558190/8046299762</string>
-    <string name="ads_open_screen_ads_demo" translatable="false">ca-app-pub-3940256099942544/3419835294</string>
     <string name="ads_open_screen_ads" translatable="false">ca-app-pub-1763933782558190/3118726276</string>
 
 

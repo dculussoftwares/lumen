@@ -9,6 +9,7 @@ import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.storage.StorageManager;
 import android.provider.DocumentsContract;
 import android.util.Log;
@@ -23,6 +24,7 @@ import androidx.savedstate.SavedStateRegistryOwner;
 import com.softwares.bannari.whatstouch.data.StatusRepository;
 import com.softwares.bannari.whatstouch.models.WhatsappType;
 
+import java.io.File;
 import java.util.List;
 
 /**
@@ -116,6 +118,15 @@ public class FolderConnector {
             if (initial != null) {
                 List<String> paths = type.getStandardPaths();
                 String start = paths.isEmpty() ? "Android/media" : paths.get(0);
+                // Android 10 can still see which location this phone uses; newer versions cannot.
+                if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q) {
+                    for (String p : paths) {
+                        if (new File(Environment.getExternalStorageDirectory(), p).isDirectory()) {
+                            start = p;
+                            break;
+                        }
+                    }
+                }
                 String path = initial.toString().replace("/root/", "/document/") + "%3A" + Uri.encode(start);
                 intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, Uri.parse(path));
             }

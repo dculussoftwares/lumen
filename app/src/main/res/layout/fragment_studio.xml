@@ -208,23 +208,28 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/studio_save"
                     style="@style/Lumen.Button.Quiet"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/lumen_pill_height"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
                     android:text="@string/studio_save" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/studio_post"
                     style="@style/Lumen.Button"
                     android:layout_width="0dp"
-                    android:layout_height="@dimen/lumen_pill_height"
+                    android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1.6"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
                     android:text="@string/studio_post"
                     app:icon="@drawable/ic_repost" />
             </LinearLayout>

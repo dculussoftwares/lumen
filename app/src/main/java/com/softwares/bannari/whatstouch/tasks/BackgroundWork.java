@@ -39,6 +39,12 @@ public final class BackgroundWork {
                 ExistingWorkPolicy.APPEND_OR_REPLACE, new OneTimeWorkRequest.Builder(ScanWorker.class).build());
     }
 
+    /** Scan on a visit to the app; adds nothing while such a scan is still waiting or running. */
+    public static void scanOnOpen(Context context) {
+        WorkManager.getInstance(context.getApplicationContext()).enqueueUniqueWork("lumen_scan_open",
+                ExistingWorkPolicy.KEEP, new OneTimeWorkRequest.Builder(ScanWorker.class).build());
+    }
+
     /** Keeps the urgent statuses; a second tap while this is running adds nothing. */
     static void keepAll(Context context) {
         WorkManager.getInstance(context.getApplicationContext()).enqueueUniqueWork("lumen_keep_all",
