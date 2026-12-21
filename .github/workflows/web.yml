@@ -2,7 +2,7 @@ name: web
 
 # The website (site/public: plain static files) at https://lumen.dculus.com, on Cloudflare Workers static assets.
 # PR: check the Worker bundle with a dry run. Merge to master: `wrangler deploy` a new version of the Worker.
-# The Worker and its custom domain are created by Terraform (dculus-infra, stacks/global-cloudflare/lumen-site.tf); this workflow never
+# The Worker and its custom domain are created by Terraform (infra/cloudflare); this workflow never
 # creates or deletes Cloudflare resources. Third-party actions are pinned to commit SHAs.
 
 on:
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 22
-      # Terraform (dculus-infra, terraform.yml) creates the Worker. Wait for it instead of letting wrangler create it,
+      # Terraform (infra.yml) creates the Worker. Wait for it instead of letting wrangler create it,
       # which would leave Terraform unable to create its own copy.
       - name: Wait for the Worker created by Terraform
         env:

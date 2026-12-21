@@ -151,3 +151,19 @@ resource "google_service_account_iam_member" "wif_plan" {
   role               = "roles/iam.workloadIdentityUser"
   member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository_id/${var.github_repository_id}"
 }
+
+# Budgets live on the billing account, not the project. The account is shared with other projects. A person applies
+# these: the CI identities can't grant themselves access to it.
+resource "google_billing_account_iam_member" "deploy" {
+  for_each = toset(["roles/billing.costsManager", "roles/billing.viewer"])
+
+  billing_account_id = var.billing_account
+  role               = each.value
+  member             = "serviceAccount:${google_service_account.deploy.email}"
+}
+
+resource "google_billing_account_iam_member" "plan" {
+  billing_account_id = var.billing_account
+  role               = "roles/billing.viewer"
+  member             = "serviceAccount:${google_service_account.plan.email}"
+}
