@@ -88,12 +88,15 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+      - timeout-minutes: 20
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: ${{ matrix.api }}
           arch: x86_64
-          target: ${{ matrix.api >= 30 && 'google_apis' || 'default' }}
+          # The app uses Play services (ads, review, updates); the plain image hung the tests on API 24.
+          target: google_apis
           disable-animations: true
           script: |
-            ./gradlew connectedDebugAndroidTest
+            adb logcat -s TestRunner:I &
+            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.timeout_msec=120000
             ci/smoke.sh

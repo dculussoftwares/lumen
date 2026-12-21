@@ -5,11 +5,12 @@ set -euo pipefail
 APK=app/build/outputs/apk/release/app-release-unsigned.apk
 PKG=com.softwares.bannari.whatstouch
 BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-KS=$(mktemp -u).jks
+OUT=$(mktemp -d)
+KS="$OUT/smoke.jks"
 keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias smoke -keyalg RSA -validity 1 -dname CN=smoke >/dev/null 2>&1
-"$BT"/apksigner sign --ks "$KS" --ks-pass pass:android --key-pass pass:android --out smoke.apk "$APK"
+"$BT"/apksigner sign --ks "$KS" --ks-pass pass:android --key-pass pass:android --out "$OUT/smoke.apk" "$APK"
 adb uninstall "$PKG" >/dev/null 2>&1 || true
-adb install smoke.apk
+adb install "$OUT/smoke.apk"
 adb logcat -c
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null
 sleep 20
