@@ -15,10 +15,6 @@ public class Constants {
     public static final String WHATSUP_PACKAGE = "com.whatsapp";
     public static final String WHATSUP_BUSINESS_PACKAGE = "com.whatsapp.w4b";
     public static final String ENVIRONMENT_PATH = Environment.getExternalStorageDirectory().getAbsolutePath();
-    public static final String OLD_NORMAL_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp/Media/.Statuses/";
-    public static final String OLD_BUSINESS_WHATSUP_PATH = ENVIRONMENT_PATH + "/WhatsApp Business/Media/.Statuses/";
-    public static final String NEW_NORMAL_WHATSUP_PATH = "Android%2Fmedia%2Fcom.whatsapp%2FWhatsApp%2FMedia%2F.Statuses";
-    public static final String NEW_BUSINESS_WHATSUP_PATH = "Android%2Fmedia%2Fcom.whatsapp.w4b%2FWhatsApp Business%2FMedia%2F.Statuses";
     public static final String NEW_SAVED_STATUS_IMAGES_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_PICTURES + File.separator + APP_NAME + File.separator;
     public static final String NEW_SAVED_STATUS_VIDEO_PATH = ENVIRONMENT_PATH + File.separator + Environment.DIRECTORY_MOVIES + File.separator + APP_NAME + File.separator + "VideoStatus/";
     public static final String OLD_STATUS_SAVING_PATH = ENVIRONMENT_PATH + "/" + APP_NAME + "/";

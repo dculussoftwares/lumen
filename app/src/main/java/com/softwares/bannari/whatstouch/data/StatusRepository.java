@@ -5,12 +5,14 @@ import static com.softwares.bannari.whatstouch.models.Constants.WHATSAPP_URIS;
 
 import android.content.ContentResolver;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.UriPermission;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
 import android.provider.DocumentsContract;
 import android.util.Log;
 
@@ -68,8 +70,18 @@ public final class StatusRepository {
 
     public static boolean isConnected(Context context, WhatsappType type) {
         if (hasTreeAccess(context, type)) return true;
-        return Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && type != WhatsappType.DualWhatsapp
-                && legacyDir(type).canRead() && legacyDir(type).isDirectory();
+        return !directDirs(type).isEmpty();
+    }
+
+    /** Android 9 and older: the status folders readable as plain files (needs storage permission). */
+    private static List<File> directDirs(WhatsappType type) {
+        List<File> out = new ArrayList<>();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) return out;
+        for (String path : type.getStandardPaths()) {
+            File dir = new File(Environment.getExternalStorageDirectory(), path);
+            if (dir.isDirectory() && dir.canRead()) out.add(dir);
+        }
+        return out;
     }
 
     public static String storedTree(Context context, WhatsappType type) {
@@ -77,19 +89,33 @@ public final class StatusRepository {
         return (s == null || s.isEmpty()) ? null : s;
     }
 
-    public static void saveTree(Context context, WhatsappType type, Uri tree) {
-        context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE).edit().putString(type.toString(), tree.toString()).apply();
+    /** statusFolderId is the .Statuses folder: the picked folder itself, or one inside it. */
+    public static void saveTree(Context context, WhatsappType type, Uri tree, String statusFolderId) {
+        context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE).edit()
+                .putString(type.toString(), tree.toString())
+                .putString(folderKey(type), statusFolderId)
+                .apply();
+    }
+
+    private static String folderKey(WhatsappType type) {
+        return "folder_" + type;
     }
 
     /** Forget the folder and give the grant back to Android. */
     public static void disconnect(Context context, WhatsappType type) {
         String stored = storedTree(context, type);
         SharedPreferences prefs = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE);
-        prefs.edit().remove(type.toString()).apply();
+        prefs.edit().remove(type.toString()).remove(folderKey(type)).apply();
         if (stored != null) {
             try {
-                context.getContentResolver().releasePersistableUriPermission(Uri.parse(stored),
-                        android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION | android.content.Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                Uri uri = Uri.parse(stored);
+                for (UriPermission held : context.getContentResolver().getPersistedUriPermissions()) {
+                    if (!held.getUri().equals(uri)) continue;
+                    // Release only what is held: asking for more throws and releases nothing.
+                    int flags = (held.isReadPermission() ? Intent.FLAG_GRANT_READ_URI_PERMISSION : 0)
+                            | (held.isWritePermission() ? Intent.FLAG_GRANT_WRITE_URI_PERMISSION : 0);
+                    context.getContentResolver().releasePersistableUriPermission(uri, flags);
+                }
             } catch (Exception e) {
                 Log.w(TAG, "release failed", e);
             }
@@ -113,10 +139,10 @@ public final class StatusRepository {
         if (context == null || type == null) return out;
         context = context.getApplicationContext();
 
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && type != WhatsappType.DualWhatsapp) {
-            listFiles(legacyDir(type), type, out);
-        }
-        if (hasTreeAccess(context, type)) {
+        List<File> direct = directDirs(type);
+        for (File dir : direct) listFiles(dir, type, out);
+        // Reading the picked folder as well would list every status twice.
+        if (direct.isEmpty() && hasTreeAccess(context, type)) {
             listTree(context, Uri.parse(storedTree(context, type)), type, out);
         }
         Collections.sort(out, (a, b) -> Long.compare(a.modifiedMs, b.modifiedMs));
@@ -149,10 +175,6 @@ public final class StatusRepository {
 
     private static final java.util.Map<String, Long> DURATIONS = new java.util.concurrent.ConcurrentHashMap<>();
 
-    private static File legacyDir(WhatsappType type) {
-        return new File(type.getOldStatusUriPath());
-    }
-
     private static void listFiles(File dir, WhatsappType type, List<StatusItem> out) {
         try {
             File[] files = dir.listFiles();
@@ -171,7 +193,9 @@ public final class StatusRepository {
     private static void listTree(Context context, Uri tree, WhatsappType type, List<StatusItem> out) {
         Cursor c = null;
         try {
-            String docId = DocumentsContract.getTreeDocumentId(tree);
+            // Connections made by older versions have no saved folder id: the tree is .Statuses itself.
+            String docId = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE)
+                    .getString(folderKey(type), DocumentsContract.getTreeDocumentId(tree));
             Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, docId);
             ContentResolver cr = context.getContentResolver();
             c = cr.query(children, new String[]{
