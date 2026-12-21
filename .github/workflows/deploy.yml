@@ -150,15 +150,15 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Keyless login as play-publisher-lumen: GCP only lets jobs in this environment (v* tags only) use it.
+    # Keyless login as play-publisher (infra/seed): GCP only lets jobs in this environment (v* tags only) use it.
     environment: release
     permissions:
       contents: read
       id-token: write
     env:
-      # Public values (same as Vesper's infra/prod.env), not secrets.
-      GCP_WIF_PROVIDER: projects/489743177343/locations/global/workloadIdentityPools/github/providers/github
-      GCP_PLAY_SA: play-publisher-lumen@vesper-prod-31275.iam.gserviceaccount.com
+      # Public values (same as infra/prod.env), not secrets.
+      GCP_WIF_PROVIDER: projects/1021486660487/locations/global/workloadIdentityPools/github/providers/github
+      GCP_PLAY_SA: play-publisher@lumen-status-saver.iam.gserviceaccount.com
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

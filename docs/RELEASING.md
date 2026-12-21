@@ -21,6 +21,6 @@ Play release notes are `whatsnew/whatsnew-<language>` (`en-US`, `ta-IN`): plain 
 Update them before tagging.
 
 Play upload is keyless: the `play-upload` job logs in through GCP Workload Identity Federation as
-`play-publisher-lumen@vesper-prod-31275.iam.gserviceaccount.com`, which only the `release` environment of this repo can
-use. The pool, service account and the `release`/`prod` environments are managed in the Vesper repo (`infra/seed`,
-`infra/github`). That account must be invited to the Lumen app in Play Console with *Release to testing tracks*.
+`play-publisher@lumen-status-saver.iam.gserviceaccount.com`, which only the `release` environment of this repo can
+use. The pool and service account are in `infra/seed`, the `release`/`prod` environments in `infra/github`. That
+account must be invited to the Lumen app in Play Console with *Release to testing tracks*.
