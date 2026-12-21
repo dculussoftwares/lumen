@@ -19,6 +19,7 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
@@ -34,7 +35,6 @@ import androidx.media3.ui.PlayerView;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
-import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.button.MaterialButton;
@@ -61,7 +61,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * Photo and video viewer. Dark, no ads. Swipe between statuses; keep, repost or share the one on
  * screen; for videos, choose a window and keep just that clip.
  */
-public class ViewerActivity extends LocalizationActivity implements HandlesInsets, DarkScreen {
+public class ViewerActivity extends AppCompatActivity implements HandlesInsets, DarkScreen {
     private static final String EXTRA_INDEX = "index";
     private static final int FRAMES = 8;
     private static final String STATE_INDEX = "state_index", STATE_POSITION = "state_position",

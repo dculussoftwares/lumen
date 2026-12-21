@@ -12,6 +12,7 @@ import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.IntentSenderRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -25,7 +26,6 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
-import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.play.core.appupdate.AppUpdateManager;
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory;
@@ -35,6 +35,7 @@ import com.google.android.play.core.install.model.AppUpdateType;
 import com.google.android.play.core.install.model.InstallStatus;
 import com.google.android.play.core.install.model.UpdateAvailability;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.softwares.bannari.whatstouch.data.AppLanguage;
 import com.softwares.bannari.whatstouch.ads.AppOpenManager;
 import com.softwares.bannari.whatstouch.data.LumenPrefs;
 import com.softwares.bannari.whatstouch.data.StatusRepository;
@@ -54,7 +55,7 @@ import com.suddenh4x.ratingdialog.AppRating;
 /*OMM NAMA SHIVAYA,PARAVATHY,BANNARI AMMAN,AMMAN,OMM MURUGA,VINAYAGA,BHARAMA,VISHNU,KRISHANA,DURGAI,MUTHU MUNIYAPA,ANANAITHU KADAVULGALUM THUNAI*/
 
 /** Hosts the four tabs: Today, Kept, Long video and You. */
-public class MainActivity extends LocalizationActivity implements HandlesInsets {
+public class MainActivity extends AppCompatActivity implements HandlesInsets {
     public static final String EXTRA_TAB = "tab";
     public static final String EXTRA_FROM_NOTIFICATION = "from_notification";
     public static final int TAB_TODAY = 0, TAB_KEPT = 1, TAB_STUDIO = 2, TAB_YOU = 3;
@@ -87,6 +88,7 @@ public class MainActivity extends LocalizationActivity implements HandlesInsets 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        AppLanguage.migrate(prefs());
         setContentView(R.layout.activity_main);
         analytics = FirebaseAnalytics.getInstance(this);
 
@@ -296,7 +298,7 @@ public class MainActivity extends LocalizationActivity implements HandlesInsets 
     }
 
     public void changeLang(String lang) {
-        setLanguage(lang);
+        AppLanguage.set(lang);
         Bundle b = new Bundle();
         b.putString("value", lang);
         analytics.logEvent(lang, b);

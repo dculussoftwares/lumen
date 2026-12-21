@@ -5,16 +5,13 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.content.res.Configuration;
 import android.os.Build;
 
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.softwares.bannari.whatstouch.R;
-import com.softwares.bannari.whatstouch.data.LumenPrefs;
 
-import java.util.Locale;
 
 public final class Notifications {
     public static final String CHANNEL_EXPIRING = "expiring_soon";
@@ -28,9 +25,7 @@ public final class Notifications {
 
     /** The background scan and channel names must use the language chosen in the app, not the phone's. */
     public static Context localized(Context context) {
-        Configuration config = new Configuration(context.getResources().getConfiguration());
-        config.setLocale(new Locale(new LumenPrefs(context).language()));
-        return context.createConfigurationContext(config);
+        return ContextCompat.getContextForLanguage(context);
     }
 
     public static void ensureChannels(Context context) {

@@ -9,13 +9,13 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
@@ -32,7 +32,7 @@ import java.util.Map;
 import java.util.Set;
 
 /** "Status folders": what is found, connected or missing, plus a picker that opens in the right place. */
-public class FoldersActivity extends LocalizationActivity implements HandlesInsets, FolderConnector.Callback {
+public class FoldersActivity extends AppCompatActivity implements HandlesInsets, FolderConnector.Callback {
     /** First run: after connecting, go straight to Today. */
     public static final String EXTRA_ONBOARDING = "onboarding";
 

@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.core.graphics.Insets;
@@ -15,7 +16,6 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.akexorcist.localizationactivity.ui.LocalizationActivity;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.softwares.bannari.whatstouch.R;
@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /** Pick several statuses, then keep, repost or share them together. */
-public class SelectActivity extends LocalizationActivity implements HandlesInsets, TileAdapter.Listener {
+public class SelectActivity extends AppCompatActivity implements HandlesInsets, TileAdapter.Listener {
     private static final String EXTRA_TYPE = "type";
     private static final String EXTRA_SELECTING = "selecting";
     private static final String STATE_SELECTED = "selected";

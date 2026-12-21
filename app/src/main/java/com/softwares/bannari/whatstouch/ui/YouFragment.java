@@ -26,6 +26,7 @@ import androidx.fragment.app.Fragment;
 
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.snackbar.Snackbar;
+import com.softwares.bannari.whatstouch.data.AppLanguage;
 import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.ads.MyApplication;
@@ -225,7 +226,7 @@ public class YouFragment extends Fragment {
         final RadioGroup langGroup = content.findViewById(R.id.dialog_language);
         String t = prefs.theme();
         themeGroup.check(ThemeHelper.LIGHT_MODE.equals(t) ? R.id.theme_light : ThemeHelper.DARK_MODE.equals(t) ? R.id.theme_dark : R.id.theme_default);
-        langGroup.check("ta".equals(prefs.language()) ? R.id.lang_ta : R.id.lang_en);
+        langGroup.check(AppLanguage.TAMIL.equals(AppLanguage.current(requireContext())) ? R.id.lang_ta : R.id.lang_en);
         new AlertDialog.Builder(requireContext(), R.style.Lumen_Dialog)
                 .setTitle(R.string.pref_theme_language)
                 .setView(content)
@@ -234,13 +235,12 @@ public class YouFragment extends Fragment {
                     int ti = themeGroup.getCheckedRadioButtonId();
                     String theme = ti == R.id.theme_light ? ThemeHelper.LIGHT_MODE : ti == R.id.theme_dark ? ThemeHelper.DARK_MODE : "default";
                     String lang = langGroup.getCheckedRadioButtonId() == R.id.lang_ta ? "ta" : "en";
-                    boolean langChanged = !lang.equals(prefs.language());
+                    boolean langChanged = !lang.equals(AppLanguage.current(requireContext()));
                     if (!theme.equals(prefs.theme())) {
                         prefs.setTheme(theme);
                         ThemeHelper.applyTheme(theme);
                     }
                     if (langChanged) {
-                        prefs.setLanguage(lang);
                         if (getActivity() instanceof MainActivity) ((MainActivity) getActivity()).changeLang(lang);
                     }
                     refresh();
@@ -251,7 +251,7 @@ public class YouFragment extends Fragment {
     private String themeLanguageSummary() {
         String t = prefs.theme();
         String theme = getString(ThemeHelper.LIGHT_MODE.equals(t) ? R.string.theme_light : ThemeHelper.DARK_MODE.equals(t) ? R.string.theme_dark : R.string.theme_system);
-        String lang = getString("ta".equals(prefs.language()) ? R.string.language_tamil : R.string.language_english);
+        String lang = getString(AppLanguage.TAMIL.equals(AppLanguage.current(requireContext())) ? R.string.language_tamil : R.string.language_english);
         return theme + " · " + lang;
     }
 

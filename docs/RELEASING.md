@@ -12,8 +12,11 @@ production in Play Console. Re-run for an existing tag, or pick another track, v
 Version: `versionName` = tag without `v`; `versionCode = MAJOR*1_000_000 + MINOR*10_000 + PATCH*100 + build`
 (build = N of `-rcN`, 99 for a final tag). Local builds default to 1.2.0 / 120099.
 
-Signing secrets are currently **repository** secrets, not secrets of the `release` environment: `SIGNING_KEY`
-(base64 keystore), `ALIAS`, `KEY_STORE_PASSWORD`, `KEY_PASSWORD`. PRs run `ci.yml` (tests, lint, R8 build).
+The `build` job runs in the `release` environment, so the signing secrets belong there: `SIGNING_KEY` (base64 keystore),
+`ALIAS`, `KEY_STORE_PASSWORD`, `KEY_PASSWORD`. While they are still **repository** secrets the release works, but any
+workflow on any branch can read them. To move them, set each one with `gh secret set NAME --env release`, run one
+release, then delete the repository copy with `gh secret delete NAME`.
+PRs run `ci.yml` (tests, lint, R8 build).
 
 Play release notes are `whatsnew/whatsnew-<language>` (`en-US`, `ta-IN`): plain text, at most 500 characters each.
 Update them before tagging.

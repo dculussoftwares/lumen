@@ -52,8 +52,9 @@ public final class LumenPrefs {
     public String theme() { return p.getString(THEME, "default"); }
     public void setTheme(String v) { p.edit().putString(THEME, v).apply(); }
 
-    public String language() { return p.getString(LANGUAGE, "en"); }
-    public void setLanguage(String v) { p.edit().putString(LANGUAGE, v).apply(); }
+    /** The language picked in an earlier version, until {@link AppLanguage#migrate} moves it; else null. */
+    String savedLanguage() { return p.getString(LANGUAGE, null); }
+    void clearSavedLanguage() { p.edit().remove(LANGUAGE).apply(); }
 
     public String lastTab() { return p.getString(LAST_TAB, null); }
     public void setLastTab(String v) { p.edit().putString(LAST_TAB, v).apply(); }

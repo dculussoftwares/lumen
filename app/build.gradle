@@ -85,14 +85,12 @@ dependencies {
     implementation 'com.google.firebase:firebase-analytics'
     implementation 'com.google.firebase:firebase-crashlytics'
 
-    implementation 'com.google.android.gms:play-services-ads:25.5.0'
+    implementation 'com.google.android.gms:play-services-ads:25.6.0'
     implementation 'com.google.android.play:app-update:2.1.0'
 
-    implementation 'commons-io:commons-io:2.6'
-    implementation 'com.github.bumptech.glide:glide:5.0.9'
-    annotationProcessor 'com.github.bumptech.glide:compiler:5.0.9'
+    implementation 'com.github.bumptech.glide:glide:5.0.10'
+    annotationProcessor 'com.github.bumptech.glide:compiler:5.0.10'
     implementation 'com.suddenh4x.ratingdialog:awesome-app-rating:2.9.0'
-    implementation 'com.akexorcist:localization:1.2.11'
 
 
     testImplementation 'junit:junit:4.13.2'
