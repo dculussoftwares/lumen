@@ -186,7 +186,13 @@ public class YouFragment extends Fragment {
                 settings = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
                         .putExtra(Settings.EXTRA_CHANNEL_ID, Notifications.CHANNEL_EXPIRING);
             }
-            startActivity(settings.putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName()));
+            settings.putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName());
+            // Android 7 has no public notification settings screen; the app's details page leads there.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                settings = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.fromParts("package", requireContext().getPackageName(), null));
+            }
+            startActivity(settings);
         });
         bar.show();
     }

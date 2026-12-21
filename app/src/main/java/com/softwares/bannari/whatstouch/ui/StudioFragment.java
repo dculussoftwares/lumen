@@ -26,8 +26,8 @@ import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.google.android.material.switchmaterial.SwitchMaterial;
@@ -79,6 +79,7 @@ public class StudioFragment extends Fragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         session = new ViewModelProvider(this).get(Session.class);
+        session.attach(requireActivity().getApplication());
         // Only needed after the process was killed; a screen rebuild keeps the session.
         String saved = savedInstanceState == null ? null : savedInstanceState.getString(STATE_SOURCE);
         if (saved != null && session.source == null) session.choose(Uri.parse(saved), true);
@@ -319,7 +320,7 @@ public class StudioFragment extends Fragment {
     // ------------------------------------------------------------------ session
 
     /** The chosen video, its clips and the running job. Survives rotation, theme and language changes. */
-    public static final class Session extends AndroidViewModel {
+    public static final class Session extends ViewModel {
         final MutableLiveData<Integer> content = new MutableLiveData<>(0);
         final MutableLiveData<Integer> status = new MutableLiveData<>(0);
 
@@ -346,9 +347,16 @@ public class StudioFragment extends Fragment {
         private boolean madeNumbered;
         private int chooseToken;
 
-        public Session(@NonNull Application app) {
-            super(app);
-            ClipMaker.cleanTemp(app);
+        private Application app;
+
+        /**
+         * Not an AndroidViewModel: LocalizationActivity replaces the application context, so the
+         * default factory cannot find the Application and crashes.
+         */
+        void attach(Application application) {
+            if (app != null) return;
+            app = application;
+            ClipMaker.cleanTemp(application);
         }
 
         @Override
@@ -369,7 +377,6 @@ public class StudioFragment extends Fragment {
         }
 
         void choose(final Uri uri, final boolean restoring) {
-            final Context app = getApplication();
             final int token = ++chooseToken;
             Bg.load(() -> {
                 String n = displayName(app, uri);
@@ -394,7 +401,6 @@ public class StudioFragment extends Fragment {
         }
 
         private void loadFrames(final int token) {
-            final Context app = getApplication();
             final Uri uri = source;
             final long dur = durationMs;
             Bg.load(() -> {
@@ -436,7 +442,7 @@ public class StudioFragment extends Fragment {
             steps = ClipMaker.clipCount(durationMs, clipMs);
             fraction = 0f;
             final boolean[] ended = {false};
-            ClipMaker.Handle handle = ClipMaker.start(getApplication(), source, durationMs, clipMs, numbered, new ClipMaker.Listener() {
+            ClipMaker.Handle handle = ClipMaker.start(app, source, durationMs, clipMs, numbered, new ClipMaker.Listener() {
                 @Override
                 public void onProgress(int i, int n, float f) {
                     step = i;
@@ -477,7 +483,6 @@ public class StudioFragment extends Fragment {
 
         void save(final List<File> clips) {
             if (saving) return;
-            final Context app = getApplication();
             final long clipMs = madeClipMs;
             final long dur = durationMs;
             final String base = sourceName + "|" + dur + "|" + clipMs + "|" + madeNumbered;

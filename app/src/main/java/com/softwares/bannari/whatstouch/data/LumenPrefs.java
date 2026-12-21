@@ -29,7 +29,7 @@ public final class LumenPrefs {
     private static final String SESSION_AT = "lumen_session_at";
     private static final String APP_OPEN_AD_AT = "lumen_app_open_ad_at";
     private static final String UPDATE_PROMPT_AT = "lumen_update_prompt_at";
-    private static final String LEGACY_IMPORTED = "lumen_legacy_imported";
+    private static final String LEGACY_IMPORTED = "lumen_legacy_imported_v2";
     private static final String ALERT_HINT_DISMISSED = "lumen_alert_hint_dismissed";
     private static final String RECONNECT_DISMISSED = "lumen_reconnect_dismissed";
     private static final String MIGRATED_NOTIFY = "lumen_notify_migrated";
