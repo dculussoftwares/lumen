@@ -24,3 +24,10 @@ Play upload is keyless: the `play-upload` job logs in through GCP Workload Ident
 `play-publisher@lumen-status-saver.iam.gserviceaccount.com`, which only the `release` environment of this repo can
 use. The pool and service account are in `infra/seed`, the `release`/`prod` environments are set in the repository settings. That
 account must be invited to the Lumen app in Play Console with *Release to testing tracks*.
+
+## Play Console: foreground service declaration
+
+The app has a foreground service (`CutService`, types `mediaProcessing` and `dataSync`) that keeps a Long video cut or
+save running when the person switches apps. Before Play accepts a release with it, declare it under
+**Policy > App content > Foreground service permissions**: media processing, "cuts the person's chosen video into
+status-length clips", with a short screen recording.

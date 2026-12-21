@@ -1,5 +1,6 @@
 package com.softwares.bannari.whatstouch;
 
+import com.softwares.bannari.whatstouch.ui.ReviewPrompt;
 import android.Manifest;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -51,7 +52,6 @@ import com.softwares.bannari.whatstouch.ui.StudioFragment;
 import com.softwares.bannari.whatstouch.ui.TodayFragment;
 import com.softwares.bannari.whatstouch.ui.YouFragment;
 import com.softwares.bannari.whatstouch.view.NavBar;
-import com.suddenh4x.ratingdialog.AppRating;
 
 /*OMM NAMA SHIVAYA,PARAVATHY,BANNARI AMMAN,AMMAN,OMM MURUGA,VINAYAGA,BHARAMA,VISHNU,KRISHANA,DURGAI,MUTHU MUNIYAPA,ANANAITHU KADAVULGALUM THUNAI*/
 
@@ -118,16 +118,6 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
         if (savedInstanceState != null) start = savedInstanceState.getInt("tab", start);
         show(start);
         skipAdAfterNotification(getIntent());
-
-        // Google's in-app review card, the same for everyone. Not counted again on rotation or theme change.
-        if (savedInstanceState != null) return;
-        new AppRating.Builder(this)
-                .setMinimumLaunchTimes(Constants.REVIEW_MINIMUM_LAUNCH_TIMES)
-                .setMinimumDays(Constants.REVIEW_MINIMUM_DAYS)
-                .setMinimumLaunchTimesToShowAgain(Constants.REVIEW_MINIMUM_LAUNCH_TIMES_TO_SHOW_AGAIN)
-                .setMinimumDaysToShowAgain(Constants.REVIEW_MINIMUM_DAYS_TO_SHOW_AGAIN)
-                .useGoogleInAppReview()
-                .showIfMeetsConditions();
     }
 
     @Override
@@ -308,6 +298,7 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
     protected void onResume() {
         super.onResume();
         askForNotifications();
+        ReviewPrompt.maybeAsk(this);
         if (appUpdateManager != null) {
             appUpdateManager.getAppUpdateInfo().addOnSuccessListener(info -> {
                 if (info.installStatus() == InstallStatus.DOWNLOADED) showUpdateReadySnackbar();

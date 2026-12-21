@@ -1,5 +1,6 @@
 package com.softwares.bannari.whatstouch.tasks;
 
+import androidx.work.ForegroundInfo;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
@@ -52,6 +53,15 @@ public class ScanWorker extends Worker {
         synchronized (ScanWorker.class) {
             return scan();
         }
+    }
+
+    /** Android 11 and older show a notification while urgent work runs. */
+    @NonNull
+    @Override
+    public ForegroundInfo getForegroundInfo() {
+        Context c = getApplicationContext();
+        return new ForegroundInfo(Notifications.ID_WORKING,
+                Notifications.working(c, R.string.working_keeping));
     }
 
     private Result scan() {

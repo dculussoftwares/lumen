@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_working">Lumen is working</string>
+    <string name="working_keeping">Keeping statuses</string>
+    <string name="working_cutting">Making your clips</string>
+</resources>

@@ -64,6 +64,7 @@ public final class ClipMaker {
     private static final int MAX_SHORT_SIDE = 1080;
     /** Tried when a phone cannot export at {@link #MAX_SHORT_SIDE}. */
     private static final int RETRY_SHORT_SIDE = 720;
+    private static final long MAX_SAMPLE_GAP_MS = 3 * 60_000L;
     private static final long LOW_SPACE_BYTES = 50L << 20;
     private static final long STALE_CLIP_MS = 60 * 60 * 1000L;
 
@@ -106,7 +107,18 @@ public final class ClipMaker {
     public static void cleanTemp(Context context) {
         File cache = context.getCacheDir();
         File[] runs = new File(cache, "share").listFiles();
-        if (runs != null) for (File f : runs) if (f.getName().startsWith("studio_")) Util.deleteRecursive(f);
+        File newest = null;
+        if (runs != null) for (File f : runs) {
+            if (!f.getName().startsWith("studio_")) continue;
+            // Another app may still be uploading the last run, so that one stays for an hour.
+            File older = f;
+            if (newest == null || f.getName().compareTo(newest.getName()) > 0) {
+                older = newest;
+                newest = f;
+            }
+            if (older != null) Util.deleteRecursive(older);
+        }
+        if (newest != null && System.currentTimeMillis() - newest.lastModified() > STALE_CLIP_MS) Util.deleteRecursive(newest);
         File[] loose = cache.listFiles();
         if (loose == null) return;
         for (File f : loose) {
@@ -277,6 +289,8 @@ public final class ClipMaker {
         final Transformer transformer = new Transformer.Builder(app)
                 .setVideoMimeType(MimeTypes.VIDEO_H264)
                 .setAudioMimeType(MimeTypes.AUDIO_AAC)
+                // A recording of a still screen can have no new frame for a long stretch; the default gives up after 25 s.
+                .setMaxDelayBetweenMuxerSamplesMs(MAX_SAMPLE_GAP_MS)
                 .addListener(new Transformer.Listener() {
                     @Override
                     public void onCompleted(@NonNull Composition composition, @NonNull ExportResult exportResult) {

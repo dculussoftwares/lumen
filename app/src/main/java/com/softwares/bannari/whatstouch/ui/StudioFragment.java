@@ -1,5 +1,7 @@
 package com.softwares.bannari.whatstouch.ui;
 
+import com.softwares.bannari.whatstouch.tasks.CutService;
+import androidx.lifecycle.Observer;
 import android.app.Application;
 import android.content.Context;
 import android.database.Cursor;
@@ -99,6 +101,9 @@ public class StudioFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View v, @Nullable Bundle savedInstanceState) {
+        // The XML attribute for this only works from Android 12.
+        v.findViewById(R.id.studio_card).setClipToOutline(true);
+        v.findViewById(R.id.studio_strip).setClipToOutline(true);
         super.onViewCreated(v, savedInstanceState);
         prefs = new LumenPrefs(requireContext());
         details = v.findViewById(R.id.studio_details);
@@ -197,7 +202,7 @@ public class StudioFragment extends Fragment {
         if (session.ready != null) {
             List<File> clips = session.ready;
             session.ready = null;
-            finish(session.then, clips);
+            post(clips);
         }
     }
 
@@ -291,11 +296,7 @@ public class StudioFragment extends Fragment {
         session.make(then, clipSeconds() * 1000L, prefs.numberClips());
     }
 
-    private void finish(Then then, final List<File> clips) {
-        if (then == Then.SAVE) {
-            session.save(clips);
-            return;
-        }
+    private void post(final List<File> clips) {
         final Context app = requireContext().getApplicationContext();
         List<StatusItem> items = new ArrayList<>();
         for (File f : clips) {
@@ -353,11 +354,25 @@ public class StudioFragment extends Fragment {
             if (app != null) return;
             app = application;
             ClipMaker.cleanTemp(application);
+            status.observeForever(awake);
+        }
+
+        private boolean protectedByService;
+        /** Every change of the job goes through {@code status}, so follow it from there. */
+        private final Observer<Integer> awake = v -> holdAwake(running != null || saving);
+
+        private void holdAwake(boolean on) {
+            if (on == protectedByService) return;
+            protectedByService = on;
+            if (on) CutService.begin(app);
+            else CutService.end(app);
         }
 
         @Override
         protected void onCleared() {
+            status.removeObserver(awake);
             if (running != null) running.cancel();
+            if (app != null) holdAwake(false);
         }
 
         private static void bump(MutableLiveData<Integer> data) {
@@ -429,8 +444,7 @@ public class StudioFragment extends Fragment {
         void make(final Then next, final long clipMs, final boolean numbered) {
             then = next;
             if (madeClips != null && madeClipMs == clipMs && madeNumbered == numbered && allExist(madeClips)) {
-                ready = madeClips;
-                bump(status);
+                deliver(madeClips);
                 return;
             }
             madeClips = null;
@@ -454,8 +468,7 @@ public class StudioFragment extends Fragment {
                     madeClips = clips;
                     madeClipMs = clipMs;
                     madeNumbered = numbered;
-                    ready = clips;
-                    bump(status);
+                    deliver(clips);
                 }
 
                 @Override
@@ -468,6 +481,16 @@ public class StudioFragment extends Fragment {
             // It can fail before start() returns.
             if (!ended[0]) running = handle;
             bump(status);
+        }
+
+        /** Saving needs no screen, so it happens at once; posting waits for one. */
+        private void deliver(List<File> clips) {
+            if (then == Then.SAVE) {
+                save(clips);
+            } else {
+                ready = clips;
+                bump(status);
+            }
         }
 
         void cancel() {

@@ -26,6 +26,7 @@ public final class LumenPrefs {
     private static final String LAST_ALERT = "lumen_last_alert";
     private static final String NOTIFICATION_ASKED = "lumen_notification_asked";
     private static final String STORAGE_ASKED = "lumen_storage_asked";
+    private static final String REVIEW_ASKED_AT = "lumen_review_asked_at";
     private static final String SESSIONS = "lumen_sessions";
     private static final String SESSION_AT = "lumen_session_at";
     private static final String APP_OPEN_AD_AT = "lumen_app_open_ad_at";
@@ -99,6 +100,11 @@ public final class LumenPrefs {
         p.edit().putInt(SESSIONS, n).putLong(SESSION_AT, now).apply();
         return n;
     }
+
+    public int sessions() { return p.getInt(SESSIONS, 0); }
+
+    public long reviewAskedAt() { return p.getLong(REVIEW_ASKED_AT, 0L); }
+    public void setReviewAskedAt(long v) { p.edit().putLong(REVIEW_ASKED_AT, v).apply(); }
 
     public long appOpenAdAt() { return p.getLong(APP_OPEN_AD_AT, 0L); }
     public void setAppOpenAdAt(long v) { p.edit().putLong(APP_OPEN_AD_AT, v).apply(); }
