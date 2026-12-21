@@ -1,0 +1,108 @@
+name: infra
+
+# Lumen's Google Cloud / Firebase infrastructure, as Terraform (infra/README.md):
+#   infra/seed  project, billing link, state bucket, keyless GitHub login, CI identities
+#   infra/gcp   Firebase, the Android app and its API key
+#
+# PR:    validate both modules; plan both with the read-only identity (plan in the job summary). Fork PRs stop at validate.
+# Merge: apply seed, then gcp, in the GitHub environment `prod` (master only; the deploy identity works nowhere else).
+# Login is keyless (Workload Identity Federation); the values it needs are in infra/prod.env.
+
+on:
+  pull_request:
+    paths: ["infra/**", ".github/actions/terraform-init/**", ".github/workflows/infra.yml"]
+  push:
+    branches: [master]
+    paths: ["infra/**", ".github/actions/terraform-init/**", ".github/workflows/infra.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: infra-${{ github.event.pull_request.number || 'master' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+
+jobs:
+  validate:
+    # No credentials: runs for every PR, forks included.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [seed, gcp]
+    defaults:
+      run:
+        working-directory: infra/${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_wrapper: false
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
+
+  plan:
+    # Fork and Dependabot PRs get no OIDC token or secrets, so they stop at validate.
+    if: >-
+      github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [seed, gcp]
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TF_VAR_billing_account: ${{ secrets.GCP_BILLING_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/terraform-init
+        with:
+          module: ${{ matrix.module }}
+          identity: plan
+      - working-directory: infra/${{ matrix.module }}
+        env:
+          MODULE: ${{ matrix.module }}
+        run: |
+          set -o pipefail
+          terraform plan -no-color -lock=false | tee plan.txt
+          { echo "### Plan: infra/$MODULE"; echo '```'; cat plan.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  apply:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    environment: prod
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TF_VAR_billing_account: ${{ secrets.GCP_BILLING_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/terraform-init
+        with:
+          module: seed
+          identity: deploy
+      - working-directory: infra/seed
+        run: terraform apply -auto-approve
+      - uses: ./.github/actions/terraform-init
+        with:
+          module: gcp
+          identity: deploy
+      - working-directory: infra/gcp
+        run: terraform apply -auto-approve

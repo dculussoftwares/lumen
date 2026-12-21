@@ -1,44 +1,26 @@
 {
   "project_info": {
-    "project_number": "201657331591",
-    "project_id": "whatstouch-1653635912081",
-    "storage_bucket": "whatstouch-1653635912081.appspot.com"
+    "project_number": "1021486660487",
+    "project_id": "lumen-status-saver",
+    "storage_bucket": "lumen-status-saver.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:201657331591:android:f4b83dd547476a786ced22",
+        "mobilesdk_app_id": "1:1021486660487:android:8abaab7dcb66afed2c7122",
         "android_client_info": {
           "package_name": "com.softwares.bannari.whatstouch"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "201657331591-0v29h3h1e02leutensr83c3ekbbdkb85.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.softwares.bannari.whatstouch",
-            "certificate_hash": "84e3440abfad74918d12712c119e6e749e2b249e"
-          }
-        },
-        {
-          "client_id": "201657331591-pga8alf7kt3vfh16frq682jeodpoiep4.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyA2BeLen7-V5MtnTRQ1XOrySj1ZUTA1lR8"
+          "current_key": "AIzaSyCR2pZ0VzizhS7XAHKR1omGC3g7H4RmvOs"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "201657331591-pga8alf7kt3vfh16frq682jeodpoiep4.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }
