@@ -58,6 +58,7 @@ public class ClipRangeView extends View {
         playhead.setColor(0xFFFFFFFF);
         playhead.setStrokeWidth(2 * d);
         setFocusable(true);
+        setContentDescription(getResources().getString(R.string.clip_range_view));
         // TalkBack users cannot drag, so offer each move as an action.
         addMove(R.string.clip_start_earlier, -1, 0);
         addMove(R.string.clip_start_later, 1, 0);

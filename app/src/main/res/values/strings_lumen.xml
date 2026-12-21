@@ -19,8 +19,6 @@
     <!-- Notifications -->
     <string name="channel_expiring">Expiring soon</string>
     <string name="channel_expiring_desc">Tells you when statuses are about to vanish</string>
-    <string name="channel_auto_save">Auto-save</string>
-    <string name="channel_auto_save_desc">Quiet note when statuses were kept for you</string>
     <plurals name="alert_title">
         <item quantity="one">%d status vanishes within 3 hours</item>
         <item quantity="other">%d statuses vanish within 3 hours</item>

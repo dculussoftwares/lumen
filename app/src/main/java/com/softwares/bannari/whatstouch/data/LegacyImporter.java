@@ -7,6 +7,7 @@ import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Log;
 
@@ -49,6 +50,11 @@ public final class LegacyImporter {
                 read &= ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE)
                         == PackageManager.PERMISSION_GRANTED
                         && importFolder(context, new File(Constants.OLD_STATUS_SAVING_PATH));
+            }
+            // Android 9 and older: cut videos had their own folder. Newer versions find it through MediaStore above.
+            if (read && Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                read = importFolder(context, new File(Environment.getExternalStoragePublicDirectory(
+                        Environment.DIRECTORY_MOVIES), Constants.APP_NAME + "/SlicedVideos"));
             }
             // Only done once the old saves could really be read; otherwise try again next time
             // (for example before the storage permission has been answered).

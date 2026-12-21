@@ -1,6 +1,7 @@
 package com.softwares.bannari.whatstouch.data;
 
 import android.content.Context;
+import android.content.res.AssetFileDescriptor;
 import android.graphics.Color;
 import android.media.MediaMetadataRetriever;
 import android.net.Uri;
@@ -51,7 +52,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * <ul>
  * <li>Without numbers: a lossless cut with the platform muxer. Nothing is re-encoded.</li>
  * <li>With numbers: Media3 Transformer re-encodes each clip with "1/4" drawn in the top-left corner,
- * at most 1080p, with HDR tone mapped to SDR on Android 10+.</li>
+ * at most 1080p (720p if that fails), with HDR tone mapped to SDR on Android 10+.</li>
  * <li>If the lossless cut fails (a format the platform muxer cannot write), Transformer is used.</li>
  * </ul>
  * Call {@link #start} from the main thread; every callback comes back on it.
@@ -61,6 +62,8 @@ public final class ClipMaker {
     private static final String TAG = "ClipMaker";
     private static final long MIN_TAIL_MS = 1000L;
     private static final int MAX_SHORT_SIDE = 1080;
+    /** Tried when a phone cannot export at {@link #MAX_SHORT_SIDE}. */
+    private static final int RETRY_SHORT_SIDE = 720;
     private static final long LOW_SPACE_BYTES = 50L << 20;
     private static final long STALE_CLIP_MS = 60 * 60 * 1000L;
 
@@ -131,6 +134,7 @@ public final class ClipMaker {
         handle.onCancel = discard;
         final List<File> done = new ArrayList<>();
         final SourceInfo[] info = {new SourceInfo()};
+        final int[] maxSide = {MAX_SHORT_SIDE};
 
         new Object() {
             void next(final int index) {
@@ -152,6 +156,12 @@ public final class ClipMaker {
                     } else if (error == null) {
                         done.add(out);
                         next(index + 1);
+                    } else if (numbered && maxSide[0] > RETRY_SHORT_SIDE && dir.getUsableSpace() >= LOW_SPACE_BYTES
+                            && Math.min(info[0].width, info[0].height) > RETRY_SHORT_SIDE) {
+                        maxSide[0] = RETRY_SHORT_SIDE;
+                        //noinspection ResultOfMethodCallIgnored
+                        out.delete();
+                        next(index);
                     } else {
                         Exception reason = dir.getUsableSpace() < LOW_SPACE_BYTES ? new NoSpaceException(error) : error;
                         discard.run();
@@ -160,7 +170,7 @@ public final class ClipMaker {
                 };
                 final Runnable reencode = () -> {
                     try {
-                        transform(app, source, start, end, index, total, numbered, info[0], out, dir, handle, main, listener, finished);
+                        transform(app, source, start, end, index, total, numbered, info[0], maxSide[0], out, dir, handle, main, listener, finished);
                     } catch (RuntimeException e) {
                         Log.w(TAG, "export could not start", e);
                         finished.done(e);
@@ -199,14 +209,23 @@ public final class ClipMaker {
             }
 
             void begin() {
-                if (numbered) {
-                    Bg.load(() -> infoOf(app, source), found -> {
-                        if (found != null) info[0] = found;
+                // Off the main thread: a cloud video can be slow to open.
+                Bg.load(() -> {
+                    if (numbered) {
+                        info[0] = infoOf(app, source);
+                        return true;
+                    }
+                    // Lossless clips add up to about the size of the video.
+                    long need = sizeOf(app, source);
+                    return need <= 0 || dir.getUsableSpace() >= need;
+                }, room -> {
+                    if (!handle.cancelled.get() && Boolean.FALSE.equals(room)) {
+                        discard.run();
+                        listener.onError(new NoSpaceException(null));
+                    } else {
                         next(0);
-                    });
-                } else {
-                    next(0);
-                }
+                    }
+                });
             }
         }.begin();
         return handle;
@@ -217,7 +236,7 @@ public final class ClipMaker {
     }
 
     private static void transform(final Context app, Uri source, long startMs, long endMs, final int index, final int total,
-                                  boolean numbered, SourceInfo info, File out, File dir, final Handle handle, final Handler main,
+                                  boolean numbered, SourceInfo info, int maxSide, File out, File dir, final Handle handle, final Handler main,
                                   final Listener listener, final Finished finishedCallback) {
         final boolean[] over = {false};
         final Finished finished = err -> {
@@ -227,10 +246,10 @@ public final class ClipMaker {
         ImmutableList.Builder<Effect> videoEffects = ImmutableList.builder();
         if (numbered) {
             int shortSide = Math.min(info.width, info.height);
-            if (shortSide > MAX_SHORT_SIDE) videoEffects.add(Presentation.createForShortSide(MAX_SHORT_SIDE));
+            if (shortSide > maxSide) videoEffects.add(Presentation.createForShortSide(maxSide));
             String label = (index + 1) + "/" + total;
             SpannableString text = new SpannableString(" " + label + " ");
-            int px = Math.max(24, (int) (Math.min(shortSide, MAX_SHORT_SIDE) * 0.07f));
+            int px = Math.max(24, (int) (Math.min(shortSide, maxSide) * 0.07f));
             text.setSpan(new ForegroundColorSpan(Color.WHITE), 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             text.setSpan(new BackgroundColorSpan(0x990E2415), 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             text.setSpan(new AbsoluteSizeSpan(px, false), 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -302,6 +321,15 @@ public final class ClipMaker {
         int width = 720;
         int height = 1280;
         boolean hasAudio = true;
+    }
+
+    /** Size of the chosen video in bytes, or -1 when the provider does not say. */
+    private static long sizeOf(Context app, Uri source) {
+        try (AssetFileDescriptor fd = app.getContentResolver().openAssetFileDescriptor(source, "r")) {
+            return fd == null ? -1 : fd.getLength();
+        } catch (Exception e) {
+            return -1;
+        }
     }
 
     /** Call on a background thread: a cloud video can be slow to open. */

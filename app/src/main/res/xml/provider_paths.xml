@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <external-path name="external_files" path="." />
+    <!-- Kept copies made with the gallery switch off. Their links are saved in the library, so these
+         two names and roots must not change. Both are the app's own folders. -->
     <external-files-path name="kept_private" path="." />
     <files-path name="kept_internal" path="." />
-    <cache-path name="cache" path="." />
+    <!-- Files being shared, and Long video clips. -->
+    <cache-path name="cache" path="share/" />
 </paths>

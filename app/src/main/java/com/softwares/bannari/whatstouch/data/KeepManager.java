@@ -100,6 +100,11 @@ public final class KeepManager {
         return r;
     }
 
+    /** True when this copy stayed inside the app although "Show in phone gallery" is on. */
+    public static boolean stayedInApp(Context context, long id) {
+        return id > 0 && new LumenPrefs(context).showInGallery() && KeptStore.get(context).appOnlyIds().contains(id);
+    }
+
     /** @return row id, -2 when it was already kept, -1 when copying failed */
     public static long keepOne(Context context, StatusItem item, int origin) {
         KeptStore store = KeptStore.get(context);
@@ -113,6 +118,12 @@ public final class KeepManager {
             Log.w(TAG, "keep failed for " + item.name, e);
         }
         if (saved == null) return -1;
+        if (saved.bytes < item.sizeBytes) {
+            // Fewer bytes than the status has: a broken copy is worse than none.
+            Log.w(TAG, "short copy of " + item.name);
+            discard(context, saved.uri);
+            return -1;
+        }
         long id;
         try {
             id = store.insert(item, saved.uri, origin, saved.inGallery, null);

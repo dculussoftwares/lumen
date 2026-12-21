@@ -19,8 +19,6 @@
     <!-- Notifications -->
     <string name="channel_expiring">விரைவில் மறையும்</string>
     <string name="channel_expiring_desc">ஸ்டேட்டஸ் மறையப் போகும்போது சொல்லும்</string>
-    <string name="channel_auto_save">தானாகச் சேமி</string>
-    <string name="channel_auto_save_desc">உங்களுக்காக ஸ்டேட்டஸ் சேமிக்கப்பட்டபோது அமைதியான குறிப்பு</string>
     <plurals name="alert_title">
         <item quantity="one">%d ஸ்டேட்டஸ் 3 மணி நேரத்திற்குள் மறையும்</item>
         <item quantity="other">%d ஸ்டேட்டஸ்கள் 3 மணி நேரத்திற்குள் மறையும்</item>

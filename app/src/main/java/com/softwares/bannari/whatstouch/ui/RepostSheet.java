@@ -64,7 +64,7 @@ public final class RepostSheet {
     }
 
     private static boolean fromStudio(List<StatusItem> items) {
-        for (StatusItem item : items) if (!item.uri.contains("/share/studio_")) return false;
+        for (StatusItem item : items) if (!item.uri.contains("/studio_")) return false;
         return true;
     }
 

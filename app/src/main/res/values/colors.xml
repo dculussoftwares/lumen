@@ -6,6 +6,9 @@
 
     <color name="white">#FFFFFF</color>
 
+    <!-- Android 7 draws only light navigation buttons, so the bar stays dark there (see values-v26). -->
+    <color name="lumen_nav_bar">#000000</color>
+
 
 
 

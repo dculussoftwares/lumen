@@ -182,7 +182,9 @@ public class SelectActivity extends AppCompatActivity implements HandlesInsets, 
             keep.setEnabled(true);
             if (r == null) return;
             String msg = r.kept == 0 && r.skipped > 0 ? getString(R.string.kept_snack_none)
+                    : r.noSpace ? getString(R.string.studio_no_space)
                     : r.kept == 0 ? getString(R.string.keep_failed)
+                    : r.appOnly > 0 ? getString(R.string.kept_app_only)
                     : r.skipped > 0 ? getString(R.string.kept_snack_skipped, r.kept, r.skipped)
                     : r.kept == 1 ? getString(R.string.kept_snack_one, UiBits.size(app, r.bytes))
                     : getString(R.string.kept_snack_many, r.kept, UiBits.size(app, r.bytes));

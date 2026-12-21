@@ -234,13 +234,18 @@ public class ViewerActivity extends AppCompatActivity implements HandlesInsets, 
     @Override
     protected void onStart() {
         super.onStart();
+        // Stopped in onStop to free the decoders; this keeps the video and the position.
+        if (player != null && player.getMediaItemCount() > 0 && player.getPlaybackState() == Player.STATE_IDLE) player.prepare();
         main.post(tick);
     }
 
     @Override
     protected void onStop() {
         main.removeCallbacks(tick);
-        if (player != null) player.pause();
+        if (player != null) {
+            player.pause();
+            player.stop();
+        }
         super.onStop();
     }
 
@@ -464,17 +469,24 @@ public class ViewerActivity extends AppCompatActivity implements HandlesInsets, 
         final String saved = cut ? getString(R.string.clip_saved, TimeLeft.clock(e - s))
                 : getString(R.string.kept_snack_one, UiBits.size(app, item.sizeBytes));
         final String failed = getString(cut ? R.string.clip_failed : R.string.keep_failed);
+        final String inAppOnly = getString(R.string.kept_app_only);
+        final AtomicBoolean stayedInApp = new AtomicBoolean();
         cutting.set(true);
         renderState();
-        Bg.load(() -> cut ? KeepManager.keepClip(app, item, s, e, new AtomicBoolean()) : KeepManager.keepOne(app, item, KeptStore.ORIGIN_MANUAL), id -> {
+        Bg.load(() -> {
+            long row = cut ? KeepManager.keepClip(app, item, s, e, new AtomicBoolean()) : KeepManager.keepOne(app, item, KeptStore.ORIGIN_MANUAL);
+            stayedInApp.set(KeepManager.stayedInApp(app, row));
+            return row;
+        }, id -> {
             cutting.set(false);
             boolean ok = id != null && id != -1;
             if (ok && !cut) item.kept = true;
+            String message = !ok ? failed : stayedInApp.get() ? inAppOnly : saved;
             ViewerActivity screen = active;
             if (screen == null || screen.isFinishing()) {
-                Toast.makeText(app, ok ? saved : failed, Toast.LENGTH_SHORT).show();
+                Toast.makeText(app, message, Toast.LENGTH_SHORT).show();
             } else {
-                screen.onKeepDone(item, ok ? saved : failed);
+                screen.onKeepDone(item, message);
             }
         });
     }

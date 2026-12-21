@@ -12,6 +12,7 @@ import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.IntentSenderRequest;
@@ -67,6 +68,7 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
     private FirebaseAnalytics analytics;
     private NavBar nav;
     private int current = -1;
+    private OnBackPressedCallback backToToday;
 
     private AppUpdateManager appUpdateManager;
     private final InstallStateUpdatedListener installStateUpdatedListener = state -> {
@@ -99,6 +101,15 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
         requestLegacyStoragePermission();
         checkForAppUpdate();
         BackgroundWork.sync(this);
+
+        // Back goes to Today first. A screen's own handler (selection, search) is added later, so it wins.
+        backToToday = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                show(TAB_TODAY);
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, backToToday);
 
         nav.setListener((index, reselected) -> {
             if (!reselected) show(index);
@@ -206,6 +217,7 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
         tx.commitAllowingStateLoss();
         current = index;
         nav.select(index);
+        backToToday.setEnabled(index != TAB_TODAY);
         Bundle b = new Bundle();
         b.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(index));
         analytics.logEvent(EVENTS[index], b);
@@ -227,7 +239,9 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
         final int navBottom = nav.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
             Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            container.setPadding(bars.left, bars.top, bars.right, 0);
+            // The keyboard covers the tab bar first; only what reaches above it pushes the content up.
+            int ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+            container.setPadding(bars.left, bars.top, bars.right, Math.max(0, ime - nav.getHeight()));
             nav.setPadding(bars.left, 0, bars.right, navBottom + bars.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
@@ -236,7 +250,8 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
 
     /** Android 9 and older read status folders directly; Android 10 needs it to import old saves. */
     private void requestLegacyStoragePermission() {
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) return;
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q || prefs().storageAsked()) return;
+        prefs().setStorageAsked();
         storagePermissionLauncher.launch(new String[]{
                 Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE});
     }
@@ -266,6 +281,7 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
                     // A "no thanks" holds for a few days.
                     && System.currentTimeMillis() - prefs().updatePromptAt() > UPDATE_PROMPT_GAP_MS) {
                 prefs().setUpdatePromptAt(System.currentTimeMillis());
+                AppOpenManager.skipNext();
                 appUpdateManager.startUpdateFlowForResult(info, appUpdateLauncher,
                         AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build());
             }
@@ -278,6 +294,14 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
                 .setAnchorView(nav)
                 .setAction(R.string.in_app_update_restart, v -> appUpdateManager.completeUpdate())
                 .show();
+    }
+
+    /** Also scan on every visit: some phones delay or stop the periodic background scan. */
+    @Override
+    protected void onStart() {
+        super.onStart();
+        LumenPrefs prefs = prefs();
+        if (prefs.autoSave() || prefs.expiringAlert()) BackgroundWork.scanOnOpen(this);
     }
 
     @Override

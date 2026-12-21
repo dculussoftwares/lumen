@@ -12,6 +12,7 @@ import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.nativead.NativeAd;
 import com.softwares.bannari.whatstouch.BuildConfig;
 import com.softwares.bannari.whatstouch.R;
+import com.softwares.bannari.whatstouch.ads.AppOpenManager;
 import com.softwares.bannari.whatstouch.ads.MyApplication;
 
 import java.util.ArrayList;
@@ -46,6 +47,11 @@ public final class AdSlots {
                     next();
                 })
                 .withAdListener(new AdListener() {
+                    @Override
+                    public void onAdClicked() {
+                        AppOpenManager.skipNext();
+                    }
+
                     @Override
                     public void onAdFailedToLoad(@NonNull LoadAdError error) {
                         Log.d("AdSlots", "no ad: " + error.getMessage());

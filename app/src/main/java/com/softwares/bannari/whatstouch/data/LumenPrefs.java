@@ -25,6 +25,7 @@ public final class LumenPrefs {
     private static final String ALERTED_KEYS = "lumen_alerted_keys";
     private static final String LAST_ALERT = "lumen_last_alert";
     private static final String NOTIFICATION_ASKED = "lumen_notification_asked";
+    private static final String STORAGE_ASKED = "lumen_storage_asked";
     private static final String SESSIONS = "lumen_sessions";
     private static final String SESSION_AT = "lumen_session_at";
     private static final String APP_OPEN_AD_AT = "lumen_app_open_ad_at";
@@ -82,6 +83,10 @@ public final class LumenPrefs {
     public void setAlerted(Set<String> keys, long at) {
         p.edit().putStringSet(ALERTED_KEYS, keys).putLong(LAST_ALERT, at).apply();
     }
+
+    /** True once storage access has been asked for at launch; after that only Connect asks. */
+    public boolean storageAsked() { return p.getBoolean(STORAGE_ASKED, false); }
+    public void setStorageAsked() { p.edit().putBoolean(STORAGE_ASKED, true).apply(); }
 
     /** True once the launch-time notification permission prompt has been shown. */
     public boolean notificationAsked() { return p.getBoolean(NOTIFICATION_ASKED, false); }
