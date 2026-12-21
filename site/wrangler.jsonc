@@ -1,5 +1,5 @@
 // Cloudflare Worker that serves the built site (this folder). The Worker and its custom domain (lumen.dculus.com) are
-// created by Terraform (dculus-infra, stacks/global-cloudflare/lumen-site.tf); `wrangler deploy` (.github/workflows/web.yml) only uploads new
+// created by Terraform (infra/cloudflare); `wrangler deploy` (.github/workflows/web.yml) only uploads new
 // versions. Keep `name` equal to the Worker name there, and add no routes here.
 {
   "name": "lumen-web",

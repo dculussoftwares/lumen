@@ -1,16 +1,25 @@
 # Lumen infrastructure
 
-Terraform for the Google Cloud project `lumen-status-saver` (Firebase Analytics and Crashlytics).
+Terraform for the Google Cloud project `lumen-status-saver` (Firebase Analytics and Crashlytics), the website and the GitHub environments.
 Applied by `.github/workflows/infra.yml`: plan on pull requests, apply on merge to `master`.
 
 | Module | Holds |
 |---|---|
 | `seed` | Project, billing link, state bucket, keyless GitHub login, CI identities |
-| `gcp` | Firebase, the Android app, restrictions of its API key |
+| `gcp` | Firebase, the Android app, restrictions of its API key, budget alert |
+| `cloudflare` | The website's Worker and its custom domain |
+| `github` | The `prod` and `release` environments |
 
-Managed elsewhere: the website (`dculus-infra`), the GitHub environments and the Play upload identity (Vesper repo).
+Managed elsewhere: the Play upload identity (Vesper repo), and the `dculus.com` zone itself (`dculus-infra`).
 
-GitHub needs one secret, `GCP_BILLING_ACCOUNT`. Public values are in `prod.env` and the `terraform.tfvars` files.
+Public values are in `prod.env` and the `terraform.tfvars` files. Added by hand in GitHub:
+
+| Name | Where | For |
+|---|---|---|
+| `GCP_BILLING_ACCOUNT` | repository secret | `seed`, `gcp` |
+| `CLOUDFLARE_API_TOKEN` | `prod` secret | `cloudflare` apply, website deploy |
+| `CLOUDFLARE_API_TOKEN_READ` | repository secret | `cloudflare` plan (skipped without it) |
+| `BACKLOG_APP_CLIENT_ID` (variable), `BACKLOG_APP_PRIVATE_KEY` (secret) | `prod` | `github` apply (skipped without them) |
 
 ## app/google-services.json
 
@@ -21,7 +30,7 @@ After changing the Android app, regenerate and commit it:
 ## Run from a laptop
 
     export GOOGLE_OAUTH_ACCESS_TOKEN=$(gcloud auth print-access-token)
-    export TF_VAR_billing_account=<billing account ID>   # seed only
+    export TF_VAR_billing_account=<billing account ID>   # seed and gcp
     terraform init -backend-config=bucket=lumen-status-saver-tfstate
     terraform plan
 

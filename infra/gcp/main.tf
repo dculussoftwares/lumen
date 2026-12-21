@@ -17,6 +17,7 @@ resource "google_project_service" "base" {
     "firebase.googleapis.com",
     "apikeys.googleapis.com",
     "firebasecrashlytics.googleapis.com",
+    "billingbudgets.googleapis.com",
   ]))
 
   service            = each.value
@@ -79,4 +80,34 @@ resource "google_apikeys_key" "android" {
   }
 
   depends_on = [google_project_service.base, google_firebase_android_app.app]
+}
+
+# Budget alert on the project: emails the billing account's administrators.
+data "google_project" "this" {
+  project_id = var.project_id
+}
+
+resource "google_billing_budget" "project" {
+  billing_account = var.billing_account
+  display_name    = "Lumen budget"
+
+  budget_filter {
+    projects = ["projects/${data.google_project.this.number}"]
+  }
+
+  amount {
+    specified_amount {
+      # currency_code omitted: the Budgets API uses the billing account's currency.
+      units = tostring(var.budget_amount)
+    }
+  }
+
+  dynamic "threshold_rules" {
+    for_each = [0.5, 0.9, 1.0]
+    content {
+      threshold_percent = threshold_rules.value
+    }
+  }
+
+  depends_on = [google_project_service.base]
 }
