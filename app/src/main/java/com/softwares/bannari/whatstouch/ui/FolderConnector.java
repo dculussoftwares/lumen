@@ -86,7 +86,7 @@ public class FolderConnector {
 
     public void connect(WhatsappType type) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && type != WhatsappType.DualWhatsapp) {
-            if (StatusRepository.isConnected(context, type)) {
+            if (StatusRepository.isConnected(context, type) && !StatusRepository.isFolderMissing(context, type)) {
                 callback.onConnected(type);
                 return;
             }
@@ -119,7 +119,8 @@ public class FolderConnector {
                 String path = initial.toString().replace("/root/", "/document/") + "%3A" + Uri.encode(start);
                 intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, Uri.parse(path));
             }
-            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+            // Lumen only reads statuses, so it does not ask to write.
+            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
                     | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
             pending = type;
             launcher.launch(intent);

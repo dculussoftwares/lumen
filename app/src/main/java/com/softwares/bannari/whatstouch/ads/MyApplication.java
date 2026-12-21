@@ -2,6 +2,7 @@ package com.softwares.bannari.whatstouch.ads;
 
 import android.app.Activity;
 import android.app.Application;
+import android.content.Context;
 import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
@@ -18,8 +19,10 @@ import androidx.core.view.WindowInsetsControllerCompat;
 import com.google.android.gms.ads.MobileAds;
 import com.google.android.ump.ConsentInformation;
 import com.google.android.ump.ConsentRequestParameters;
+import com.google.android.ump.FormError;
 import com.google.android.ump.UserMessagingPlatform;
 
+import java.lang.ref.WeakReference;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class MyApplication extends Application {
@@ -28,6 +31,7 @@ public class MyApplication extends Application {
     private final AtomicBoolean mobileAdsInitStarted = new AtomicBoolean(false);
     private final AtomicBoolean consentRequested = new AtomicBoolean(false);
     private AppOpenManager appOpenManager;
+    private WeakReference<Activity> latestActivity = new WeakReference<>(null);
 
     /** True once UMP consent (if required) allows ad requests and the Ads SDK is initialising. */
     public static boolean isAdsReady() {
@@ -96,22 +100,58 @@ public class MyApplication extends Application {
     }
 
     private void requestConsent(Activity activity) {
+        latestActivity = new WeakReference<>(activity);
         final ConsentInformation info = UserMessagingPlatform.getConsentInformation(this);
         if (consentRequested.compareAndSet(false, true)) {
             ConsentRequestParameters params = new ConsentRequestParameters.Builder().build();
             info.requestConsentInfoUpdate(activity, params,
-                    () -> UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity, formError -> {
-                        // Ignore form errors; canRequestAds() is the source of truth.
-                        initAdsIfAllowed(info);
-                    }),
-                    requestError -> initAdsIfAllowed(info));
+                    () -> {
+                        // The screen that asked may be gone by now (welcome screen): use the current one.
+                        Activity current = latestActivity.get();
+                        if (current == null || current.isFinishing() || current.isDestroyed()) {
+                            consentRequested.set(false);
+                            return;
+                        }
+                        UserMessagingPlatform.loadAndShowConsentFormIfRequired(current,
+                                formError -> onConsentDone(info, formError));
+                    },
+                    requestError -> onConsentDone(info, requestError));
         }
         // Consent obtained in a previous session.
         initAdsIfAllowed(info);
     }
 
+    private void onConsentDone(ConsentInformation info, @Nullable FormError error) {
+        // canRequestAds() is the source of truth. After an error with no usable consent, try again on the next screen.
+        if (error != null && !info.canRequestAds()) consentRequested.set(false);
+        initAdsIfAllowed(info);
+    }
+
+    /** True where the law requires a way to change the ad consent choice (UMP). */
+    public static boolean privacyOptionsRequired(Context context) {
+        return UserMessagingPlatform.getConsentInformation(context).getPrivacyOptionsRequirementStatus()
+                == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED;
+    }
+
+    public void showPrivacyOptions(Activity activity, Runnable onError) {
+        UserMessagingPlatform.showPrivacyOptionsForm(activity, formError -> {
+            if (formError != null) {
+                onError.run();
+                return;
+            }
+            // The choice may have changed: forget the cached ad and ask again only if still allowed.
+            appOpenManager.clear();
+            ConsentInformation info = UserMessagingPlatform.getConsentInformation(this);
+            adsReady = info.canRequestAds() && mobileAdsInitStarted.get();
+            initAdsIfAllowed(info);
+            appOpenManager.fetchAd();
+        });
+    }
+
     private void initAdsIfAllowed(ConsentInformation info) {
-        if (!info.canRequestAds() || !mobileAdsInitStarted.compareAndSet(false, true)) {
+        if (!info.canRequestAds()) return;
+        if (!mobileAdsInitStarted.compareAndSet(false, true)) {
+            adsReady = true;
             return;
         }
         adsReady = true;

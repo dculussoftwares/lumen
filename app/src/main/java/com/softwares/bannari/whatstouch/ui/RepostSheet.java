@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.fragment.app.FragmentActivity;
 
@@ -34,6 +35,11 @@ public final class RepostSheet {
         final BottomSheetDialog dialog = new BottomSheetDialog(activity, R.style.Lumen_BottomSheetDialog);
         View v = LayoutInflater.from(activity).inflate(R.layout.sheet_repost, null);
         dialog.setContentView(v);
+        if (fromStudio(items)) {
+            // The person's own video: no need to ask anyone.
+            ((TextView) v.findViewById(R.id.repost_title)).setText(R.string.repost_studio_title);
+            ((TextView) v.findViewById(R.id.repost_note)).setText(R.string.repost_studio_note);
+        }
 
         boolean whatsapp = StatusRepository.isInstalled(activity, WhatsappType.NormalWhatsapp);
         boolean business = StatusRepository.isInstalled(activity, WhatsappType.BusinessWhatsapp);
@@ -41,7 +47,7 @@ public final class RepostSheet {
                 () -> send(activity, items, ShareHelper.Target.WHATSAPP_STATUS, dialog, done));
         row(v, R.id.repost_business, business, R.drawable.ic_repost, R.string.repost_business, R.string.repost_business_sub,
                 () -> send(activity, items, ShareHelper.Target.BUSINESS_STATUS, dialog, done));
-        row(v, R.id.repost_chat, whatsapp, R.drawable.ic_chat, R.string.repost_chat, R.string.repost_chat_sub,
+        row(v, R.id.repost_chat, whatsapp || business, R.drawable.ic_chat, R.string.repost_chat, R.string.repost_chat_sub,
                 () -> send(activity, items, ShareHelper.Target.WHATSAPP_CHAT, dialog, done));
         row(v, R.id.repost_other, true, R.drawable.ic_share, R.string.repost_other, R.string.repost_other_sub,
                 () -> send(activity, items, ShareHelper.Target.OTHER_APPS, dialog, done));
@@ -57,14 +63,38 @@ public final class RepostSheet {
         row.setOnClickListener(x -> onClick.run());
     }
 
+    private static boolean fromStudio(List<StatusItem> items) {
+        for (StatusItem item : items) if (!item.uri.contains("/share/studio_")) return false;
+        return true;
+    }
+
     private static void send(final FragmentActivity activity, final List<StatusItem> items, final ShareHelper.Target target,
                              final BottomSheetDialog dialog, final Done done) {
         final Context app = activity.getApplicationContext();
+        setPreparing(dialog, true);
         Bg.load(() -> ShareHelper.prepare(app, items), uris -> {
-            if (activity.isFinishing() || uris == null) return;
+            // Closing the sheet while it prepares cancels the send.
+            if (activity.isFinishing() || activity.isDestroyed() || !dialog.isShowing()) return;
+            if (uris == null || uris.isEmpty()) {
+                setPreparing(dialog, false);
+                Toast.makeText(activity, R.string.share_prepare_failed, Toast.LENGTH_LONG).show();
+                return;
+            }
             dialog.dismiss();
             ShareHelper.send(activity, uris, ShareHelper.allVideo(items), target);
             if (done != null) done.onSent();
         });
+    }
+
+    /** Blocks a second tap while the files are being copied. */
+    private static void setPreparing(BottomSheetDialog dialog, boolean preparing) {
+        for (int id : new int[]{R.id.repost_whatsapp, R.id.repost_business, R.id.repost_chat, R.id.repost_other}) {
+            View row = dialog.findViewById(id);
+            if (row == null) continue;
+            row.setEnabled(!preparing);
+            row.setAlpha(preparing ? 0.5f : 1f);
+        }
+        View label = dialog.findViewById(R.id.repost_preparing);
+        if (label != null) label.setVisibility(preparing ? View.VISIBLE : View.GONE);
     }
 }

@@ -5,6 +5,9 @@ import android.content.SharedPreferences;
 
 import androidx.preference.PreferenceManager;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /** All Lumen settings in one place. Backed by the default shared preferences. */
 public final class LumenPrefs {
     public static final String AUTO_SAVE = "lumen_auto_save";
@@ -19,7 +22,13 @@ public final class LumenPrefs {
     private static final String NUMBER_CLIPS = "lumen_number_clips";
     private static final String CLIP_SECONDS = "lumen_clip_seconds";
     private static final String LAST_SCAN = "lumen_last_scan";
-    private static final String ALERTED_FOR = "lumen_alerted_for";
+    private static final String ALERTED_KEYS = "lumen_alerted_keys";
+    private static final String LAST_ALERT = "lumen_last_alert";
+    private static final String NOTIFICATION_ASKED = "lumen_notification_asked";
+    private static final String SESSIONS = "lumen_sessions";
+    private static final String SESSION_AT = "lumen_session_at";
+    private static final String APP_OPEN_AD_AT = "lumen_app_open_ad_at";
+    private static final String UPDATE_PROMPT_AT = "lumen_update_prompt_at";
     private static final String LEGACY_IMPORTED = "lumen_legacy_imported";
     private static final String ALERT_HINT_DISMISSED = "lumen_alert_hint_dismissed";
     private static final String RECONNECT_DISMISSED = "lumen_reconnect_dismissed";
@@ -66,9 +75,30 @@ public final class LumenPrefs {
     public long lastScan() { return p.getLong(LAST_SCAN, 0L); }
     public void setLastScan(long v) { p.edit().putLong(LAST_SCAN, v).apply(); }
 
-    /** Expiry time (ms) of the soonest status we already alerted about, so we alert once. */
-    public long alertedFor() { return p.getLong(ALERTED_FOR, 0L); }
-    public void setAlertedFor(long v) { p.edit().putLong(ALERTED_FOR, v).apply(); }
+    /** Keys of the statuses we already alerted about, so each one is announced once. */
+    public Set<String> alertedKeys() { return new HashSet<>(p.getStringSet(ALERTED_KEYS, new HashSet<>())); }
+    public long lastAlert() { return p.getLong(LAST_ALERT, 0L); }
+    public void setAlerted(Set<String> keys, long at) {
+        p.edit().putStringSet(ALERTED_KEYS, keys).putLong(LAST_ALERT, at).apply();
+    }
+
+    /** True once the launch-time notification permission prompt has been shown. */
+    public boolean notificationAsked() { return p.getBoolean(NOTIFICATION_ASKED, false); }
+    public void setNotificationAsked() { p.edit().putBoolean(NOTIFICATION_ASKED, true).apply(); }
+
+    /** Counts a visit (returns within 30 minutes are the same one) and returns the total. */
+    public int countSession(long now) {
+        int n = p.getInt(SESSIONS, 0);
+        if (now - p.getLong(SESSION_AT, 0L) >= 30 * 60_000L) n++;
+        p.edit().putInt(SESSIONS, n).putLong(SESSION_AT, now).apply();
+        return n;
+    }
+
+    public long appOpenAdAt() { return p.getLong(APP_OPEN_AD_AT, 0L); }
+    public void setAppOpenAdAt(long v) { p.edit().putLong(APP_OPEN_AD_AT, v).apply(); }
+
+    public long updatePromptAt() { return p.getLong(UPDATE_PROMPT_AT, 0L); }
+    public void setUpdatePromptAt(long v) { p.edit().putLong(UPDATE_PROMPT_AT, v).apply(); }
 
     public boolean legacyImported() { return p.getBoolean(LEGACY_IMPORTED, false); }
     public void setLegacyImported() { p.edit().putBoolean(LEGACY_IMPORTED, true).apply(); }

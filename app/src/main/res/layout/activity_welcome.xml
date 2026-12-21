@@ -98,7 +98,7 @@
             android:id="@+id/welcome_connect"
             style="@style/Lumen.Button.OnHero"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/lumen_pill_height"
+            android:layout_height="wrap_content"
             android:text="@string/welcome_connect"
             app:icon="@drawable/ic_arrow_right" />
 

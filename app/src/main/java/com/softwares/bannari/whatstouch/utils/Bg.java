@@ -9,6 +9,8 @@ import java.util.concurrent.Executors;
 /** Tiny replacement for AsyncTask: run work off the main thread, deliver the result on it. */
 public final class Bg {
     private static final ExecutorService POOL = Executors.newFixedThreadPool(3);
+    /** Slow, low-value work (video frames) gets its own thread so it never delays keep or share. */
+    private static final ExecutorService SLOW = Executors.newSingleThreadExecutor();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private Bg() {
@@ -37,7 +39,15 @@ public final class Bg {
     }
 
     public static <T> void load(Work<T> work, Done<T> done) {
-        POOL.execute(() -> {
+        load(POOL, work, done);
+    }
+
+    public static <T> void loadSlow(Work<T> work, Done<T> done) {
+        load(SLOW, work, done);
+    }
+
+    private static <T> void load(ExecutorService pool, Work<T> work, Done<T> done) {
+        pool.execute(() -> {
             T result = null;
             try {
                 result = work.run();

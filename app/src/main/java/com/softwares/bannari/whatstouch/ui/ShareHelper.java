@@ -12,6 +12,7 @@ import androidx.core.content.FileProvider;
 
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.data.StatusItem;
+import com.softwares.bannari.whatstouch.data.StatusRepository;
 import com.softwares.bannari.whatstouch.models.MediaType;
 import com.softwares.bannari.whatstouch.models.WhatsappType;
 
@@ -33,45 +34,58 @@ public final class ShareHelper {
     private ShareHelper() {
     }
 
-    /** Call on a background thread. Returns one shareable uri per item (skipping any that fail). */
+    /** Call on a background thread. Returns one shareable uri per item, or none if any of them fails. */
     public static ArrayList<Uri> prepare(Context context, List<StatusItem> items) {
         ArrayList<Uri> out = new ArrayList<>();
         File dir = new File(context.getCacheDir(), "share");
         if (!dir.exists() && !dir.mkdirs()) return out;
         File[] old = dir.listFiles();
-        if (old != null) for (File f : old) if (System.currentTimeMillis() - f.lastModified() > 60 * 60 * 1000L) f.delete();
+        // Folders belong to Long video, which cleans them itself.
+        if (old != null) for (File f : old) if (f.isFile() && System.currentTimeMillis() - f.lastModified() > 60 * 60 * 1000L) f.delete();
         for (StatusItem item : items) {
             Uri uri = prepareOne(context, item, dir);
-            if (uri != null) out.add(uri);
+            // Sending only some of them would leave a gap, so send nothing.
+            if (uri == null) return new ArrayList<>();
+            out.add(uri);
         }
         return out;
     }
 
     private static Uri prepareOne(Context context, StatusItem item, File dir) {
+        File tmp = null;
         try {
             String ext = item.name.contains(".") ? item.name.substring(item.name.lastIndexOf('.')) : (item.isVideo() ? ".mp4" : ".jpg");
             File dest = new File(dir, "status_" + Math.abs(item.uri.hashCode()) + ext);
             if (!dest.exists() || dest.length() == 0) {
+                // Copy aside and rename, so a half-copied file is never picked up later.
+                tmp = File.createTempFile("status_", ".tmp", dir);
                 try (InputStream in = com.softwares.bannari.whatstouch.data.KeepStoreAccess.open(context, item.playableUri());
-                     OutputStream out = new FileOutputStream(dest)) {
+                     OutputStream out = new FileOutputStream(tmp)) {
                     if (in == null) return null;
                     byte[] buf = new byte[64 * 1024];
                     int n;
                     while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
                 }
+                if (!tmp.renameTo(dest)) return null;
             }
             return FileProvider.getUriForFile(context, context.getPackageName() + ".provider", dest);
         } catch (Exception e) {
             Log.w("ShareHelper", "prepare failed for " + item.name, e);
             return null;
+        } finally {
+            //noinspection ResultOfMethodCallIgnored
+            if (tmp != null) tmp.delete();
         }
     }
 
     public static void send(Context context, List<Uri> uris, boolean video, Target target) {
-        if (uris.isEmpty()) return;
+        if (uris.isEmpty()) {
+            android.widget.Toast.makeText(context, R.string.share_prepare_failed, android.widget.Toast.LENGTH_LONG).show();
+            return;
+        }
         boolean multiple = uris.size() > 1;
         Intent intent = new Intent(multiple ? Intent.ACTION_SEND_MULTIPLE : Intent.ACTION_SEND);
-        String type = mixed(uris, video);
+        String type = typeOf(context, uris, video);
         intent.setType(type);
         if (multiple) intent.putParcelableArrayListExtra(Intent.EXTRA_STREAM, new ArrayList<>(uris));
         else intent.putExtra(Intent.EXTRA_STREAM, uris.get(0));
@@ -91,11 +105,17 @@ public final class ShareHelper {
                     context.startActivity(intent);
                     break;
                 case WHATSAPP_CHAT:
+                    if (!StatusRepository.isInstalled(context, WhatsappType.NormalWhatsapp)) {
+                        intent.setPackage(WhatsappType.BusinessWhatsapp.getPackageName());
+                        context.startActivity(intent);
+                        break;
+                    }
                     Intent chat = new Intent(intent);
                     chat.setComponent(new ComponentName(WhatsappType.NormalWhatsapp.getPackageName(), "com.whatsapp.ContactPicker"));
                     try {
                         context.startActivity(chat);
-                    } catch (ActivityNotFoundException e) {
+                    } catch (ActivityNotFoundException | SecurityException e) {
+                        // That screen name is WhatsApp's own and can change.
                         intent.setPackage(WhatsappType.NormalWhatsapp.getPackageName());
                         context.startActivity(intent);
                     }
@@ -115,8 +135,13 @@ public final class ShareHelper {
         }
     }
 
-    private static String mixed(List<Uri> uris, boolean video) {
-        return uris.size() > 1 ? "*/*" : (video ? "video/*" : "image/*");
+    private static String typeOf(Context context, List<Uri> uris, boolean video) {
+        if (video) return "video/*";
+        for (Uri uri : uris) {
+            String type = context.getContentResolver().getType(uri);
+            if (type == null || !type.startsWith("image/")) return "*/*";
+        }
+        return "image/*";
     }
 
     public static boolean allVideo(List<StatusItem> items) {

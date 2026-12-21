@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -33,7 +34,10 @@ import java.util.List;
 public class SelectActivity extends LocalizationActivity implements HandlesInsets, TileAdapter.Listener {
     private static final String EXTRA_TYPE = "type";
     private static final String EXTRA_SELECTING = "selecting";
-    private static final int AD_EVERY = 12;
+    private static final String STATE_SELECTED = "selected";
+    private static final int AD_EVERY_ROWS = 4;
+    private static final int MIN_ITEMS_FOR_ADS = 12;
+    private static final int TILE_DP = 130;
 
     public static Intent intent(Context c, WhatsappType type, boolean selecting) {
         return new Intent(c, SelectActivity.class).putExtra(EXTRA_TYPE, type.toString()).putExtra(EXTRA_SELECTING, selecting);
@@ -45,6 +49,13 @@ public class SelectActivity extends LocalizationActivity implements HandlesInset
     private View repost, share;
     private final AdSlots adSlots = new AdSlots();
     private WhatsappType type;
+    private boolean startedSelecting;
+    private final OnBackPressedCallback leaveSelection = new OnBackPressedCallback(false) {
+        @Override
+        public void handleOnBackPressed() {
+            setMode(false);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,13 +81,13 @@ public class SelectActivity extends LocalizationActivity implements HandlesInset
 
         adapter = new TileAdapter(0, this);
         adapter.showKept = true;
-        adapter.setSelecting(true);
-        adapter.setAdEvery(AD_EVERY);
-        GridLayoutManager lm = new GridLayoutManager(this, 3);
+        final int columns = Math.max(3, getResources().getConfiguration().screenWidthDp / TILE_DP);
+        adapter.setAdEvery(columns * AD_EVERY_ROWS);
+        GridLayoutManager lm = new GridLayoutManager(this, columns);
         lm.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
-                return adapter.isAd(position) ? 3 : 1;
+                return adapter.isAd(position) ? columns : 1;
             }
         });
         grid.setLayoutManager(lm);
@@ -89,12 +100,42 @@ public class SelectActivity extends LocalizationActivity implements HandlesInset
             }
         });
 
-        findViewById(R.id.select_close).setOnClickListener(v -> finish());
-        selectAll.setOnClickListener(v -> adapter.selectAll(adapter.selectedCount() < adapter.items().size()));
+        findViewById(R.id.select_close).setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        selectAll.setOnClickListener(v -> {
+            if (adapter.selecting) adapter.selectAll(adapter.selectedCount() < adapter.items().size());
+            else setMode(true);
+        });
         keep.setOnClickListener(v -> keepSelected());
         repost.setOnClickListener(v -> RepostSheet.show(this, selectedList(), null));
         share.setOnClickListener(v -> shareSelected());
-        onSelectionChanged(0);
+
+        startedSelecting = getIntent().getBooleanExtra(EXTRA_SELECTING, true);
+        getOnBackPressedDispatcher().addCallback(this, leaveSelection);
+        setMode(savedInstanceState == null ? startedSelecting
+                : savedInstanceState.getBoolean(EXTRA_SELECTING, startedSelecting));
+        if (savedInstanceState != null) {
+            ArrayList<String> saved = savedInstanceState.getStringArrayList(STATE_SELECTED);
+            if (saved != null) adapter.restoreSelected(saved);
+        }
+    }
+
+    /** "See all" starts by viewing (a tap opens); selecting can be switched on from there. */
+    private void setMode(boolean selecting) {
+        leaveSelection.setEnabled(selecting && !startedSelecting);
+        int visibility = selecting ? View.VISIBLE : View.GONE;
+        note.setVisibility(visibility);
+        findViewById(R.id.select_dock).setVisibility(visibility);
+        ImageButton close = findViewById(R.id.select_close);
+        close.setImageResource(selecting ? R.drawable.ic_close : R.drawable.ic_back);
+        close.setContentDescription(getString(selecting ? R.string.cancel_selection : R.string.back));
+        adapter.setSelecting(selecting);
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(EXTRA_SELECTING, adapter.selecting);
+        outState.putStringArrayList(STATE_SELECTED, adapter.selectedKeys());
     }
 
     @Override
@@ -103,15 +144,23 @@ public class SelectActivity extends LocalizationActivity implements HandlesInset
         final Context app = getApplicationContext();
         Bg.load(() -> {
             List<StatusItem> list = StatusRepository.load(app, type);
-            StatusRepository.hydrateDurations(app, list);
+            StatusRepository.fillKnownDurations(list);
             return list;
         }, list -> {
             if (isFinishing() || list == null) return;
             adapter.setItems(list);
+            // A short grid is mostly ad; only ask for one when there is room for it.
+            if (list.size() >= MIN_ITEMS_FOR_ADS) adSlots.load(this, 3, ads -> adapter.setAds(ads));
             empty.setVisibility(list.isEmpty() ? View.VISIBLE : View.GONE);
             onSelectionChanged(adapter.selectedCount());
+            // Video lengths are slow to read, so the tiles do not wait for them.
+            Bg.loadSlow(() -> {
+                StatusRepository.hydrateDurations(app, list);
+                return list;
+            }, done -> {
+                if (!isFinishing()) adapter.refresh();
+            });
         });
-        adSlots.load(this, 3, ads -> adapter.setAds(ads));
     }
 
     @Override
@@ -140,7 +189,11 @@ public class SelectActivity extends LocalizationActivity implements HandlesInset
             Snackbar.make(findViewById(R.id.select_root), msg, Snackbar.LENGTH_SHORT).show();
             if (r.kept > 0) {
                 // Refresh the tiles so the new ticks show, then leave once the person has seen the result.
-                findViewById(R.id.select_root).postDelayed(this::finish, 900);
+                adapter.refresh();
+                findViewById(R.id.select_root).postDelayed(() -> {
+                    if (startedSelecting) finish();
+                    else setMode(false);
+                }, 900);
             }
         });
     }
@@ -159,16 +212,23 @@ public class SelectActivity extends LocalizationActivity implements HandlesInset
 
     @Override
     public void onOpen(StatusItem item, int position) {
+        ViewerActivity.open(this, adapter.items(), position);
     }
 
     @Override
     public void onLongPress(StatusItem item, int position) {
+        if (!adapter.selecting) setMode(true);
         adapter.toggle(item);
     }
 
     @Override
     public void onSelectionChanged(int n) {
         if (count == null) return;
+        if (!adapter.selecting) {
+            count.setText(R.string.all_statuses);
+            selectAll.setText(R.string.select_items);
+            return;
+        }
         count.setText(n == 0 ? getString(R.string.select_pick_some) : getString(R.string.selected_count, n));
         int total = adapter.items().size();
         selectAll.setText(n > 0 && n == total ? R.string.select_none : R.string.select_all);

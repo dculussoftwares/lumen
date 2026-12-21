@@ -5,6 +5,7 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
@@ -12,10 +13,12 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
 
 import com.softwares.bannari.whatstouch.R;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 /** A strip of video frames with a draggable green window: the part that "Keep clip" saves. */
@@ -54,6 +57,30 @@ public class ClipRangeView extends View {
         tone.setColor(0xFF2A4A33);
         playhead.setColor(0xFFFFFFFF);
         playhead.setStrokeWidth(2 * d);
+        setFocusable(true);
+        // TalkBack users cannot drag, so offer each move as an action.
+        addMove(R.string.clip_start_earlier, -1, 0);
+        addMove(R.string.clip_start_later, 1, 0);
+        addMove(R.string.clip_end_earlier, 0, -1);
+        addMove(R.string.clip_end_later, 0, 1);
+    }
+
+    private void addMove(int label, final int startSteps, final int endSteps) {
+        ViewCompat.addAccessibilityAction(this, getResources().getString(label), (v, args) -> {
+            float step = Math.min(0.05f, minFraction);
+            if (startSteps != 0) start = Math.min(clamp(start + startSteps * step), end - minFraction);
+            if (endSteps != 0) end = Math.max(clamp(end + endSteps * step), start + minFraction);
+            invalidate();
+            if (listener != null) listener.onRangeChanged(start, end, true);
+            return true;
+        });
+    }
+
+    @Override
+    protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+        super.onLayout(changed, left, top, right, bottom);
+        // The handles sit near the screen edge: keep a drag there from triggering Back.
+        ViewCompat.setSystemGestureExclusionRects(this, Collections.singletonList(new Rect(0, 0, right - left, bottom - top)));
     }
 
     public void setListener(Listener l) {
@@ -129,8 +156,9 @@ public class ClipRangeView extends View {
         float grab = Math.max(24 * d, 12 * d) / w;
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
-                if (Math.abs(x - start) <= grab) dragging = 1;
-                else if (Math.abs(x - end) <= grab) dragging = 2;
+                float toStart = Math.abs(x - start), toEnd = Math.abs(x - end);
+                // On a short range both handles are in reach: take the nearer one.
+                if (Math.min(toStart, toEnd) <= grab) dragging = toStart < toEnd || (toStart == toEnd && x < start) ? 1 : 2;
                 else if (x > start && x < end) {
                     dragging = 3;
                     dragOffset = x - start;

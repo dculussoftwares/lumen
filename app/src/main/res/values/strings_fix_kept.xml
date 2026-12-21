@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kept_app_only_count">%1$d only inside Lumen. Uninstalling deletes them.</string>
+    <string name="kept_app_only">Kept inside Lumen only, not in your gallery</string>
+    <string name="only_in_app">only inside Lumen</string>
+    <string name="move_to_gallery">Move to gallery</string>
+    <string name="moved_to_gallery">Moved %1$d to your gallery</string>
+    <string name="move_to_gallery_failed">Could not move %1$d. Check storage space and permission.</string>
+    <string name="delete_failed_some">Could not delete %1$d. They are still in Kept.</string>
+</resources>

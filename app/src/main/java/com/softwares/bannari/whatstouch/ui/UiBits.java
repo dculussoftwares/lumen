@@ -23,7 +23,7 @@ public final class UiBits {
     }
 
     public static int toneFor(StatusItem item) {
-        return TONES[Math.abs(item.name.hashCode()) % TONES.length];
+        return TONES[Math.floorMod(item.name.hashCode(), TONES.length)];
     }
 
     public static void thumb(ImageView view, StatusItem item) {

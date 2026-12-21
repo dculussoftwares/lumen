@@ -4,15 +4,19 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -24,7 +28,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
+import com.softwares.bannari.whatstouch.notify.Notifications;
 import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.data.KeepManager;
@@ -49,21 +55,38 @@ import java.util.Map;
 public class TodayFragment extends Fragment implements FolderConnector.Callback, TileAdapter.Listener {
     private static final int LIST_ROWS = 3;
     private static final int STRIP_MAX = 12;
+    private static final int MAX_CONTENT_DP = 600;
 
     /** Everything one render needs, built off the main thread. */
     private static final class Snapshot {
         final Map<WhatsappType, List<StatusItem>> byType = new EnumMap<>(WhatsappType.class);
         final List<WhatsappType> tabs = new ArrayList<>();
         WhatsappType reconnect;
+        /** Built quickly: auto-save or video lengths still need a second, slower pass. */
+        boolean partial;
     }
 
     private final ActivityResultLauncher<String> notificationPermission =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> enableAlert());
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted && Notifications.canPost(requireContext())) enableAlert();
+                else showNotificationsBlocked();
+            });
 
     private LumenPrefs prefs;
     private Snapshot snapshot;
     private WhatsappType selected;
     private boolean loadedOnce;
+    private int loadToken;
+
+    /** Keeps the "time left" labels honest while the screen stays open. */
+    private final Runnable minuteTick = new Runnable() {
+        @Override
+        public void run() {
+            if (getView() == null) return;
+            if (!isHidden()) render();
+            getView().postDelayed(this, 60_000);
+        }
+    };
 
     private SwipeRefreshLayout refresh;
     private View reconnect, hero, listCard, later, empty, away, alertOff, loading;
@@ -129,6 +152,14 @@ public class TodayFragment extends Fragment implements FolderConnector.Callback,
         alertOff = v.findViewById(R.id.today_alert_off);
         loading = v.findViewById(R.id.today_loading);
 
+        // Tablets and unfolded foldables: keep the column readable instead of stretching it.
+        int extraDp = getResources().getConfiguration().screenWidthDp - MAX_CONTENT_DP;
+        if (extraDp > 0) {
+            View content = v.findViewById(R.id.today_content);
+            int side = (int) (extraDp / 2f * getResources().getDisplayMetrics().density);
+            content.setPadding(side, content.getPaddingTop(), side, content.getPaddingBottom());
+        }
+
         refresh.setColorSchemeResources(R.color.lumen_hero);
         refresh.setProgressBackgroundColorSchemeResource(R.color.lumen_card);
         refresh.setOnRefreshListener(this::reload);
@@ -158,6 +189,13 @@ public class TodayFragment extends Fragment implements FolderConnector.Callback,
     public void onResume() {
         super.onResume();
         reload();
+        if (getView() != null) getView().postDelayed(minuteTick, 60_000);
+    }
+
+    @Override
+    public void onPause() {
+        if (getView() != null) getView().removeCallbacks(minuteTick);
+        super.onPause();
     }
 
     @Override
@@ -175,44 +213,63 @@ public class TodayFragment extends Fragment implements FolderConnector.Callback,
         }
         final Context app = requireContext().getApplicationContext();
         if (!loadedOnce) loading.setVisibility(View.VISIBLE);
-        Bg.load(() -> {
-            LegacyImporter.importOnce(app);
-            Snapshot s = new Snapshot();
-            for (WhatsappType t : WhatsappType.values()) {
-                boolean connected = StatusRepository.isConnected(app, t);
-                boolean installed = StatusRepository.isInstalled(app, t);
-                if (connected) {
-                    List<StatusItem> list = StatusRepository.load(app, t);
-                    if (new LumenPrefs(app).autoSave()) {
-                        List<StatusItem> fresh = new ArrayList<>();
-                        for (StatusItem i : list) if (!i.kept) fresh.add(i);
-                        if (!fresh.isEmpty()) {
+        final int token = ++loadToken;
+        // Show the list first; copying (auto-save) and reading video lengths can take a while.
+        Bg.load(() -> buildSnapshot(app, false), quick -> {
+            if (token != loadToken || !show(quick) || quick == null || !quick.partial) return;
+            Bg.load(() -> buildSnapshot(app, true), full -> {
+                if (token == loadToken && full != null) show(full);
+            });
+        });
+    }
+
+    private static Snapshot buildSnapshot(Context app, boolean full) {
+        LegacyImporter.importOnce(app);
+        Snapshot s = new Snapshot();
+        for (WhatsappType t : WhatsappType.values()) {
+            boolean connected = StatusRepository.isConnected(app, t);
+            boolean installed = StatusRepository.isInstalled(app, t);
+            boolean missing = connected && StatusRepository.isFolderMissing(app, t);
+            if (connected && !missing) {
+                List<StatusItem> list = StatusRepository.load(app, t);
+                if (new LumenPrefs(app).autoSave()) {
+                    List<StatusItem> fresh = new ArrayList<>();
+                    for (StatusItem i : list) if (!i.kept) fresh.add(i);
+                    if (!fresh.isEmpty()) {
+                        if (full) {
                             KeepManager.keepAll(app, fresh, KeptStore.ORIGIN_AUTO);
                             KeptStore.get(app).annotate(list);
+                        } else {
+                            s.partial = true;
                         }
                     }
-                    StatusRepository.hydrateDurations(app, list);
-                    s.byType.put(t, list);
-                    s.tabs.add(t);
-                } else if (t != WhatsappType.DualWhatsapp && installed) {
-                    s.tabs.add(t);
-                } else if (StatusRepository.wasConnectedBefore(app, t) && s.reconnect == null) {
-                    s.reconnect = t;
-                    s.tabs.add(t);
                 }
-                if (!connected && StatusRepository.wasConnectedBefore(app, t) && s.reconnect == null) s.reconnect = t;
+                if (full) StatusRepository.hydrateDurations(app, list);
+                else if (!StatusRepository.fillKnownDurations(list)) s.partial = true;
+                s.byType.put(t, list);
+                s.tabs.add(t);
+            } else if (!missing && t != WhatsappType.DualWhatsapp && installed) {
+                s.tabs.add(t);
+            } else if ((missing || StatusRepository.wasConnectedBefore(app, t)) && s.reconnect == null) {
+                s.reconnect = t;
+                s.tabs.add(t);
             }
-            return s;
-        }, s -> {
-            if (!isAdded() || getView() == null) return;
-            refresh.setRefreshing(false);
-            loading.setVisibility(View.GONE);
-            loadedOnce = true;
-            if (s != null) {
-                snapshot = s;
-                render();
-            }
-        });
+            if ((missing || !connected && StatusRepository.wasConnectedBefore(app, t)) && s.reconnect == null) s.reconnect = t;
+        }
+        return s;
+    }
+
+    /** False when the screen is gone and the result was dropped. */
+    private boolean show(Snapshot s) {
+        if (!isAdded() || getView() == null) return false;
+        refresh.setRefreshing(false);
+        loading.setVisibility(View.GONE);
+        loadedOnce = true;
+        if (s != null) {
+            snapshot = s;
+            render();
+        }
+        return true;
     }
 
     // ------------------------------------------------------------------ render
@@ -246,7 +303,8 @@ public class TodayFragment extends Fragment implements FolderConnector.Callback,
             awayCount.setText(String.valueOf(awayN));
             awayBody.setText(getString(R.string.away_body, UiBits.size(requireContext(), prefs.awayBytes())));
         }
-        alertOff.setVisibility(!prefs.expiringAlert() && !s.byType.isEmpty() ? View.VISIBLE : View.GONE);
+        boolean alerting = prefs.expiringAlert() && Notifications.canPost(requireContext());
+        alertOff.setVisibility(!alerting && !s.byType.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     private void renderReconnect(Snapshot s) {
@@ -274,7 +332,7 @@ public class TodayFragment extends Fragment implements FolderConnector.Callback,
             tab.setTextColor(ContextCompat.getColor(requireContext(), on ? R.color.lumen_on_ink : R.color.lumen_muted));
             tab.setBackgroundResource(on ? R.drawable.bg_tab_selected : 0);
             tab.setSelected(on);
-            tab.setMinHeight((int) (36 * getResources().getDisplayMetrics().density));
+            tab.setMinHeight((int) (48 * getResources().getDisplayMetrics().density));
             tab.setOnClickListener(v -> {
                 selected = t;
                 prefs.setLastTab(t.toString());
@@ -354,7 +412,9 @@ public class TodayFragment extends Fragment implements FolderConnector.Callback,
     private View buildRow(LayoutInflater inflater, final StatusItem item, final List<StatusItem> all) {
         View row = inflater.inflate(R.layout.row_status, rows, false);
         Context c = requireContext();
-        UiBits.thumb(row.findViewById(R.id.row_image), item);
+        View image = row.findViewById(R.id.row_image);
+        image.setClipToOutline(true); // the XML attribute only works from Android 12
+        UiBits.thumb((ImageView) image, item);
         row.findViewById(R.id.row_video_badge).setVisibility(item.isVideo() ? View.VISIBLE : View.GONE);
         ((TextView) row.findViewById(R.id.row_title)).setText(UiBits.title(c, item));
         ((TextView) row.findViewById(R.id.row_sub)).setText(UiBits.sub(c, item));
@@ -450,9 +510,25 @@ public class TodayFragment extends Fragment implements FolderConnector.Callback,
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                 && ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+        } else if (!Notifications.canPost(requireContext())) {
+            prefs.setExpiringAlert(true);
+            BackgroundWork.sync(requireContext());
+            showNotificationsBlocked();
         } else {
             enableAlert();
         }
+    }
+
+    private void showNotificationsBlocked() {
+        if (getView() == null) return;
+        Snackbar bar = Snackbar.make(getView(), R.string.notifications_blocked, Snackbar.LENGTH_LONG);
+        View nav = requireActivity().findViewById(R.id.home_navigation);
+        if (nav != null) bar.setAnchorView(nav);
+        String pkg = requireContext().getPackageName();
+        bar.setAction(R.string.open_settings, x -> startActivity(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, pkg)
+                : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", pkg, null))));
+        bar.show();
     }
 
     private void enableAlert() {
@@ -472,12 +548,17 @@ public class TodayFragment extends Fragment implements FolderConnector.Callback,
 
     @Override
     public void onWrongFolder(@NonNull WhatsappType type) {
-        startActivity(new Intent(requireContext(), FoldersActivity.class));
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.folders_wrong_title)
+                .setMessage(R.string.folders_wrong_body)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.folder_connect, (d, w) -> connector().connect(type))
+                .show();
     }
 
     @Override
     public void onPickerError() {
-        startActivity(new Intent(requireContext(), FoldersActivity.class));
+        Toast.makeText(requireContext(), R.string.folders_picker_error, Toast.LENGTH_LONG).show();
     }
 
     @Override

@@ -41,6 +41,8 @@ public class TileAdapter extends RecyclerView.Adapter<TileAdapter.Holder> {
     private final int fixedSizePx;
 
     private static final int TYPE_TILE = 0, TYPE_AD = 1;
+    /** Any payload makes RecyclerView rebind in place: no flicker and TalkBack keeps its focus. */
+    private static final Object REBIND = new Object();
     /** One native ad after every this many tiles (0 = never). Slots with no ad loaded simply do not appear. */
     private int adEvery = 0;
     private final List<NativeAd> ads = new ArrayList<>();
@@ -114,14 +116,32 @@ public class TileAdapter extends RecyclerView.Adapter<TileAdapter.Holder> {
 
     public void toggle(StatusItem item) {
         if (!selected.remove(item.uri)) selected.add(item.uri);
-        notifyDataSetChanged();
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).uri.equals(item.uri)) notifyItemChanged(adsOn() ? i + i / adEvery : i, REBIND);
+        }
         listener.onSelectionChanged(selected.size());
     }
 
     public void selectAll(boolean all) {
         selected.clear();
         if (all) selected.addAll(keys());
-        notifyDataSetChanged();
+        refresh();
+        listener.onSelectionChanged(selected.size());
+    }
+
+    /** Redraws the tiles without replacing them. */
+    public void refresh() {
+        notifyItemRangeChanged(0, getItemCount(), REBIND);
+    }
+
+    /** For saved instance state; restore before or after the items arrive. */
+    public ArrayList<String> selectedKeys() {
+        return new ArrayList<>(selected);
+    }
+
+    public void restoreSelected(List<String> keys) {
+        selected.addAll(keys);
+        refresh();
         listener.onSelectionChanged(selected.size());
     }
 

@@ -131,10 +131,20 @@ public final class VideoClipper {
                 }
                 extractor.advance();
             }
-            if (cancel != null && cancel.get()) {
+            if (!wrote || (cancel != null && cancel.get())) {
                 return false;
             }
-            return wrote;
+            // Stop here, not in finally: a file that cannot be closed (often low storage) is broken.
+            started = false;
+            try {
+                muxer.stop();
+            } catch (RuntimeException e) {
+                Log.w(TAG, "muxer stop failed", e);
+                //noinspection ResultOfMethodCallIgnored
+                dest.delete();
+                return false;
+            }
+            return true;
         } finally {
             extractor.release();
             if (muxer != null) {

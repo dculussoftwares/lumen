@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="viewed_yesterday">நேற்று பார்த்தது %1$s</string>
+    <string name="viewed_on">பார்த்தது %1$s</string>
+    <string name="all_statuses">அனைத்து ஸ்டேட்டஸ்களும்</string>
+    <string name="folders_picker_crumb_business">Android › media › %1$s › WhatsApp Business › Media ›</string>
+    <string name="folders_install_first">முதலில் WhatsApp-ஐ நிறுவிவிட்டு மீண்டும் வாருங்கள்.</string>
+</resources>

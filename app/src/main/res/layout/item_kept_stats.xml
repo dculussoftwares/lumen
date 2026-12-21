@@ -42,5 +42,27 @@
             android:textSize="13sp"
             android:visibility="gone"
             app:icon="@drawable/ic_clean" />
+
+        <TextView
+            android:id="@+id/stats_app_only"
+            style="@style/Lumen.Text.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/stats_move"
+            style="@style/Lumen.Button.Soft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="44dp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="@string/move_to_gallery"
+            android:textSize="13sp"
+            android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

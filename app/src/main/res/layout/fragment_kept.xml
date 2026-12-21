@@ -70,6 +70,7 @@
                     android:maxLines="1"
                     android:paddingStart="18dp"
                     android:paddingEnd="18dp"
+                    android:saveEnabled="false"
                     android:textColorHint="@color/lumen_muted" />
 
                 <ImageButton

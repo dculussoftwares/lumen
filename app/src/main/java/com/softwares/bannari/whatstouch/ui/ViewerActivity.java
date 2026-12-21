@@ -9,6 +9,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,6 +17,7 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
@@ -23,6 +25,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.media3.common.AudioAttributes;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
@@ -32,6 +35,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.akexorcist.localizationactivity.ui.LocalizationActivity;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.softwares.bannari.whatstouch.R;
@@ -59,6 +64,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class ViewerActivity extends LocalizationActivity implements HandlesInsets, DarkScreen {
     private static final String EXTRA_INDEX = "index";
     private static final int FRAMES = 8;
+    private static final String STATE_INDEX = "state_index", STATE_POSITION = "state_position",
+            STATE_CLIP_START = "state_clip_start", STATE_CLIP_END = "state_clip_end";
+
+    /** A save outlives the screen it started on (rotation, leaving), so these are not per activity. */
+    private static final AtomicBoolean cutting = new AtomicBoolean(false);
+    private static ViewerActivity active;
 
     public static void open(Activity from, List<StatusItem> items, int index) {
         ViewerSession.items = new ArrayList<>(items);
@@ -81,9 +92,8 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
     private long durationMs;
     private boolean userSeeking;
     private boolean kept; // the current item is (now) in the library
-    private final AtomicBoolean cutting = new AtomicBoolean(false);
-    private final AtomicBoolean cancelCut = new AtomicBoolean(false);
-    private int frameToken;
+    private boolean favouriting;
+    private volatile int frameToken;
 
     private final Runnable tick = new Runnable() {
         @Override
@@ -102,6 +112,7 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
             return;
         }
         setContentView(R.layout.activity_viewer);
+        active = this;
         View root = findViewById(R.id.viewer_root);
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, w) -> {
             Insets bars = w.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
@@ -128,6 +139,9 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
 
         player = new ExoPlayer.Builder(this).build();
         player.setRepeatMode(Player.REPEAT_MODE_OFF);
+        // Pause other audio (and for calls), and stop when headphones are unplugged.
+        player.setAudioAttributes(AudioAttributes.DEFAULT, true);
+        player.setHandleAudioBecomingNoisy(true);
         player.addListener(new Player.Listener() {
             @Override
             public void onPlaybackStateChanged(int s) {
@@ -162,8 +176,10 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
                 show(position);
             }
         });
-        int start = Math.min(getIntent().getIntExtra(EXTRA_INDEX, 0), items.size() - 1);
-        pager.setCurrentItem(Math.max(0, start), false);
+        int start = getIntent().getIntExtra(EXTRA_INDEX, 0);
+        if (savedInstanceState != null) start = savedInstanceState.getInt(STATE_INDEX, start);
+        start = Math.max(0, Math.min(start, items.size() - 1));
+        pager.setCurrentItem(start, false);
         if (start == 0) show(0);
 
         findViewById(R.id.viewer_back).setOnClickListener(v -> finish());
@@ -194,6 +210,25 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
             updateRangeText();
             if (fromUser && durationMs > 0) player.seekTo((long) (s * durationMs));
         });
+        if (savedInstanceState != null) restorePlayback(savedInstanceState);
+    }
+
+    private void restorePlayback(Bundle state) {
+        StatusItem item = item();
+        if (item == null || !item.isVideo()) return;
+        clip.setRange(state.getFloat(STATE_CLIP_START, 0f), state.getFloat(STATE_CLIP_END, 1f));
+        player.seekTo(state.getLong(STATE_POSITION, 0));
+        updateRangeText();
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (player == null) return;
+        outState.putInt(STATE_INDEX, current);
+        outState.putLong(STATE_POSITION, player.getCurrentPosition());
+        outState.putFloat(STATE_CLIP_START, clip.start());
+        outState.putFloat(STATE_CLIP_END, clip.end());
     }
 
     @Override
@@ -211,7 +246,8 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
 
     @Override
     protected void onDestroy() {
-        cancelCut.set(true);
+        if (active == this) active = null;
+        frameToken++;
         main.removeCallbacksAndMessages(null);
         if (player != null) player.release();
         super.onDestroy();
@@ -234,7 +270,7 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
         title.setText(UiBits.title(c, item).replaceAll(" · .*$", ""));
         String when = item.isFromLibrary()
                 ? getString(R.string.kept_on, DateFormat.getDateInstance(DateFormat.MEDIUM).format(new Date(item.keptAtMs)))
-                : getString(R.string.viewed_today, DateFormat.getTimeInstance(DateFormat.SHORT).format(new Date(item.modifiedMs)));
+                : viewedText(item.modifiedMs);
         sub.setText(getString(R.string.viewer_position, position + 1, items.size(), when));
 
         boolean video = item.isVideo();
@@ -253,6 +289,13 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
             onDurationKnown();
         }
         renderState();
+    }
+
+    private String viewedText(long ms) {
+        String time = DateFormat.getTimeInstance(DateFormat.SHORT).format(new Date(ms));
+        if (DateUtils.isToday(ms)) return getString(R.string.viewed_today, time);
+        if (DateUtils.isToday(ms + DateUtils.DAY_IN_MILLIS)) return getString(R.string.viewed_yesterday, time);
+        return getString(R.string.viewed_on, DateFormat.getDateInstance(DateFormat.MEDIUM).format(new Date(ms)));
     }
 
     /** Hooks the single player to the PlayerView of the page on screen (and detaches it elsewhere). */
@@ -286,12 +329,15 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
         favourite.setVisibility(View.VISIBLE);
         favourite.setImageResource(item.favourite ? R.drawable.ic_star_filled : R.drawable.ic_star);
         favourite.setContentDescription(getString(item.favourite ? R.string.remove_favourite : R.string.add_favourite));
+        favourite.setEnabled(!favouriting);
         delete.setVisibility(library ? View.VISIBLE : View.GONE);
 
         boolean video = item.isVideo();
-        keep.setText(kept ? R.string.kept_pill : (video ? R.string.keep_clip : R.string.keep));
+        boolean busy = cutting.get();
+        keep.setText(kept ? R.string.kept_pill : busy ? R.string.preparing : (video ? R.string.keep_clip : R.string.keep));
         keep.setIconResource(kept ? R.drawable.ic_check : R.drawable.ic_bookmark);
-        keep.setEnabled(!kept);
+        keep.setEnabled(!kept && !busy);
+        findViewById(R.id.viewer_whole).setEnabled(!busy);
         findViewById(R.id.viewer_whole).setVisibility(video && !kept ? View.VISIBLE : View.GONE);
         clip.setVisibility(video && !kept ? View.VISIBLE : View.GONE);
         range.setVisibility(video && !kept ? View.VISIBLE : View.GONE);
@@ -374,19 +420,20 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
     private void loadFrames(final StatusItem item) {
         final int token = ++frameToken;
         final Context app = getApplicationContext();
-        Bg.load(() -> {
+        Bg.loadSlow(() -> {
             List<Bitmap> out = new ArrayList<>();
+            if (token != frameToken) return out;
             MediaMetadataRetriever r = new MediaMetadataRetriever();
             try {
                 r.setDataSource(app, Uri.parse(item.playableUri()));
                 String d = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
                 long dur = d == null ? 0 : Long.parseLong(d);
-                for (int i = 0; i < FRAMES && dur > 0; i++) {
+                if (dur > 0) item.durationMs = dur;
+                for (int i = 0; i < FRAMES && dur > 0 && token == frameToken; i++) {
                     long at = (long) ((i + 0.5f) / FRAMES * dur) * 1000L;
                     Bitmap b = VideoClipper.frameAt(r, at, 120);
                     if (b != null) out.add(b);
                 }
-                if (dur > 0) item.durationMs = dur;
             } catch (Exception ignored) {
             } finally {
                 try {
@@ -413,33 +460,38 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
         final Context app = getApplicationContext();
         final boolean cut = item.isVideo() && !whole && !isWhole();
         final long s = clipStartMs(), e = clipEndMs();
+        // Built now: this screen may be gone when the save ends.
+        final String saved = cut ? getString(R.string.clip_saved, TimeLeft.clock(e - s))
+                : getString(R.string.kept_snack_one, UiBits.size(app, item.sizeBytes));
+        final String failed = getString(cut ? R.string.clip_failed : R.string.keep_failed);
         cutting.set(true);
-        cancelCut.set(false);
-        keep.setEnabled(false);
-        keep.setText(R.string.preparing);
-        Bg.load(() -> cut ? KeepManager.keepClip(app, item, s, e, cancelCut) : KeepManager.keepOne(app, item, KeptStore.ORIGIN_MANUAL), id -> {
+        renderState();
+        Bg.load(() -> cut ? KeepManager.keepClip(app, item, s, e, new AtomicBoolean()) : KeepManager.keepOne(app, item, KeptStore.ORIGIN_MANUAL), id -> {
             cutting.set(false);
-            if (isFinishing()) return;
-            View root = findViewById(R.id.viewer_root);
-            if (id == null || id == -1) {
-                Snackbar.make(root, cut ? R.string.clip_failed : R.string.keep_failed, Snackbar.LENGTH_LONG).show();
-                renderState();
-                return;
+            boolean ok = id != null && id != -1;
+            if (ok && !cut) item.kept = true;
+            ViewerActivity screen = active;
+            if (screen == null || screen.isFinishing()) {
+                Toast.makeText(app, ok ? saved : failed, Toast.LENGTH_SHORT).show();
+            } else {
+                screen.onKeepDone(item, ok ? saved : failed);
             }
-            if (!cut) {
-                kept = true;
-                item.kept = true;
-            }
-            Snackbar.make(root, cut ? getString(R.string.clip_saved, TimeLeft.clock(e - s)) : getString(R.string.kept_snack_one, UiBits.size(app, item.sizeBytes)), Snackbar.LENGTH_SHORT).show();
-            renderState();
         });
+    }
+
+    private void onKeepDone(StatusItem item, String message) {
+        if (item() == item) kept = item.kept;
+        Snackbar.make(findViewById(R.id.viewer_root), message, Snackbar.LENGTH_SHORT).show();
+        renderState();
     }
 
     private void toggleFavourite() {
         final StatusItem item = item();
-        if (item == null) return;
+        if (item == null || favouriting) return;
         final Context app = getApplicationContext();
         final boolean next = !item.favourite;
+        favouriting = true;
+        favourite.setEnabled(false);
         Bg.load(() -> {
             long id = item.keptId;
             if (id < 0) {
@@ -452,12 +504,14 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
             KeptStore.get(app).setFavourite(id, next);
             return true;
         }, ok -> {
-            if (isFinishing()) return;
-            if (ok != null && ok) {
-                item.favourite = next;
-                kept = true;
-            } else {
+            favouriting = false;
+            boolean done = ok != null && ok;
+            if (done) item.favourite = next;
+            if (isFinishing() || isDestroyed()) return;
+            if (!done) {
                 Snackbar.make(findViewById(R.id.viewer_root), R.string.keep_failed, Snackbar.LENGTH_SHORT).show();
+            } else if (item() == item) {
+                kept = true;
             }
             renderState();
         });
@@ -471,7 +525,10 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.delete_kept, (d, w) -> {
                     final Context app = getApplicationContext();
-                    Bg.run(() -> KeepManager.remove(app, item));
+                    final String failed = getString(R.string.delete_failed_some, 1);
+                    Bg.load(() -> KeepManager.remove(app, item), ok -> {
+                        if (ok == null || !ok) Toast.makeText(app, failed, Toast.LENGTH_LONG).show();
+                    });
                     int at = current;
                     items.remove(at);
                     if (items.isEmpty()) {
@@ -515,13 +572,19 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
         @Override
         public void onBindViewHolder(@NonNull PageHolder h, int position) {
             StatusItem item = items.get(position);
-            UiBits.thumb(h.image, item);
+            // Not UiBits.thumb: tiles crop, the viewer must show the whole picture.
+            Glide.with(h.image)
+                    .load(Uri.parse(item.playableUri()))
+                    .fitCenter()
+                    .diskCacheStrategy(DiskCacheStrategy.RESOURCE)
+                    .into(h.image);
             h.video = item.isVideo();
             h.showPlayButton(false);
             h.bindPlayer(position == current ? player : null);
             h.play.setOnClickListener(v -> togglePlay());
             h.player.setOnClickListener(v -> togglePlay());
-            h.image.setContentDescription(null);
+            h.image.setContentDescription(h.video ? null : getString(R.string.photo));
+            h.image.setImportantForAccessibility(h.video ? View.IMPORTANT_FOR_ACCESSIBILITY_NO : View.IMPORTANT_FOR_ACCESSIBILITY_YES);
         }
 
         @Override
@@ -549,6 +612,8 @@ public class ViewerActivity extends LocalizationActivity implements HandlesInset
             image = v.findViewById(R.id.page_image);
             player = v.findViewById(R.id.page_player);
             play = v.findViewById(R.id.page_play);
+            // The XML attribute only works from Android 12.
+            v.findViewById(R.id.page_frame).setClipToOutline(true);
         }
 
         void bindPlayer(ExoPlayer p) {

@@ -5,9 +5,11 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -24,8 +26,10 @@ import com.softwares.bannari.whatstouch.utils.Bg;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** "Status folders": what is found, connected or missing, plus a picker that opens in the right place. */
 public class FoldersActivity extends LocalizationActivity implements HandlesInsets, FolderConnector.Callback {
@@ -34,6 +38,7 @@ public class FoldersActivity extends LocalizationActivity implements HandlesInse
 
     private FolderConnector connector;
     private final Map<WhatsappType, Integer> counts = new EnumMap<>(WhatsappType.class);
+    private final Set<WhatsappType> missing = EnumSet.noneOf(WhatsappType.class);
     private LinearLayout rows;
     private View alert;
     private TextView alertText, crumb;
@@ -58,10 +63,33 @@ public class FoldersActivity extends LocalizationActivity implements HandlesInse
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
-        findViewById(R.id.folders_back).setOnClickListener(v -> finish());
-        findViewById(R.id.folders_open_picker).setOnClickListener(v -> connector.connect(nextToConnect()));
+        // During first run there is nothing behind this screen: Back goes to Today, not out of the app.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(onboarding) {
+            @Override
+            public void handleOnBackPressed() {
+                openMain();
+            }
+        });
+        findViewById(R.id.folders_back).setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        findViewById(R.id.folders_open_picker).setOnClickListener(v -> {
+            if (!StatusRepository.isInstalled(this, WhatsappType.NormalWhatsapp)
+                    && !StatusRepository.isInstalled(this, WhatsappType.BusinessWhatsapp)) {
+                Toast.makeText(this, R.string.folders_install_first, Toast.LENGTH_LONG).show();
+            } else {
+                connector.connect(nextToConnect());
+            }
+        });
         findViewById(R.id.folders_disconnect).setOnClickListener(v -> askDisconnect());
-        crumb.setText(getString(R.string.folders_picker_crumb, WhatsappType.NormalWhatsapp.getPackageName()));
+        boolean businessOnly = !StatusRepository.isInstalled(this, WhatsappType.NormalWhatsapp)
+                && StatusRepository.isInstalled(this, WhatsappType.BusinessWhatsapp);
+        crumb.setText(businessOnly
+                ? getString(R.string.folders_picker_crumb_business, WhatsappType.BusinessWhatsapp.getPackageName())
+                : getString(R.string.folders_picker_crumb, WhatsappType.NormalWhatsapp.getPackageName()));
+    }
+
+    private void openMain() {
+        startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
+        finish();
     }
 
     @Override
@@ -72,7 +100,7 @@ public class FoldersActivity extends LocalizationActivity implements HandlesInse
 
     private WhatsappType nextToConnect() {
         for (WhatsappType t : new WhatsappType[]{WhatsappType.NormalWhatsapp, WhatsappType.BusinessWhatsapp}) {
-            if (StatusRepository.isInstalled(this, t) && !StatusRepository.isConnected(this, t)) return t;
+            if (StatusRepository.isInstalled(this, t) && (!StatusRepository.isConnected(this, t) || missing.contains(t))) return t;
         }
         return WhatsappType.NormalWhatsapp;
     }
@@ -83,13 +111,17 @@ public class FoldersActivity extends LocalizationActivity implements HandlesInse
         Bg.load(() -> {
             Map<WhatsappType, Integer> result = new EnumMap<>(WhatsappType.class);
             for (WhatsappType t : WhatsappType.values()) {
-                if (StatusRepository.isConnected(this, t)) result.put(t, StatusRepository.load(this, t).size());
+                if (!StatusRepository.isConnected(this, t)) continue;
+                // -1: connected on paper, but the folder is gone.
+                result.put(t, StatusRepository.isFolderMissing(this, t) ? -1 : StatusRepository.load(this, t).size());
             }
             return result;
         }, result -> {
             if (result == null || token != loadToken || isFinishing()) return;
             counts.clear();
             counts.putAll(result);
+            missing.clear();
+            for (Map.Entry<WhatsappType, Integer> e : result.entrySet()) if (e.getValue() < 0) missing.add(e.getKey());
             render();
         });
     }
@@ -106,12 +138,12 @@ public class FoldersActivity extends LocalizationActivity implements HandlesInse
             title.setText(titleOf(t));
             boolean connected = StatusRepository.isConnected(this, t);
             boolean installed = StatusRepository.isInstalled(this, t);
-            if (connected) {
+            if (connected && !missing.contains(t)) {
                 Integer n = counts.get(t);
                 sub.setText(n == null ? getString(R.string.folder_connected_counting)
                         : n == 1 ? getString(R.string.folder_connected_one) : getString(R.string.folder_connected_count, n));
                 on.setVisibility(View.VISIBLE);
-            } else if (StatusRepository.wasConnectedBefore(this, t)) {
+            } else if (connected || StatusRepository.wasConnectedBefore(this, t)) {
                 sub.setText(R.string.folder_reset);
                 action.setText(R.string.folder_reconnect);
                 action.setVisibility(View.VISIBLE);
@@ -129,6 +161,9 @@ public class FoldersActivity extends LocalizationActivity implements HandlesInse
             action.setOnClickListener(v -> connector.connect(t));
             rows.addView(row);
         }
+        boolean picked = false;
+        for (WhatsappType t : WhatsappType.values()) picked |= StatusRepository.storedTree(this, t) != null;
+        findViewById(R.id.folders_disconnect).setVisibility(picked ? View.VISIBLE : View.GONE);
     }
 
     private String titleOf(WhatsappType t) {
@@ -168,9 +203,9 @@ public class FoldersActivity extends LocalizationActivity implements HandlesInse
     @Override
     public void onConnected(@NonNull WhatsappType type) {
         alert.setVisibility(View.GONE);
+        missing.remove(type);
         if (onboarding) {
-            startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
-            finish();
+            openMain();
         } else {
             refresh();
         }
@@ -181,6 +216,9 @@ public class FoldersActivity extends LocalizationActivity implements HandlesInse
         alertText.setText(androidx.core.text.HtmlCompat.fromHtml("<b>" + getString(R.string.folders_wrong_title) + "</b> "
                 + getString(R.string.folders_wrong_body), androidx.core.text.HtmlCompat.FROM_HTML_MODE_COMPACT));
         alert.setVisibility(View.VISIBLE);
+        // It sits below the fold on small phones.
+        ScrollView scroll = findViewById(R.id.folders_scroll);
+        scroll.post(() -> scroll.smoothScrollTo(0, alert.getBottom()));
         alert.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_ANNOUNCEMENT);
     }
 

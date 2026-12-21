@@ -136,6 +136,26 @@ public final class KeptStore extends SQLiteOpenHelper {
         getWritableDatabase().delete(T, "_id=?", new String[]{String.valueOf(id)});
     }
 
+    /** Records that a kept copy now lives somewhere else. */
+    public synchronized void setLocation(long id, String keptUri, boolean inGallery) {
+        ContentValues v = new ContentValues();
+        v.put("uri", keptUri);
+        v.put("in_gallery", inGallery ? 1 : 0);
+        getWritableDatabase().update(T, v, "_id=?", new String[]{String.valueOf(id)});
+    }
+
+    /** Ids of copies that exist only inside the app, so uninstalling Lumen deletes them. */
+    public synchronized Set<Long> appOnlyIds() {
+        Set<Long> out = new HashSet<>();
+        Cursor c = getReadableDatabase().query(T, new String[]{"_id"}, "in_gallery=0", null, null, null, null);
+        try {
+            while (c.moveToNext()) out.add(c.getLong(0));
+        } finally {
+            c.close();
+        }
+        return out;
+    }
+
     public synchronized void setFavourite(long id, boolean on) {
         ContentValues v = new ContentValues();
         v.put("favourite", on ? 1 : 0);

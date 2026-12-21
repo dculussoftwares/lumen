@@ -2,8 +2,8 @@ package com.softwares.bannari.whatstouch.tasks;
 
 import android.content.Context;
 
-import androidx.work.Constraints;
 import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.ExistingWorkPolicy;
 import androidx.work.OneTimeWorkRequest;
 import androidx.work.PeriodicWorkRequest;
 import androidx.work.WorkManager;
@@ -25,9 +25,8 @@ public final class BackgroundWork {
         LumenPrefs prefs = new LumenPrefs(app);
         WorkManager wm = WorkManager.getInstance(app);
         if (prefs.autoSave() || prefs.expiringAlert()) {
-            wm.enqueueUniquePeriodicWork(NAME, ExistingPeriodicWorkPolicy.KEEP,
+            wm.enqueueUniquePeriodicWork(NAME, ExistingPeriodicWorkPolicy.UPDATE,
                     new PeriodicWorkRequest.Builder(ScanWorker.class, 15, TimeUnit.MINUTES)
-                            .setConstraints(new Constraints.Builder().setRequiresStorageNotLow(true).build())
                             .build());
         } else {
             wm.cancelUniqueWork(NAME);
@@ -36,6 +35,14 @@ public final class BackgroundWork {
 
     /** Scan right now (used when a switch is turned on, so the person sees it work). */
     public static void scanNow(Context context) {
-        WorkManager.getInstance(context.getApplicationContext()).enqueue(new OneTimeWorkRequest.Builder(ScanWorker.class).build());
+        WorkManager.getInstance(context.getApplicationContext()).enqueueUniqueWork("lumen_scan_now",
+                ExistingWorkPolicy.APPEND_OR_REPLACE, new OneTimeWorkRequest.Builder(ScanWorker.class).build());
+    }
+
+    /** Keeps the urgent statuses; a second tap while this is running adds nothing. */
+    static void keepAll(Context context) {
+        WorkManager.getInstance(context.getApplicationContext()).enqueueUniqueWork("lumen_keep_all",
+                ExistingWorkPolicy.KEEP, new OneTimeWorkRequest.Builder(ScanWorker.class)
+                        .setInputData(ScanWorker.keepAllInput()).build());
     }
 }

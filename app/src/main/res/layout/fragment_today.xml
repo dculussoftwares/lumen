@@ -12,6 +12,7 @@
         android:overScrollMode="ifContentScrolls">
 
         <LinearLayout
+            android:id="@+id/today_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -20,7 +21,8 @@
             <!-- Header -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
                 android:layout_marginTop="18dp"
                 android:gravity="center_vertical"
                 android:paddingStart="20dp"
@@ -111,7 +113,7 @@
             <LinearLayout
                 android:id="@+id/today_tabs"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/lumen_tab_height"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="12dp"
                 android:layout_marginEnd="20dp"
@@ -185,7 +187,7 @@
                         android:id="@+id/hero_keep_all"
                         style="@style/Lumen.Button.OnHero"
                         android:layout_width="match_parent"
-                        android:layout_height="@dimen/lumen_pill_height"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="20dp"
                         app:icon="@drawable/ic_bookmark" />
                 </LinearLayout>
@@ -226,7 +228,8 @@
                         android:id="@+id/today_see_all"
                         style="@style/Lumen.Text.Link"
                         android:layout_width="wrap_content"
-                        android:layout_height="@dimen/lumen_touch"
+                        android:layout_height="wrap_content"
+                        android:minHeight="@dimen/lumen_touch"
                         android:background="?attr/selectableItemBackground"
                         android:gravity="center_vertical|end"
                         android:minWidth="@dimen/lumen_touch" />
@@ -336,7 +339,7 @@
                     android:id="@+id/empty_button"
                     style="@style/Lumen.Button"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/lumen_pill_height"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
                     app:icon="@drawable/ic_arrow_right" />
             </LinearLayout>
@@ -443,7 +446,8 @@
                     android:id="@+id/alert_turn_on"
                     style="@style/Lumen.Text.Link"
                     android:layout_width="wrap_content"
-                    android:layout_height="@dimen/lumen_touch"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/lumen_touch"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center"
                     android:minWidth="@dimen/lumen_touch"

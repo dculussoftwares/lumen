@@ -73,6 +73,26 @@ public final class StatusRepository {
         return !directDirs(type).isEmpty();
     }
 
+    /**
+     * True when the grant is still held but the folder behind it is gone (WhatsApp reinstalled or
+     * moved), so it needs connecting again. Only a definite "not there" counts.
+     */
+    public static boolean isFolderMissing(Context context, WhatsappType type) {
+        if (!directDirs(type).isEmpty() || !hasTreeAccess(context, type)) return false;
+        try {
+            Uri tree = Uri.parse(storedTree(context, type));
+            String docId = context.getSharedPreferences(WHATSAPP_URIS, MODE_PRIVATE)
+                    .getString(folderKey(type), DocumentsContract.getTreeDocumentId(tree));
+            try (Cursor c = context.getContentResolver().query(DocumentsContract.buildDocumentUriUsingTree(tree, docId),
+                    new String[]{DocumentsContract.Document.COLUMN_DOCUMENT_ID}, null, null, null)) {
+                return c == null || !c.moveToFirst();
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "folder check failed", e);
+            return false;
+        }
+    }
+
     /** Android 9 and older: the status folders readable as plain files (needs storage permission). */
     private static List<File> directDirs(WhatsappType type) {
         List<File> out = new ArrayList<>();
@@ -173,6 +193,18 @@ public final class StatusRepository {
         }
     }
 
+    /** Fills in lengths read earlier; false when some video still needs {@link #hydrateDurations}. */
+    public static boolean fillKnownDurations(List<StatusItem> items) {
+        boolean all = true;
+        for (StatusItem item : items) {
+            if (!item.isVideo() || item.durationMs > 0) continue;
+            Long cached = DURATIONS.get(item.uri);
+            if (cached == null) all = false;
+            else item.durationMs = cached;
+        }
+        return all;
+    }
+
     private static final java.util.Map<String, Long> DURATIONS = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static void listFiles(File dir, WhatsappType type, List<StatusItem> out) {
@@ -228,8 +260,8 @@ public final class StatusRepository {
         if (name == null) return null;
         String n = name.toLowerCase(Locale.ROOT);
         if (n.startsWith(".")) return null;
-        if (n.endsWith(".jpg") || n.endsWith(".jpeg") || n.endsWith(".png") || n.endsWith(".webp")) return MediaType.PHOTO;
-        if (n.endsWith(".mp4") || n.endsWith(".avi") || n.endsWith(".mkv") || n.endsWith(".gif") || n.endsWith(".3gp")) return MediaType.VIDEO;
+        if (n.endsWith(".jpg") || n.endsWith(".jpeg") || n.endsWith(".png") || n.endsWith(".webp") || n.endsWith(".gif")) return MediaType.PHOTO;
+        if (n.endsWith(".mp4") || n.endsWith(".avi") || n.endsWith(".mkv") || n.endsWith(".3gp")) return MediaType.VIDEO;
         if (mime != null) {
             if (mime.startsWith("image/")) return MediaType.PHOTO;
             if (mime.startsWith("video/")) return MediaType.VIDEO;

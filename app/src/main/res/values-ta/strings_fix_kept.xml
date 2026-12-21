@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kept_app_only_count">%1$d Lumen-க்குள் மட்டும் உள்ளன. ஆப்பை அகற்றினால் அழிந்துவிடும்.</string>
+    <string name="kept_app_only">Lumen-க்குள் மட்டும் சேமிக்கப்பட்டது, கேலரியில் இல்லை</string>
+    <string name="only_in_app">Lumen-க்குள் மட்டும்</string>
+    <string name="move_to_gallery">கேலரிக்கு நகர்த்து</string>
+    <string name="moved_to_gallery">%1$d கேலரிக்கு நகர்த்தப்பட்டது</string>
+    <string name="move_to_gallery_failed">%1$d நகர்த்த முடியவில்லை. சேமிப்பிடத்தையும் அனுமதியையும் சரிபார்க்கவும்.</string>
+    <string name="delete_failed_some">%1$d நீக்க முடியவில்லை. அவை சேமித்தவையில் உள்ளன.</string>
+</resources>

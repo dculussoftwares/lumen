@@ -3,9 +3,12 @@ package com.softwares.bannari.whatstouch;
 import android.Manifest;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
+import android.content.ComponentName;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
 
@@ -13,6 +16,8 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.IntentSenderRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -30,9 +35,12 @@ import com.google.android.play.core.install.model.AppUpdateType;
 import com.google.android.play.core.install.model.InstallStatus;
 import com.google.android.play.core.install.model.UpdateAvailability;
 import com.google.firebase.analytics.FirebaseAnalytics;
+import com.softwares.bannari.whatstouch.ads.AppOpenManager;
 import com.softwares.bannari.whatstouch.data.LumenPrefs;
+import com.softwares.bannari.whatstouch.data.StatusRepository;
 import com.softwares.bannari.whatstouch.helpers.HandlesInsets;
 import com.softwares.bannari.whatstouch.models.Constants;
+import com.softwares.bannari.whatstouch.models.WhatsappType;
 import com.softwares.bannari.whatstouch.notify.Notifications;
 import com.softwares.bannari.whatstouch.tasks.BackgroundWork;
 import com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast;
@@ -42,19 +50,18 @@ import com.softwares.bannari.whatstouch.ui.TodayFragment;
 import com.softwares.bannari.whatstouch.ui.YouFragment;
 import com.softwares.bannari.whatstouch.view.NavBar;
 import com.suddenh4x.ratingdialog.AppRating;
-import com.suddenh4x.ratingdialog.buttons.ConfirmButtonClickListener;
-import com.suddenh4x.ratingdialog.preferences.MailSettings;
-import com.suddenh4x.ratingdialog.preferences.RatingThreshold;
 
 /*OMM NAMA SHIVAYA,PARAVATHY,BANNARI AMMAN,AMMAN,OMM MURUGA,VINAYAGA,BHARAMA,VISHNU,KRISHANA,DURGAI,MUTHU MUNIYAPA,ANANAITHU KADAVULGALUM THUNAI*/
 
 /** Hosts the four tabs: Today, Kept, Long video and You. */
 public class MainActivity extends LocalizationActivity implements HandlesInsets {
     public static final String EXTRA_TAB = "tab";
+    public static final String EXTRA_FROM_NOTIFICATION = "from_notification";
     public static final int TAB_TODAY = 0, TAB_KEPT = 1, TAB_STUDIO = 2, TAB_YOU = 3;
     private static final String[] TAGS = {"today", "kept", "studio", "you"};
     private static final String[] EVENTS = {"Today_Tab", "Kept_Tab", "Studio_Tab", "You_Tab"};
     public static final String TAG = "OMM";
+    private static final long UPDATE_PROMPT_GAP_MS = 3L * 24 * 60 * 60 * 1000;
 
     private FirebaseAnalytics analytics;
     private NavBar nav;
@@ -69,6 +76,12 @@ public class MainActivity extends LocalizationActivity implements HandlesInsets 
             });
     private final ActivityResultLauncher<String[]> storagePermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), result -> {
+            });
+
+    private final ActivityResultLauncher<String> notificationPermission =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) BackgroundWork.scanNow(this);
+                else showNotificationsBlocked();
             });
 
     @Override
@@ -91,20 +104,16 @@ public class MainActivity extends LocalizationActivity implements HandlesInsets 
         int start = getIntent().getIntExtra(EXTRA_TAB, TAB_TODAY);
         if (savedInstanceState != null) start = savedInstanceState.getInt("tab", start);
         show(start);
+        skipAdAfterNotification(getIntent());
 
+        // Google's in-app review card, the same for everyone. Not counted again on rotation or theme change.
+        if (savedInstanceState != null) return;
         new AppRating.Builder(this)
                 .setMinimumLaunchTimes(Constants.REVIEW_MINIMUM_LAUNCH_TIMES)
                 .setMinimumDays(Constants.REVIEW_MINIMUM_DAYS)
                 .setMinimumLaunchTimesToShowAgain(Constants.REVIEW_MINIMUM_LAUNCH_TIMES_TO_SHOW_AGAIN)
                 .setMinimumDaysToShowAgain(Constants.REVIEW_MINIMUM_DAYS_TO_SHOW_AGAIN)
-                .setRatingThreshold(RatingThreshold.FOUR)
-                .setConfirmButtonClickListener((ConfirmButtonClickListener) v -> {
-                    Bundle b = new Bundle();
-                    b.putString("value", String.valueOf(v));
-                    analytics.logEvent("in_app_ratings", b);
-                })
-                .setMailSettingsForFeedbackDialog(new MailSettings(Constants.REVIEW_FEEDBACK_EMAIL_ADDRESS,
-                        Constants.REVIEW_FEEDBACK_EMAIL_SUBJECT, Constants.REVIEW_FEEDBACK_EMAIL_TEXT, Constants.REVIEW_FEEDBACK_EMAIL_ERROR))
+                .useGoogleInAppReview()
                 .showIfMeetsConditions();
     }
 
@@ -112,6 +121,7 @@ public class MainActivity extends LocalizationActivity implements HandlesInsets 
     protected void onNewIntent(@NonNull Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        skipAdAfterNotification(intent);
         if (intent.hasExtra(EXTRA_TAB)) show(intent.getIntExtra(EXTRA_TAB, TAB_TODAY));
     }
 
@@ -119,6 +129,54 @@ public class MainActivity extends LocalizationActivity implements HandlesInsets 
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putInt("tab", current);
+    }
+
+    private void skipAdAfterNotification(Intent intent) {
+        if (!intent.getBooleanExtra(EXTRA_FROM_NOTIFICATION, false)) return;
+        intent.removeExtra(EXTRA_FROM_NOTIFICATION);
+        AppOpenManager.skipNext();
+    }
+
+    /** Leaving for a picker, share sheet or settings: coming back must not bring an ad. */
+    @Override
+    @SuppressWarnings("deprecation")
+    public void startActivityForResult(@NonNull Intent intent, int requestCode, @Nullable Bundle options) {
+        ComponentName target = intent.getComponent();
+        if (target == null || !getPackageName().equals(target.getPackageName())) AppOpenManager.skipNext();
+        super.startActivityForResult(intent, requestCode, options);
+    }
+
+    /** Not while someone is in the middle of cutting a long video. */
+    public boolean allowsAppOpenAd() {
+        return current != TAB_STUDIO;
+    }
+
+    /**
+     * The expiring-soon alert is on by default, so ask for the Android 13+ permission it needs, once,
+     * after a status folder is connected. Later asks happen from the switches.
+     */
+    private void askForNotifications() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return;
+        LumenPrefs prefs = prefs();
+        if (prefs.notificationAsked() || !prefs.expiringAlert()
+                || ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        for (WhatsappType t : WhatsappType.values()) {
+            if (StatusRepository.isConnected(this, t)) {
+                prefs.setNotificationAsked();
+                notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
+                return;
+            }
+        }
+    }
+
+    private void showNotificationsBlocked() {
+        Snackbar.make(findViewById(R.id.main_root), R.string.notifications_blocked, Snackbar.LENGTH_LONG)
+                .setAnchorView(nav)
+                .setAction(R.string.open_settings, v -> startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName())))
+                .show();
     }
 
     /** Switch tab programmatically (used by "See all" style links). */
@@ -174,9 +232,9 @@ public class MainActivity extends LocalizationActivity implements HandlesInsets 
         ViewCompat.requestApplyInsets(root);
     }
 
-    /** Only Android 9 and older still read status folders directly and write to Pictures. */
+    /** Android 9 and older read status folders directly; Android 10 needs it to import old saves. */
     private void requestLegacyStoragePermission() {
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.P) return;
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.Q) return;
         storagePermissionLauncher.launch(new String[]{
                 Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE});
     }
@@ -202,7 +260,10 @@ public class MainActivity extends LocalizationActivity implements HandlesInsets 
         appUpdateManager.getAppUpdateInfo().addOnSuccessListener(info -> {
             if (!isFinishing() && !isDestroyed()
                     && info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
-                    && info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)) {
+                    && info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)
+                    // A "no thanks" holds for a few days.
+                    && System.currentTimeMillis() - prefs().updatePromptAt() > UPDATE_PROMPT_GAP_MS) {
+                prefs().setUpdatePromptAt(System.currentTimeMillis());
                 appUpdateManager.startUpdateFlowForResult(info, appUpdateLauncher,
                         AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build());
             }
@@ -220,6 +281,7 @@ public class MainActivity extends LocalizationActivity implements HandlesInsets 
     @Override
     protected void onResume() {
         super.onResume();
+        askForNotifications();
         if (appUpdateManager != null) {
             appUpdateManager.getAppUpdateInfo().addOnSuccessListener(info -> {
                 if (info.installStatus() == InstallStatus.DOWNLOADED) showUpdateReadySnackbar();

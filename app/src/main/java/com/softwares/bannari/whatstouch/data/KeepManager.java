@@ -1,18 +1,22 @@
 package com.softwares.bannari.whatstouch.data;
 
+import android.Manifest;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.media.MediaScannerConnection;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.provider.OpenableColumns;
 import android.util.Log;
 import android.webkit.MimeTypeMap;
 
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 
 import com.softwares.bannari.whatstouch.models.Constants;
@@ -46,6 +50,10 @@ public final class KeepManager {
         public int skipped;
         public int failed;
         public long bytes;
+        /** Kept, but only inside the app although "Show in phone gallery" is on. */
+        public int appOnly;
+        /** At least one failure was because the phone is out of space. */
+        public boolean noSpace;
     }
 
     private interface Src {
@@ -70,6 +78,7 @@ public final class KeepManager {
     public static Result keepAll(Context context, List<StatusItem> items, int origin) {
         Result r = new Result();
         KeptStore store = KeptStore.get(context);
+        boolean gallery = new LumenPrefs(context).showInGallery();
         for (StatusItem item : items) {
             if (item.kept || store.isKept(item.key())
                     || (origin == KeptStore.ORIGIN_AUTO && store.isDismissed(item.key()))) {
@@ -80,10 +89,12 @@ public final class KeepManager {
             if (id > 0) {
                 r.kept++;
                 r.bytes += item.sizeBytes;
+                if (gallery && store.appOnlyIds().contains(id)) r.appOnly++;
             } else if (id == -2) {
                 r.skipped++;
             } else {
                 r.failed++;
+                if (!hasRoomFor(context, item.sizeBytes)) r.noSpace = true;
             }
         }
         return r;
@@ -93,6 +104,7 @@ public final class KeepManager {
     public static long keepOne(Context context, StatusItem item, int origin) {
         KeptStore store = KeptStore.get(context);
         if (store.isKept(item.key())) return -2;
+        if (!hasRoomFor(context, item.sizeBytes)) return -1;
         if (item.isVideo() && item.durationMs == 0) item.durationMs = VideoClipper.durationOf(context, Uri.parse(item.uri));
         Saved saved = null;
         try {
@@ -101,7 +113,15 @@ public final class KeepManager {
             Log.w(TAG, "keep failed for " + item.name, e);
         }
         if (saved == null) return -1;
-        long id = store.insert(item, saved.uri, origin, saved.inGallery, null);
+        long id;
+        try {
+            id = store.insert(item, saved.uri, origin, saved.inGallery, null);
+        } catch (RuntimeException e) {
+            // For example a full disk: don't leave a copy that nothing points to.
+            Log.w(TAG, "could not record " + item.name, e);
+            discard(context, saved.uri);
+            return -1;
+        }
         if (id < 0) {
             discard(context, saved.uri);
             return -2;
@@ -124,9 +144,7 @@ public final class KeepManager {
             if (saved == null) return -1;
             StatusItem clip = new StatusItem(item.uri, item.name, MediaType.VIDEO, item.modifiedMs, tmp.length(), item.source);
             clip.durationMs = Math.max(0, endMs - startMs);
-            long id = store.insert(clip, saved.uri, KeptStore.ORIGIN_CLIP, saved.inGallery, key);
-            if (id < 0) discard(context, saved.uri);
-            return id < 0 ? -2 : id;
+            return recordClip(context, clip, saved, key);
         } catch (Exception e) {
             Log.w(TAG, "keepClip failed", e);
             return -1;
@@ -145,72 +163,128 @@ public final class KeepManager {
             if (saved == null) return -1;
             StatusItem item = new StatusItem(Uri.fromFile(file).toString(), displayName, MediaType.VIDEO, System.currentTimeMillis(), file.length(), null);
             item.durationMs = durationMs;
-            long id = store.insert(item, saved.uri, KeptStore.ORIGIN_CLIP, saved.inGallery, key);
-            if (id < 0) discard(context, saved.uri);
-            return id < 0 ? -2 : id;
+            return recordClip(context, item, saved, key);
         } catch (Exception e) {
             Log.w(TAG, "keepFile failed", e);
             return -1;
         }
     }
 
+    private static long recordClip(Context context, StatusItem item, Saved saved, String key) {
+        long id;
+        try {
+            id = KeptStore.get(context).insert(item, saved.uri, KeptStore.ORIGIN_CLIP, saved.inGallery, key);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "could not record " + item.name, e);
+            discard(context, saved.uri);
+            return -1;
+        }
+        if (id < 0) discard(context, saved.uri);
+        return id < 0 ? -2 : id;
+    }
+
+    /** False only when the phone clearly has too little free space for a file of this size. */
+    public static boolean hasRoomFor(Context context, long bytes) {
+        File root = context.getExternalFilesDir(null);
+        if (root == null) root = context.getFilesDir();
+        if (root == null || !root.exists()) return true;
+        return root.getUsableSpace() > Math.max(0, bytes) + 1024 * 1024;
+    }
+
     // ------------------------------------------------------------------ delete
 
-    /** Removes a kept copy from the phone and from the library. */
-    public static void remove(Context context, StatusItem item) {
+    /**
+     * Removes a kept copy from the phone and from the library.
+     *
+     * @return false when the file could not be deleted; the entry then stays in Kept
+     */
+    public static synchronized boolean remove(Context context, StatusItem item) {
+        if (item.keptId < 0) return false;
+        KeptStore store = KeptStore.get(context);
+        // The row knows where the file is now (it may have moved to the gallery since item was read).
+        // Never fall back to item.uri: for a status on Today that is WhatsApp's own file.
+        StatusItem row = store.byId(item.keptId);
+        String uri = row != null ? row.keptUri : item.keptUri;
+        // Dismiss first, so a scan running right now cannot auto-save it again.
+        store.dismiss(store.keyForId(item.keptId));
+        if (!discard(context, uri)) return false;
+        store.delete(item.keptId);
+        return true;
+    }
+
+    /** Forgets an entry whose file the system has already deleted for us. */
+    public static synchronized void forget(Context context, StatusItem item) {
         if (item.keptId < 0) return;
         KeptStore store = KeptStore.get(context);
-        String uri = item.keptUri;
-        if (uri == null) {
-            StatusItem row = store.byId(item.keptId);
-            uri = row != null ? row.keptUri : null;
-        }
-        // Never fall back to item.uri: for a status on Today that is WhatsApp's own file.
-        discard(context, uri);
-        String key = store.keyForId(item.keptId);
-        if (key != null) store.dismiss(key);
+        store.dismiss(store.keyForId(item.keptId));
         store.delete(item.keptId);
     }
 
-    static void discard(Context context, String uriString) {
-        if (uriString == null) return;
+    /** @return true when the file is gone */
+    static boolean discard(Context context, String uriString) {
+        if (uriString == null) return true;
         try {
             Uri uri = Uri.parse(uriString);
             if ("file".equals(uri.getScheme()) && uri.getPath() != null) {
-                //noinspection ResultOfMethodCallIgnored
-                new File(uri.getPath()).delete();
-            } else if (uri.getAuthority() != null && uri.getAuthority().startsWith(context.getPackageName())) {
-                File f = fileFromProviderUri(context, uri);
-                if (f != null) //noinspection ResultOfMethodCallIgnored
-                    f.delete();
-            } else {
-                context.getContentResolver().delete(uri, null, null);
+                File file = new File(uri.getPath());
+                if (file.exists()) {
+                    if (!file.delete() && file.exists()) return false;
+                } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && !canReadShared(context)) {
+                    return false;
+                }
+                // Tell the gallery, or it keeps showing a broken thumbnail.
+                MediaScannerConnection.scanFile(context, new String[]{file.getAbsolutePath()}, null, null);
+                return true;
             }
-        } catch (SecurityException e) {
-            Log.w(TAG, "Not allowed to delete " + uriString, e);
+            if (uri.getAuthority() != null && uri.getAuthority().startsWith(context.getPackageName())) {
+                File f = fileFromProviderUri(context, uri);
+                return f != null && (f.delete() || !f.exists());
+            }
+            return context.getContentResolver().delete(uri, null, null) > 0
+                    || presence(context, uriString) == Presence.MISSING;
         } catch (Exception e) {
+            // Includes SecurityException for a gallery file this install does not own.
             Log.w(TAG, "delete failed " + uriString, e);
+            return false;
         }
+    }
+
+    // ------------------------------------------------------------------ move
+
+    /** Moves a copy that lives only inside the app out to the phone gallery. */
+    public static synchronized boolean moveToGallery(Context context, long id) {
+        KeptStore store = KeptStore.get(context);
+        if (!store.appOnlyIds().contains(id)) return false;
+        StatusItem row = store.byId(id);
+        if (row == null || row.keptUri == null) return false;
+        Uri old = Uri.parse(row.keptUri);
+        File source = fileFromProviderUri(context, old);
+        if (source == null || !source.isFile() || !hasRoomFor(context, source.length())) return false;
+        Saved saved = null;
+        try (InputStream in = new FileInputStream(source)) {
+            saved = saveToGallery(context, in, source.getName(), mimeOf(source.getName(), row.type), row.isVideo());
+            if (saved == null || saved.bytes != source.length()) {
+                if (saved != null) discard(context, saved.uri);
+                return false;
+            }
+            // Point the entry at the new copy before the old one goes, so there is never no copy.
+            store.setLocation(id, saved.uri, true);
+        } catch (Exception e) {
+            Log.w(TAG, "move to gallery failed " + row.name, e);
+            if (saved != null) discard(context, saved.uri);
+            return false;
+        }
+        discard(context, row.keptUri);
+        return true;
     }
 
     // ------------------------------------------------------------------ checks
 
+    enum Presence {PRESENT, TRASHED, MISSING, UNKNOWN}
+
     /** False when the file was removed outside Lumen (for example from the gallery). */
     public static boolean exists(Context context, String uriString) {
-        if (uriString == null) return false;
-        try {
-            Uri uri = Uri.parse(uriString);
-            if ("file".equals(uri.getScheme())) return uri.getPath() != null && new File(uri.getPath()).exists();
-            if (uri.getAuthority() != null && uri.getAuthority().startsWith(context.getPackageName())) {
-                File f = fileFromProviderUri(context, uri);
-                return f != null && f.exists();
-            }
-            try (Cursor c = context.getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
-                return c != null && c.moveToFirst();
-            }
-        } catch (Exception e) {
-            return false;
-        }
+        return presence(context, uriString) == Presence.PRESENT;
     }
 
     /**
@@ -218,20 +292,50 @@ public final class KeepManager {
      * so a library entry is never forgotten because of a hiccup.
      */
     public static boolean isMissing(Context context, String uriString) {
-        if (uriString == null) return true;
+        return presence(context, uriString) == Presence.MISSING;
+    }
+
+    static Presence presence(Context context, String uriString) {
+        if (uriString == null) return Presence.MISSING;
         try {
             Uri uri = Uri.parse(uriString);
-            if ("file".equals(uri.getScheme())) return uri.getPath() == null || !new File(uri.getPath()).exists();
+            if ("file".equals(uri.getScheme())) {
+                if (uri.getPath() == null) return Presence.MISSING;
+                if (new File(uri.getPath()).exists()) return Presence.PRESENT;
+                // Without the permission (Android 7-9), or behind scoped storage (10+), "not there"
+                // may only mean "not allowed to look".
+                boolean canJudge = Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && canReadShared(context)
+                        && Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState());
+                return canJudge ? Presence.MISSING : Presence.UNKNOWN;
+            }
             if (uri.getAuthority() != null && uri.getAuthority().startsWith(context.getPackageName())) {
                 File f = fileFromProviderUri(context, uri);
-                return f != null && !f.exists();
+                if (f == null) return Presence.UNKNOWN;
+                return f.exists() ? Presence.PRESENT : Presence.MISSING;
+            }
+            if (!Environment.MEDIA_MOUNTED.equals(Environment.getExternalStorageState())) return Presence.UNKNOWN;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && MediaStore.AUTHORITY.equals(uri.getAuthority())) {
+                // Files in the gallery's trash are hidden from plain queries but can be restored.
+                Bundle args = new Bundle();
+                args.putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_INCLUDE);
+                try (Cursor c = context.getContentResolver().query(uri, new String[]{MediaStore.MediaColumns.IS_TRASHED}, args, null)) {
+                    if (c == null) return Presence.UNKNOWN;
+                    if (!c.moveToFirst()) return Presence.MISSING;
+                    return c.getInt(0) == 1 ? Presence.TRASHED : Presence.PRESENT;
+                }
             }
             try (Cursor c = context.getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
-                return c != null && !c.moveToFirst();
+                if (c == null) return Presence.UNKNOWN;
+                return c.moveToFirst() ? Presence.PRESENT : Presence.MISSING;
             }
         } catch (Exception e) {
-            return false;
+            return Presence.UNKNOWN;
         }
+    }
+
+    private static boolean canReadShared(Context context) {
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE)
+                == PackageManager.PERMISSION_GRANTED;
     }
 
     // ------------------------------------------------------------------ saving
@@ -242,7 +346,8 @@ public final class KeepManager {
                 if (in == null) return null;
                 Saved s = saveToGallery(context, in, name, mime, video);
                 if (s != null) return s;
-            } catch (IOException | SecurityException e) {
+            } catch (IOException | RuntimeException e) {
+                // MediaStore also throws IllegalState/IllegalArgumentException on some phones.
                 Log.w(TAG, "Shared folder not writable, keeping inside the app instead", e);
             }
         }
@@ -284,15 +389,9 @@ public final class KeepManager {
                 video ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_PICTURES), Constants.GALLERY_DIR);
         if (!dir.exists() && !dir.mkdirs()) return null;
         File dest = new File(dir, name);
-        try (OutputStream out = new FileOutputStream(dest)) {
-            long bytes = copy(in, out);
-            MediaScannerConnection.scanFile(context, new String[]{dest.getAbsolutePath()}, new String[]{mime}, null);
-            return new Saved(Uri.fromFile(dest).toString(), true, bytes);
-        } catch (IOException e) {
-            //noinspection ResultOfMethodCallIgnored
-            dest.delete();
-            throw e;
-        }
+        long bytes = writeWhole(in, dest);
+        MediaScannerConnection.scanFile(context, new String[]{dest.getAbsolutePath()}, new String[]{mime}, null);
+        return new Saved(Uri.fromFile(dest).toString(), true, bytes);
     }
 
     private static Saved saveToPrivate(Context context, InputStream in, String name) throws IOException {
@@ -300,14 +399,32 @@ public final class KeepManager {
         if (base == null) base = new File(context.getFilesDir(), Constants.PRIVATE_DIR);
         if (!base.exists() && !base.mkdirs()) return null;
         File dest = new File(base, name);
-        try (OutputStream out = new FileOutputStream(dest)) {
-            long bytes = copy(in, out);
+        long bytes = writeWhole(in, dest);
+        try {
             Uri uri = FileProvider.getUriForFile(context, context.getPackageName() + ".provider", dest);
             return new Saved(uri.toString(), false, bytes);
-        } catch (IOException e) {
+        } catch (RuntimeException e) {
             //noinspection ResultOfMethodCallIgnored
             dest.delete();
             throw e;
+        }
+    }
+
+    /** Writes under a temporary name first, so a half copy never carries the real one. */
+    private static long writeWhole(InputStream in, File dest) throws IOException {
+        File tmp = new File(dest.getPath() + ".tmp");
+        boolean done = false;
+        try {
+            long bytes;
+            try (OutputStream out = new FileOutputStream(tmp)) {
+                bytes = copy(in, out);
+            }
+            if (!tmp.renameTo(dest)) throw new IOException("Could not rename " + tmp.getName());
+            done = true;
+            return bytes;
+        } finally {
+            //noinspection ResultOfMethodCallIgnored
+            if (!done) tmp.delete();
         }
     }
 
@@ -349,7 +466,7 @@ public final class KeepManager {
     private static String newName(StatusItem item) {
         String ext = extensionOf(item.name);
         if (ext == null) ext = item.type == MediaType.VIDEO ? "mp4" : "jpg";
-        if (ext.equals("gif")) ext = "mp4";
+        
         return "Lumen_" + stamp() + "." + ext;
     }
 
