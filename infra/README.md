@@ -1,6 +1,6 @@
 # Lumen infrastructure
 
-Terraform for the Google Cloud project `lumen-status-saver` (Firebase Analytics and Crashlytics), the website and the GitHub environments.
+Terraform for the Google Cloud project `lumen-status-saver` (Firebase Analytics and Crashlytics) and the website.
 Applied by `.github/workflows/infra.yml`: plan on pull requests, apply on merge to `master`.
 
 | Module | Holds |
@@ -8,9 +8,8 @@ Applied by `.github/workflows/infra.yml`: plan on pull requests, apply on merge 
 | `seed` | Project, billing link, state bucket, keyless GitHub login, CI identities |
 | `gcp` | Firebase, the Android app, restrictions of its API key, budget alert |
 | `cloudflare` | The website's Worker and its custom domain |
-| `github` | The `prod` and `release` environments |
 
-Managed elsewhere: the `dculus.com` zone (`dculus-infra`), and the Play Console permissions of the upload identity
+Managed elsewhere: the `dculus.com` zone (`dculus-infra`), the GitHub environments (below), and the Play Console permissions of the upload identity
 (by hand).
 
 Public values are in `prod.env` and the `terraform.tfvars` files. Added by hand in GitHub:
@@ -20,7 +19,13 @@ Public values are in `prod.env` and the `terraform.tfvars` files. Added by hand 
 | `GCP_BILLING_ACCOUNT` | repository secret | `seed`, `gcp` |
 | `CLOUDFLARE_API_TOKEN` | `prod` secret | `cloudflare` apply, website deploy |
 | `CLOUDFLARE_API_TOKEN_READ` | repository secret | `cloudflare` plan (skipped without it) |
-| `BACKLOG_APP_CLIENT_ID` (variable), `BACKLOG_APP_PRIVATE_KEY` (secret) | `prod` | `github` apply (skipped without them) |
+
+GitHub environments, set in the repository settings. The cloud identities trust them, so keep these limits:
+
+| Environment | Deploys from |
+|---|---|
+| `prod` | the `master` branch only |
+| `release` | `v*` tags only |
 
 ## app/google-services.json
 
