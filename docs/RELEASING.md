@@ -22,5 +22,5 @@ Update them before tagging.
 
 Play upload is keyless: the `play-upload` job logs in through GCP Workload Identity Federation as
 `play-publisher@lumen-status-saver.iam.gserviceaccount.com`, which only the `release` environment of this repo can
-use. The pool and service account are in `infra/seed`, the `release`/`prod` environments in `infra/github`. That
+use. The pool and service account are in `infra/seed`, the `release`/`prod` environments are set in the repository settings. That
 account must be invited to the Lumen app in Play Console with *Release to testing tracks*.

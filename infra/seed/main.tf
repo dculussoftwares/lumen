@@ -152,7 +152,7 @@ resource "google_service_account_iam_member" "wif_plan" {
   member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository_id/${var.github_repository_id}"
 }
 
-# Play upload: only jobs in the GitHub environment `release` (v* tags only, infra/github). The account has no GCP
+# Play upload: only jobs in the GitHub environment `release` (v* tags only). The account has no GCP
 # roles; its Play permissions are granted in Play Console (Users and permissions), which Terraform can't do.
 resource "google_service_account" "play" {
   project      = google_project.this.project_id

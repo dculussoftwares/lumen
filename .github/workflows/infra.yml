@@ -4,10 +4,9 @@ name: infra
 #   infra/seed  project, billing link, state bucket, keyless GitHub login, CI identities
 #   infra/gcp   Firebase, the Android app and its API key
 #   infra/cloudflare  the website's Worker and its custom domain (lumen.dculus.com); never deletes anything
-#   infra/github      the `prod` and `release` environments
 #
 # PR:    validate every module; plan every module with the read-only identity (plan in the job summary). Fork PRs stop at validate.
-# Merge: apply seed and gcp, then cloudflare and github, in the GitHub environment `prod` (master only; the deploy identity works nowhere else).
+# Merge: apply seed and gcp, then cloudflare, in the GitHub environment `prod` (master only; the deploy identity works nowhere else).
 # Login is keyless (Workload Identity Federation); the values it needs are in infra/prod.env.
 
 on:
@@ -37,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        module: [seed, gcp, cloudflare, github]
+        module: [seed, gcp, cloudflare]
     defaults:
       run:
         working-directory: infra/${{ matrix.module }}
@@ -68,15 +67,11 @@ jobs:
             plan_args: ""
           - module: cloudflare
             plan_args: ""
-          # The read-only GITHUB_TOKEN can't read all settings; compare with the last applied state instead.
-          - module: github
-            plan_args: "-refresh=false"
     permissions:
       contents: read
       id-token: write
     env:
       TF_VAR_billing_account: ${{ secrets.GCP_BILLING_ACCOUNT }}
-      GITHUB_TOKEN: ${{ github.token }}
       # Read-only Cloudflare token.
       CLOUDFLARE_API_TOKEN: ${{ matrix.module == 'cloudflare' && secrets.CLOUDFLARE_API_TOKEN_READ || '' }}
     steps:
@@ -146,39 +141,4 @@ jobs:
           module: cloudflare
           identity: deploy
       - working-directory: infra/cloudflare
-        run: terraform apply -auto-approve
-
-  apply-github:
-    needs: apply
-    runs-on: ubuntu-latest
-    environment: prod
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - if: vars.BACKLOG_APP_CLIENT_ID == ''
-        run: echo "::warning::No BACKLOG_APP_CLIENT_ID variable; infra/github is not applied."
-      - if: vars.BACKLOG_APP_CLIENT_ID != ''
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - if: vars.BACKLOG_APP_CLIENT_ID != ''
-        uses: ./.github/actions/terraform-init
-        with:
-          module: github
-          identity: deploy
-      # Environments need Administration, which GITHUB_TOKEN never has.
-      - name: Mint GitHub App token
-        id: app
-        if: vars.BACKLOG_APP_CLIENT_ID != ''
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
-        with:
-          client-id: ${{ vars.BACKLOG_APP_CLIENT_ID }}
-          private-key: ${{ secrets.BACKLOG_APP_PRIVATE_KEY }}
-          permission-administration: write
-          permission-environments: write
-      - if: vars.BACKLOG_APP_CLIENT_ID != ''
-        working-directory: infra/github
-        env:
-          GITHUB_TOKEN: ${{ steps.app.outputs.token }}
         run: terraform apply -auto-approve
