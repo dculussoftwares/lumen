@@ -18,14 +18,14 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:importantForAccessibility="no"
-            android:scaleType="centerCrop" />
+            android:scaleType="fitCenter" />
 
         <androidx.media3.ui.PlayerView
             android:id="@+id/page_player"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone"
-            app:resize_mode="zoom"
+            app:resize_mode="fit"
             app:use_controller="false" />
 
         <ImageButton

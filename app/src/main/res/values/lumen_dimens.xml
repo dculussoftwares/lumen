@@ -4,7 +4,7 @@
     <dimen name="lumen_hero_radius">36dp</dimen>
     <dimen name="lumen_pill_height">46dp</dimen>
     <dimen name="lumen_tab_height">44dp</dimen>
-    <dimen name="lumen_touch">44dp</dimen>
+    <dimen name="lumen_touch">48dp</dimen>
     <dimen name="lumen_nav_height">76dp</dimen>
     <dimen name="lumen_thumb_radius">12dp</dimen>
     <dimen name="lumen_tile_radius">16dp</dimen>

@@ -67,7 +67,8 @@ public class StatusItem implements Serializable {
     }
 
     public boolean isUrgent(long nowMs) {
-        return !kept && timeLeftMs(nowMs) < URGENT_MS;
+        long left = timeLeftMs(nowMs);
+        return !kept && left > 0 && left < URGENT_MS;
     }
 
     /** The uri to open, preferring the kept copy when there is one. */

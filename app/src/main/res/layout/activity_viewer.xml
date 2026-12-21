@@ -9,7 +9,8 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="wrap_content"
+        android:minHeight="60dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="4dp"
@@ -113,7 +114,8 @@
                 android:id="@+id/viewer_time_video"
                 style="@style/Lumen.Text.Badge"
                 android:layout_width="wrap_content"
-                android:layout_height="22dp"
+                android:layout_height="wrap_content"
+                android:minHeight="22dp"
                 android:gravity="center"
                 android:paddingStart="9dp"
                 android:paddingEnd="9dp" />
@@ -145,7 +147,8 @@
                 android:id="@+id/viewer_whole"
                 style="@style/Lumen.Text.Link"
                 android:layout_width="wrap_content"
-                android:layout_height="@dimen/lumen_touch"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/lumen_touch"
                 android:background="?attr/selectableItemBackground"
                 android:gravity="center"
                 android:paddingStart="8dp"
@@ -159,7 +162,8 @@
     <LinearLayout
         android:id="@+id/viewer_photo_block"
         android:layout_width="match_parent"
-        android:layout_height="44dp"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="20dp"
@@ -169,7 +173,8 @@
             android:id="@+id/viewer_time_photo"
             style="@style/Lumen.Text.Badge"
             android:layout_width="wrap_content"
-            android:layout_height="22dp"
+            android:layout_height="wrap_content"
+            android:minHeight="22dp"
             android:gravity="center"
             android:paddingStart="9dp"
             android:paddingEnd="9dp" />
@@ -197,7 +202,7 @@
             android:id="@+id/viewer_keep"
             style="@style/Lumen.Button.Soft"
             android:layout_width="0dp"
-            android:layout_height="@dimen/lumen_pill_height"
+            android:layout_height="wrap_content"
             android:layout_weight="1.3"
             android:text="@string/keep"
             app:icon="@drawable/ic_bookmark" />
@@ -206,7 +211,7 @@
             android:id="@+id/viewer_repost"
             style="@style/Lumen.Button.Glass"
             android:layout_width="0dp"
-            android:layout_height="@dimen/lumen_pill_height"
+            android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:layout_weight="1.3"
             android:text="@string/repost"

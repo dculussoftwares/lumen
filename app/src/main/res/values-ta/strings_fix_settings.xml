@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="keep_result_kept">
+        <item quantity="one">%d ஸ்டேட்டஸ் சேமிக்கப்பட்டது</item>
+        <item quantity="other">%d ஸ்டேட்டஸ்கள் சேமிக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="keep_result_failed">
+        <item quantity="one">%d ஸ்டேட்டஸைச் சேமிக்க முடியவில்லை</item>
+        <item quantity="other">%d ஸ்டேட்டஸ்களைச் சேமிக்க முடியவில்லை</item>
+    </plurals>
+    <string name="keep_result_error">ஸ்டேட்டஸ்களைச் சேமிக்க முடியவில்லை</string>
+    <string name="keep_result_retry">மீண்டும் முயல தட்டவும்.</string>
+    <string name="pref_gallery_off_sub">செயலிக்குள் சேமிக்கப்படும். Lumen-ஐ நீக்கினால் இவையும் அழியும்.</string>
+    <string name="pref_background">பின்னணிச் செயல்பாடு</string>
+    <string name="pref_background_sub">எச்சரிக்கை அல்லது தானியங்கிச் சேமிப்பு தாமதமா? பின்னணிச் செயல்பாடு அல்லது Autostart-ஐ அனுமதிக்கவும்.</string>
+    <string name="pref_background_last">கடைசியாகப் பார்த்தது: %1$s</string>
+    <string name="pref_privacy_choices">தனியுரிமைத் தேர்வுகள்</string>
+    <string name="pref_privacy_choices_sub">விளம்பர ஒப்புதலை மாற்றவும்</string>
+    <string name="privacy_choices_error">தனியுரிமைப் படிவத்தைத் திறக்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="pref_feedback">கருத்து அனுப்பு</string>
+    <string name="pref_feedback_sub">குழுவுக்கு மின்னஞ்சல் செய்யவும்</string>
+    <string name="pref_feedback_action">மின்னஞ்சல்</string>
+</resources>

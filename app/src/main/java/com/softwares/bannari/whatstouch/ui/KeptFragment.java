@@ -1,10 +1,16 @@
 package com.softwares.bannari.whatstouch.ui;
 
+import android.app.Activity;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,6 +21,11 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.IntentSenderRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -30,6 +41,7 @@ import com.softwares.bannari.whatstouch.data.KeepManager;
 import com.softwares.bannari.whatstouch.data.KeptMaintenance;
 import com.softwares.bannari.whatstouch.data.KeptStore;
 import com.softwares.bannari.whatstouch.data.LegacyImporter;
+import com.softwares.bannari.whatstouch.data.LumenPrefs;
 import com.softwares.bannari.whatstouch.data.StatusItem;
 import com.softwares.bannari.whatstouch.data.TimeLeft;
 import com.softwares.bannari.whatstouch.utils.Bg;
@@ -42,6 +54,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** Kept: everything the person saved, the way a gallery would show it, with albums and a clean-up. */
 public class KeptFragment extends Fragment {
@@ -78,6 +92,24 @@ public class KeptFragment extends Fragment {
     private KeptMaintenance.Plan plan;
     private List<StatusItem> all = new ArrayList<>();
     private int token;
+    private Set<Long> appOnly = new HashSet<>();
+    /** Waiting for the system "allow Lumen to delete?" dialog. */
+    private final List<StatusItem> awaitingSystemDelete = new ArrayList<>();
+    private int alreadyDeleted;
+    /** Hashing the library is slow; it must not hold up saving and deleting on the shared pool. */
+    private static final ExecutorService PLANNER = Executors.newSingleThreadExecutor();
+
+    private final ActivityResultLauncher<IntentSenderRequest> systemDelete =
+            registerForActivityResult(new ActivityResultContracts.StartIntentSenderForResult(), this::onSystemDelete);
+
+    /** Back closes selection or search before it leaves the screen. */
+    private final OnBackPressedCallback back = new OnBackPressedCallback(false) {
+        @Override
+        public void handleOnBackPressed() {
+            if (selecting) setSelecting(false);
+            else openSearch(false);
+        }
+    };
 
     private RecyclerView list;
     private Adapter adapter;
@@ -152,6 +184,11 @@ public class KeptFragment extends Fragment {
         v.findViewById(R.id.dock_share).setOnClickListener(x -> shareSelected());
         v.findViewById(R.id.dock_album).setOnClickListener(x -> chooseAlbum());
         v.findViewById(R.id.dock_delete).setOnClickListener(x -> confirmDelete());
+        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), back);
+    }
+
+    private void updateBack() {
+        back.setEnabled(!isHidden() && (selecting || searchBar.getVisibility() == View.VISIBLE));
     }
 
     @Override
@@ -165,6 +202,7 @@ public class KeptFragment extends Fragment {
         super.onHiddenChanged(hidden);
         if (!hidden) reload();
         else if (selecting) setSelecting(false);
+        if (getView() != null) updateBack();
     }
 
     // ------------------------------------------------------------------ loading
@@ -176,6 +214,9 @@ public class KeptFragment extends Fragment {
         final long a = albumId;
         final int my = ++token;
         if (rows.isEmpty()) loading.setVisibility(View.VISIBLE);
+        // An old plan must not stay tappable while the library may have changed.
+        plan = null;
+        refreshStats();
         Bg.run(() -> {
             LegacyImporter.importOnce(app);
             KeptStore store = KeptStore.get(app);
@@ -194,10 +235,12 @@ public class KeptFragment extends Fragment {
             }
             final KeptStore.Album[] albumArray = albumList.toArray(new KeptStore.Album[0]);
             StatusItem[] coverArray = covers.toArray(new StatusItem[0]);
+            Set<Long> inAppOnly = store.appOnlyIds();
             Bg.post(() -> {
                 if (my != token || !isAdded() || getView() == null) return;
                 loading.setVisibility(View.GONE);
                 all = items;
+                appOnly = inAppOnly;
                 totalCount = stats[0];
                 totalBytes = stats[1];
                 albums = new ArrayList<>(java.util.Arrays.asList(albumArray));
@@ -215,11 +258,24 @@ public class KeptFragment extends Fragment {
     private StatusItem[] albumCovers = new StatusItem[0];
 
     private void loadPlan(final Context app, final int my) {
-        Bg.load(() -> KeptMaintenance.plan(app), p -> {
-            if (my != token || !isAdded() || p == null) return;
-            plan = p;
-            if (!rows.isEmpty() && rows.get(0).type == T_STATS) adapter.notifyItemChanged(0);
+        PLANNER.execute(() -> {
+            KeptMaintenance.Plan p;
+            try {
+                p = KeptMaintenance.plan(app);
+            } catch (RuntimeException e) {
+                Log.w("KeptFragment", "free-up plan failed", e);
+                return;
+            }
+            Bg.post(() -> {
+                if (my != token || !isAdded()) return;
+                plan = p;
+                refreshStats();
+            });
         });
+    }
+
+    private void refreshStats() {
+        if (!rows.isEmpty() && rows.get(0).type == T_STATS) adapter.notifyItemChanged(0);
     }
 
     // ------------------------------------------------------------------ rows
@@ -257,6 +313,10 @@ public class KeptFragment extends Fragment {
         List<StatusItem> shown = new ArrayList<>();
         for (StatusItem i : all) if (matches(i)) shown.add(i);
         visible.addAll(shown);
+        // Only what can be seen stays selected, so the count matches what an action will touch.
+        Set<String> shownUris = new HashSet<>();
+        for (StatusItem i : shown) shownUris.add(i.uri);
+        selected.retainAll(shownUris);
 
         if (shown.isEmpty()) {
             Row empty = new Row(T_EMPTY);
@@ -309,7 +369,6 @@ public class KeptFragment extends Fragment {
         filter = f;
         albumId = -1;
         scopeTitle = null;
-        query = "";
         reload();
     }
 
@@ -342,6 +401,7 @@ public class KeptFragment extends Fragment {
             searchInput.setText("");
             imm.hideSoftInputFromWindow(searchInput.getWindowToken(), 0);
         }
+        updateBack();
     }
 
     private void setSelecting(boolean on) {
@@ -353,6 +413,7 @@ public class KeptFragment extends Fragment {
         if (nav != null) nav.setVisibility(on ? View.GONE : View.VISIBLE);
         adapter.notifyDataSetChanged();
         updateSelectionUi();
+        updateBack();
     }
 
     private void toggleSelectAll() {
@@ -398,16 +459,93 @@ public class KeptFragment extends Fragment {
                 .setPositiveButton(R.string.delete, (d, w) -> {
                     final Context app = requireContext().getApplicationContext();
                     Bg.run(() -> {
-                        for (StatusItem i : picked) KeepManager.remove(app, i);
+                        int deleted = 0;
+                        final List<StatusItem> failed = new ArrayList<>();
+                        for (StatusItem i : picked) {
+                            if (KeepManager.remove(app, i)) deleted++;
+                            else failed.add(i);
+                        }
+                        final int done = deleted;
                         Bg.post(() -> {
                             if (!isAdded()) return;
                             setSelecting(false);
+                            if (askSystemToDelete(failed, done)) return;
                             reload();
-                            snack(getString(R.string.deleted_many, picked.size()));
+                            reportDeleted(done, failed.size());
                         });
                     });
                 })
                 .show();
+    }
+
+    /** Android 11+: files this install does not own can only be deleted with the person's consent. */
+    private boolean askSystemToDelete(List<StatusItem> failed, int done) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || failed.isEmpty()) return false;
+        List<Uri> uris = new ArrayList<>();
+        List<StatusItem> asked = new ArrayList<>();
+        for (StatusItem i : failed) {
+            Uri uri = i.keptUri == null ? null : Uri.parse(i.keptUri);
+            if (uri != null && MediaStore.AUTHORITY.equals(uri.getAuthority())) {
+                uris.add(uri);
+                asked.add(i);
+            }
+        }
+        // Anything else that failed cannot be helped by the system dialog.
+        if (asked.size() != failed.size()) return false;
+        try {
+            PendingIntent ask = MediaStore.createDeleteRequest(requireContext().getContentResolver(), uris);
+            awaitingSystemDelete.clear();
+            awaitingSystemDelete.addAll(asked);
+            alreadyDeleted = done;
+            systemDelete.launch(new IntentSenderRequest.Builder(ask.getIntentSender()).build());
+            return true;
+        } catch (RuntimeException e) {
+            Log.w("KeptFragment", "delete request failed", e);
+            return false;
+        }
+    }
+
+    private void onSystemDelete(ActivityResult result) {
+        if (!isAdded()) return;
+        final List<StatusItem> asked = new ArrayList<>(awaitingSystemDelete);
+        awaitingSystemDelete.clear();
+        if (result.getResultCode() != Activity.RESULT_OK) {
+            reload();
+            reportDeleted(alreadyDeleted, asked.size());
+            return;
+        }
+        final Context app = requireContext().getApplicationContext();
+        final int done = alreadyDeleted + asked.size();
+        Bg.run(() -> {
+            for (StatusItem i : asked) KeepManager.forget(app, i);
+            Bg.post(() -> {
+                if (!isAdded()) return;
+                reload();
+                reportDeleted(done, 0);
+            });
+        });
+    }
+
+    private void reportDeleted(int done, int failed) {
+        snack(failed == 0 ? getString(R.string.deleted_many, done) : getString(R.string.delete_failed_some, failed));
+    }
+
+    private void moveToGallery() {
+        final Context app = requireContext().getApplicationContext();
+        final List<Long> ids = new ArrayList<>(appOnly);
+        appOnly = new HashSet<>();
+        refreshStats();
+        Bg.run(() -> {
+            int moved = 0;
+            for (long id : ids) if (KeepManager.moveToGallery(app, id)) moved++;
+            final int done = moved;
+            Bg.post(() -> {
+                if (!isAdded()) return;
+                reload();
+                snack(done == ids.size() ? getString(R.string.moved_to_gallery, done)
+                        : getString(R.string.move_to_gallery_failed, ids.size() - done));
+            });
+        });
     }
 
     private void chooseAlbum() {
@@ -499,13 +637,14 @@ public class KeptFragment extends Fragment {
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.free_up_action, (d, w) -> {
                     final Context app = requireContext().getApplicationContext();
+                    plan = null;
+                    refreshStats();
                     Bg.run(() -> {
-                        KeptMaintenance.apply(app, p);
+                        final long freed = KeptMaintenance.apply(app, p);
                         Bg.post(() -> {
                             if (!isAdded()) return;
-                            plan = null;
                             reload();
-                            snack(getString(R.string.free_up_done, UiBits.size(app, p.bytes)));
+                            snack(getString(R.string.free_up_done, UiBits.size(app, freed)));
                         });
                     });
                 })
@@ -581,6 +720,13 @@ public class KeptFragment extends Fragment {
             free.setText(getString(R.string.free_up, UiBits.size(requireContext(), plan.bytes)));
             free.setOnClickListener(x -> freeUp());
         }
+        TextView note = v.findViewById(R.id.stats_app_only);
+        note.setVisibility(appOnly.isEmpty() ? View.GONE : View.VISIBLE);
+        if (!appOnly.isEmpty()) note.setText(getString(R.string.kept_app_only_count, appOnly.size()));
+        View move = v.findViewById(R.id.stats_move);
+        boolean canMove = !appOnly.isEmpty() && new LumenPrefs(requireContext()).showInGallery();
+        move.setVisibility(canMove ? View.VISIBLE : View.GONE);
+        move.setOnClickListener(x -> moveToGallery());
     }
 
     private void bindChips(View v) {
@@ -644,7 +790,14 @@ public class KeptFragment extends Fragment {
         final StatusItem item = r.item;
         UiBits.thumb((ImageView) v.findViewById(R.id.tile_image), item);
         v.findViewById(R.id.tile_time).setVisibility(View.GONE);
-        v.findViewById(R.id.tile_kept).setVisibility(View.GONE);
+        // Here the corner badge marks copies that are only inside the app (not in the gallery).
+        boolean onlyInApp = appOnly.contains(item.keptId);
+        ImageView badge = v.findViewById(R.id.tile_kept);
+        badge.setVisibility(onlyInApp ? View.VISIBLE : View.GONE);
+        if (onlyInApp) {
+            badge.setImageResource(R.drawable.ic_folder);
+            badge.setColorFilter(ContextCompat.getColor(requireContext(), R.color.lumen_ink));
+        }
         TextView length = v.findViewById(R.id.tile_length);
         length.setVisibility(item.isVideo() ? View.VISIBLE : View.GONE);
         if (item.isVideo()) length.setText(item.durationMs > 0 ? TimeLeft.clock(item.durationMs) : "");
@@ -654,7 +807,8 @@ public class KeptFragment extends Fragment {
         check.setVisibility(selecting ? View.VISIBLE : View.GONE);
         check.setImageResource(isSel ? R.drawable.bg_select_on : R.drawable.bg_select_off);
         v.findViewById(R.id.tile_ring).setVisibility(selecting && isSel ? View.VISIBLE : View.GONE);
-        v.setContentDescription(UiBits.title(requireContext(), item) + (item.favourite ? ", " + getString(R.string.chip_favourites) : ""));
+        v.setContentDescription(UiBits.title(requireContext(), item) + (item.favourite ? ", " + getString(R.string.chip_favourites) : "")
+                + (onlyInApp ? ", " + getString(R.string.only_in_app) : ""));
         v.setOnClickListener(x -> {
             if (selecting) {
                 if (!selected.remove(item.uri)) selected.add(item.uri);

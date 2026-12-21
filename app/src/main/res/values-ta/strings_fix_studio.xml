@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_preparing">தயாராகிறது…</string>
+    <string name="share_prepare_failed">கோப்புகளைத் தயாரிக்க முடியவில்லை. காலி இடத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.</string>
+    <string name="repost_studio_title">உங்கள் கிளிப்களைப் பதிவிடுங்கள்</string>
+    <string name="repost_studio_note">கிளிப்கள் வரிசையாக அனுப்பப்படும். பதிவிடும் முன் வரிசையைச் சரிபாருங்கள்.</string>
+    <string name="studio_saving">கிளிப் %1$d / %2$d சேமிக்கப்படுகிறது…</string>
+    <string name="studio_save_partial">%2$d-இல் %1$d கிளிப்கள் சேமிக்கப்பட்டன. காலி இடத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.</string>
+    <string name="studio_already_saved">ஏற்கனவே Kept-இல் சேமிக்கப்பட்டுள்ளது</string>
+    <string name="studio_no_space">போதுமான இடம் இல்லை. சிறிது இடத்தைக் காலி செய்து மீண்டும் முயலுங்கள்.</string>
+    <string name="clip_start_earlier">தொடக்கத்தை முன்னால் நகர்த்து</string>
+    <string name="clip_start_later">தொடக்கத்தைப் பின்னால் நகர்த்து</string>
+    <string name="clip_end_earlier">முடிவை முன்னால் நகர்த்து</string>
+    <string name="clip_end_later">முடிவைப் பின்னால் நகர்த்து</string>
+</resources>

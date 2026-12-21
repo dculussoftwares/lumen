@@ -26,30 +26,7 @@
 -keepattributes Signature, InnerClasses, EnclosingMethod, *Annotation*, Exceptions
 -keepattributes RuntimeVisibleAnnotations, RuntimeVisibleParameterAnnotations, AnnotationDefault
 
-# Gson / Retrofit response and request models (reflective (de)serialization).
-# Keep all members so fields without @SerializedName are not renamed/removed
-# and no-arg constructors survive R8 full mode.
--keep class com.softwares.bannari.whatstouch.api.** { *; }
--keep class com.softwares.bannari.whatstouch.models.** { *; }
-
-# Retrofit service interfaces (generic return types are read reflectively).
--keep,allowobfuscation,allowshrinking interface retrofit2.Call
--keep,allowobfuscation,allowshrinking class retrofit2.Response
--keep interface com.softwares.bannari.whatstouch.api.APIInterface { *; }
--keepclassmembers,allowshrinking,allowobfuscation interface * {
-    @retrofit2.http.* <methods>;
-}
--dontwarn retrofit2.KotlinExtensions
--dontwarn retrofit2.KotlinExtensions$*
--dontwarn kotlin.Unit
--dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
-
-# Gson: keep fields annotated with @SerializedName on any class (e.g. third-party models).
--keepclassmembers,allowobfuscation class * {
-    @com.google.gson.annotations.SerializedName <fields>;
-}
-
-# Java serialization used for Intent/Bundle extras (MediaModel, ViewPagerModel, OnClick...).
+# Java serialization used for Intent/Bundle extras (StatusItem).
 -keepclassmembers class * implements java.io.Serializable {
     static final long serialVersionUID;
     private static final java.io.ObjectStreamField[] serialPersistentFields;
@@ -59,14 +36,8 @@
     java.lang.Object readResolve();
 }
 
-# Components referenced from the manifest.
--keep class com.softwares.bannari.whatstouch.tasks.** { *; }
-
-# OkHttp / Okio optional platform classes.
--dontwarn okhttp3.internal.platform.**
--dontwarn org.conscrypt.**
--dontwarn org.bouncycastle.**
--dontwarn org.openjsse.**
+# WorkManager stores worker class names on the device, so they must not change between releases.
+-keepnames class com.softwares.bannari.whatstouch.tasks.**
 
 # Keep source info for Crashlytics stack traces.
 -keepattributes SourceFile, LineNumberTable

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="viewed_yesterday">Viewed yesterday %1$s</string>
+    <string name="viewed_on">Viewed %1$s</string>
+    <string name="all_statuses">All statuses</string>
+    <string name="folders_picker_crumb_business">Android › media › %1$s › WhatsApp Business › Media ›</string>
+    <string name="folders_install_first">Install WhatsApp first, then come back.</string>
+</resources>

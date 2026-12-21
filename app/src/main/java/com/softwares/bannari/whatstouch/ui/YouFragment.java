@@ -1,12 +1,14 @@
 package com.softwares.bannari.whatstouch.ui;
 
 import android.Manifest;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,10 +28,12 @@ import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.snackbar.Snackbar;
 import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
+import com.softwares.bannari.whatstouch.ads.MyApplication;
 import com.softwares.bannari.whatstouch.data.LumenPrefs;
 import com.softwares.bannari.whatstouch.data.StatusRepository;
 import com.softwares.bannari.whatstouch.helpers.ThemeHelper;
 import com.softwares.bannari.whatstouch.models.WhatsappType;
+import com.softwares.bannari.whatstouch.notify.Notifications;
 import com.softwares.bannari.whatstouch.tasks.BackgroundWork;
 
 import java.util.ArrayList;
@@ -38,14 +42,13 @@ import java.util.List;
 /** You: what Lumen does for you, switched on or off. Nothing here needs an account. */
 public class YouFragment extends Fragment {
     private LumenPrefs prefs;
-    private View autoSave, gallery, expiring, folders, theme;
-    private Runnable afterPermission;
+    private View autoSave, gallery, expiring, folders, theme, background, privacy, feedback;
 
     private final ActivityResultLauncher<String> notificationPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-                Runnable next = afterPermission;
-                afterPermission = null;
-                if (next != null) next.run();
+                // Only the alert switch asks, so this still works if the screen was rebuilt meanwhile.
+                setExpiring(true);
+                if (!canNotify()) explainBlocked();
             });
 
     @Nullable
@@ -63,30 +66,45 @@ public class YouFragment extends Fragment {
         expiring = v.findViewById(R.id.you_expiring);
         folders = v.findViewById(R.id.you_folders);
         theme = v.findViewById(R.id.you_theme);
+        background = v.findViewById(R.id.you_background);
+        privacy = v.findViewById(R.id.you_privacy);
+        feedback = v.findViewById(R.id.you_feedback);
 
         label(autoSave, R.string.pref_auto_save, R.string.pref_auto_save_sub);
         label(gallery, R.string.pref_gallery, R.string.pref_gallery_sub);
         label(expiring, R.string.pref_expiring, R.string.pref_expiring_sub);
         label(folders, R.string.pref_folders, 0);
         label(theme, R.string.pref_theme_language, 0);
+        label(background, R.string.pref_background, R.string.pref_background_sub);
+        label(privacy, R.string.pref_privacy_choices, R.string.pref_privacy_choices_sub);
+        label(feedback, R.string.pref_feedback, R.string.pref_feedback_sub);
+        ((TextView) background.findViewById(R.id.pref_action)).setText(R.string.open_settings);
+        ((TextView) privacy.findViewById(R.id.pref_action)).setText(R.string.manage);
+        ((TextView) feedback.findViewById(R.id.pref_action)).setText(R.string.pref_feedback_action);
         ((TextView) folders.findViewById(R.id.pref_action)).setText(R.string.manage);
         ((TextView) theme.findViewById(R.id.pref_action)).setText(R.string.edit);
 
         toggle(autoSave).setOnCheckedChangeListener((b, on) -> {
             if (!b.isPressed()) return;
-            if (on) whenNotificationsAllowed(() -> setAutoSave(true));
-            else setAutoSave(false);
+            setAutoSave(on);
         });
         toggle(gallery).setOnCheckedChangeListener((b, on) -> {
-            if (b.isPressed()) prefs.setShowInGallery(on);
+            if (!b.isPressed()) return;
+            prefs.setShowInGallery(on);
+            refresh();
         });
         toggle(expiring).setOnCheckedChangeListener((b, on) -> {
             if (!b.isPressed()) return;
-            if (on) whenNotificationsAllowed(() -> setExpiring(true));
+            if (on) turnOnExpiring();
             else setExpiring(false);
         });
         folders.findViewById(R.id.pref_action).setOnClickListener(x -> startActivity(new Intent(requireContext(), FoldersActivity.class)));
         theme.findViewById(R.id.pref_action).setOnClickListener(x -> editThemeAndLanguage());
+        background.findViewById(R.id.pref_action).setOnClickListener(x -> startActivity(new Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", requireContext().getPackageName(), null))));
+        privacy.findViewById(R.id.pref_action).setOnClickListener(x -> ((MyApplication) requireActivity().getApplication())
+                .showPrivacyOptions(requireActivity(), () -> snack(R.string.privacy_choices_error)));
+        feedback.findViewById(R.id.pref_action).setOnClickListener(x -> sendFeedback());
     }
 
     @Override
@@ -106,6 +124,15 @@ public class YouFragment extends Fragment {
         toggle(autoSave).setChecked(prefs.autoSave());
         toggle(gallery).setChecked(prefs.showInGallery());
         toggle(expiring).setChecked(prefs.expiringAlert() && canNotify());
+        ((TextView) gallery.findViewById(R.id.pref_sub)).setText(
+                prefs.showInGallery() ? R.string.pref_gallery_sub : R.string.pref_gallery_off_sub);
+        background.setVisibility(prefs.autoSave() || prefs.expiringAlert() ? View.VISIBLE : View.GONE);
+        long lastScan = prefs.lastScan();
+        ((TextView) background.findViewById(R.id.pref_sub)).setText(lastScan == 0
+                ? getString(R.string.pref_background_sub)
+                : getString(R.string.pref_background_sub) + "\n" + getString(R.string.pref_background_last,
+                        DateUtils.getRelativeTimeSpanString(requireContext(), lastScan)));
+        privacy.setVisibility(MyApplication.privacyOptionsRequired(requireContext()) ? View.VISIBLE : View.GONE);
         ((TextView) theme.findViewById(R.id.pref_sub)).setText(themeLanguageSummary());
 
         List<String> names = new ArrayList<>();
@@ -123,6 +150,7 @@ public class YouFragment extends Fragment {
         prefs.setAutoSave(on);
         BackgroundWork.sync(requireContext());
         if (on) BackgroundWork.scanNow(requireContext());
+        refresh();
     }
 
     private void setExpiring(boolean on) {
@@ -133,34 +161,60 @@ public class YouFragment extends Fragment {
     }
 
     private boolean canNotify() {
-        return NotificationManagerCompat.from(requireContext()).areNotificationsEnabled();
+        return Notifications.canPost(requireContext());
     }
 
-    /** Alerts and auto-save notices need the notification permission on Android 13+. Asked only when the person turns something on. */
-    private void whenNotificationsAllowed(final Runnable then) {
+    /** The alert needs the notification permission on Android 13+. */
+    private void turnOnExpiring() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                 && ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            afterPermission = () -> {
-                then.run();
-                if (!canNotify()) explainBlocked();
-                refresh();
-            };
             notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
         } else {
-            then.run();
+            setExpiring(true);
             if (!canNotify()) explainBlocked();
-            refresh();
         }
     }
 
     private void explainBlocked() {
         if (getView() == null) return;
-        View nav = requireActivity().findViewById(R.id.home_navigation);
-        Snackbar bar = Snackbar.make(getView(), R.string.notifications_blocked, Snackbar.LENGTH_LONG);
-        if (nav != null) bar.setAnchorView(nav);
-        bar.setAction(R.string.open_settings, x -> startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                .putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName())));
+        Snackbar bar = bar(R.string.notifications_blocked);
+        bar.setAction(R.string.open_settings, x -> {
+            Intent settings = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            // Notifications allowed but the "Expiring soon" channel is off: go straight to the channel.
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                    && NotificationManagerCompat.from(requireContext()).areNotificationsEnabled()) {
+                settings = new Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                        .putExtra(Settings.EXTRA_CHANNEL_ID, Notifications.CHANNEL_EXPIRING);
+            }
+            settings.putExtra(Settings.EXTRA_APP_PACKAGE, requireContext().getPackageName());
+            // Android 7 has no public notification settings screen; the app's details page leads there.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                settings = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.fromParts("package", requireContext().getPackageName(), null));
+            }
+            startActivity(settings);
+        });
         bar.show();
+    }
+
+    private Snackbar bar(int message) {
+        View nav = requireActivity().findViewById(R.id.home_navigation);
+        Snackbar bar = Snackbar.make(requireView(), message, Snackbar.LENGTH_LONG);
+        if (nav != null) bar.setAnchorView(nav);
+        return bar;
+    }
+
+    private void snack(int message) {
+        if (getView() != null) bar(message).show();
+    }
+
+    private void sendFeedback() {
+        try {
+            startActivity(new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + getString(R.string.feedback_email)
+                    + "?subject=" + Uri.encode(getString(R.string.app_name)))));
+        } catch (ActivityNotFoundException e) {
+            snack(R.string.share_no_app);
+        }
     }
 
     // ------------------------------------------------------------------ theme and language

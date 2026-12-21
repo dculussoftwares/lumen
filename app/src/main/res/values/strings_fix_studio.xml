@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_preparing">Preparing…</string>
+    <string name="share_prepare_failed">Could not get the files ready. Check free space and try again.</string>
+    <string name="repost_studio_title">Post your clips</string>
+    <string name="repost_studio_note">Clips are sent in order. Check the order before you post.</string>
+    <string name="studio_saving">Saving clip %1$d of %2$d…</string>
+    <string name="studio_save_partial">Saved %1$d of %2$d clips. Check free space and try again.</string>
+    <string name="studio_already_saved">Already saved to Kept</string>
+    <string name="studio_no_space">Not enough space. Free up some storage and try again.</string>
+    <string name="clip_start_earlier">Move start earlier</string>
+    <string name="clip_start_later">Move start later</string>
+    <string name="clip_end_earlier">Move end earlier</string>
+    <string name="clip_end_later">Move end later</string>
+</resources>
