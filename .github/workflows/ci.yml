@@ -97,6 +97,5 @@ jobs:
           target: google_apis
           disable-animations: true
           script: |
-            adb logcat -s TestRunner:I &
-            ./gradlew connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.timeout_msec=120000
+            ci/device-tests.sh
             ci/smoke.sh
