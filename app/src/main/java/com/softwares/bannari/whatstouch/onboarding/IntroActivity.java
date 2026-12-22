@@ -10,13 +10,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.data.LumenPrefs;
 import com.softwares.bannari.whatstouch.data.AppLanguage;
 import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.helpers.DarkScreen;
 import com.softwares.bannari.whatstouch.helpers.HandlesInsets;
+import com.softwares.bannari.whatstouch.stats.Stats;
 import com.softwares.bannari.whatstouch.ui.FoldersActivity;
 import com.softwares.bannari.whatstouch.ui.UiBits;
 
@@ -39,7 +39,7 @@ public class IntroActivity extends AppCompatActivity implements HandlesInsets, D
         }
         setTheme(R.style.Theme_WhatsTouch);
         setContentView(R.layout.activity_welcome);
-        FirebaseAnalytics.getInstance(this).logEvent("welcome_shown", new Bundle());
+        Stats.log(this, "welcome_shown", new Bundle(), "welcome_shown", null);
 
         final View root = findViewById(R.id.welcome_root);
         final View scroll = findViewById(R.id.welcome_scroll);

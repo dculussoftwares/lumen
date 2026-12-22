@@ -16,6 +16,8 @@ android {
         // CI passes -PversionName / -PversionCode (derived from the release tag); local builds use these defaults.
         versionCode = (findProperty('versionCode') ?: 120099).toString().toInteger()
         versionName = findProperty('versionName') ?: "1.2.0"
+        // OpenPanel statistics: only release builds made for a tag (CI passes -PversionName) report.
+        buildConfigField 'boolean', 'SEND_STATS', 'false'
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -36,6 +38,7 @@ android {
     buildTypes {
         release {
             debuggable = false
+            buildConfigField 'boolean', 'SEND_STATS', "${project.hasProperty('versionName')}"
             minifyEnabled = true
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

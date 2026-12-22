@@ -36,7 +36,6 @@ import com.google.android.play.core.install.InstallStateUpdatedListener;
 import com.google.android.play.core.install.model.AppUpdateType;
 import com.google.android.play.core.install.model.InstallStatus;
 import com.google.android.play.core.install.model.UpdateAvailability;
-import com.google.firebase.analytics.FirebaseAnalytics;
 import com.softwares.bannari.whatstouch.data.AppLanguage;
 import com.softwares.bannari.whatstouch.ads.AppOpenManager;
 import com.softwares.bannari.whatstouch.data.LumenPrefs;
@@ -45,6 +44,7 @@ import com.softwares.bannari.whatstouch.helpers.HandlesInsets;
 import com.softwares.bannari.whatstouch.models.Constants;
 import com.softwares.bannari.whatstouch.models.WhatsappType;
 import com.softwares.bannari.whatstouch.notify.Notifications;
+import com.softwares.bannari.whatstouch.stats.Stats;
 import com.softwares.bannari.whatstouch.tasks.BackgroundWork;
 import com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast;
 import com.softwares.bannari.whatstouch.ui.KeptFragment;
@@ -66,7 +66,6 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
     public static final String TAG = "OMM";
     private static final long UPDATE_PROMPT_GAP_MS = 3L * 24 * 60 * 60 * 1000;
 
-    private FirebaseAnalytics analytics;
     private NavBar nav;
     private int current = -1;
     private OnBackPressedCallback backToToday;
@@ -93,7 +92,6 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
         super.onCreate(savedInstanceState);
         AppLanguage.migrate(prefs());
         setContentView(R.layout.activity_main);
-        analytics = FirebaseAnalytics.getInstance(this);
 
         nav = findViewById(R.id.home_navigation);
         applyWindowInsets();
@@ -115,6 +113,7 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
         nav.setListener((index, reselected) -> {
             if (!reselected) show(index);
         });
+        if (savedInstanceState == null) Stats.send(this, "app_open", null);
         int start = getIntent().getIntExtra(EXTRA_TAB, TAB_TODAY);
         if (savedInstanceState != null) start = savedInstanceState.getInt("tab", start);
         show(start);
@@ -211,7 +210,7 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
         backToToday.setEnabled(index != TAB_TODAY);
         Bundle b = new Bundle();
         b.putString(Constants.ANALYTICS_BUTTON_EVENT, String.valueOf(index));
-        analytics.logEvent(EVENTS[index], b);
+        Stats.log(this, EVENTS[index], b, "screen", TAGS[index]);
     }
 
     private static Fragment create(int index) {
@@ -318,7 +317,7 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
         AppLanguage.set(lang);
         Bundle b = new Bundle();
         b.putString("value", lang);
-        analytics.logEvent(lang, b);
+        Stats.log(this, lang, b, "language_changed", lang);
     }
 
     /** Shared with settings: theme, language and the like read the same prefs. */
