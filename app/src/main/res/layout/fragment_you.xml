@@ -5,6 +5,7 @@
     android:overScrollMode="ifContentScrolls">
 
     <LinearLayout
+            android:id="@+id/you_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -95,6 +96,14 @@
             <include
                 android:id="@+id/you_gallery"
                 layout="@layout/row_switch" />
+
+            <include
+                android:id="@+id/you_backup"
+                layout="@layout/row_link" />
+
+            <include
+                android:id="@+id/you_restore"
+                layout="@layout/row_link" />
         </LinearLayout>
 
         <LinearLayout

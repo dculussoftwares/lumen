@@ -473,6 +473,7 @@ public class ViewerActivity extends AppCompatActivity implements HandlesInsets, 
         final String saved = cut ? getString(R.string.clip_saved, TimeLeft.clock(e - s))
                 : getString(R.string.kept_snack_one, UiBits.size(app, item.sizeBytes));
         final String failed = getString(cut ? R.string.clip_failed : R.string.keep_failed);
+        final String noSpace = getString(R.string.studio_no_space);
         final String inAppOnly = getString(R.string.kept_app_only);
         final AtomicBoolean stayedInApp = new AtomicBoolean();
         cutting.set(true);
@@ -485,7 +486,7 @@ public class ViewerActivity extends AppCompatActivity implements HandlesInsets, 
             cutting.set(false);
             boolean ok = id != null && id != -1;
             if (ok && !cut) item.kept = true;
-            String message = !ok ? failed : stayedInApp.get() ? inAppOnly : saved;
+            String message = !ok ? (KeepManager.hasRoomFor(app, item.sizeBytes) ? failed : noSpace) : stayedInApp.get() ? inAppOnly : saved;
             ViewerActivity screen = active;
             if (screen == null || screen.isFinishing()) {
                 Toast.makeText(app, message, Toast.LENGTH_SHORT).show();
@@ -525,7 +526,8 @@ public class ViewerActivity extends AppCompatActivity implements HandlesInsets, 
             if (done) item.favourite = next;
             if (isFinishing() || isDestroyed()) return;
             if (!done) {
-                Snackbar.make(findViewById(R.id.viewer_root), R.string.keep_failed, Snackbar.LENGTH_SHORT).show();
+                Snackbar.make(findViewById(R.id.viewer_root), KeepManager.hasRoomFor(app, item.sizeBytes)
+                        ? R.string.keep_failed : R.string.studio_no_space, Snackbar.LENGTH_SHORT).show();
             } else if (item() == item) {
                 kept = true;
             }
@@ -542,8 +544,14 @@ public class ViewerActivity extends AppCompatActivity implements HandlesInsets, 
                 .setPositiveButton(R.string.delete_kept, (d, w) -> {
                     final Context app = getApplicationContext();
                     final String failed = getString(R.string.delete_failed_some, 1);
-                    Bg.load(() -> KeepManager.remove(app, item), ok -> {
-                        if (ok == null || !ok) Toast.makeText(app, failed, Toast.LENGTH_LONG).show();
+                    final String locked = getString(R.string.removed_still_in_gallery);
+                    Bg.load(() -> {
+                        if (KeepManager.remove(app, item)) return null;
+                        if (!KeepManager.isLocked(item.keptUri)) return failed;
+                        KeepManager.forget(app, item);
+                        return locked;
+                    }, problem -> {
+                        if (problem != null) Toast.makeText(app, problem, Toast.LENGTH_LONG).show();
                     });
                     int at = current;
                     items.remove(at);

@@ -313,6 +313,70 @@ public final class KeptStore extends SQLiteOpenHelper {
         }
     }
 
+    /** One library row with everything a backup needs. */
+    static final class Entry {
+        final StatusItem item;
+        final String key;
+        final int origin;
+        final long sourceTimeMs;
+        /** Album name, or null. */
+        final String album;
+
+        Entry(StatusItem item, String key, int origin, long sourceTimeMs, String album) {
+            this.item = item;
+            this.key = key;
+            this.origin = origin;
+            this.sourceTimeMs = sourceTimeMs;
+            this.album = album;
+        }
+    }
+
+    synchronized List<Entry> entries() {
+        Map<Long, String> albumNames = albumNamesByItem();
+        ArrayList<Entry> out = new ArrayList<>();
+        Cursor c = getReadableDatabase().query(T, null, null, null, null, null, "kept_at DESC");
+        try {
+            while (c.moveToNext()) {
+                StatusItem item = fromRow(c);
+                out.add(new Entry(item, c.getString(c.getColumnIndexOrThrow("source_key")), c.getInt(c.getColumnIndexOrThrow("origin")),
+                        c.getLong(c.getColumnIndexOrThrow("source_time")), albumNames.get(item.keptId)));
+            }
+        } finally {
+            c.close();
+        }
+        return out;
+    }
+
+    /** Adds a row from a backup with its own date and origin. @return the row id, or -1 when the key exists */
+    synchronized long insertRestored(Entry e, String keptUri, long size, boolean inGallery) {
+        ContentValues v = new ContentValues();
+        v.put("source_key", e.key);
+        v.put("name", e.item.name);
+        v.put("type", e.item.isVideo() ? 1 : 0);
+        v.put("uri", keptUri);
+        v.put("size", size);
+        v.put("duration", e.item.durationMs);
+        v.put("source_time", e.sourceTimeMs);
+        v.put("kept_at", e.item.keptAtMs);
+        v.put("origin", e.origin);
+        v.put("in_gallery", inGallery ? 1 : 0);
+        return getWritableDatabase().insertWithOnConflict(T, null, v, SQLiteDatabase.CONFLICT_IGNORE);
+    }
+
+    /** Favourite and album from a backup. Never takes away what was set since. */
+    synchronized void bringBack(long id, boolean favourite, String album) {
+        if (favourite) setFavourite(id, true);
+        if (album == null || albumMemberIds().contains(id)) return;
+        Cursor c = getReadableDatabase().query("albums", new String[]{"_id"}, "name=?", new String[]{album}, null, null, null, "1");
+        long albumId;
+        try {
+            albumId = c.moveToFirst() ? c.getLong(0) : createAlbum(album);
+        } finally {
+            c.close();
+        }
+        if (albumId >= 0) setAlbum(id, albumId);
+    }
+
     public static final class Album {
         public final long id;
         public final String name;

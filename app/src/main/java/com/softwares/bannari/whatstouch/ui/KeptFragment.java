@@ -541,19 +541,25 @@ public class KeptFragment extends Fragment {
                 .setPositiveButton(R.string.delete, (d, w) -> {
                     final Context app = requireContext().getApplicationContext();
                     Bg.run(() -> {
-                        int deleted = 0;
+                        int deleted = 0, locked = 0;
                         final List<StatusItem> failed = new ArrayList<>();
                         for (StatusItem i : picked) {
                             if (KeepManager.remove(app, i)) deleted++;
-                            else failed.add(i);
+                            else if (KeepManager.isLocked(i.keptUri)) {
+                                // Not even the system dialog can help; without this it could never leave Kept.
+                                KeepManager.forget(app, i);
+                                locked++;
+                            } else failed.add(i);
                         }
                         final int done = deleted;
+                        final boolean leftInGallery = locked > 0;
                         Bg.post(() -> {
                             if (!isAdded()) return;
                             setSelecting(false);
                             if (askSystemToDelete(failed, done)) return;
                             reload();
-                            reportDeleted(done, failed.size());
+                            if (leftInGallery && failed.isEmpty()) snack(getString(R.string.removed_still_in_gallery));
+                            else reportDeleted(done, failed.size());
                         });
                     });
                 })

@@ -50,6 +50,7 @@ import com.softwares.bannari.whatstouch.tasks.DailyNotifiedBroadcast;
 import com.softwares.bannari.whatstouch.ui.KeptFragment;
 import com.softwares.bannari.whatstouch.ui.StudioFragment;
 import com.softwares.bannari.whatstouch.ui.TodayFragment;
+import com.softwares.bannari.whatstouch.ui.UiBits;
 import com.softwares.bannari.whatstouch.ui.YouFragment;
 import com.softwares.bannari.whatstouch.view.NavBar;
 
@@ -227,12 +228,13 @@ public class MainActivity extends AppCompatActivity implements HandlesInsets {
         final View root = findViewById(R.id.main_root);
         final View container = findViewById(R.id.main_frame_container);
         final int navBottom = nav.getPaddingBottom();
+        final int navSide = UiBits.sideSpace(this);
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
             Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             // The keyboard covers the tab bar first; only what reaches above it pushes the content up.
             int ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
             container.setPadding(bars.left, bars.top, bars.right, Math.max(0, ime - nav.getHeight()));
-            nav.setPadding(bars.left, 0, bars.right, navBottom + bars.bottom);
+            nav.setPadding(bars.left + navSide, 0, bars.right + navSide, navBottom + bars.bottom);
             return WindowInsetsCompat.CONSUMED;
         });
         ViewCompat.requestApplyInsets(root);

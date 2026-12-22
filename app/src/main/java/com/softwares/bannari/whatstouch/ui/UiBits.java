@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.text.format.DateFormat;
 import android.text.format.Formatter;
+import android.view.View;
 import android.widget.ImageView;
 
 import com.bumptech.glide.Glide;
@@ -52,5 +53,22 @@ public final class UiBits {
 
     public static String size(Context c, long bytes) {
         return Formatter.formatShortFileSize(c, bytes);
+    }
+
+    /** Widest a column of text and buttons may get on tablets and unfolded foldables. */
+    private static final int MAX_CONTENT_DP = 600;
+
+    /** Padding for each side that keeps a full-width column readable; 0 on phones. */
+    public static int sideSpace(Context c) {
+        int extraDp = c.getResources().getConfiguration().screenWidthDp - MAX_CONTENT_DP;
+        return extraDp <= 0 ? 0 : (int) (extraDp / 2f * c.getResources().getDisplayMetrics().density);
+    }
+
+    /** Centres a full-width column on wide screens, on top of the padding it has. Call once per view. */
+    public static void limitWidth(View content) {
+        int side = sideSpace(content.getContext());
+        if (side == 0) return;
+        content.setPaddingRelative(content.getPaddingStart() + side, content.getPaddingTop(),
+                content.getPaddingEnd() + side, content.getPaddingBottom());
     }
 }

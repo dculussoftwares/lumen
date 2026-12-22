@@ -55,7 +55,6 @@ import java.util.Map;
 public class TodayFragment extends Fragment implements FolderConnector.Callback, TileAdapter.Listener {
     private static final int LIST_ROWS = 3;
     private static final int STRIP_MAX = 12;
-    private static final int MAX_CONTENT_DP = 600;
 
     /** Everything one render needs, built off the main thread. */
     private static final class Snapshot {
@@ -153,12 +152,7 @@ public class TodayFragment extends Fragment implements FolderConnector.Callback,
         loading = v.findViewById(R.id.today_loading);
 
         // Tablets and unfolded foldables: keep the column readable instead of stretching it.
-        int extraDp = getResources().getConfiguration().screenWidthDp - MAX_CONTENT_DP;
-        if (extraDp > 0) {
-            View content = v.findViewById(R.id.today_content);
-            int side = (int) (extraDp / 2f * getResources().getDisplayMetrics().density);
-            content.setPadding(side, content.getPaddingTop(), side, content.getPaddingBottom());
-        }
+        UiBits.limitWidth(v.findViewById(R.id.today_content));
 
         refresh.setColorSchemeResources(R.color.lumen_hero);
         refresh.setProgressBackgroundColorSchemeResource(R.color.lumen_card);

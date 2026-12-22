@@ -33,6 +33,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Keeping a status = copying it out of WhatsApp's folder before it vanishes. Copies go to
@@ -181,6 +182,27 @@ public final class KeepManager {
         }
     }
 
+    /** Keeps a file from a backup under its old date. @return row id, or -1 when it could not be saved */
+    static long keepRestored(Context context, File file, KeptStore.Entry entry) {
+        Saved saved;
+        try {
+            saved = save(context, () -> new FileInputStream(file), newName(entry.item),
+                    mimeOf(entry.item.name, entry.item.type), entry.item.isVideo());
+        } catch (IOException | RuntimeException e) {
+            Log.w(TAG, "restore failed for " + entry.item.name, e);
+            return -1;
+        }
+        if (saved == null) return -1;
+        long id = -1;
+        try {
+            id = KeptStore.get(context).insertRestored(entry, saved.uri, saved.bytes, saved.inGallery);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "could not record " + entry.item.name, e);
+        }
+        if (id < 0) discard(context, saved.uri);
+        return id;
+    }
+
     private static long recordClip(Context context, StatusItem item, Saved saved, String key) {
         long id;
         try {
@@ -229,6 +251,18 @@ public final class KeepManager {
         KeptStore store = KeptStore.get(context);
         store.dismiss(store.keyForId(item.keptId));
         store.delete(item.keptId);
+    }
+
+    /**
+     * True for a save from before an upgrade to Android 11+: the file is there, but this install may no
+     * longer open or delete it. Only the gallery can.
+     */
+    public static boolean isLocked(String uriString) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || uriString == null) return false;
+        Uri uri = Uri.parse(uriString);
+        if (!"file".equals(uri.getScheme()) || uri.getPath() == null) return false;
+        File file = new File(uri.getPath());
+        return file.exists() && !file.canRead();
     }
 
     /** @return true when the file is gone */
@@ -470,8 +504,11 @@ public final class KeepManager {
         return total;
     }
 
-    private static String stamp() {
-        return new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date()) + "_" + (System.nanoTime() % 10000);
+    private static final AtomicInteger NAMES = new AtomicInteger();
+
+    /** Never the same twice: outside MediaStore a second file with one name would replace the first. */
+    static String stamp() {
+        return new SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(new Date()) + "_" + NAMES.incrementAndGet();
     }
 
     private static String newName(StatusItem item) {

@@ -11,6 +11,8 @@ public final class Bg {
     private static final ExecutorService POOL = Executors.newFixedThreadPool(3);
     /** Slow, low-value work (video frames) gets its own thread so it never delays keep or share. */
     private static final ExecutorService SLOW = Executors.newSingleThreadExecutor();
+    /** Jobs of many minutes (backup), so they never take a slot others wait for. */
+    private static final ExecutorService LONG = Executors.newSingleThreadExecutor();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
 
     private Bg() {
@@ -44,6 +46,10 @@ public final class Bg {
 
     public static <T> void loadSlow(Work<T> work, Done<T> done) {
         load(SLOW, work, done);
+    }
+
+    public static <T> void loadLong(Work<T> work, Done<T> done) {
+        load(LONG, work, done);
     }
 
     private static <T> void load(ExecutorService pool, Work<T> work, Done<T> done) {

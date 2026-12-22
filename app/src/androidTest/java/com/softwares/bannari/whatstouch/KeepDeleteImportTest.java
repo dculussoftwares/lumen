@@ -3,12 +3,14 @@ package com.softwares.bannari.whatstouch;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assume.assumeTrue;
 
 import android.content.ContentValues;
 import android.content.Context;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
+import android.os.ParcelFileDescriptor;
 import android.provider.MediaStore;
 
 import androidx.preference.PreferenceManager;
@@ -30,6 +32,7 @@ import org.junit.runner.RunWith;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
 
 @RunWith(AndroidJUnit4.class)
@@ -94,6 +97,37 @@ public class KeepDeleteImportTest {
         long id = KeepManager.keepOne(context, item, KeptStore.ORIGIN_MANUAL);
         assertEquals(-2, KeepManager.keepOne(context, item, KeptStore.ORIGIN_MANUAL));
         assertTrue(KeepManager.remove(context, KeptStore.get(context).byId(id)));
+    }
+
+    private static void shell(String command) throws Exception {
+        try (InputStream in = new ParcelFileDescriptor.AutoCloseInputStream(
+                InstrumentationRegistry.getInstrumentation().getUiAutomation().executeShellCommand(command))) {
+            //noinspection StatementWithEmptyBody
+            while (in.read() >= 0) { }
+        }
+    }
+
+    /** After an upgrade to Android 11+ an old save is still there, but Lumen may not open or delete it. */
+    @Test
+    public void aSaveAndroidNoLongerLetsUsTouchIsRecognised() throws Exception {
+        assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R);
+        File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
+                "Lumen/locked_" + System.nanoTime() + ".jpg");
+        shell("mkdir -p " + file.getParent());
+        shell("cp /system/etc/hosts " + file);
+        try {
+            String uri = Uri.fromFile(file).toString();
+            long id = KeptStore.get(context).insert(status(file), uri, KeptStore.ORIGIN_LEGACY, true, null);
+            StatusItem row = KeptStore.get(context).byId(id);
+            assertTrue(KeepManager.isLocked(uri));
+            assertFalse("must not claim it was deleted", KeepManager.remove(context, row));
+            assertTrue("file stays", file.exists());
+            KeepManager.forget(context, row);
+            assertEquals(0, KeptStore.get(context).everything().size());
+        } finally {
+            shell("rm -f " + file);
+        }
+        assertFalse("a missing file is not locked", KeepManager.isLocked(Uri.fromFile(file).toString()));
     }
 
     @Test

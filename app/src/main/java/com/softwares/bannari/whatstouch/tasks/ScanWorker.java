@@ -81,7 +81,7 @@ public class ScanWorker extends Worker {
                     NotificationManagerCompat.from(c).cancel(Notifications.ID_EXPIRING);
                     if (!fresh.isEmpty()) {
                         KeepManager.Result r = KeepManager.keepAll(c, fresh, KeptStore.ORIGIN_MANUAL);
-                        showKeepResult(c, r.kept, r.failed);
+                        showKeepResult(c, r.kept, r.failed, r.noSpace);
                     }
                 } else if (!fresh.isEmpty() && hasRoomFor(c, fresh)) {
                     KeepManager.Result r = KeepManager.keepAll(c, fresh, KeptStore.ORIGIN_AUTO);
@@ -95,7 +95,7 @@ public class ScanWorker extends Worker {
             FirebaseCrashlytics.getInstance().recordException(e);
             if (!keepAll) return Result.retry();
             // The person is waiting for this one: say so and let them retry, instead of retrying unseen.
-            showKeepResult(c, 0, -1);
+            showKeepResult(c, 0, -1, false);
             return Result.failure();
         }
         return Result.success();
@@ -109,7 +109,7 @@ public class ScanWorker extends Worker {
     }
 
     /** @param failed number of copies that failed, or -1 when the whole run failed */
-    private void showKeepResult(Context c, int kept, int failed) {
+    private void showKeepResult(Context c, int kept, int failed, boolean noSpace) {
         if (kept == 0 && failed == 0) return;
         Context text = Notifications.localized(c);
         String title;
@@ -118,7 +118,7 @@ public class ScanWorker extends Worker {
         if (failed != 0) {
             title = failed > 0 ? text.getResources().getQuantityString(R.plurals.keep_result_failed, failed, failed)
                     : text.getString(R.string.keep_result_error);
-            body = text.getString(R.string.keep_result_retry);
+            body = text.getString(noSpace ? R.string.studio_no_space : R.string.keep_result_retry);
             tap = keepAllIntent(c);
         } else {
             title = text.getResources().getQuantityString(R.plurals.keep_result_kept, kept, kept);

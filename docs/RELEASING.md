@@ -27,7 +27,10 @@ account must be invited to the Lumen app in Play Console with *Release to testin
 
 ## Play Console: foreground service declaration
 
-The app has a foreground service (`CutService`, types `mediaProcessing` and `dataSync`) that keeps a Long video cut or
-save running when the person switches apps. Before Play accepts a release with it, declare it under
-**Policy > App content > Foreground service permissions**: media processing, "cuts the person's chosen video into
-status-length clips", with a short screen recording.
+The app has a foreground service (`CutService`) that keeps long jobs running when the person switches apps. Before Play
+accepts a release with it, declare both types under **Policy > App content > Foreground service permissions**, each with
+a short screen recording:
+
+- `mediaProcessing`: "cuts the person's chosen video into status-length clips".
+- `dataSync`: "backs up the person's saved photos and videos to a file they choose, and restores it" (You > Back up
+  Kept). Also used for cutting on Android 10 to 14.

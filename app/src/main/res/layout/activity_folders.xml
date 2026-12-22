@@ -45,6 +45,7 @@
         android:paddingEnd="20dp">
 
         <LinearLayout
+            android:id="@+id/folders_content"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -205,6 +206,7 @@
     </ScrollView>
 
     <LinearLayout
+            android:id="@+id/folders_bottom"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"

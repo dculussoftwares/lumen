@@ -105,6 +105,7 @@ public class StudioFragment extends Fragment {
         v.findViewById(R.id.studio_card).setClipToOutline(true);
         v.findViewById(R.id.studio_strip).setClipToOutline(true);
         super.onViewCreated(v, savedInstanceState);
+        UiBits.limitWidth(v.findViewById(R.id.studio_content));
         prefs = new LumenPrefs(requireContext());
         details = v.findViewById(R.id.studio_details);
         frame = v.findViewById(R.id.studio_frame);
@@ -364,7 +365,7 @@ public class StudioFragment extends Fragment {
         private void holdAwake(boolean on) {
             if (on == protectedByService) return;
             protectedByService = on;
-            if (on) CutService.begin(app);
+            if (on) CutService.begin(app, R.string.working_cutting);
             else CutService.end(app);
         }
 

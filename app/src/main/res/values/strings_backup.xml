@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_backup">Back up Kept</string>
+    <string name="pref_backup_sub">One file with your photos, videos, favourites and albums</string>
+    <string name="pref_backup_action">Back up</string>
+    <string name="pref_restore">Restore a backup</string>
+    <string name="pref_restore_sub">Adds what is missing. Nothing is removed.</string>
+    <string name="pref_restore_action">Choose</string>
+    <string name="backup_progress">%1$d of %2$d</string>
+    <string name="backup_nothing">Nothing in Kept to back up yet</string>
+    <string name="backup_done">Backed up %1$d</string>
+    <string name="backup_partial">Backed up %1$d. %2$d could not be read.</string>
+    <string name="backup_cancelled">Backup cancelled</string>
+    <string name="backup_failed">Could not finish the backup. Check the free space and try again.</string>
+    <string name="restore_done">Restored %1$d to Kept</string>
+    <string name="restore_partial">Restored %1$d. %2$d could not be saved.</string>
+    <string name="restore_nothing_new">Everything in this backup is already in Kept</string>
+    <string name="restore_cancelled">Restore stopped. What was added stays in Kept.</string>
+    <string name="restore_failed">This backup could not be read to the end. What was added stays in Kept.</string>
+    <string name="restore_not_a_backup">That file is not a Lumen backup</string>
+    <string name="removed_still_in_gallery">Removed from Kept. Files from before your Android update are still in your gallery.</string>
+    <string name="working_backing_up">Backing up Kept</string>
+    <string name="working_restoring">Restoring your backup</string>
+</resources>

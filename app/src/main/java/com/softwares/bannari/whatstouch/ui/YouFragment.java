@@ -2,6 +2,7 @@ package com.softwares.bannari.whatstouch.ui;
 
 import android.Manifest;
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
@@ -30,26 +31,43 @@ import com.softwares.bannari.whatstouch.data.AppLanguage;
 import com.softwares.bannari.whatstouch.MainActivity;
 import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.ads.MyApplication;
+import com.softwares.bannari.whatstouch.data.KeptBackup;
+import com.softwares.bannari.whatstouch.data.KeptStore;
 import com.softwares.bannari.whatstouch.data.LumenPrefs;
 import com.softwares.bannari.whatstouch.data.StatusRepository;
 import com.softwares.bannari.whatstouch.helpers.ThemeHelper;
 import com.softwares.bannari.whatstouch.models.WhatsappType;
 import com.softwares.bannari.whatstouch.notify.Notifications;
 import com.softwares.bannari.whatstouch.tasks.BackgroundWork;
+import com.softwares.bannari.whatstouch.tasks.BackupJob;
+import com.softwares.bannari.whatstouch.utils.Bg;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 /** You: what Lumen does for you, switched on or off. Nothing here needs an account. */
 public class YouFragment extends Fragment {
     private LumenPrefs prefs;
-    private View autoSave, gallery, expiring, folders, theme, background, privacy, feedback;
+    private View autoSave, gallery, expiring, folders, theme, background, privacy, feedback, backup, restore;
 
     private final ActivityResultLauncher<String> notificationPermission =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
                 // Only the alert switch asks, so this still works if the screen was rebuilt meanwhile.
                 setExpiring(true);
                 if (!canNotify()) explainBlocked();
+            });
+
+    private final ActivityResultLauncher<String> backupTarget =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("application/zip"), uri -> {
+                if (uri != null) BackupJob.start(requireContext(), uri, false);
+            });
+    /** Some file apps do not know zip files by their type, so other types are allowed and checked when read. */
+    private final ActivityResultLauncher<String[]> restoreSource =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri != null) BackupJob.start(requireContext(), uri, true);
             });
 
     @Nullable
@@ -68,6 +86,8 @@ public class YouFragment extends Fragment {
         folders = v.findViewById(R.id.you_folders);
         theme = v.findViewById(R.id.you_theme);
         background = v.findViewById(R.id.you_background);
+        backup = v.findViewById(R.id.you_backup);
+        restore = v.findViewById(R.id.you_restore);
         privacy = v.findViewById(R.id.you_privacy);
         feedback = v.findViewById(R.id.you_feedback);
 
@@ -77,6 +97,8 @@ public class YouFragment extends Fragment {
         label(folders, R.string.pref_folders, 0);
         label(theme, R.string.pref_theme_language, 0);
         label(background, R.string.pref_background, R.string.pref_background_sub);
+        label(backup, R.string.pref_backup, R.string.pref_backup_sub);
+        label(restore, R.string.pref_restore, R.string.pref_restore_sub);
         label(privacy, R.string.pref_privacy_choices, R.string.pref_privacy_choices_sub);
         label(feedback, R.string.pref_feedback, R.string.pref_feedback_sub);
         ((TextView) background.findViewById(R.id.pref_action)).setText(R.string.open_settings);
@@ -106,6 +128,17 @@ public class YouFragment extends Fragment {
         privacy.findViewById(R.id.pref_action).setOnClickListener(x -> ((MyApplication) requireActivity().getApplication())
                 .showPrivacyOptions(requireActivity(), () -> snack(R.string.privacy_choices_error)));
         feedback.findViewById(R.id.pref_action).setOnClickListener(x -> sendFeedback());
+        backup.findViewById(R.id.pref_action).setOnClickListener(x -> {
+            if (BackupJob.isRunning()) BackupJob.cancel();
+            else startBackup();
+        });
+        restore.findViewById(R.id.pref_action).setOnClickListener(x -> {
+            if (BackupJob.isRunning()) BackupJob.cancel();
+            else pick(() -> restoreSource.launch(new String[]{"application/zip", "application/x-zip-compressed", "application/octet-stream"}));
+        });
+        UiBits.limitWidth(v.findViewById(R.id.you_content));
+        renderBackup(null); // nothing is delivered until the first job runs
+        BackupJob.state().observe(getViewLifecycleOwner(), this::renderBackup);
     }
 
     @Override
@@ -143,6 +176,63 @@ public class YouFragment extends Fragment {
         ((TextView) folders.findViewById(R.id.pref_sub)).setText(names.isEmpty()
                 ? getString(R.string.pref_folders_none)
                 : getString(R.string.pref_folders_sub, join(names)));
+    }
+
+    // ------------------------------------------------------------------ backup
+
+    private void startBackup() {
+        final Context app = requireContext().getApplicationContext();
+        Bg.load(() -> KeptStore.get(app).stats()[0], count -> {
+            if (!isAdded() || count == null) return;
+            if (count == 0) snack(R.string.backup_nothing);
+            else pick(() -> backupTarget.launch("Lumen-backup-" + new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date()) + ".zip"));
+        });
+    }
+
+    private void pick(Runnable launch) {
+        try {
+            launch.run();
+        } catch (ActivityNotFoundException e) {
+            snack(R.string.folders_picker_error);
+        }
+    }
+
+    private void renderBackup(@Nullable BackupJob.State s) {
+        boolean running = s != null && s.outcome == null;
+        renderBackupRow(backup, running && !s.restoring ? s : null, running, R.string.pref_backup_sub, R.string.pref_backup_action);
+        renderBackupRow(restore, running && s.restoring ? s : null, running, R.string.pref_restore_sub, R.string.pref_restore_action);
+        if (s == null || s.outcome == null) return;
+        BackupJob.clearOutcome();
+        String message = backupMessage(s.restoring, s.outcome);
+        Snackbar bar = bar(R.string.done);
+        bar.setText(message);
+        bar.show();
+    }
+
+    /** @param mine the state when this row is the one working, else null */
+    private void renderBackupRow(View row, @Nullable BackupJob.State mine, boolean anyRunning, int sub, int action) {
+        ((TextView) row.findViewById(R.id.pref_sub)).setText(mine == null ? getString(sub)
+                : mine.total == 0 ? getString(R.string.preparing) : getString(R.string.backup_progress, mine.done + 1, mine.total));
+        TextView button = row.findViewById(R.id.pref_action);
+        button.setText(mine == null ? action : R.string.cancel);
+        // One at a time: while one works, the other waits.
+        boolean enabled = mine != null || !anyRunning;
+        button.setEnabled(enabled);
+        button.setAlpha(enabled ? 1f : 0.4f);
+    }
+
+    private String backupMessage(boolean restoring, BackupJob.Outcome o) {
+        switch (o.end) {
+            case CANCELLED: return getString(restoring ? R.string.restore_cancelled : R.string.backup_cancelled);
+            case NOT_A_BACKUP: return getString(R.string.restore_not_a_backup);
+            case FAILED: return getString(restoring ? R.string.restore_failed : R.string.backup_failed);
+            default:
+        }
+        KeptBackup.Result r = o.result;
+        if (r.noSpace) return getString(R.string.studio_no_space);
+        if (r.failed > 0) return getString(restoring ? R.string.restore_partial : R.string.backup_partial, r.done, r.failed);
+        if (restoring && r.done == 0) return getString(R.string.restore_nothing_new);
+        return getString(restoring ? R.string.restore_done : R.string.backup_done, r.done);
     }
 
     // ------------------------------------------------------------------ switches

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_backup">சேமித்தவற்றைக் காப்புப்பிரதி எடு</string>
+    <string name="pref_backup_sub">படங்கள், வீடியோக்கள், பிடித்தவை, ஆல்பங்கள் அனைத்தும் ஒரே கோப்பில்</string>
+    <string name="pref_backup_action">காப்பு எடு</string>
+    <string name="pref_restore">காப்புப்பிரதியை மீட்டெடு</string>
+    <string name="pref_restore_sub">இல்லாதவை மட்டும் சேர்க்கப்படும். எதுவும் நீக்கப்படாது.</string>
+    <string name="pref_restore_action">தேர்ந்தெடு</string>
+    <string name="backup_progress">%2$d-இல் %1$d</string>
+    <string name="backup_nothing">காப்புப்பிரதி எடுக்க இன்னும் எதுவும் சேமிக்கப்படவில்லை</string>
+    <string name="backup_done">%1$d காப்புப்பிரதி எடுக்கப்பட்டது</string>
+    <string name="backup_partial">%1$d காப்புப்பிரதி எடுக்கப்பட்டது. %2$d படிக்க முடியவில்லை.</string>
+    <string name="backup_cancelled">காப்புப்பிரதி ரத்து செய்யப்பட்டது</string>
+    <string name="backup_failed">காப்புப்பிரதியை முடிக்க முடியவில்லை. காலி இடத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.</string>
+    <string name="restore_done">%1$d மீட்டெடுக்கப்பட்டது</string>
+    <string name="restore_partial">%1$d மீட்டெடுக்கப்பட்டது. %2$d சேமிக்க முடியவில்லை.</string>
+    <string name="restore_nothing_new">இந்தக் காப்புப்பிரதியில் உள்ள அனைத்தும் ஏற்கெனவே சேமித்தவையில் உள்ளன</string>
+    <string name="restore_cancelled">மீட்டெடுப்பு நிறுத்தப்பட்டது. சேர்க்கப்பட்டவை அப்படியே இருக்கும்.</string>
+    <string name="restore_failed">இந்தக் காப்புப்பிரதியை முழுமையாகப் படிக்க முடியவில்லை. சேர்க்கப்பட்டவை அப்படியே இருக்கும்.</string>
+    <string name="restore_not_a_backup">அந்தக் கோப்பு Lumen காப்புப்பிரதி அல்ல</string>
+    <string name="removed_still_in_gallery">சேமித்தவையிலிருந்து அகற்றப்பட்டது. Android புதுப்பிப்புக்கு முந்தைய கோப்புகள் இன்னும் உங்கள் கேலரியில் உள்ளன.</string>
+    <string name="working_backing_up">காப்புப்பிரதி எடுக்கப்படுகிறது</string>
+    <string name="working_restoring">காப்புப்பிரதி மீட்டெடுக்கப்படுகிறது</string>
+</resources>

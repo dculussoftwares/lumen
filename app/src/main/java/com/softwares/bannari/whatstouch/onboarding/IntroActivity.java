@@ -18,6 +18,7 @@ import com.softwares.bannari.whatstouch.R;
 import com.softwares.bannari.whatstouch.helpers.DarkScreen;
 import com.softwares.bannari.whatstouch.helpers.HandlesInsets;
 import com.softwares.bannari.whatstouch.ui.FoldersActivity;
+import com.softwares.bannari.whatstouch.ui.UiBits;
 
 /**
  * The launcher activity. First run shows the Welcome screen; after that it just forwards to Today.
@@ -43,6 +44,8 @@ public class IntroActivity extends AppCompatActivity implements HandlesInsets, D
         final View root = findViewById(R.id.welcome_root);
         final View scroll = findViewById(R.id.welcome_scroll);
         final View bottom = findViewById(R.id.welcome_bottom);
+        UiBits.limitWidth(findViewById(R.id.welcome_content));
+        UiBits.limitWidth(bottom);
         final int bottomPad = bottom.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, w) -> {
             Insets bars = w.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());

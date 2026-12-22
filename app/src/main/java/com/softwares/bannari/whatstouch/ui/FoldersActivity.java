@@ -56,6 +56,8 @@ public class FoldersActivity extends AppCompatActivity implements HandlesInsets,
         alert = findViewById(R.id.folders_alert);
         alertText = findViewById(R.id.folders_alert_text);
         crumb = findViewById(R.id.folders_crumb);
+        UiBits.limitWidth(findViewById(R.id.folders_content));
+        UiBits.limitWidth(findViewById(R.id.folders_bottom));
 
         final View root = findViewById(R.id.folders_root);
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, w) -> {
