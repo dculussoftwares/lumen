@@ -51,5 +51,5 @@ The bucket holding the state is created by `seed`, so the first run used a local
 
 - Google Analytics: Firebase console, Project settings, Integrations, Google Analytics, Enable.
 - Website statistics: ids in `site/src/lib/site.ts`. GA4 web stream "Lumen website" is in the app's own property
-  (`lumen-status-saver`, 571207883). OpenPanel project `lumen` is at <https://analytics.dculus.com>; its `/_e` route on
+  (`lumen-status-saver`, 571207883). OpenPanel project `lumen` (website and app, `stats/Stats.java`) is at <https://analytics.dculus.com>; its `/_e` route on
   lumen.dculus.com is in dculus-infra (`stacks/global-cloudflare/analytics.tf`).

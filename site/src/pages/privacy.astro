@@ -33,7 +33,7 @@ import Base from "../layouts/Base.astro";
       <ul>
       <li>You do not create an account, and we do not ask for your name, phone number or email. If you choose to email us, we receive your email address and what you write.</li>
       <li>Statuses you save stay on your phone. Lumen does not upload your photos, videos, chats or contacts anywhere.</li>
-      <li>The app uses Google AdMob to show ads, and Firebase for crash reports and basic usage statistics. They collect the technical data listed below.</li>
+      <li>The app uses Google AdMob to show ads, and Firebase for crash reports and basic usage statistics. They collect the technical data listed below. We also count app visits on our own server; the app sends no ID for you or your phone.</li>
       </ul>
 
       <h2 id="what-stays-on-your-device">What stays on your device</h2>
@@ -47,6 +47,9 @@ import Base from "../layouts/Base.astro";
       <tr><td>Firebase Crashlytics</td><td>Finding and fixing crashes</td><td>Crash logs, diagnostics, device and OS details</td></tr>
       </table>
       <p>This data is sent over encrypted connections and processed by Google under its own policies: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from apps that use its services</a>. We do not sell your data.</p>
+
+      <h3>Our own statistics</h3>
+      <p>The app also sends basic usage statistics to our own server, using the open-source software <strong>OpenPanel</strong>: that the app was opened, which of its main screens was opened, a change of language, the app version and the Android version. Our server estimates your approximate location from your IP address. The app does not store or send an ID for this, and it never sends your statuses, files, contacts or phone number.</p>
 
       <h2 id="this-website">This website</h2>
       <p>lumen.dculus.com counts page views, clicks on the Google Play buttons and outgoing links, the site you came from, your device and browser type, and your approximate location, estimated from your IP address. It uses three services:</p>
@@ -65,14 +68,14 @@ import Base from "../layouts/Base.astro";
       <li><strong>Folder access (chosen by you):</strong> to list and copy statuses from the folder you select.</li>
       <li><strong>Storage (Android 10 and older):</strong> on Android 9 and older, to read the WhatsApp status folders directly and to save to your gallery. On Android 10, to bring in files saved by earlier versions of the app.</li>
       <li><strong>Notifications:</strong> for the optional "expiring soon" alert. You can turn it off on the You tab or in Android's settings.</li>
-      <li><strong>Internet and network state:</strong> to show ads and send crash reports.</li>
+      <li><strong>Internet and network state:</strong> to show ads and send crash reports and usage statistics.</li>
       </ul>
 
       <h2 id="children">Children</h2>
       <p>Lumen is a general-audience app and is not directed at children under 13. We do not knowingly collect personal information from children.</p>
 
       <h2 id="retention-and-deletion">Retention and deletion</h2>
-      <p>The app sends no personal data to us; we only have what you choose to email us, and you can ask us to delete it. Analytics and crash data held by Google follows Google's retention settings for our Firebase project. To stop all collection, uninstall the app. To ask about data linked to your device, write to us at the address below.</p>
+      <p>Apart from the usage statistics above, the app sends us nothing; we also have what you choose to email us, and you can ask us to delete it. Analytics and crash data held by Google follows Google's retention settings for our Firebase project. To stop all collection, uninstall the app. To ask about data linked to your device, write to us at the address below.</p>
 
       <h2 id="not-affiliated-with-whatsapp">Not affiliated with WhatsApp</h2>
       <p>Lumen is independent. It is not affiliated with, endorsed by or sponsored by WhatsApp LLC or Meta Platforms, Inc.</p>
