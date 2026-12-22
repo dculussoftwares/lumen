@@ -1,4 +1,4 @@
-// Cloudflare Worker that serves the built site (this folder). The Worker and its custom domain (lumen.dculus.com) are
+// Cloudflare Worker that serves the built site (dist/). The Worker and its custom domain (lumen.dculus.com) are
 // created by Terraform (infra/cloudflare); `wrangler deploy` (.github/workflows/web.yml) only uploads new
 // versions. Keep `name` equal to the Worker name there, and add no routes here.
 {
@@ -8,7 +8,7 @@
   "workers_dev": false,
   "preview_urls": false,
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   }

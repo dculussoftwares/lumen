@@ -1,0 +1,67 @@
+---
+import GuidePage from "../../components/GuidePage.astro";
+---
+
+<GuidePage
+  path="/guides/save-whatsapp-status"
+  title="How to save WhatsApp status photos and videos on Android"
+  description="Four ways to save someone's WhatsApp status on Android: ask for it, take a screenshot, copy it from the .Statuses folder, or use a status saver app."
+  heading="How to save a WhatsApp status on Android"
+  lede="View the status first, then copy it before its 24 hours are up."
+  updated="2026-12-22"
+  sections={[
+    { id: "short-answer", label: "The short answer" },
+    { id: "ask", label: "Ask for it" },
+    { id: "screenshot", label: "Take a screenshot" },
+    { id: "files", label: "Copy it with a file manager" },
+    { id: "app", label: "Use a status saver" },
+    { id: "compare", label: "Which one to use" },
+    { id: "own", label: "Saving your own status" },
+    { id: "fair", label: "Be fair about it" },
+  ]}
+>
+  <h2 id="short-answer">The short answer</h2>
+  <p>WhatsApp has no save button for other people's statuses. But when you view one, WhatsApp keeps a copy of the photo or video in a hidden folder called <strong>.Statuses</strong>. You can copy it from there with a file manager, or let a status saver such as Lumen do it for you. Either way, do it within 24 hours: after that WhatsApp removes the status.</p>
+
+  <h2 id="ask">1. Ask for it</h2>
+  <p>Reply to the status and ask the person to send it to you. It is the simplest way, it needs no app, and they know you have it. The photo then stays in your chat like any other.</p>
+
+  <h2 id="screenshot">2. Take a screenshot</h2>
+  <p>For a photo or a text status, a screenshot is quick. Hold your finger on the status to pause it and hide the buttons, then take the screenshot. You get a picture at your screen's resolution, not the original file. For a video you would have to record the screen, and the result includes anything that pops up while you record.</p>
+
+  <h2 id="files">3. Copy it with a file manager</h2>
+  <ol>
+    <li>Watch the status in WhatsApp, all the way through if it is a video.</li>
+    <li>Open a file manager and turn on <strong>Show hidden files</strong> in its settings. The folder's name starts with a dot, which is how Android hides it.</li>
+    <li>Go to <strong>Internal storage › Android › media › com.whatsapp › WhatsApp › Media › .Statuses</strong>.</li>
+    <li>Copy the file you want to another folder, such as Pictures.</li>
+  </ol>
+  <p>File names are random letters and numbers, so go by the thumbnail. If the folder is not there, see <a href="/guides/whatsapp-status-folder">where WhatsApp statuses are stored</a>.</p>
+
+  <h2 id="app">4. Use a status saver</h2>
+  <p>A status saver reads the same folder and shows you what is in it. With Lumen:</p>
+  <ol>
+    <li>Watch the status in WhatsApp.</li>
+    <li>Open Lumen and connect WhatsApp. Android opens its folder screen: tap <strong>Use this folder</strong>, then <strong>Allow</strong>. You do this once. On Android 9 and older you allow storage access instead.</li>
+    <li>Tap <strong>Keep</strong> next to a status, or <strong>Keep all</strong> for everything that is about to vanish.</li>
+  </ol>
+  <p>The original file is copied to your gallery, in Pictures › Lumen or Movies › Lumen. If you often forget, turn on auto-save or the alert for statuses with under 3 hours left.</p>
+  <p>Whichever app you choose, check what it asks for. A status saver needs that one folder. It has no reason to ask for your WhatsApp login, a QR code scan, your contacts or your phone number.</p>
+
+  <h2 id="compare">Which one to use</h2>
+  <table>
+    <thead><tr><th>Way</th><th>Quality</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td>Ask for it</td><td>As sent in the chat</td><td>Something you may want to share again</td></tr>
+      <tr><td>Screenshot</td><td>Your screen's resolution</td><td>One photo or text status</td></tr>
+      <tr><td>File manager</td><td>The file WhatsApp downloaded</td><td>Once in a while, without another app</td></tr>
+      <tr><td>Status saver</td><td>The file WhatsApp downloaded</td><td>Saving often, or many at once</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="own">Saving your own status</h2>
+  <p>For a status you posted yourself, WhatsApp can help: open <strong>My status</strong>, open the menu next to the update and look for a save option. The wording changes between versions.</p>
+
+  <h2 id="fair">Be fair about it</h2>
+  <p>People choose who sees their status and expect it to be gone in a day. Keep it for yourself unless they say yes to more. If you want to repost it, ask first.</p>
+</GuidePage>

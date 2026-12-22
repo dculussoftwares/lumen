@@ -1,0 +1,52 @@
+---
+import GuidePage from "../../components/GuidePage.astro";
+import { CONTACT_EMAIL } from "../../lib/site";
+---
+
+<GuidePage
+  path="/guides/status-saver-not-working"
+  title="WhatsApp status saver not working? How to fix it on Android"
+  description="Status saver shows nothing, can't open the folder, or saves you can't find? The usual causes on Android, and the fix for each one."
+  heading="Status saver not working? Fixes that help"
+  lede="Most problems come from one of two things: no status has been viewed yet, or folder access is missing."
+  updated="2026-12-22"
+  sections={[
+    { id: "empty", label: "The list is empty" },
+    { id: "folder", label: "The folder won't connect" },
+    { id: "stopped", label: "It worked and then stopped" },
+    { id: "missing-status", label: "One status is missing" },
+    { id: "gallery", label: "Saves are not in the gallery" },
+    { id: "auto", label: "Auto-save or alerts are late" },
+    { id: "old-app", label: "The app is too old" },
+  ]}
+>
+  <h2 id="empty">The list is empty</h2>
+  <p>A status saver can only show files that WhatsApp has already put on your phone. Open WhatsApp, watch a photo or video status to the end, then go back and pull down to refresh. Text statuses don't create a file, so they never appear.</p>
+  <p>If you use WhatsApp Business, make sure the app is looking at Business. <a href="/guides/save-whatsapp-business-status">Its statuses are in a different folder</a>.</p>
+
+  <h2 id="folder">The folder won't connect</h2>
+  <p>Recent Android versions make you choose the folder yourself, once. If the app says the folder has no statuses, a different folder was picked. The right one is:</p>
+  <p><strong>Android › media › com.whatsapp › WhatsApp › Media › .Statuses</strong></p>
+  <p>If .Statuses is not listed, open the menu on the folder screen and look for an option to show hidden files or internal storage. In Lumen you can also pick the <strong>Media</strong> or <strong>WhatsApp</strong> folder above it, and Lumen finds .Statuses inside.</p>
+  <p>On Android 9 and older there is no folder to pick. Allow storage access when the app asks. If you said no earlier, turn it on in Settings › Apps › your status saver › Permissions.</p>
+
+  <h2 id="stopped">It worked and then stopped</h2>
+  <p>Reinstalling WhatsApp, and sometimes updating it, can reset the access you gave. Connect the folder again. In Lumen, the Today screen shows a <strong>Reconnect</strong> button when this happens.</p>
+
+  <h2 id="missing-status">One status is missing</h2>
+  <ul>
+    <li>You haven't opened it in WhatsApp yet, or the video didn't finish loading.</li>
+    <li>It is older than 24 hours, or the person deleted it.</li>
+    <li>It is a text or voice status, not a photo or video.</li>
+  </ul>
+
+  <h2 id="gallery">Saves are not in the gallery</h2>
+  <p>Look for an album with the app's name. Lumen saves to <strong>Pictures › Lumen</strong> and <strong>Movies › Lumen</strong>. If the album is missing, check that <strong>Show in phone gallery</strong> is on, on the You tab. When it is off, files are kept inside the app only and are deleted if you uninstall it.</p>
+
+  <h2 id="auto">Auto-save or alerts are late</h2>
+  <p>Many phones stop apps in the background to save battery. Xiaomi, Oppo, Vivo, Realme and some Samsung phones are strict about it. In your phone's settings, open the app's battery page and allow background activity, and turn on Autostart if your phone has it. Even then Android decides when background work runs, so open the app yourself for a status you really want.</p>
+
+  <h2 id="old-app">The app is too old</h2>
+  <p>Android 11 changed how apps reach other apps' files. Status savers that were never updated for it may show nothing at all on a newer phone. Check when yours was last updated on Google Play. If that was years ago, use one that is still maintained.</p>
+  <p>If Lumen is the one giving you trouble, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with your phone model and Android version.</p>
+</GuidePage>

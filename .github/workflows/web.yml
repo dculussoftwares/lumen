@@ -1,7 +1,8 @@
 name: web
 
-# The website (site/public: plain static files) at https://lumen.dculus.com, on Cloudflare Workers static assets.
-# PR: check the Worker bundle with a dry run. Merge to master: `wrangler deploy` a new version of the Worker.
+# The website (site/: Astro) at https://lumen.dculus.com, on Cloudflare Workers static assets.
+# PR: type-check, build and check the Worker bundle with a dry run. Merge to master: build and `wrangler deploy` a new
+# version of the Worker.
 # The Worker and its custom domain are created by Terraform (infra/cloudflare); this workflow never
 # creates or deletes Cloudflare resources. Third-party actions are pinned to commit SHAs.
 
@@ -39,12 +40,17 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
       - name: Check required files
         run: |
-          for f in index.html privacy.html 404.html app-ads.txt robots.txt; do test -s "public/$f" || { echo "::error::public/$f is missing"; exit 1; }; done
-          grep -q '^google.com, pub-1763933782558190, DIRECT, f08c47fec0942fa0$' public/app-ads.txt
-      - run: npx --yes wrangler@4.158.0 deploy --dry-run
+          for f in index.html privacy.html 404.html app-ads.txt robots.txt sitemap-index.xml; do test -s "dist/$f" || { echo "::error::dist/$f is missing"; exit 1; }; done
+          grep -q '^google.com, pub-1763933782558190, DIRECT, f08c47fec0942fa0$' dist/app-ads.txt
+      - run: npx wrangler deploy --dry-run
 
   deploy:
     if: github.event_name != 'pull_request'
@@ -60,7 +66,11 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npm run build
       # Terraform (infra.yml) creates the Worker. Wait for it instead of letting wrangler create it,
       # which would leave Terraform unable to create its own copy.
       - name: Wait for the Worker created by Terraform
@@ -82,4 +92,4 @@ jobs:
       - name: Deploy to Cloudflare
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: npx --yes wrangler@4.158.0 deploy
+        run: npx wrangler deploy

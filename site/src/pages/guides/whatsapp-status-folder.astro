@@ -1,0 +1,58 @@
+---
+import GuidePage from "../../components/GuidePage.astro";
+---
+
+<GuidePage
+  path="/guides/whatsapp-status-folder"
+  title="WhatsApp .Statuses folder: where statuses are stored on Android"
+  description="The .Statuses folder path for WhatsApp and WhatsApp Business on Android, how to show the hidden folder, and why it can be empty or missing."
+  heading="Where WhatsApp statuses are stored on Android"
+  lede="In a hidden folder named .Statuses, inside WhatsApp's media folder."
+  updated="2026-12-22"
+  sections={[
+    { id: "paths", label: "The folder paths" },
+    { id: "open", label: "How to open it" },
+    { id: "missing", label: "If you can't see it" },
+    { id: "what", label: "What is inside" },
+    { id: "how-long", label: "How long files stay" },
+    { id: "dual", label: "Dual and clone apps" },
+  ]}
+>
+  <h2 id="paths">The folder paths</h2>
+  <p>All paths start at your phone's internal storage.</p>
+  <table>
+    <thead><tr><th>App</th><th>Where to look first</th><th>Older location</th></tr></thead>
+    <tbody>
+      <tr><td>WhatsApp</td><td>Android/media/com.whatsapp/WhatsApp/Media/.Statuses</td><td>WhatsApp/Media/.Statuses</td></tr>
+      <tr><td>WhatsApp Business</td><td>Android/media/com.whatsapp.w4b/WhatsApp Business/Media/.Statuses</td><td>WhatsApp Business/Media/.Statuses</td></tr>
+    </tbody>
+  </table>
+  <p>Which one your phone uses depends on the WhatsApp version and on how long ago you set it up. Try the first one, then the older one.</p>
+
+  <h2 id="open">How to open it</h2>
+  <ol>
+    <li>Open your file manager. Files by Google, Samsung My Files and most others can do this.</li>
+    <li>In its settings, turn on <strong>Show hidden files</strong>.</li>
+    <li>Open internal storage and follow the path above, one folder at a time.</li>
+    <li>Copy what you want to a folder of your own. Don't move or rename files inside .Statuses, because WhatsApp still uses them.</li>
+  </ol>
+
+  <h2 id="missing">If you can't see it</h2>
+  <ul>
+    <li><strong>Hidden files are off.</strong> A folder whose name starts with a dot is hidden until you turn them on. This is the most common reason.</li>
+    <li><strong>You haven't viewed a status yet.</strong> The files appear after WhatsApp downloads them. Watch one, then look again.</li>
+    <li><strong>You are in Android/data.</strong> That is a different folder, which recent Android versions lock. You need Android/<strong>media</strong>.</li>
+    <li><strong>You use WhatsApp Business.</strong> Its folder is com.whatsapp.w4b, not com.whatsapp.</li>
+    <li><strong>Your file manager can't show it.</strong> Try another one, or an app that asks for the folder through Android's own folder screen.</li>
+  </ul>
+
+  <h2 id="what">What is inside</h2>
+  <p>Photos (.jpg) and videos (.mp4) from statuses you have viewed. The names are random, so there is no way to tell from a file who posted it. Text statuses are not saved as pictures, so they don't show up here.</p>
+
+  <h2 id="how-long">How long files stay</h2>
+  <p>A status lasts 24 hours, and WhatsApp clears its file some time after that. Don't count on it staying longer. The file's date shows roughly when it arrived, which is also how Lumen estimates the time left.</p>
+
+  <h2 id="dual">Dual and clone apps</h2>
+  <p>Second copies of WhatsApp, made with tools such as Samsung's Dual Messenger or Xiaomi's Dual apps, keep their files in a separate storage area. Some phones let a file manager open it and some don't. If yours does, look for the same WhatsApp › Media › .Statuses folders inside it.</p>
+  <p>Lumen opens the right folder for WhatsApp and WhatsApp Business by itself, so you don't have to look for it. For a dual app you pick the folder yourself.</p>
+</GuidePage>

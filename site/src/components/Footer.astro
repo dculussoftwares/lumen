@@ -1,0 +1,37 @@
+---
+import { CONTACT_EMAIL, MAKER, PHOTO_CREDITS, SOURCE, VESPER } from "../lib/site";
+
+interface Props {
+  photos?: boolean;
+}
+
+const { photos = false } = Astro.props;
+---
+
+<footer class="site-footer">
+  <p>Lumen, a status saver for Android, made by <a href={MAKER.url}>{MAKER.name}</a></p>
+  <ul>
+    <li><a href="/">Lumen</a></li>
+    <li><a href="/guides">Guides</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href={`mailto:${CONTACT_EMAIL}`}>Contact</a></li>
+    <li><a href={SOURCE}>Source code</a></li>
+    <li><a href={VESPER}>Vesper, our app blocker</a></li>
+  </ul>
+  <p class="end">MIT · {new Date().getFullYear()} · <a href="/privacy">Privacy</a></p>
+  <p class="credit">
+    Lumen is an independent app. It is not affiliated with, endorsed by or sponsored by WhatsApp LLC or Meta Platforms, Inc. WhatsApp is a trademark of its owner. Only save statuses you have the right to keep, and respect the people who posted them.
+  </p>
+  {
+    photos && (
+      <p class="credit">
+        Sample photos, cropped:{" "}
+        {PHOTO_CREDITS.map((c, i) => (
+          <>
+            <a href={c.page}>“{c.title}”</a>{c.author ? ` by ${c.author}` : ""}, <a href={c.licenceUrl}>{c.licence}</a>, via {c.source}{i < PHOTO_CREDITS.length - 1 ? "; " : "."}
+          </>
+        ))}
+      </p>
+    )
+  }
+</footer>

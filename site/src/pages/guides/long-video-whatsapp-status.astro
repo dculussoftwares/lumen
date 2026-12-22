@@ -1,0 +1,53 @@
+---
+import GuidePage from "../../components/GuidePage.astro";
+---
+
+<GuidePage
+  path="/guides/long-video-whatsapp-status"
+  title="How to post a long video on WhatsApp Status (Android)"
+  description="WhatsApp limits how long a status video can be. How to split a long video into clips on Android, number them and post them in the right order."
+  heading="How to post a long video on WhatsApp Status"
+  lede="Split it into clips that fit, number them, and post them in order."
+  updated="2026-12-22"
+  sections={[
+    { id: "limit", label: "How long can a status be?" },
+    { id: "lumen", label: "Split it with Lumen" },
+    { id: "hand", label: "Split it by hand" },
+    { id: "length", label: "Which clip length to pick" },
+    { id: "quality", label: "Keeping the quality" },
+    { id: "alternatives", label: "When not to split" },
+  ]}
+>
+  <h2 id="limit">How long can a status be?</h2>
+  <p>WhatsApp has raised the limit over the years, from 30 seconds to 60. In 2025 there were reports of 90 seconds arriving for some people. Because it changes in steps, trust your own phone: pick a long video for your status, and the longest piece WhatsApp lets you select is your limit.</p>
+
+  <h2 id="lumen">Split it with Lumen</h2>
+  <ol>
+    <li>Open Lumen and go to the <strong>Long video</strong> tab.</li>
+    <li>Tap <strong>Choose a video</strong> and pick one from your phone.</li>
+    <li>Choose a clip length: 15, 30 or 60 seconds.</li>
+    <li>Leave <strong>Number the clips</strong> on to put 1/4, 2/4 and so on in a corner, so people know there is more.</li>
+    <li>Tap <strong>Post to Status</strong> and confirm in WhatsApp, or <strong>Save clips</strong> to post them later.</li>
+  </ol>
+  <p>Clips are sent in order. Check the order in WhatsApp before you confirm. There is no watermark.</p>
+
+  <h2 id="hand">Split it by hand</h2>
+  <p>You can do it without another app. Choose the video for your status, drag the trimmer to the first piece and post it. Then choose the same video again, drag to where you stopped, and repeat. This is fine for two or three pieces. For more, it is easy to miss a second or repeat one.</p>
+  <p>Your gallery's own video editor can trim too. Save each piece as a copy so that you keep the original.</p>
+
+  <h2 id="length">Which clip length to pick</h2>
+  <table>
+    <thead><tr><th>Clip length</th><th>A 2 minute video becomes</th><th>Good for</th></tr></thead>
+    <tbody>
+      <tr><td>15 s</td><td>8 clips</td><td>Quick moments people tap through</td></tr>
+      <tr><td>30 s</td><td>4 clips</td><td>Fits every WhatsApp version you are likely to meet</td></tr>
+      <tr><td>60 s</td><td>2 clips</td><td>Talks, songs and speeches with fewer breaks</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="quality">Keeping the quality</h2>
+  <p>WhatsApp compresses every video status, whatever app it came from. What you can avoid is compressing it twice. In Lumen, turning clip numbers off cuts the video without re-encoding it. The cut then lands on the nearest key frame, so a clip can start a moment early. With numbers on, the clips are re-encoded to draw them.</p>
+
+  <h2 id="alternatives">When not to split</h2>
+  <p>Beyond about five clips, many people stop watching. For a whole performance or a long speech, post one good clip and send the full video in a chat, or put a link to it in your status.</p>
+</GuidePage>

@@ -1,0 +1,42 @@
+---
+// Today (res/layout/fragment_today.xml): what is about to vanish, first.
+const rows = [
+  { photo: "cake", type: "Video · 0:24", left: "~38 m" },
+  { photo: "kolam", type: "Photo", left: "~1 h 10 m" },
+  { photo: "puppy", type: "Video · 0:12", left: "~2 h 25 m" },
+];
+const later = [
+  { photo: "coffee", left: "~7h" },
+  { photo: "sunset", left: "~11h" },
+  { photo: "fireworks", left: "~19h" },
+];
+---
+
+<div class="ls-body">
+  <p class="l-top"><img src="/favicon.svg" alt="" width="30" height="30" />Lumen</p>
+  <div class="tabs"><span class="on">WhatsApp 6</span><span>Business 2</span></div>
+  <section class="hero-card" data-in style="--d:80">
+    <p class="hc-eye">Needs your attention</p>
+    <div class="hc-row">
+      <div><p class="hc-num">3</p><p>vanish within 3 hours.</p></div>
+      <svg class="hc-ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="38"></circle><circle class="arc" cx="46" cy="46" r="38" pathLength="100" transform="rotate(-90 46 46)"></circle></svg>
+    </div>
+    <p class="hc-btn">Keep all 3</p>
+  </section>
+  <section class="card list" data-in style="--d:180">
+    <p class="l-head"><b>Expiring first</b><span>See all 6</span></p>
+    {
+      rows.map((r) => (
+        <div class="row">
+          <img src={`/photos/${r.photo}.webp`} alt="" width="48" height="48" />
+          <div><p class="r-type">{r.type}</p><p class="r-left">{r.left}</p></div>
+          <span class="r-keep">Keep</span>
+        </div>
+      ))
+    }
+  </section>
+  <p class="l-later" data-in style="--d:280"><b>Later today</b><span>Auto-save on</span></p>
+  <div class="strip" data-in style="--d:340">
+    {later.map((l) => <div><img src={`/photos/${l.photo}.webp`} alt="" width="110" height="110" /><span>{l.left}</span></div>)}
+  </div>
+</div>

@@ -1,0 +1,14 @@
+---
+// Every link to the store. `position` ends up in Play Console's acquisition report.
+import { playLink } from "../lib/site";
+import PlayIcon from "./PlayIcon.astro";
+
+interface Props {
+  position: string;
+  class?: string;
+}
+
+const { position, class: className } = Astro.props;
+---
+
+<a class:list={["button", className]} href={playLink(position)} data-track="play_cta_clicked" data-position={position}><PlayIcon /><slot>Get it on Google Play</slot></a>

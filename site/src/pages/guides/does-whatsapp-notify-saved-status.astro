@@ -1,0 +1,48 @@
+---
+import GuidePage from "../../components/GuidePage.astro";
+---
+
+<GuidePage
+  path="/guides/does-whatsapp-notify-saved-status"
+  title="Does WhatsApp notify someone if you save their status?"
+  description="WhatsApp shows people who viewed their status, but we found no notification for saving it or taking a screenshot. What the poster can and can't see."
+  heading="Does WhatsApp tell someone you saved their status?"
+  lede="No. They can see that you viewed it, but not that you saved it."
+  updated="2026-12-22"
+  sections={[
+    { id: "sees", label: "What the person sees" },
+    { id: "screenshots", label: "What about screenshots?" },
+    { id: "receipts", label: "Read receipts" },
+    { id: "safe", label: "Is a status saver safe?" },
+    { id: "right", label: "Is it okay to save it?" },
+    { id: "yours", label: "If it is your status" },
+  ]}
+>
+  <h2 id="sees">What the person sees</h2>
+  <table>
+    <thead><tr><th>You</th><th>Do they know?</th></tr></thead>
+    <tbody>
+      <tr><td>View the status</td><td>Yes, you are in the list of viewers, unless read receipts are off</td></tr>
+      <tr><td>Reply or react to it</td><td>Yes, they get your message</td></tr>
+      <tr><td>Take a screenshot of it</td><td>No notification that we know of</td></tr>
+      <tr><td>Copy the file, or save it with an app</td><td>No</td></tr>
+      <tr><td>Repost it to your own status</td><td>They may see it if they can see your status</td></tr>
+    </tbody>
+  </table>
+  <p>Saving works on a file that is already on your phone, so nothing is sent to WhatsApp when you copy it. Lumen doesn't message anyone either.</p>
+
+  <h2 id="screenshots">What about screenshots?</h2>
+  <p>As of December 2026 we found no sign that WhatsApp tells people about screenshots of a status. Android Authority has reported unfinished code for detecting them, so this could change. View once photos and videos in chats are different: WhatsApp protects those from being saved, and Lumen can't see them.</p>
+
+  <h2 id="receipts">Read receipts</h2>
+  <p>If you turn off read receipts in WhatsApp's privacy settings, people don't see that you viewed their status. It works both ways, so you won't see who viewed yours.</p>
+
+  <h2 id="safe">Is a status saver safe?</h2>
+  <p>One that only reads the status folder never touches your WhatsApp account. Be careful with anything that asks you to log in to WhatsApp, scan a QR code or install a modified WhatsApp. Those can read your messages, and WhatsApp can ban accounts that use modified apps.</p>
+
+  <h2 id="right">Is it okay to save it?</h2>
+  <p>Keeping a friend's photo to look at later is rarely a problem. Sharing it further is another matter. The person chose who could see it, and the photo or video usually belongs to whoever made it. Ask before you repost, and never use a saved status to embarrass or mislead someone.</p>
+
+  <h2 id="yours">If it is your status</h2>
+  <p>Assume that anyone who can see it can keep it. Before you post something personal, open <strong>Status privacy</strong> in WhatsApp and choose who sees it: all your contacts, all except some, or only the people you pick.</p>
+</GuidePage>

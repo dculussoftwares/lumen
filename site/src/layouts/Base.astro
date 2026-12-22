@@ -1,0 +1,105 @@
+---
+// Shared page shell: SEO meta (title, description, canonical, Open Graph), structured data, header, footer and the
+// entrance motion.
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Analytics from "../components/Analytics.astro";
+import Footer from "../components/Footer.astro";
+import { MAKER, SITE } from "../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  current?: "home" | "guides" | "privacy";
+  noindex?: boolean;
+  /** Structured data (schema.org nodes) for this page. */
+  jsonLd?: Record<string, unknown>[];
+  article?: boolean;
+  /** The page shows the sample statuses, whose photographers are credited in the footer. */
+  photos?: boolean;
+}
+
+const { title, description, current, noindex = false, jsonLd = [], article = false, photos = false } = Astro.props;
+// Pages build as files (privacy.html) but are served at clean URLs (/privacy, see astro.config.mjs).
+const path = Astro.url.pathname.replace(/(index)?\.html$/, "");
+const canonical = new URL(path, Astro.site);
+const image = new URL("/og.png", Astro.site);
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: MAKER.name,
+      url: MAKER.url,
+      sameAs: [MAKER.github],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      name: "Lumen",
+      alternateName: "Lumen: Status Saver",
+      url: `${SITE}/`,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE}/#organization` },
+    },
+    ...jsonLd,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href="/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-512.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#EDEDEB" />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:site_name" content="Lumen" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lumen, a free status saver for Android" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer photos={photos} />
+    <script>
+      // Sections rise into place once as they enter. Without script, or with reduced motion, everything is visible.
+      const items = document.querySelectorAll<HTMLElement>("[data-rise]");
+      if ("IntersectionObserver" in window) {
+        const seen = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("in");
+              seen.unobserve(entry.target);
+            }
+          },
+          { rootMargin: "0px 0px -8% 0px" },
+        );
+        items.forEach((item) => seen.observe(item));
+      } else {
+        items.forEach((item) => item.classList.add("in"));
+      }
+    </script>
+  </body>
+</html>

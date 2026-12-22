@@ -1,0 +1,26 @@
+---
+import { SOURCE } from "../lib/site";
+import PlayButton from "./PlayButton.astro";
+
+interface Props {
+  current?: "home" | "guides" | "privacy";
+}
+
+const { current } = Astro.props;
+const here = (id: string) => (current === id ? "page" : undefined);
+---
+
+<header class="site-header">
+  <a class="wordmark" href="/" aria-current={here("home")}>
+    <img src="/favicon.svg" alt="" width="34" height="34" />
+    Lumen
+  </a>
+  <nav aria-label="Main">
+    <a class="optional" href="/#how">How it works</a>
+    <a class="optional" href="/#long-video">Long video</a>
+    <a class="keep" href="/guides" aria-current={here("guides")}>Guides</a>
+    <a class="optional" href="/privacy" aria-current={here("privacy")}>Privacy</a>
+    <a class="optional" href={SOURCE}>Source code</a>
+    <PlayButton position="header" class="small">Get the app</PlayButton>
+  </nav>
+</header>
