@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found · Lumen" description="That page does not exist." noindex>
+  <section class="wrap missing">
+    <h1>This one has vanished.</h1>
+    <p class="lede">That page does not exist.</p>
+    <p class="actions"><a class="button" href="/">Go to Lumen</a><a href="/guides">Read the guides</a></p>
+  </section>
+</Base>
+
+<style>
+  .missing {
+    min-height: 60svh;
+    display: grid;
+    align-content: center;
+    gap: 28px;
+  }
+
+  .missing h1 {
+    font-size: var(--t-h2);
+  }
+</style>

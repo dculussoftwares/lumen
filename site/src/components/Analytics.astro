@@ -1,0 +1,58 @@
+---
+// Website statistics: Google Analytics 4 and our own OpenPanel. Page views and outgoing links are automatic in both;
+// clicks on [data-track] (the Play buttons) go to OpenPanel by attribute and to GA by the listener below.
+// OpenPanel sets no cookies. GA does, so consent mode keeps its cookies off where the law asks for consent first
+// (EEA, UK, Switzerland; there it sends cookieless pings) and keeps advertising storage off everywhere.
+import { ANALYTICS_HOST, GA_MEASUREMENT_ID, OPENPANEL_API_URL, OPENPANEL_CLIENT_ID } from "../lib/site";
+
+const consentRegions = [
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT",
+  "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+];
+---
+
+<script
+  is:inline
+  define:vars={{
+    host: ANALYTICS_HOST,
+    gaId: GA_MEASUREMENT_ID,
+    opApiUrl: OPENPANEL_API_URL,
+    opClientId: OPENPANEL_CLIENT_ID,
+    consentRegions,
+  }}
+>
+  if (location.hostname === host) {
+    const load = (src) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      document.head.append(script);
+    };
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    const ads = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" };
+    window.gtag("consent", "default", { ...ads, analytics_storage: "granted" });
+    window.gtag("consent", "default", { ...ads, analytics_storage: "denied", region: consentRegions });
+    window.gtag("js", new Date());
+    window.gtag("config", gaId, { allow_google_signals: false });
+    load(`https://www.googletagmanager.com/gtag/js?id=${gaId}`);
+    document.addEventListener("click", (event) => {
+      const link = event.target instanceof Element && event.target.closest("[data-track]");
+      if (link) window.gtag("event", link.dataset.track, { position: link.dataset.position });
+    });
+
+    // OpenPanel's queue: calls made before op1.js arrives are kept and replayed.
+    window.op=window.op||function(){var n=[];return new Proxy(function(){arguments.length&&n.push([].slice.call(arguments))},{get:function(t,r){return"q"===r?n:function(){n.push([r].concat([].slice.call(arguments)))}},has:function(t,r){return"q"===r}})}();
+    window.op("init", {
+      apiUrl: opApiUrl,
+      clientId: opClientId,
+      trackScreenViews: true,
+      trackOutgoingLinks: true,
+      trackAttributes: true,
+    });
+    load(`${opApiUrl}/op1.js`);
+  }
+</script>

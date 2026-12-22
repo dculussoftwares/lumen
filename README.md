@@ -15,6 +15,17 @@ Needs JDK 17 or newer (CI uses 21) and Android SDK platform 37.
 
 Release process: [docs/RELEASING.md](docs/RELEASING.md). Security reports: [SECURITY.md](SECURITY.md).
 
+## Website
+
+Astro site in `site/`, deployed to Cloudflare by `.github/workflows/web.yml` on merge to `master`. Needs Node 24
+(`site/.nvmrc`).
+
+```bash
+cd site && npm ci
+npm run dev      # http://localhost:4321
+npm run check && npm run build
+```
+
 ## License
 
 [MIT](LICENSE)

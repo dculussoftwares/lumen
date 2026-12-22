@@ -1,0 +1,199 @@
+---
+// Long video (the app's Studio tab): pick a clip length and see the numbered clips a 2 minute video becomes.
+const TOTAL = 120;
+const lengths = [15, 30, 60];
+const start = 30;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+---
+
+<section class="clips" id="long-video" aria-labelledby="clips-title" data-clips data-total={TOTAL}>
+  <div class="clips-head">
+    <h2 id="clips-title" data-rise>Post a long video, in order.</h2>
+    <p data-rise style="--i:1">WhatsApp limits how long a video status can be. Lumen cuts yours into clips, numbers them if you like, and sends them to your status in order. You confirm the post in WhatsApp.</p>
+  </div>
+  <fieldset>
+    <legend>Clip length for a 2 minute video</legend>
+    <div class="lengths">
+      {
+        lengths.map((s) => (
+          <label>
+            <input type="radio" name="clip-length" value={s} checked={s === start} />
+            <span>{s} s</span>
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <ul class="reel" data-reel aria-live="polite" aria-label="Clips">
+    {
+      Array.from({ length: TOTAL / start }, (_, i) => (
+        <li style={`--n:${TOTAL / start};--i:${i}`}>
+          <b>{i + 1}/{TOTAL / start}</b>
+          <span>{clock(i * start)} – {clock((i + 1) * start)}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="clips-note">No watermark. Leave the numbers off and the video is cut without re-encoding, so its quality is untouched.</p>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-clips]");
+  if (root) {
+    const total = Number(root.dataset.total);
+    const reel = root.querySelector<HTMLElement>("[data-reel]")!;
+    const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    root.addEventListener("change", (event) => {
+      const length = Number((event.target as HTMLInputElement).value);
+      const count = total / length;
+      reel.replaceChildren(
+        ...Array.from({ length: count }, (_, i) => {
+          const item = document.createElement("li");
+          item.style.setProperty("--n", String(count));
+          item.style.setProperty("--i", String(i));
+          const number = document.createElement("b");
+          const time = document.createElement("span");
+          number.textContent = `${i + 1}/${count}`;
+          time.textContent = `${clock(i * length)} – ${clock((i + 1) * length)}`;
+          item.append(number, time);
+          return item;
+        }),
+      );
+    });
+  }
+</script>
+
+<style>
+  .clips {
+    margin-top: var(--gap);
+    padding: clamp(72px, 9vw, 140px) var(--margin);
+    background: #0e2415; /* the app's viewer colour (lumen_media) */
+    color: #fff;
+    display: grid;
+    gap: 40px;
+  }
+
+  .clips-head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: end;
+  }
+
+  .clips-head h2 {
+    grid-column: 1 / span 6;
+  }
+
+  .clips-head p {
+    grid-column: 8 / span 5;
+  }
+
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .lengths {
+    display: flex;
+    gap: 10px;
+  }
+
+  .lengths label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .lengths input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .lengths span {
+    display: grid;
+    place-items: center;
+    min-width: 84px;
+    min-height: 48px;
+    border-radius: 999px;
+    background: #23432c;
+    font-weight: 600;
+    transition: background-color 160ms var(--ease);
+  }
+
+  .lengths input:checked + span {
+    background: var(--lime);
+    color: var(--ink);
+  }
+
+  .lengths input:focus-visible + span {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .reel {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 6px;
+    min-height: clamp(180px, 20vw, 280px);
+  }
+
+  /* Each clip shows its own slice of one wide frame. */
+  .reel :global(li) {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+    border-radius: 20px;
+    background: #14532a url("/photos/fireworks-large.webp") calc(var(--i) / (var(--n) - 1) * 100%) 45% / calc(var(--n) * 100%) auto;
+    font-size: var(--t-small);
+    animation: clip-in 400ms var(--ease) both;
+  }
+
+  .reel :global(b),
+  .reel :global(span) {
+    align-self: start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #0e2415;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes clip-in {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+  }
+
+  .clips-note {
+    max-width: 62ch;
+  }
+
+  @media (max-width: 900px) {
+    .clips-head h2,
+    .clips-head p {
+      grid-column: 1 / -1;
+    }
+    .reel {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .reel :global(li) {
+      min-height: 120px;
+      background-size: 300% auto;
+    }
+  }
+</style>

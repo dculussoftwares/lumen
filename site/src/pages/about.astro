@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import PlayButton from "../components/PlayButton.astro";
+import { CONTACT_EMAIL, ISSUES, MAKER, MIN_ANDROID, SITE, SOURCE, VESPER } from "../lib/site";
+
+const jsonLd = [
+  {
+    "@type": "AboutPage",
+    "@id": `${SITE}/about#page`,
+    name: "About Lumen",
+    url: `${SITE}/about`,
+    inLanguage: "en",
+    about: { "@id": `${SITE}/#app` },
+    isPartOf: { "@id": `${SITE}/#website` },
+  },
+];
+---
+
+<Base
+  title="About Lumen: who makes it and how to reach us"
+  description="Lumen: Status Saver is a free, open-source Android app made by Dculus, formerly WhatsTouch. How it is paid for, how your data is handled and how to reach us."
+  jsonLd={jsonLd}
+>
+  <section class="wrap about" aria-labelledby="about-title">
+    <h1 id="about-title">About Lumen</h1>
+    <p class="lede">A status saver for Android, made by <a href={MAKER.url}>{MAKER.name}</a>.</p>
+
+    <h2>What it is</h2>
+    <p>Lumen keeps the photo and video statuses you have viewed in WhatsApp and WhatsApp Business, and cuts long videos into clips that fit a status. It runs on {MIN_ANDROID} or newer, in English and Tamil.</p>
+
+    <h2>Formerly WhatsTouch</h2>
+    <p>The app was listed on Google Play as WhatsTouch. In December 2026 it became Lumen: Status Saver, with a new design. It is the same listing, so people who had WhatsTouch get Lumen as an update.</p>
+
+    <h2>How it is paid for</h2>
+    <p>Lumen is free and shows ads from Google AdMob. There are none while you view a photo or video. The code is published under the MIT licence, so anyone can <a href={SOURCE}>read it</a>.</p>
+
+    <h2>Your data</h2>
+    <p>There is no account, and Lumen never uploads your photos or videos. The <a href="/privacy">privacy policy</a> lists what the ad and crash-report services collect.</p>
+
+    <h2>Not made by WhatsApp</h2>
+    <p>Lumen is independent. It is not affiliated with WhatsApp LLC or Meta Platforms, Inc.</p>
+
+    <h2>Get in touch</h2>
+    <p>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, or <a href={ISSUES}>report a problem on GitHub</a>. We also make <a href={VESPER}>Vesper, an app blocker for Android</a>.</p>
+
+    <PlayButton position="about">Get Lumen on Google Play</PlayButton>
+  </section>
+</Base>
+
+<style>
+  .about {
+    padding-top: clamp(48px, 7vw, 120px);
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+  }
+
+  .about h1 {
+    font-size: var(--t-h2);
+  }
+
+  .about h2 {
+    margin-top: 24px;
+    font-size: var(--t-statement);
+    font-weight: 500;
+  }
+
+  .about p {
+    max-width: 60ch;
+  }
+</style>

@@ -1,0 +1,426 @@
+---
+import Base from "../layouts/Base.astro";
+import Screen from "../components/Screen.astro";
+import DayDemo from "../components/DayDemo.astro";
+import ClipDemo from "../components/ClipDemo.astro";
+import FaqIndex from "../components/FaqIndex.astro";
+import GuideLinks from "../components/GuideLinks.astro";
+import PlayButton from "../components/PlayButton.astro";
+import { MIN_ANDROID, PLAY, SITE, SOURCE, type Faq } from "../lib/site";
+
+const without = ["An account", "Uploads", "Watermarks", "Ads in the viewer", "Access to your chats"];
+
+const kept = [
+  ["Albums and favourites", "Put the family videos in one place and the recipes in another. Search finds the rest."],
+  ["Auto-save, if you want it", "Lumen keeps every status you view, in the background. It is off until you turn it on."],
+  ["One-file backup", "Back up everything you kept, with its albums, to one file. Restore it on your next phone."],
+  ["Free up space", "Clear duplicates and old auto-saved items in one tap. Favourites and albums stay."],
+];
+
+const faq: Faq[] = [
+  { q: "Is Lumen free?", a: "Yes. It is paid for by ads from Google AdMob, such as a small ad in long lists. There are no ads while you look at a photo or video, and nothing you save gets a watermark." },
+  { q: "Does the person know I saved their status?", a: "Lumen tells no one. It copies a file WhatsApp has already put on your phone. WhatsApp itself still shows people who viewed their status, the way it always does." },
+  { q: "Can it save a status I haven't opened?", a: "Usually not. Lumen only sees statuses your phone has already downloaded, so watch it in WhatsApp first." },
+  { q: "Does it work with WhatsApp Business and dual apps?", a: "Yes. WhatsApp and WhatsApp Business each connect once. For a dual or clone app you pick its status folder yourself, and some phones hide that folder." },
+  { q: "Can Lumen read my messages?", a: "No. It reads the status folder you choose. It has no access to your chats or contacts, and it never uploads your photos or videos." },
+  { q: "Where do saved statuses go?", a: "To your phone's gallery, in Pictures › Lumen and Movies › Lumen. You can also keep them inside the app only, but then uninstalling Lumen deletes them." },
+  { q: "Is Lumen made by WhatsApp?", a: "No. Lumen is an independent app and is not affiliated with WhatsApp LLC or Meta Platforms, Inc." },
+  { q: "What happened to WhatsTouch?", a: "It is now Lumen: Status Saver. It is the same app on Google Play, with a new design and support for recent Android versions." },
+];
+
+const jsonLd = [
+  {
+    "@type": "MobileApplication",
+    "@id": `${SITE}/#app`,
+    name: "Lumen: Status Saver",
+    alternateName: ["Lumen", "WhatsTouch"],
+    description: "A free status saver for Android. Keep WhatsApp and WhatsApp Business photo and video statuses before they vanish, and cut long videos into status-length clips.",
+    operatingSystem: "Android 7.0+",
+    applicationCategory: "UtilitiesApplication",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    installUrl: PLAY,
+    downloadUrl: PLAY,
+    license: "https://opensource.org/license/mit",
+    isAccessibleForFree: true,
+    inLanguage: ["en", "ta"],
+    image: `${SITE}/icon-512.png`,
+    url: `${SITE}/`,
+    sameAs: [SOURCE, PLAY],
+    publisher: { "@id": `${SITE}/#organization` },
+  },
+];
+---
+
+<Base
+  title="Lumen: free WhatsApp status saver for Android"
+  description="Save WhatsApp photo and video statuses before they vanish. See what expires first, keep it in one tap and split long videos. No account, no watermark."
+  current="home"
+  jsonLd={jsonLd}
+  photos
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Keep a status before it’s gone.</h1>
+      <p class="hero-lede">Lumen is a free WhatsApp status saver for Android. It shows what is about to vanish and keeps it in one tap. No account, nothing uploaded.</p>
+      <div class="actions">
+        <PlayButton position="hero" class="white" />
+        <a class="on-green" href="#how">See how it works</a>
+      </div>
+      <p class="hero-note">For WhatsApp and WhatsApp Business. {MIN_ANDROID} or newer.</p>
+    </div>
+    <div class="hero-phones">
+      <figure>
+        <Screen name="today" alt="Lumen's Today screen: 3 statuses vanish within 3 hours, with a Keep all button and the soonest listed first." />
+        <figcaption>Today: what vanishes first</figcaption>
+      </figure>
+      <figure class="lower">
+        <Screen name="kept" alt="Lumen's Kept screen: 128 saved items with albums, favourites and a button to free up space." />
+        <figcaption>Kept: everything you saved</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <DayDemo />
+
+  <section class="section how" id="how" aria-labelledby="how-title">
+    <div class="how-head">
+      <h2 id="how-title" data-rise>Connect once, then tap Keep.</h2>
+      <p data-rise style="--i:1">Setup is one Android folder screen. Lumen reads only the folder you allow, and you can disconnect it whenever you like.</p>
+    </div>
+    <ol class="how-steps">
+      <li data-rise>
+        <h3>Watch statuses in WhatsApp</h3>
+        <p>The way you always do. WhatsApp stores each one on your phone as you view it.</p>
+      </li>
+      <li data-rise>
+        <h3>Connect the status folder</h3>
+        <p>Lumen opens Android's folder screen in the right place. Tap Use this folder, then Allow.</p>
+        <div class="picker" data-ui>
+          <p>Android › media › com.whatsapp › WhatsApp › Media ›</p>
+          <p class="picker-folder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.500 5h4.700l2 2.500h8.300A1.500 1.500 0 0 1 21 9v8.500a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500v-11Z" fill="currentColor" /></svg>.Statuses</p>
+          <span>Use this folder</span>
+        </div>
+      </li>
+      <li data-rise>
+        <h3>Keep what you like</h3>
+        <p>One at a time, a selection, or everything that is running out. An optional alert tells you when statuses have under 3 hours left.</p>
+        <div class="alert" data-ui>
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          <div>
+            <p><b>3 statuses vanish within 3 hours</b></p>
+            <p>Tap to keep them before they are gone.</p>
+          </div>
+          <span>Keep all</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <ClipDemo />
+
+  <section class="section kept" id="kept" aria-labelledby="kept-title">
+    <h2 id="kept-title" data-rise>A home for what you keep.</h2>
+    <div class="kept-grid">
+      <div class="kept-photos" data-rise>
+        {["puppy", "kolam", "sunset", "fireworks"].map((p) => <img src={`/photos/${p}.webp`} alt="" width="480" height="480" loading="lazy" decoding="async" />)}
+      </div>
+      <dl>
+        {kept.map(([title, text], i) => <div data-rise style={`--i:${i}`}><dt>{title}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="without" aria-labelledby="without-title">
+    <h2 id="without-title">Lumen comes without</h2>
+    <ul>{without.map((item) => <li>{item}</li>)}</ul>
+    <p>Lumen is free because it shows ads in some places. It uses Google AdMob for them and Firebase for crash reports and usage statistics. <a href="/privacy">The privacy policy lists exactly what they collect</a>, and <a href={SOURCE}>the source code is public</a>.</p>
+  </section>
+
+  <section class="section" aria-label="Questions">
+    <FaqIndex id="faq" title="Questions" items={faq} />
+  </section>
+
+  <GuideLinks />
+
+  <section class="close" aria-labelledby="close-title">
+    <h2 id="close-title">Don’t let the good ones go.</h2>
+    <div class="actions"><PlayButton position="closing">Get Lumen on Google Play</PlayButton></div>
+    <p class="note">Free, with ads. {MIN_ANDROID} or newer. In English and Tamil. It is someone else’s moment: ask before you post it as your own.</p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 48px 24px;
+    align-items: center;
+    min-height: min(calc(100svh - 80px), 980px);
+    padding: clamp(40px, 5vw, 80px) var(--margin);
+    background: var(--green-deep);
+    color: #fff;
+  }
+
+  .hero-copy {
+    grid-column: 1 / span 6;
+    display: grid;
+    gap: 28px;
+    justify-items: start;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 5.9vw, 104px);
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  .hero-lede {
+    font-size: clamp(18px, 1.4vw, 21px);
+    line-height: 1.45;
+    max-width: 38ch;
+  }
+
+  .hero-note {
+    font-size: var(--t-small);
+  }
+
+  .on-green {
+    color: #fff;
+  }
+
+  .hero-phones {
+    grid-column: 8 / span 5;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .hero-phones figure {
+    margin: 0;
+  }
+
+  .hero-phones .lower {
+    margin-top: 22%;
+  }
+
+  .hero-phones :global(.screen) {
+    border-color: #4c9158;
+  }
+
+  .hero-phones figcaption {
+    margin-top: 14px;
+    font-size: var(--t-small);
+  }
+
+  .how {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 56px 24px;
+  }
+
+  .how-head {
+    grid-column: 1 / span 5;
+    position: sticky;
+    top: 40px;
+    align-self: start;
+    display: grid;
+    gap: 24px;
+  }
+
+  .how-head p {
+    max-width: 42ch;
+  }
+
+  .how-steps {
+    grid-column: 7 / span 6;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 64px;
+  }
+
+  .how-steps li {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .how-steps li > p {
+    max-width: 52ch;
+  }
+
+  .picker,
+  .alert {
+    margin-top: 14px;
+    max-width: 560px;
+    padding: 20px;
+    border-radius: 24px;
+    background: var(--surface);
+    font-size: var(--t-small);
+  }
+
+  .picker {
+    display: grid;
+    gap: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .picker-folder {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .picker-folder svg {
+    width: 26px;
+    color: var(--green);
+  }
+
+  .picker > span {
+    padding: 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .alert {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .alert > span {
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--mint);
+    color: var(--green-deep);
+    font-weight: 700;
+  }
+
+  .kept h2 {
+    margin-bottom: clamp(32px, 4vw, 64px);
+  }
+
+  .kept-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 40px 24px;
+    align-items: center;
+  }
+
+  .kept-photos {
+    grid-column: 1 / span 6;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .kept-photos img {
+    width: 100%;
+    border-radius: var(--radius);
+  }
+
+  .kept dl {
+    grid-column: 8 / span 5;
+    margin: 0;
+    display: grid;
+    gap: 36px;
+  }
+
+  .kept dt {
+    font-size: var(--t-statement);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .kept dd {
+    margin: 8px 0 0;
+    max-width: 46ch;
+  }
+
+  .without {
+    margin-top: var(--gap);
+    padding: clamp(64px, 8vw, 120px) var(--margin);
+    background: var(--lime);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+
+  .without h2 {
+    grid-column: 1 / span 5;
+    font-size: var(--t-statement);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .without ul {
+    grid-column: 6 / -1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(32px, 4.6vw, 72px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+
+  .without p {
+    grid-column: 6 / -1;
+    max-width: 62ch;
+  }
+
+  .without a {
+    color: var(--ink);
+  }
+
+  .close h2 {
+    max-width: 16ch;
+  }
+
+  .close .note {
+    max-width: 60ch;
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      display: block;
+      min-height: 0;
+    }
+    .hero-phones {
+      margin-top: 48px;
+      gap: 14px;
+      max-width: 560px;
+    }
+    .how-head,
+    .how-steps,
+    .kept-photos,
+    .kept dl,
+    .without h2,
+    .without ul,
+    .without p {
+      grid-column: 1 / -1;
+    }
+    .how-head {
+      position: static;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .alert {
+      grid-template-columns: auto 1fr;
+    }
+    .alert > span {
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+  }
+</style>

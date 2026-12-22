@@ -1,0 +1,23 @@
+# Lumen: Status Saver
+
+> Lumen is a free, open-source (MIT) status saver for Android 7.0 and later, made by Dculus and formerly called WhatsTouch. It keeps WhatsApp and WhatsApp Business photo and video statuses you have already viewed, shows which ones vanish first, and cuts long videos into numbered clips that fit a status. No account and no watermark, and photos and videos are never uploaded. It is supported by Google AdMob ads. Lumen is independent and not affiliated with WhatsApp LLC or Meta Platforms, Inc.
+
+## Pages
+
+- [Lumen](https://lumen.dculus.com/): what the app does, how to set it up and FAQ
+- [About](https://lumen.dculus.com/about): who makes Lumen and how to reach us
+- [Privacy policy](https://lumen.dculus.com/privacy): what the app reads on the phone and what AdMob and Firebase collect
+
+## Guides
+
+- [How to save a WhatsApp status on Android](https://lumen.dculus.com/guides/save-whatsapp-status): four ways, with and without an app
+- [Where WhatsApp statuses are stored on Android](https://lumen.dculus.com/guides/whatsapp-status-folder): the .Statuses folder paths for WhatsApp and WhatsApp Business
+- [How to post a long video on WhatsApp Status](https://lumen.dculus.com/guides/long-video-whatsapp-status): splitting a video into clips
+- [Status saver not working](https://lumen.dculus.com/guides/status-saver-not-working): causes and fixes
+- [Does WhatsApp tell someone you saved their status?](https://lumen.dculus.com/guides/does-whatsapp-notify-saved-status)
+- [How to save WhatsApp Business statuses](https://lumen.dculus.com/guides/save-whatsapp-business-status)
+
+## Source
+
+- [Source code (GitHub)](https://github.com/dculussoftwares/lumen)
+- [Lumen on Google Play](https://play.google.com/store/apps/details?id=com.softwares.bannari.whatstouch)
