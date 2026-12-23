@@ -18,15 +18,17 @@ const { id, title, items } = Astro.props;
     {
       items.map((item, i) => (
         <li>
-          <button
-            class="faq-q"
-            type="button"
-            aria-expanded={i === 0 ? "true" : "false"}
-            aria-controls={`${id}-a${i}`}
-            data-index={i}
-          >
-            {item.q}
-          </button>
+          <h3>
+            <button
+              class="faq-q"
+              type="button"
+              aria-expanded={i === 0 ? "true" : "false"}
+              aria-controls={`${id}-a${i}`}
+              data-index={i}
+            >
+              {item.q}
+            </button>
+          </h3>
           <p class="faq-inline" id={`${id}-a${i}`}>
             {item.a}
           </p>

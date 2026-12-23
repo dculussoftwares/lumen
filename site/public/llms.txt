@@ -6,10 +6,11 @@
 
 - [Lumen](https://lumen.dculus.com/): what the app does, how to set it up and FAQ
 - [About](https://lumen.dculus.com/about): who makes Lumen and how to reach us
-- [Privacy policy](https://lumen.dculus.com/privacy): what the app reads on the phone and what AdMob and Firebase collect
+- [Privacy policy](https://lumen.dculus.com/privacy): what the app reads on the phone and what AdMob, Firebase and our own statistics server collect
 
 ## Guides
 
+- [All guides](https://lumen.dculus.com/guides)
 - [How to save a WhatsApp status on Android](https://lumen.dculus.com/guides/save-whatsapp-status): four ways, with and without an app
 - [Where WhatsApp statuses are stored on Android](https://lumen.dculus.com/guides/whatsapp-status-folder): the .Statuses folder paths for WhatsApp and WhatsApp Business
 - [How to post a long video on WhatsApp Status](https://lumen.dculus.com/guides/long-video-whatsapp-status): splitting a video into clips

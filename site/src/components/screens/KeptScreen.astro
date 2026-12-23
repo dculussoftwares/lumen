@@ -13,10 +13,10 @@ const tiles = ["sunset", "puppy", "fireworks", "kolam", "coffee", "cake", "puppy
   <div class="chips" data-in style="--d:160"><span class="on">All</span><span>Photos</span><span>Videos</span><span>Favourites</span></div>
   <p class="k-h" data-in style="--d:220"><b>Albums</b></p>
   <div class="albums" data-in style="--d:260">
-    <div class="card"><img src="/photos/cake.webp" alt="" width="80" height="80" /><p><b>Family</b><br />24 items</p></div>
-    <div class="card"><img src="/photos/sunset.webp" alt="" width="80" height="80" /><p><b>Trips</b><br />17 items</p></div>
+    <div class="card"><img src="/photos/small/cake.webp" alt="" width="80" height="80" /><p><b>Family</b><br />24 items</p></div>
+    <div class="card"><img src="/photos/small/sunset.webp" alt="" width="80" height="80" /><p><b>Trips</b><br />17 items</p></div>
   </div>
   <div class="grid3" data-in style="--d:340">
-    {tiles.map((t) => <img src={`/photos/${t}.webp`} alt="" width="116" height="116" />)}
+    {tiles.map((t) => <img src={`/photos/small/${t}.webp`} alt="" width="116" height="116" />)}
   </div>
 </div>

@@ -28,7 +28,7 @@ const later = [
     {
       rows.map((r) => (
         <div class="row">
-          <img src={`/photos/${r.photo}.webp`} alt="" width="48" height="48" />
+          <img src={`/photos/small/${r.photo}.webp`} alt="" width="48" height="48" />
           <div><p class="r-type">{r.type}</p><p class="r-left">{r.left}</p></div>
           <span class="r-keep">Keep</span>
         </div>
@@ -37,6 +37,6 @@ const later = [
   </section>
   <p class="l-later" data-in style="--d:280"><b>Later today</b><span>Auto-save on</span></p>
   <div class="strip" data-in style="--d:340">
-    {later.map((l) => <div><img src={`/photos/${l.photo}.webp`} alt="" width="110" height="110" /><span>{l.left}</span></div>)}
+    {later.map((l) => <div><img src={`/photos/small/${l.photo}.webp`} alt="" width="110" height="110" /><span>{l.left}</span></div>)}
   </div>
 </div>

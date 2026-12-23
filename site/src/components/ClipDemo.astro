@@ -40,6 +40,20 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
 <script>
   const root = document.querySelector<HTMLElement>("[data-clips]");
   if (root) {
+    // The photo behind the clips is large and far down the page: load it when the section is near.
+    if ("IntersectionObserver" in window) {
+      const near = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          root.classList.add("near");
+          near.disconnect();
+        },
+        { rootMargin: "600px 0px" },
+      );
+      near.observe(root);
+    } else {
+      root.classList.add("near");
+    }
     const total = Number(root.dataset.total);
     const reel = root.querySelector<HTMLElement>("[data-reel]")!;
     const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -157,9 +171,15 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2,
     justify-content: space-between;
     padding: 16px;
     border-radius: 20px;
-    background: #14532a url("/photos/fireworks-large.webp") calc(var(--i) / (var(--n) - 1) * 100%) 45% / calc(var(--n) * 100%) auto;
+    background: #14532a calc(var(--i) / (var(--n) - 1) * 100%) 45% / calc(var(--n) * 100%) auto;
     font-size: var(--t-small);
     animation: clip-in 400ms var(--ease) both;
+  }
+
+  /* Without script the photo loads straight away. */
+  .clips:global(.near) .reel :global(li),
+  :global(html:not(.js)) .reel :global(li) {
+    background-image: url("/photos/fireworks-large.webp");
   }
 
   .reel :global(b),

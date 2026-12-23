@@ -1,11 +1,35 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { GUIDES } from "../../lib/guides";
+import { SITE } from "../../lib/site";
+
+const description = "How to save WhatsApp statuses on Android, where they are stored, how to post long videos, and what to do when a status saver stops working.";
+const jsonLd = [
+  {
+    "@type": "CollectionPage",
+    "@id": `${SITE}/guides#page`,
+    url: `${SITE}/guides`,
+    name: "Guides",
+    description,
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE}/#website` },
+    breadcrumb: { "@id": `${SITE}/guides#breadcrumb` },
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${SITE}/guides#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Lumen", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Guides", item: `${SITE}/guides` },
+    ],
+  },
+];
 ---
 
 <Base
   title="WhatsApp Status guides for Android - Lumen"
-  description="How to save WhatsApp statuses on Android, where they are stored, how to post long videos, and what to do when a status saver stops working."
+  description={description}
+  jsonLd={jsonLd}
   current="guides"
 >
   <section class="wrap guides" aria-labelledby="guides-title">
