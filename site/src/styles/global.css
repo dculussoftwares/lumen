@@ -278,11 +278,34 @@ a:hover {
 }
 
 @media (max-width: 420px) {
-  .site-header .button.small {
-    padding: 0 16px;
+  .site-header {
+    gap: 12px;
   }
-  .site-header nav a.keep {
+  .site-header nav {
+    gap: 14px;
+  }
+  .site-header .button.small {
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+  .site-header .button.small svg {
     display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .site-header {
+    gap: 8px;
+  }
+  .site-header nav {
+    gap: 10px;
+  }
+  .site-header .button.small {
+    padding: 0 12px;
+  }
+  .wordmark {
+    gap: 6px;
+    font-size: 17px;
   }
 }
 
@@ -390,6 +413,11 @@ a:hover {
   font-size: 18px;
   margin-bottom: 12px;
   font-weight: 500;
+}
+
+.faq-list h3 {
+  font: inherit;
+  letter-spacing: normal;
 }
 
 .faq-q {
@@ -541,6 +569,11 @@ a:hover {
   max-width: 68ch;
   font-size: 18px;
   overflow-wrap: anywhere;
+}
+
+/* Tables scroll sideways on phones, so whole words can stay together. */
+.doc-body table {
+  overflow-wrap: normal;
 }
 
 .doc-body h2 {

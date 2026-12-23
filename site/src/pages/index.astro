@@ -38,6 +38,15 @@ const jsonLd = [
     operatingSystem: "Android 7.0+",
     applicationCategory: "UtilitiesApplication",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    featureList: [
+      "Save WhatsApp and WhatsApp Business photo and video statuses",
+      "See which statuses expire first",
+      "Split long videos into status-length clips",
+      "Albums and favourites",
+      "Optional auto-save",
+      "One-file backup",
+      "Free up space by clearing duplicates and old auto-saved items",
+    ],
     installUrl: PLAY,
     downloadUrl: PLAY,
     license: "https://opensource.org/license/mit",
@@ -85,7 +94,7 @@ const jsonLd = [
   <section class="section how" id="how" aria-labelledby="how-title">
     <div class="how-head">
       <h2 id="how-title" data-rise>Connect once, then tap Keep.</h2>
-      <p data-rise style="--i:1">Setup is one Android folder screen. Lumen reads only the folder you allow, and you can disconnect it whenever you like.</p>
+      <p data-rise style="--i:1">Setup is one Android folder screen. Lumen reads only the folder you allow, and you can disconnect it whenever you like. On Android 9 and older you allow storage access instead.</p>
     </div>
     <ol class="how-steps">
       <li data-rise>
@@ -112,6 +121,7 @@ const jsonLd = [
           </div>
           <span>Keep all</span>
         </div>
+        <div class="phone-cta"><PlayButton position="how" /></div>
       </li>
     </ol>
   </section>
@@ -128,12 +138,13 @@ const jsonLd = [
         {kept.map(([title, text], i) => <div data-rise style={`--i:${i}`}><dt>{title}</dt><dd>{text}</dd></div>)}
       </dl>
     </div>
+    <div class="phone-cta"><PlayButton position="kept" /></div>
   </section>
 
   <section class="without" aria-labelledby="without-title">
     <h2 id="without-title">Lumen comes without</h2>
     <ul>{without.map((item) => <li>{item}</li>)}</ul>
-    <p>Lumen is free because it shows ads in some places. It uses Google AdMob for them and Firebase for crash reports and usage statistics. <a href="/privacy">The privacy policy lists exactly what they collect</a>, and <a href={SOURCE}>the source code is public</a>.</p>
+    <p>Lumen is free because it shows ads in some places. It uses Google AdMob for them and Firebase for crash reports and usage statistics, and counts app visits on our own server. <a href="/privacy">The privacy policy lists exactly what they collect</a>, and <a href={SOURCE}>the source code is public</a>.</p>
   </section>
 
   <section class="section" aria-label="Questions">
@@ -186,6 +197,19 @@ const jsonLd = [
 
   .on-green {
     color: #fff;
+  }
+
+  .hero :global(:focus-visible) {
+    outline-color: #fff;
+  }
+
+  .without :global(:focus-visible) {
+    outline-color: var(--ink);
+  }
+
+  /* The header button scrolls away, so phones get install buttons along the page. */
+  .phone-cta {
+    display: none;
   }
 
   .hero-phones {
@@ -411,6 +435,10 @@ const jsonLd = [
     }
     .how-head {
       position: static;
+    }
+    .phone-cta {
+      display: block;
+      margin-top: 32px;
     }
   }
 

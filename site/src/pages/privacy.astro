@@ -102,6 +102,7 @@ import Base from "../layouts/Base.astro";
 
   .head p {
     max-width: 68ch;
+    overflow-wrap: anywhere;
   }
 
   table {
@@ -117,5 +118,12 @@ import Base from "../layouts/Base.astro";
     border-bottom: 1px solid var(--step);
     text-align: left;
     vertical-align: top;
+  }
+
+  @media (max-width: 700px) {
+    table {
+      display: block;
+      overflow-x: auto;
+    }
   }
 </style>
