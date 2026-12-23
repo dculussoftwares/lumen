@@ -5,6 +5,8 @@ export const SOURCE = "https://github.com/dculussoftwares/lumen";
 export const ISSUES = `${SOURCE}/issues`;
 export const VESPER = "https://vesper.dculus.com";
 export const MAKER = { name: "Dculus", url: "https://dculus.com", github: "https://github.com/dculussoftwares" };
+/** The person who makes Lumen. Google Play shows the longer form of the name as the developer. */
+export const AUTHOR = { name: "Natheesh", playName: "Natheeshkumar" };
 export const CONTACT_EMAIL = "support@dculus.com";
 // minSdk 24 (app/build.gradle).
 export const MIN_ANDROID = "Android 7.0";

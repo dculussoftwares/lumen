@@ -6,7 +6,7 @@ import ClipDemo from "../components/ClipDemo.astro";
 import FaqIndex from "../components/FaqIndex.astro";
 import GuideLinks from "../components/GuideLinks.astro";
 import PlayButton from "../components/PlayButton.astro";
-import { MIN_ANDROID, PLAY, SITE, SOURCE, type Faq } from "../lib/site";
+import { AUTHOR, MIN_ANDROID, PLAY, SITE, SOURCE, type Faq } from "../lib/site";
 
 const without = ["An account", "Uploads", "Watermarks", "Ads in the viewer", "Access to your chats"];
 
@@ -18,7 +18,7 @@ const kept = [
 ];
 
 const faq: Faq[] = [
-  { q: "Is Lumen free?", a: "Yes. It is paid for by ads from Google AdMob, such as a small ad in long lists. There are no ads while you look at a photo or video, and nothing you save gets a watermark." },
+  { q: "Is Lumen free?", a: "Yes. It is paid for by ads from Google AdMob, with small ads in long lists and, after your first few visits, sometimes a full-screen ad when you come back to the app, at most once every four hours. There are no ads while you look at a photo or video, and nothing you save gets a watermark." },
   { q: "Does the person know I saved their status?", a: "Lumen tells no one. It copies a file WhatsApp has already put on your phone. WhatsApp itself still shows people who viewed their status, the way it always does." },
   { q: "Can it save a status I haven't opened?", a: "Usually not. Lumen only sees statuses your phone has already downloaded, so watch it in WhatsApp first." },
   { q: "Does it work with WhatsApp Business and dual apps?", a: "Yes. WhatsApp and WhatsApp Business each connect once. For a dual or clone app you pick its status folder yourself, and some phones hide that folder." },
@@ -55,6 +55,7 @@ const jsonLd = [
     image: `${SITE}/icon-512.png`,
     url: `${SITE}/`,
     sameAs: [SOURCE, PLAY],
+    author: { "@type": "Person", name: AUTHOR.name, url: `${SITE}/about` },
     publisher: { "@id": `${SITE}/#organization` },
   },
 ];

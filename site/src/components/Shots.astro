@@ -1,0 +1,48 @@
+---
+// Screenshots of the app in a guide. Taken from the released code on an Android emulator, with the sample photos
+// credited in the footer (pass `photos` to GuidePage when a shot shows them).
+interface Props {
+  shots: { file: string; alt: string; caption: string }[];
+}
+
+const { shots } = Astro.props;
+---
+
+<div class="shots">
+  {
+    shots.map((s) => (
+      <figure>
+        <img src={`/screens/${s.file}.webp`} alt={s.alt} width="540" height="1205" loading="lazy" decoding="async" />
+        <figcaption>{s.caption}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<style>
+  .shots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 32px 0;
+  }
+
+  .shots figure {
+    flex: 1 1 130px;
+    max-width: 220px;
+    margin: 0;
+  }
+
+  .shots img {
+    width: 100%;
+    border: 1px solid #c9ccc4;
+    border-radius: 20px;
+  }
+
+  .shots figcaption {
+    margin-top: 10px;
+    font-size: var(--t-small);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+</style>

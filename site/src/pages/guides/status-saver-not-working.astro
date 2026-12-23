@@ -1,5 +1,6 @@
 ---
 import GuidePage from "../../components/GuidePage.astro";
+import Shots from "../../components/Shots.astro";
 import { CONTACT_EMAIL } from "../../lib/site";
 ---
 
@@ -9,7 +10,7 @@ import { CONTACT_EMAIL } from "../../lib/site";
   description="Status saver shows nothing, can't open the folder, or saves you can't find? The usual causes on Android, and the fix for each one."
   heading="Status saver not working? Fixes that help"
   lede="Most problems come from one of two things: no status has been viewed yet, or folder access is missing."
-  updated="2026-12-22"
+  updated="2026-12-23"
   sections={[
     { id: "empty", label: "The list is empty" },
     { id: "folder", label: "The folder won't connect" },
@@ -28,6 +29,13 @@ import { CONTACT_EMAIL } from "../../lib/site";
   <p>Recent Android versions make you choose the folder yourself, once. If the app says the folder has no statuses, a different folder was picked. The right one is:</p>
   <p><strong>Android › media › com.whatsapp › WhatsApp › Media › .Statuses</strong></p>
   <p>On some phones it is in an <a href="/guides/whatsapp-status-folder">older location</a>. If .Statuses is not listed, open the menu on the folder screen and look for an option to show hidden files or internal storage. In Lumen you can also pick the <strong>Media</strong> or <strong>WhatsApp</strong> folder above it, and Lumen finds .Statuses inside.</p>
+  <Shots
+    shots={[
+      { file: "folders", alt: "Lumen's Status folders screen: WhatsApp is found but not connected yet, with a Connect button and an Open folder picker button.", caption: "Not connected yet: tap Connect next to WhatsApp." },
+      { file: "you", alt: "Lumen's You tab with switches for auto-save, Show in phone gallery and expiring soon alerts, and a Background activity row.", caption: "The You tab: gallery, alerts and background activity." },
+    ]}
+  />
+  <p class="muted">Screens from Lumen 1.3.1 on an Android 17 emulator.</p>
   <p>On Android 9 and older there is no folder to pick. Allow storage access when the app asks. If you said no earlier, turn it on in Settings › Apps › your status saver › Permissions.</p>
 
   <h2 id="stopped">It worked and then stopped</h2>
