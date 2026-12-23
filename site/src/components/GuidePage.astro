@@ -16,9 +16,11 @@ interface Props {
   /** ISO date the facts on the page were last checked. */
   updated: string;
   sections: { id: string; label: string }[];
+  /** The page has screenshots with the sample photos, which are credited in the footer. */
+  photos?: boolean;
 }
 
-const { path, title, description, heading, lede, updated, sections } = Astro.props;
+const { path, title, description, heading, lede, updated, sections, photos = false } = Astro.props;
 const related = GUIDES.filter((g) => g.href !== path);
 const updatedLabel = new Date(`${updated}T00:00:00Z`).toLocaleDateString("en-GB", {
   day: "numeric",
@@ -55,7 +57,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={title} description={description} jsonLd={jsonLd} current="guides" article>
+<Base title={title} description={description} jsonLd={jsonLd} current="guides" article photos={photos}>
   <section class="wrap guide-head" aria-labelledby="guide-title">
     <p class="crumb"><a href="/guides">Guides</a></p>
     <h1 id="guide-title">{heading}</h1>

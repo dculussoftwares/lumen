@@ -1,5 +1,6 @@
 ---
 import GuidePage from "../../components/GuidePage.astro";
+import Shots from "../../components/Shots.astro";
 ---
 
 <GuidePage
@@ -8,7 +9,8 @@ import GuidePage from "../../components/GuidePage.astro";
   description="Four ways to save someone's WhatsApp status on Android: ask for it, take a screenshot, copy it from the .Statuses folder, or use a status saver app."
   heading="How to save a WhatsApp status on Android"
   lede="View the status first, then copy it before its 24 hours are up."
-  updated="2026-12-22"
+  updated="2026-12-23"
+  photos
   sections={[
     { id: "short-answer", label: "The short answer" },
     { id: "ask", label: "Ask for it" },
@@ -45,6 +47,14 @@ import GuidePage from "../../components/GuidePage.astro";
     <li>Open Lumen and connect WhatsApp. Android opens its folder screen: tap <strong>Use this folder</strong>, then <strong>Allow</strong>. You do this once. <a href="/guides/save-whatsapp-business-status">WhatsApp Business</a> connects separately. On Android 9 and older you allow storage access instead.</li>
     <li>Tap <strong>Keep</strong> next to a status, or <strong>Keep all</strong> for everything that is about to vanish.</li>
   </ol>
+  <Shots
+    shots={[
+      { file: "allow", alt: "Android's folder screen with the question: Allow Lumen: Status Saver to access folder? The buttons are Cancel and Allow.", caption: "Step 2: Android asks once. Tap Allow." },
+      { file: "today", alt: "Lumen's Today screen with six statuses. One vanishes within 3 hours, and each status in the list has a Keep button.", caption: "Step 3: tap Keep next to a status." },
+      { file: "kept", alt: "Lumen's Kept screen with one saved photo of a birthday cake.", caption: "Saved: it is now under Kept." },
+    ]}
+  />
+  <p class="muted">Screens from Lumen 1.3.1 on an Android 17 emulator, with sample photos.</p>
   <p>The original file is copied to your gallery, in Pictures › Lumen or Movies › Lumen. If nothing shows up, see <a href="/guides/status-saver-not-working">what to do when a status saver is not working</a>. If you often forget, turn on auto-save or the alert for statuses with under 3 hours left.</p>
   <p>Whichever app you choose, check what it asks for. A status saver needs that one folder. It has no reason to ask for your WhatsApp login, a QR code scan, your contacts or your phone number.</p>
 

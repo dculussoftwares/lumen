@@ -11,7 +11,7 @@ const CHANGED = {
   "/": "2026-12-23",
   "/about": "2026-12-23",
   "/guides": "2026-12-23",
-  "/privacy": "2026-12-22",
+  "/privacy": "2026-12-23",
 };
 
 /** @param {string} path */

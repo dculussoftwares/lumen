@@ -1,5 +1,6 @@
 ---
 import GuidePage from "../../components/GuidePage.astro";
+import Shots from "../../components/Shots.astro";
 ---
 
 <GuidePage
@@ -29,6 +30,8 @@ import GuidePage from "../../components/GuidePage.astro";
     <li>Leave <strong>Number the clips</strong> on to put 1/4, 2/4 and so on in a corner, so people know there is more.</li>
     <li>Tap <strong>Post to Status</strong> and confirm in WhatsApp, or <strong>Save clips</strong> to post them later.</li>
   </ol>
+  <Shots shots={[{ file: "long-video", alt: "Lumen's Long video tab with a large Choose a video button.", caption: "The Long video tab, where you choose a video." }]} />
+  <p class="muted">Screen from Lumen 1.3.1 on an Android 17 emulator.</p>
   <p>Clips are sent in order. Check the order in WhatsApp before you confirm. There is no watermark.</p>
 
   <h2 id="hand">Split it by hand</h2>

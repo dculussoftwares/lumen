@@ -1,6 +1,6 @@
 # Lumen: Status Saver
 
-> Lumen is a free, open-source (MIT) status saver for Android 7.0 and later, made by Dculus and formerly called WhatsTouch. It keeps WhatsApp and WhatsApp Business photo and video statuses you have already viewed, shows which ones vanish first, and cuts long videos into numbered clips that fit a status. No account and no watermark, and photos and videos are never uploaded. It is supported by Google AdMob ads. Lumen is independent and not affiliated with WhatsApp LLC or Meta Platforms, Inc.
+> Lumen is a free, open-source (MIT) status saver for Android 7.0 and later, made by Natheesh at Dculus and formerly called WhatsTouch. It keeps WhatsApp and WhatsApp Business photo and video statuses you have already viewed, shows which ones vanish first, and cuts long videos into numbered clips that fit a status. No account and no watermark, and photos and videos are never uploaded. It is supported by Google AdMob ads. Lumen is independent and not affiliated with WhatsApp LLC or Meta Platforms, Inc.
 
 ## Pages
 
